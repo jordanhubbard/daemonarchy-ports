@@ -1,0 +1,138 @@
+{
+  "schema": "daemonarchy-ports.atf-c-standard-development/v1",
+  "date": "2026-11-28",
+  "scope": "Original modified ATF port construction, sealed package and full installed lifecycle on one current native amd64 worker; canonical Component/SDK/TCB/lifecycle and release admission remain open",
+  "base_ports_revision": "131cd72239551711cef66391fabe26ff1cf54b97",
+  "origin": "devel/atf",
+  "version": "0.26_1",
+  "problem": {
+    "old_original_configure_CC": [
+      "/usr/local/llvm19/bin/clang",
+      "-std=gnu23"
+    ],
+    "runtime_metadata": "ATF treats each word in require.progs as a required executable",
+    "observed_old_two_C_compiler_probe_skips": "Required program -std=gnu23 not found in PATH",
+    "original_case_ids": [
+      "atf-c/atf_c_test:include",
+      "atf-c/macros_test:use"
+    ]
+  },
+  "change": {
+    "USE_CSTD": "gnu23",
+    "C_standard_mode_unchanged": true,
+    "C_standard_flag_now_in_CFLAGS": true,
+    "CXX_original_upstream_Cxx20_selection_retained": true,
+    "configured_compiler_argv": {
+      "CC": [
+        "/usr/local/llvm19/bin/clang"
+      ],
+      "CXX": [
+        "/usr/local/llvm19/bin/clang++",
+        "-std=c++20"
+      ]
+    },
+    "original_test_assertions_unchanged": true,
+    "no_added_skip_filter_or_deadline_extension": true
+  },
+  "native": {
+    "OS": "FreeBSD",
+    "architecture": "amd64",
+    "kernel_userland_headers_osreldate": 1600032,
+    "LLVM19_package": "19.1.7_5",
+    "compiler_source_TCB_admission_open": true,
+    "build_jobs": 2,
+    "runtime_parallelism": 1,
+    "uid": 65534,
+    "default_foreground_signals_verified": true,
+    "selected_options": "DOCS TEST",
+    "original_construction_targets": [
+      {
+        "target": "check-vulnerable",
+        "exit": 0
+      },
+      {
+        "target": "checksum",
+        "exit": 0
+      },
+      {
+        "target": "extract",
+        "exit": 0
+      },
+      {
+        "target": "patch",
+        "exit": 0
+      },
+      {
+        "target": "configure",
+        "exit": 0
+      },
+      {
+        "target": "build",
+        "exit": 0
+      },
+      {
+        "target": "test",
+        "exit": 0
+      },
+      {
+        "target": "stage",
+        "exit": 0
+      },
+      {
+        "target": "package",
+        "exit": 0
+      }
+    ],
+    "make_check_scope": "Compiles bootstrap helpers; runtime acceptance uses the original installcheck target",
+    "full_original_installcheck_with_bootstrap_exit": 0,
+    "original_runtime_Kyua_counts": {
+      "total": 383,
+      "passed": 374,
+      "expected_failures": 2,
+      "skipped": 7,
+      "broken": 0,
+      "failed": 0
+    },
+    "JUnit_non_skipped_without_failure": 376,
+    "JUnit_count_includes_two_expected_failures": true,
+    "both_previously_skipped_compiler_probes_executed": true,
+    "seven_original_skip_reasons": [
+      "atf-c/tc_test:require_prog_negative_absolute  ->  skipped: The required program /nonexistent could not be found",
+      "atf-c/detail/sanity_test:inv  ->  skipped: Sanity checks not available; code built with -DNDEBUG",
+      "atf-c/detail/sanity_test:post  ->  skipped: Sanity checks not available; code built with -DNDEBUG",
+      "atf-c/detail/sanity_test:pre  ->  skipped: Sanity checks not available; code built with -DNDEBUG",
+      "atf-c/detail/sanity_test:unreachable  ->  skipped: Sanity checks not available; code built with -DNDEBUG",
+      "atf-sh/kmod_test:atf_require_kmod_skip  ->  skipped: The required kmod bogus is not loaded",
+      "atf-sh/kmod_test:require_kmods_skip  ->  skipped: Required kmods are not loaded: nonexistent."
+    ],
+    "writable_build_copy": "Fresh exact bytes/modes/owners/hardlinks with disjoint producer inodes; original bootstrap writes its own logs there"
+  },
+  "sealed_package": {
+    "bytes": 466054,
+    "sha256": "fe9ed9c3f885760d8b341c0b3216e3b368c6f6af653a24a39f127e8385ecfda6",
+    "payloads": 112,
+    "archive_all_manifest_checksums_stage_bytes_types_modes_links_verified": true,
+    "private_unforced_upgrade": "atf0.26 -> atf0.26_1",
+    "original_ldconfig_hooks_executed": true,
+    "all_installed_payloads_root_wheel_numeric0_verified_before_after_runtime": true
+  },
+  "preservation": {
+    "all_other33_full_provider_SQL_rows_unchanged": true,
+    "unrelated_private_SDK_payloads_checked": 26866,
+    "all_unrelated_private_SDK_payloads_preserved": true,
+    "producer_source_objects_and_metadata_preserved": true,
+    "producer_SDK_source_unchanged": true,
+    "normal_prefix_registry_base_accounts_loader_mount_guards_passed": true,
+    "frozen_ports_framework_tree_before_after_verified": true,
+    "no_normal_installation": true,
+    "no_release_pin_change": true
+  },
+  "retained_limits": {
+    "original_frozen_port_runtime9_skips_and_RO_bootstrap_fixture_failure_retained": true,
+    "earlier_advisory_location_and_compiler_argv_oracle_failures_retained": true,
+    "formal_distribution383_case_result_separate": true,
+    "arm64_not_executed": true,
+    "canonical_admitted": false,
+    "release_qualified": false
+  }
+}
