@@ -1,6 +1,6 @@
 PORTNAME=	zstd
 PORTVERSION=	1.5.7
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	archivers
 MASTER_SITES=	https://github.com/facebook/zstd/releases/download/v${PORTVERSION}/
 
@@ -8,6 +8,8 @@ MASTER_SITES=	https://github.com/facebook/zstd/releases/download/v${PORTVERSION}
 # see https://github.com/facebook/zstd/releases/tag/v1.5.7
 PATCH_SITES=	https://github.com/facebook/zstd/commit/
 PATCHFILES=	6af3842118ea5325480b403213b2a9fbed3d3d74.diff:-p1 # v1.5.7 manpages
+# CVE-2026-124851: bound streaming history and initialize literal padding.
+PATCHFILES+=	0c9d297531a9f15a717ff24604afc0843b3b1427.diff:-p1
 
 MAINTAINER=	sunpoet@FreeBSD.org
 COMMENT=	Fast real-time compression algorithm
