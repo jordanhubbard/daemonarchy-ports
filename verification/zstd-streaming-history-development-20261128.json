@@ -114,8 +114,50 @@
   },
   "limits": {
     "arm64_not_executed": true,
-    "private_SDK_install_and_original_hooks_not_yet_executed": true,
     "canonical_component_admitted": false,
     "release_qualified": false
+  },
+  "private_SDK_original_installation": {
+    "namespace": "Independent current amd64 prefix/registry clone with disjoint inodes and exact initial metadata/hardlinks",
+    "proposed_providers": 34,
+    "original_zstd_upgrade": "1.5.7_2 -> 1.5.7_4",
+    "original_Lua_install": "5.3.6_1",
+    "original_LLVM_install": "19.1.7_5",
+    "all_original_ldconfig_hooks_completed": true,
+    "forced_install_or_script_bypass": false,
+    "installed_payloads_verified": {
+      "zstd": 29,
+      "lua53": 24,
+      "llvm19": 11201
+    },
+    "installed_numeric_and_named_ownership": "root:wheel (0:0)",
+    "all_other31_original_provider_complete_SQL_rows_preserved": true,
+    "current_Python3_12_16_5_preserved": true,
+    "fresh_advisory_admission": "Only the two already source-qualified Python ranges changed in a private fresh feed; all other advisory bytes remain exact. Original official Python refusal retained. No zstd/LLVM advisory bypass.",
+    "fresh_private_advisory_sha256": "2204174131101b65c7701f425ff883c44dc778edf78fdd12a8862f1109d4401e",
+    "matching_lib32_input": {
+      "source_revision": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+      "archive_sha256": "9928913dca1a33aea8938af79889e24277c7bcd68a679ce07066cc69eaaf18ce",
+      "bytes": 68494272,
+      "all_archive_members_verified": 733,
+      "usr_lib32_members_mounted_privately": 697,
+      "original_missing_32bit_library_refusal_retained": true,
+      "successful_prior_transactions_not_replayed": true
+    },
+    "actual_selected_compiler_consumers": [
+      "C64 compile/run",
+      "C++20 64 compile/run",
+      "C32 compile/run",
+      "C++20 32 compile/run"
+    ],
+    "normal_prefix_registry_base_accounts_loader_mounts_preserved": true,
+    "full_canonical_SDK_TCB_lifecycle_not_admitted": true
+  },
+  "private_evidence_custody": {
+    "scope": "Original zstd target/payload/boundary and LLVM fetch/advisory records before private SDK install; later SDK results are a separate retained case",
+    "archive_bytes": 446228480,
+    "archive_sha256": "f22f6c41552d4ea5a0b40a33fb52a1ed2bc58a80775ca9fb307f2d8b54bac3e2",
+    "members": 161,
+    "two_hosts_independently_reopened_every_member": true
   }
 }
