@@ -1,6 +1,6 @@
 PORTNAME=	daemonarchy-pkg
 DISTVERSION=	0.1.0
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	ports-mgmt
 
 MAINTAINER=	jkh@FreeBSD.org
@@ -20,9 +20,9 @@ USES=		python:run shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	jordanhubbard
 GH_PROJECT=	daemonarchy
-# Pin the native ARM authorization, installed-inventory and progress fixes.
+# Pin fresh native reviews and correct net upgrade disk-space reporting.
 # The original shared engine payloads and explicit BSD license are retained.
-GH_TAGNAME=	52c356c72f8b32536cbd4fa6792a2226cfc8d216
+GH_TAGNAME=	35d0ef83428d6af94c1e1c5fe2373f5b902125fc
 
 NO_ARCH=	yes
 NO_BUILD=	yes
