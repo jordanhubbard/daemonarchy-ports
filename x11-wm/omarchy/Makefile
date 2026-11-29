@@ -1,5 +1,6 @@
 PORTNAME=	omarchy
 DISTVERSION=	4.6.0-rc1
+PORTREVISION=	1
 CATEGORIES=	x11-wm
 
 MAINTAINER=	jkh@FreeBSD.org
@@ -132,6 +133,11 @@ do-install:
 .for d in ${DATA_DIRS}
 	cd ${WRKSRC} && ${COPYTREE_SHARE} ${d} ${STAGEDIR}${DATADIR} "! -name *.orig"
 .endfor
+# These are Linux systemd-boot/Snapper and mkinitcpio integration assets.
+# FreeBSD uses its own loader and the native bectl snapshot command instead.
+# Retain the upstream originals in WRKSRC, outside the installed package.
+	${RM} -r ${STAGEDIR}${DATADIR}/default/boot \
+		${STAGEDIR}${DATADIR}/default/initcpio
 	${RM} -r ${STAGEDIR}${DATADIR}/applications/icons
 	${INSTALL_DATA} ${WRKSRC}/version ${WRKSRC}/logo.txt ${WRKSRC}/logo.svg \
 		${WRKSRC}/icon.txt ${WRKSRC}/icon.png ${STAGEDIR}${DATADIR}

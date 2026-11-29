@@ -1253,12 +1253,6 @@ share/icons/hicolor/48x48/apps/zoom.png
 %%DATADIR%%/default/bash/rc
 %%DATADIR%%/default/bash/shell
 %%DATADIR%%/default/bashrc
-%%DATADIR%%/default/boot/cmdline-defaults.conf
-%%DATADIR%%/default/boot/loader.conf
-%%DATADIR%%/default/boot/pacman/60-mkinitcpio-remove.hook
-%%DATADIR%%/default/boot/pacman/90-mkinitcpio-install.hook
-%%DATADIR%%/default/boot/pacman/95-omarchy-boot-trial.hook
-%%DATADIR%%/default/boot/snapper/20-omarchy-boot
 %%DATADIR%%/default/camera/tunings/anduril-bluechip/ipa/simple/ov08x40.yaml
 %%DATADIR%%/default/camera/tunings/anduril-bluechip/tuning.conf
 %%DATADIR%%/default/chromium/extensions/copy-url/background-4.js
@@ -1326,10 +1320,6 @@ share/icons/hicolor/48x48/apps/zoom.png
 %%DATADIR%%/default/hypr/toggles/window-no-gaps.lua
 %%DATADIR%%/default/hypr/windows.lua
 %%DATADIR%%/default/hypr/workspace-layouts.lua
-%%DATADIR%%/default/initcpio/hooks/omarchy-restore
-%%DATADIR%%/default/initcpio/hooks/omarchy-snapshot-overlay
-%%DATADIR%%/default/initcpio/install/omarchy-restore
-%%DATADIR%%/default/initcpio/install/omarchy-snapshot-overlay
 %%DATADIR%%/default/libalpm/hooks/00-omarchy-update-guard.hook
 %%DATADIR%%/default/libalpm/hooks/10-omarchy-hyprland-reload-pause.hook
 %%DATADIR%%/default/libalpm/hooks/90-omarchy-hyprland-reload-resume.hook
