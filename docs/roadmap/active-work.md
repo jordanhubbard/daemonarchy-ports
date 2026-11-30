@@ -1,5 +1,27 @@
 # Native ports development
 
+The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
+retains the opt-in EFI software KMS candidate and VirtIO extent repair together
+as revision 9. Fresh controller checks pass all three complete source profiles:
+3,697 files with EFI enabled and 3,691 each for ARM EFI-disabled and amd64.
+Every source file byte, mode and symlink target matches the complete pinned
+upstream archive plus its independently applied selected patch delta. All
+applicable 16,404 EFI and 23 VirtIO helper cases and the original AMD reservation
+checks pass within the unchanged 300-second bound. The retained baseline is
+unchanged. Earlier location-observer and extraction-timeout cases stay failed.
+The explicit device control compiles on the controller but remains unrun
+natively. Matching 1600032 construction, sealed package/device and physical
+acceptance remain pending; historical 1600031 results and R12 stay unchanged.
+
+The [VirtIO framebuffer extent repair](../../verification/drm-virtio-framebuffer-bounds-development-20261130.json)
+adds a full GEM-object range check to the existing custom framebuffer callback.
+The exact original callback accepts four invalid ranges in the retained
+controller diagnostic; the repaired callback rejects all four, keeps the exact-fit
+case and balances every reference. All 23 production-helper cases and zero-fuzz
+patch application pass. Matching-CURRENT original port construction, real device
+ioctl/modeset controls and package acceptance remain pending. This source repair
+does not modify R12 or qualify the physical Pi4 display.
+
 ### [ ] PORT-UNIT-001 — Qualify original port and shared make composition
 
 - **Priority:** P1
