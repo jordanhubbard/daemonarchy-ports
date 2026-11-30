@@ -1,0 +1,1024 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T20:46:13.568939+00:00",
+  "scope": "Review and integration of three upstream GLib test-only backports; no fresh source execution or current-SDK package acceptance",
+  "review_base": "11a52a980568ac957d136bbdefdafc2749373691",
+  "native_original_source": "fadd8b8b2e4bdd2a4a9c1af6deb6472bec9e4231",
+  "integration_base": "b1afd91207c649ddba0c375921a5cff44c070ba0",
+  "patches_equal_native_original_inputs": {
+    "devel/glib20/files/patch-gio_tests_pollable.c": "d3580b0c7b9c9499010003747024a20972e90bf9a14cf3ebe679d90c8cea615f",
+    "devel/glib20/files/patch-gio_tests_gdbus-auth.c": "fb10bb67810da0f304d112c09e7e3439ea1b80e444eed40d9a5c0a9a82f90642",
+    "devel/glib20/files/patch-gio_tests_filenamecompleter.c": "860ca1b071948ff3c55c3d9fd63b05f875d57c051a65dbf55a04174409006be4"
+  },
+  "upstream_commits_reviewed": [
+    "c18fa6e4b0d309366d07a8932686b674448d6fd9",
+    "3983b3e22aa00344bf1862c0360d870e4a1a327f",
+    "d18fcc9a5ad3791888f06e66b8d3c41210af2c68",
+    "cec8230607d7f0324236812b4154042da56d637c",
+    "70355ac696600d7cd99dcb7e1cf110b52bd158b9"
+  ],
+  "behavior": "Retain exact filename-completion members and multiplicity while sorting unspecified order; accept orderly EOF for rejected authentication while preserving non-EOF error and failed-write checks; check actual running FreeBSD kernel version and positive null-device pollability from 14.4 onward",
+  "current_origin_delta": "Only inherited PORTREVISION 1 relative to native candidate; do not promote historical whole-recipe qualification across current shared-Mk/dependency changes",
+  "historical_native_selected_default": {
+    "source_revision": "fadd8b8b2e4bdd2a4a9c1af6deb6472bec9e4231",
+    "original_make_test_exit": 0,
+    "discovered_programs": 420,
+    "completed_program_records": 418,
+    "result_counts": {
+      "OK": 409,
+      "SKIP": 9
+    },
+    "original_default_setup_exclusions": [
+      {
+        "cmd": [
+          "/build/d16gl5/w/glib-2.88.3/_build/gio/tests/iptosmessage"
+        ],
+        "env": {
+          "G_TEST_SRCDIR": "/build/d16gl5/w/glib-2.88.3/gio/tests",
+          "G_TEST_BUILDDIR": "/build/d16gl5/w/glib-2.88.3/_build/gio/tests",
+          "GIO_MODULE_DIR": "",
+          "GIO_LAUNCH_DESKTOP": "/build/d16gl5/w/glib-2.88.3/_build/gio/gio-launch-desktop",
+          "LD_LIBRARY_PATH": "/build/d16gl5/w/glib-2.88.3/_build/gio:/build/d16gl5/w/glib-2.88.3/_build/gmodule:/build/d16gl5/w/glib-2.88.3/_build/gobject:/build/d16gl5/w/glib-2.88.3/_build/glib"
+        },
+        "name": "iptosmessage",
+        "workdir": null,
+        "timeout": 30,
+        "suite": [
+          "glib:gio",
+          "glib:failing"
+        ],
+        "is_parallel": true,
+        "priority": 0,
+        "protocol": "tap",
+        "depends": [
+          "bcb7ac7@@iptosmessage@exe"
+        ],
+        "extra_paths": []
+      },
+      {
+        "cmd": [
+          "/usr/local/bin/python3.12",
+          "-B",
+          "/build/d16gl5/w/glib-2.88.3/_build/../gio/tests/codegen.py"
+        ],
+        "env": {
+          "G_TEST_SRCDIR": "/build/d16gl5/w/glib-2.88.3/gio/tests",
+          "G_TEST_BUILDDIR": "/build/d16gl5/w/glib-2.88.3/_build/gio/tests",
+          "GIO_MODULE_DIR": "",
+          "GIO_LAUNCH_DESKTOP": "/build/d16gl5/w/glib-2.88.3/_build/gio/gio-launch-desktop",
+          "PYTHONPATH": "/build/d16gl5/w/glib-2.88.3/_build/tests/lib:/build/d16gl5/w/glib-2.88.3/tests/lib",
+          "_G_TEST_PROGRAM_RUNNER_PATH": "/build/d16gl5/w/glib-2.88.3/_build/gio/gdbus-2.0/codegen"
+        },
+        "name": "codegen.py",
+        "workdir": null,
+        "timeout": 90,
+        "suite": [
+          "glib:gio",
+          "glib:no-valgrind",
+          "glib:gdbus-codegen",
+          "glib:slow",
+          "glib:failing"
+        ],
+        "is_parallel": true,
+        "priority": 0,
+        "protocol": "tap",
+        "depends": [],
+        "extra_paths": []
+      }
+    ],
+    "TAP_skips": [
+      {
+        "program": "collate",
+        "number": 1,
+        "ok": true,
+        "description": "/unicode/collate/0 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 2,
+        "ok": true,
+        "description": "/unicode/collate/1 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 3,
+        "ok": true,
+        "description": "/unicode/collate/2 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 4,
+        "ok": true,
+        "description": "/unicode/collate-key/0 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 5,
+        "ok": true,
+        "description": "/unicode/collate-key/1 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 6,
+        "ok": true,
+        "description": "/unicode/collate-key/2 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 7,
+        "ok": true,
+        "description": "/unicode/collate-filename/0 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 8,
+        "ok": true,
+        "description": "/unicode/collate-filename/1 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "collate",
+        "number": 9,
+        "ok": true,
+        "description": "/unicode/collate-filename/2 # SKIP no en_US locale",
+        "directive": "SKIP",
+        "reason": "no en_US locale"
+      },
+      {
+        "program": "environment",
+        "number": 7,
+        "ok": true,
+        "description": "/environ/expansion # SKIP Environment variable expansion is only supported on Windows",
+        "directive": "SKIP",
+        "reason": "Environment variable expansion is only supported on Windows"
+      },
+      {
+        "program": "date",
+        "number": 10,
+        "ok": true,
+        "description": "/date/parse_locale_change # SKIP locale th_TH not available",
+        "directive": "SKIP",
+        "reason": "locale th_TH not available"
+      },
+      {
+        "program": "date",
+        "number": 11,
+        "ok": true,
+        "description": "/date/month_substring # SKIP pl_PL locale not available",
+        "directive": "SKIP",
+        "reason": "pl_PL locale not available"
+      },
+      {
+        "program": "date",
+        "number": 12,
+        "ok": true,
+        "description": "/date/month_names # SKIP Skipping due to running uninstalled. This test can only be run when the translations are installed.",
+        "directive": "SKIP",
+        "reason": "Skipping due to running uninstalled. This test can only be run when the translations are installed."
+      },
+      {
+        "program": "error",
+        "number": 9,
+        "ok": true,
+        "description": "/error/new-valist/invalid # SKIP g_error_new_valist() programmer error handling is only relevant on Linux with glibc",
+        "directive": "SKIP",
+        "reason": "g_error_new_valist() programmer error handling is only relevant on Linux with glibc"
+      },
+      {
+        "program": "fileutils",
+        "number": 19,
+        "ok": true,
+        "description": "/fileutils/get-contents-large-file # SKIP Skipping slow largefile test",
+        "directive": "SKIP",
+        "reason": "Skipping slow largefile test"
+      },
+      {
+        "program": "cond",
+        "number": 4,
+        "ok": true,
+        "description": "/thread/cond/wait-until/contended-and-interrupted # SKIP We only test this on Linux",
+        "directive": "SKIP",
+        "reason": "We only test this on Linux"
+      },
+      {
+        "program": "gdatetime",
+        "number": 33,
+        "ok": true,
+        "description": "/GDateTime/non_utf8_printf # SKIP Skipping due to running uninstalled. This test can only be run when the translations are installed.",
+        "directive": "SKIP",
+        "reason": "Skipping due to running uninstalled. This test can only be run when the translations are installed."
+      },
+      {
+        "program": "gdatetime",
+        "number": 34,
+        "ok": true,
+        "description": "/GDateTime/format_unrepresentable # SKIP locale pl_PL.ISO-8859-2 not available, skipping test",
+        "directive": "SKIP",
+        "reason": "locale pl_PL.ISO-8859-2 not available, skipping test"
+      },
+      {
+        "program": "gdatetime",
+        "number": 37,
+        "ok": true,
+        "description": "/GDateTime/modifiers # SKIP locale en_GB not available, skipping E modifier tests",
+        "directive": "SKIP",
+        "reason": "locale en_GB not available, skipping E modifier tests"
+      },
+      {
+        "program": "gdatetime",
+        "number": 38,
+        "ok": true,
+        "description": "/GDateTime/month_names # SKIP Skipping due to running uninstalled. This test can only be run when the translations are installed.",
+        "directive": "SKIP",
+        "reason": "Skipping due to running uninstalled. This test can only be run when the translations are installed."
+      },
+      {
+        "program": "gdatetime",
+        "number": 51,
+        "ok": true,
+        "description": "/GDateTime/format_mixed/utf8_time_non_utf8_messages # SKIP required locale not available, skipping tests",
+        "directive": "SKIP",
+        "reason": "required locale not available, skipping tests"
+      },
+      {
+        "program": "gdatetime",
+        "number": 53,
+        "ok": true,
+        "description": "/GDateTime/format_mixed/non_utf8_time_non_utf8_messages # SKIP required locale not available, skipping tests",
+        "directive": "SKIP",
+        "reason": "required locale not available, skipping tests"
+      },
+      {
+        "program": "gdatetime",
+        "number": 54,
+        "ok": true,
+        "description": "/GDateTime/format_mixed/non_utf8_time_utf8_messages # SKIP required locale not available, skipping tests",
+        "directive": "SKIP",
+        "reason": "required locale not available, skipping tests"
+      },
+      {
+        "program": "gdatetime",
+        "number": 55,
+        "ok": true,
+        "description": "/GDateTime/strftime/error_handling # SKIP Skipping due to running uninstalled. This test can only be run when the translations are installed.",
+        "directive": "SKIP",
+        "reason": "Skipping due to running uninstalled. This test can only be run when the translations are installed."
+      },
+      {
+        "program": "gdatetime",
+        "number": 56,
+        "ok": true,
+        "description": "/GDateTime/eras/japan # SKIP nl_langinfo(ERA) not supported, skipping era tests",
+        "directive": "SKIP",
+        "reason": "nl_langinfo(ERA) not supported, skipping era tests"
+      },
+      {
+        "program": "gdatetime",
+        "number": 57,
+        "ok": true,
+        "description": "/GDateTime/eras/thailand # SKIP nl_langinfo(ERA) not supported, skipping era tests",
+        "directive": "SKIP",
+        "reason": "nl_langinfo(ERA) not supported, skipping era tests"
+      },
+      {
+        "program": "gdatetime",
+        "number": 69,
+        "ok": true,
+        "description": "/GTimeZone/unix_localtime/regular # SKIP requires Linux unshare() syscall, skipping test",
+        "directive": "SKIP",
+        "reason": "requires Linux unshare() syscall, skipping test"
+      },
+      {
+        "program": "gdatetime",
+        "number": 70,
+        "ok": true,
+        "description": "/GTimeZone/unix_localtime/symlink # SKIP requires Linux unshare() syscall, skipping test",
+        "directive": "SKIP",
+        "reason": "requires Linux unshare() syscall, skipping test"
+      },
+      {
+        "program": "gdatetime",
+        "number": 71,
+        "ok": true,
+        "description": "/GTimeZone/unix_localtime/symlink-loop # SKIP requires Linux unshare() syscall, skipping test",
+        "directive": "SKIP",
+        "reason": "requires Linux unshare() syscall, skipping test"
+      },
+      {
+        "program": "gdatetime",
+        "number": 72,
+        "ok": true,
+        "description": "/GTimeZone/unix_localtime/not-a-symlink # SKIP requires Linux unshare() syscall, skipping test",
+        "directive": "SKIP",
+        "reason": "requires Linux unshare() syscall, skipping test"
+      },
+      {
+        "program": "option-argv0",
+        "number": 1,
+        "ok": true,
+        "description": "/option/argv0 # SKIP platform_get_argv0() is not implemented [correctly?] on this platform",
+        "directive": "SKIP",
+        "reason": "platform_get_argv0() is not implemented [correctly?] on this platform"
+      },
+      {
+        "program": "print",
+        "number": 1,
+        "ok": true,
+        "description": "/print-console # SKIP Testing console output only supported on Windows",
+        "directive": "SKIP",
+        "reason": "Testing console output only supported on Windows"
+      },
+      {
+        "program": "mainloop",
+        "number": 23,
+        "ok": true,
+        "description": "/mainloop/timeouts # SKIP Not running timing heavy test",
+        "directive": "SKIP",
+        "reason": "Not running timing heavy test"
+      },
+      {
+        "program": "strfuncs",
+        "number": 52,
+        "ok": true,
+        "description": "/strfuncs/strjoinv/overflow # SKIP Overflow joining strings requires G_MAXSIZE <= G_MAXUINT.",
+        "directive": "SKIP",
+        "reason": "Overflow joining strings requires G_MAXSIZE <= G_MAXUINT."
+      },
+      {
+        "program": "testing",
+        "number": 13,
+        "ok": true,
+        "description": "/misc/skip # SKIP Skipped should count as passed, not failed",
+        "directive": "SKIP",
+        "reason": "Skipped should count as passed, not failed"
+      },
+      {
+        "program": "test-printf",
+        "number": 23,
+        "ok": true,
+        "description": "/vasprintf/invalid-format-placeholder # SKIP vasprintf() placeholder checks on BSDs are less strict",
+        "directive": "SKIP",
+        "reason": "vasprintf() placeholder checks on BSDs are less strict"
+      },
+      {
+        "program": "test-printf",
+        "number": 24,
+        "ok": true,
+        "description": "/vasprintf/invalid-wide-string # SKIP vasprintf() placeholder checks on BSDs are less strict",
+        "directive": "SKIP",
+        "reason": "vasprintf() placeholder checks on BSDs are less strict"
+      },
+      {
+        "program": "thread",
+        "number": 7,
+        "ok": true,
+        "description": "/thread/thread7 # SKIP Skipping because pthread_getaffinity_np() is not available",
+        "directive": "SKIP",
+        "reason": "Skipping because pthread_getaffinity_np() is not available"
+      },
+      {
+        "program": "thread-pool",
+        "number": 1,
+        "ok": true,
+        "description": "/thread_pool/pool_fail # SKIP Cannot test failure to create a thread-pool without prlimit()",
+        "directive": "SKIP",
+        "reason": "Cannot test failure to create a thread-pool without prlimit()"
+      },
+      {
+        "program": "unicode",
+        "number": 31,
+        "ok": true,
+        "description": "/unicode/turkish-strupdown # SKIP locale tr_TR not available",
+        "directive": "SKIP",
+        "reason": "locale tr_TR not available"
+      },
+      {
+        "program": "cxx-98",
+        "number": 1,
+        "ok": true,
+        "description": "/C++/check-standard-98 # SKIP Expected standard version is not properly supported by compiler",
+        "directive": "SKIP",
+        "reason": "Expected standard version is not properly supported by compiler"
+      },
+      {
+        "program": "cxx-20",
+        "number": 1,
+        "ok": true,
+        "description": "/C++/check-standard-20 # SKIP Expected standard version is not properly supported by compiler",
+        "directive": "SKIP",
+        "reason": "Expected standard version is not properly supported by compiler"
+      },
+      {
+        "program": "cxx-23",
+        "number": 1,
+        "ok": true,
+        "description": "/C++/check-standard-23 # SKIP Expected standard version is not properly supported by compiler",
+        "directive": "SKIP",
+        "reason": "Expected standard version is not properly supported by compiler"
+      },
+      {
+        "program": "cxx-2c",
+        "number": 1,
+        "ok": true,
+        "description": "/C++/check-standard-2c # SKIP Expected standard value is non-numeric: 2c",
+        "directive": "SKIP",
+        "reason": "Expected standard value is non-numeric: 2c"
+      },
+      {
+        "program": "unix",
+        "number": 14,
+        "ok": true,
+        "description": "/glib-unix/child-wait # SKIP failure to spawn test process in test_child_wait()",
+        "directive": "SKIP",
+        "reason": "failure to spawn test process in test_child_wait()"
+      },
+      {
+        "program": "assert-msg-test.py",
+        "number": 2,
+        "ok": true,
+        "description": "__main__.TestAssertMessage.test_gdb_gassert # SKIP GDB is not installed, skipping this test!",
+        "directive": "SKIP",
+        "reason": "GDB is not installed, skipping this test!"
+      },
+      {
+        "program": "param",
+        "number": 6,
+        "ok": true,
+        "description": "/param/implement # SKIP Skipping slow /param/implement test",
+        "directive": "SKIP",
+        "reason": "Skipping slow /param/implement test"
+      },
+      {
+        "program": "contenttype",
+        "number": 3,
+        "ok": true,
+        "description": "/contenttype/mime_to_content # SKIP mime from content type test not implemented on UNIX",
+        "directive": "SKIP",
+        "reason": "mime from content type test not implemented on UNIX"
+      },
+      {
+        "program": "contenttype",
+        "number": 4,
+        "ok": true,
+        "description": "/contenttype/mime_from_content # SKIP mime from content type test not implemented on UNIX",
+        "directive": "SKIP",
+        "reason": "mime from content type test not implemented on UNIX"
+      },
+      {
+        "program": "cancellable",
+        "number": 1,
+        "ok": true,
+        "description": "/cancellable/multiple-concurrent # SKIP Not running timing heavy test",
+        "directive": "SKIP",
+        "reason": "Not running timing heavy test"
+      },
+      {
+        "program": "error",
+        "number": 3,
+        "ok": true,
+        "description": "/error/from-win32-error # SKIP Windows error codes can only be checked on Windows",
+        "directive": "SKIP",
+        "reason": "Windows error codes can only be checked on Windows"
+      },
+      {
+        "program": "g-file-info",
+        "number": 2,
+        "ok": true,
+        "description": "/g-file-info/xattrs # SKIP xattrs not supported on this file system",
+        "directive": "SKIP",
+        "reason": "xattrs not supported on this file system"
+      },
+      {
+        "program": "pollable",
+        "number": 4,
+        "ok": true,
+        "description": "/pollable/unix/pty # SKIP openpty not found",
+        "directive": "SKIP",
+        "reason": "openpty not found"
+      },
+      {
+        "program": "gsubprocess",
+        "number": 84,
+        "ok": true,
+        "description": "/gsubprocess/exit-status/trapped # SKIP ptrace() support for this test is only tested on Linux",
+        "directive": "SKIP",
+        "reason": "ptrace() support for this test is only tested on Linux"
+      },
+      {
+        "program": "socket",
+        "number": 7,
+        "ok": true,
+        "description": "/socket/timed_wait # SKIP Not running timing heavy test",
+        "directive": "SKIP",
+        "reason": "Not running timing heavy test"
+      },
+      {
+        "program": "task",
+        "number": 31,
+        "ok": true,
+        "description": "/gtask/thread-pool-stress # SKIP Skipping thread pool stress test in non-thorough mode",
+        "directive": "SKIP",
+        "reason": "Skipping thread pool stress test in non-thorough mode"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 1,
+        "ok": true,
+        "description": "/Default Values/GAppInfoMonitor # SKIP singleton",
+        "directive": "SKIP",
+        "reason": "singleton"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 5,
+        "ok": true,
+        "description": "/Default Values/GBinding # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 7,
+        "ok": true,
+        "description": "/Default Values/GBufferedInputStream # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 8,
+        "ok": true,
+        "description": "/Default Values/GBufferedOutputStream # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 11,
+        "ok": true,
+        "description": "/Default Values/GCharsetConverter # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 12,
+        "ok": true,
+        "description": "/Default Values/GConverterInputStream # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 13,
+        "ok": true,
+        "description": "/Default Values/GConverterOutputStream # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 15,
+        "ok": true,
+        "description": "/Default Values/GDataInputStream # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 16,
+        "ok": true,
+        "description": "/Default Values/GDataOutputStream # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 17,
+        "ok": true,
+        "description": "/Default Values/GDBusActionGroup # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 19,
+        "ok": true,
+        "description": "/Default Values/GDBusConnection # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 20,
+        "ok": true,
+        "description": "/Default Values/GDBusMenuModel # SKIP crash in finalize",
+        "directive": "SKIP",
+        "reason": "crash in finalize"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 22,
+        "ok": true,
+        "description": "/Default Values/GDBusMethodInvocation # SKIP crash in finalize",
+        "directive": "SKIP",
+        "reason": "crash in finalize"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 23,
+        "ok": true,
+        "description": "/Default Values/GDBusObjectManagerClient # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 24,
+        "ok": true,
+        "description": "/Default Values/GDBusObjectManagerServer # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 27,
+        "ok": true,
+        "description": "/Default Values/GDBusProxy # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 28,
+        "ok": true,
+        "description": "/Default Values/GDBusServer # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 31,
+        "ok": true,
+        "description": "/Default Values/GFileEnumerator # SKIP should be abstract",
+        "directive": "SKIP",
+        "reason": "should be abstract"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 34,
+        "ok": true,
+        "description": "/Default Values/GFileIOStream # SKIP should be abstract",
+        "directive": "SKIP",
+        "reason": "should be abstract"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 37,
+        "ok": true,
+        "description": "/Default Values/GInetAddress # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 38,
+        "ok": true,
+        "description": "/Default Values/GInetAddressMask # SKIP initialization failed",
+        "directive": "SKIP",
+        "reason": "initialization failed"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 39,
+        "ok": true,
+        "description": "/Default Values/GInetSocketAddress # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 55,
+        "ok": true,
+        "description": "/Default Values/GPropertyAction # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 57,
+        "ok": true,
+        "description": "/Default Values/GProxyAddress # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 58,
+        "ok": true,
+        "description": "/Default Values/GSettings # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 63,
+        "ok": true,
+        "description": "/Default Values/GSimpleIOStream # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 67,
+        "ok": true,
+        "description": "/Default Values/GSocketConnection # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 68,
+        "ok": true,
+        "description": "/Default Values/GSocket # SKIP initialization failed",
+        "directive": "SKIP",
+        "reason": "initialization failed"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 71,
+        "ok": true,
+        "description": "/Default Values/GSubprocess # SKIP initialization failed",
+        "directive": "SKIP",
+        "reason": "initialization failed"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 74,
+        "ok": true,
+        "description": "/Default Values/GTcpConnection # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 75,
+        "ok": true,
+        "description": "/Default Values/GTcpWrapperConnection # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 77,
+        "ok": true,
+        "description": "/Default Values/GThemedIcon # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "defaultvalue",
+        "number": 81,
+        "ok": true,
+        "description": "/Default Values/GUnixConnection # SKIP mandatory construct params",
+        "directive": "SKIP",
+        "reason": "mandatory construct params"
+      },
+      {
+        "program": "file",
+        "number": 22,
+        "ok": true,
+        "description": "/file/load-bytes-4gb # SKIP Skipping slow >4GB file test",
+        "directive": "SKIP",
+        "reason": "Skipping slow >4GB file test"
+      },
+      {
+        "program": "file",
+        "number": 23,
+        "ok": true,
+        "description": "/file/load-contents-4gb # SKIP Skipping slow >4GB file test",
+        "directive": "SKIP",
+        "reason": "Skipping slow >4GB file test"
+      },
+      {
+        "program": "file",
+        "number": 24,
+        "ok": true,
+        "description": "/file/load-contents-4gb-async # SKIP Skipping slow >4GB file test",
+        "directive": "SKIP",
+        "reason": "Skipping slow >4GB file test"
+      },
+      {
+        "program": "file",
+        "number": 41,
+        "ok": true,
+        "description": "/file/replace/write-only # SKIP File replacement tests can only be run on Linux",
+        "directive": "SKIP",
+        "reason": "File replacement tests can only be run on Linux"
+      },
+      {
+        "program": "file",
+        "number": 42,
+        "ok": true,
+        "description": "/file/replace/read-write # SKIP File replacement tests can only be run on Linux",
+        "directive": "SKIP",
+        "reason": "File replacement tests can only be run on Linux"
+      },
+      {
+        "program": "unix-mounts",
+        "number": 4,
+        "ok": true,
+        "description": "/unix-mounts/get-mount-points # SKIP Parsing mount points from a file not supported on this platform",
+        "directive": "SKIP",
+        "reason": "Parsing mount points from a file not supported on this platform"
+      },
+      {
+        "program": "unix-mounts",
+        "number": 5,
+        "ok": true,
+        "description": "/unix-mounts/get-mount-entries # SKIP Parsing mount entries from a file not supported on this platform",
+        "directive": "SKIP",
+        "reason": "Parsing mount entries from a file not supported on this platform"
+      },
+      {
+        "program": "g-file-info-filesystem-readonly",
+        "number": 1,
+        "ok": true,
+        "description": "/g-file-info-filesystem-readonly/test-fs-ro # SKIP 'bindfs' and 'fusermount' commands are needed to run this test",
+        "directive": "SKIP",
+        "reason": "'bindfs' and 'fusermount' commands are needed to run this test"
+      },
+      {
+        "program": "g-file-info-filesystem-readonly",
+        "number": 2,
+        "ok": true,
+        "description": "/g-file-info-filesystem-readonly/test-fs-ro-with-mount-monitor # SKIP 'bindfs' and 'fusermount' commands are needed to run this test",
+        "directive": "SKIP",
+        "reason": "'bindfs' and 'fusermount' commands are needed to run this test"
+      },
+      {
+        "program": "trash",
+        "number": 2,
+        "ok": true,
+        "description": "/trash/symlinks # SKIP Directory '/build/d16gl5/w/.local' does not exist",
+        "directive": "SKIP",
+        "reason": "Directory '/build/d16gl5/w/.local' does not exist"
+      },
+      {
+        "program": "unix-streams",
+        "number": 6,
+        "ok": true,
+        "description": "/unix-streams/write-wouldblock # SKIP F_GETPIPE_SZ not defined",
+        "directive": "SKIP",
+        "reason": "F_GETPIPE_SZ not defined"
+      },
+      {
+        "program": "unix-streams",
+        "number": 7,
+        "ok": true,
+        "description": "/unix-streams/writev-wouldblock # SKIP F_GETPIPE_SZ not defined",
+        "directive": "SKIP",
+        "reason": "F_GETPIPE_SZ not defined"
+      },
+      {
+        "program": "unix-streams",
+        "number": 8,
+        "ok": true,
+        "description": "/unix-streams/write-async-wouldblock # SKIP F_GETPIPE_SZ not defined",
+        "directive": "SKIP",
+        "reason": "F_GETPIPE_SZ not defined"
+      },
+      {
+        "program": "unix-streams",
+        "number": 9,
+        "ok": true,
+        "description": "/unix-streams/writev-async-wouldblock # SKIP F_GETPIPE_SZ not defined",
+        "directive": "SKIP",
+        "reason": "F_GETPIPE_SZ not defined"
+      },
+      {
+        "program": "gdbus-export",
+        "number": 6,
+        "ok": true,
+        "description": "/gdbus/threaded-unregistration/object # SKIP Failed to reproduce race (0 iterations with unregistration first, 1000 with call first); skipping test",
+        "directive": "SKIP",
+        "reason": "Failed to reproduce race (0 iterations with unregistration first, 1000 with call first); skipping test"
+      },
+      {
+        "program": "gdbus-export",
+        "number": 7,
+        "ok": true,
+        "description": "/gdbus/threaded-unregistration/subtree # SKIP Failed to reproduce race (0 iterations with unregistration first, 1000 with call first); skipping test",
+        "directive": "SKIP",
+        "reason": "Failed to reproduce race (0 iterations with unregistration first, 1000 with call first); skipping test"
+      },
+      {
+        "program": "resources",
+        "number": 13,
+        "ok": true,
+        "description": "/resource/binary-linked # SKIP --external-data cannot be tested: only works on Linux",
+        "directive": "SKIP",
+        "reason": "--external-data cannot be tested: only works on Linux"
+      },
+      {
+        "program": "gdbus-tool.py",
+        "number": 1,
+        "ok": true,
+        "description": "__main__.TestGdbusTool.test_call_method # SKIP Cannot import gi",
+        "directive": "SKIP",
+        "reason": "Cannot import gi"
+      },
+      {
+        "program": "gsettings",
+        "number": 12,
+        "ok": true,
+        "description": "/gsettings/l10n-time # SKIP translation is not working",
+        "directive": "SKIP",
+        "reason": "translation is not working"
+      },
+      {
+        "program": "callable-info",
+        "number": 5,
+        "ok": true,
+        "description": "/callable-info/static-vfunc # SKIP g-ir-scanner is not new enough",
+        "directive": "SKIP",
+        "reason": "g-ir-scanner is not new enough"
+      }
+    ],
+    "minimum_observed_cache_headroom": 1640459,
+    "independent_watchdog_verified_restoration": true
+  },
+  "historical_execution_limits": "Passing suite used temporary expanded worker namecache capacity with original settings restored; this is not default-kernel-capacity qualification. No tuning performed during this review.",
+  "currently_reopened_native_records": [
+    {
+      "record": "GLib-upstream-FreeBSD-capacity-default-20261125/result.json",
+      "SHA256": "81f0dd14fa09fdee4751c505783d38393dd8f8b1107f3da6e6e0f35a78e5eb6b",
+      "native_inventory_body_matches": true
+    },
+    {
+      "record": "GLib-upstream-FreeBSD-capacity-suite-audit-20261125/result.json",
+      "SHA256": "e9843ec17352d7286eb1f92b530a279c83395b0ca6628a7fd2d59d4784caba36",
+      "native_inventory_body_matches": true
+    },
+    {
+      "record": "GLib-upstream-order-capacity-default-20261125/result.json",
+      "SHA256": "1db07917a24c365f055aeed273b4ed87ecc0a3fcd07f430f0e4fc69501256acb",
+      "native_inventory_body_matches": true
+    },
+    {
+      "record": "GLib-upstream-order-capacity-suite-audit-20261125/result.json",
+      "SHA256": "fc4cce4269d3cedfdb3cd6d01f55661ed90de49c701b6246195e9523751344dc",
+      "native_inventory_body_matches": true
+    },
+    {
+      "record": "GLib-upstream-order-private-20261125/result.json",
+      "SHA256": "61c00038870f0d5883112a6cb9b903b8a9abcf4da66aedd5fa50d2302cb41bd8",
+      "native_inventory_body_matches": true
+    },
+    {
+      "record": "GLib-upstream-order-lifecycle-20261125/result.json",
+      "SHA256": "1fdede65ec97fb1824b46433c9f9c3f153d567c8ca8a21c9413354ae9f9fc940",
+      "native_inventory_body_matches": true
+    },
+    {
+      "record": "normal-GLib-upstream-order-install-20261125/result.json",
+      "SHA256": "0c38e1e582811bf1d6a5344c461d1dadcf84933901f06a9272de8e934926fe44",
+      "native_inventory_body_matches": true
+    },
+    {
+      "record": "normal-GLib-upstream-order-readonly-20261125/result.json",
+      "SHA256": "76842906a2c5b5075930cbd582f52879002941074678951f0ad2a4c908ed5b80",
+      "native_inventory_body_matches": true
+    }
+  ],
+  "archive_SHA256_reverified": [
+    "a2912beb7bc836fca117a8faee2178e38c435703a533493a8ebb26f7dc075b07",
+    "1144fa1ddd37cf13db5740f1eb1f4f082d9ace5881be492b0cb9fd961805b93e"
+  ],
+  "prior_complete_two_host_custody": "68906 source/private records and 233 normal completion records, retained unchanged; this review reopened archive hashes and eight exact raw results rather than repeating the full node audit",
+  "historical_consumer_scope": "41 private commands, six actual original-hook transactions and 41 normal/default-loader commands are bound in the retained original report",
+  "remaining": [
+    "Fresh full construction and original selected suite on current AMD64 and ARM64 SDKs",
+    "Original two excluded failing variants, nine skipped programs and optional variants remain unqualified",
+    "Default-kernel-capacity coverage",
+    "Canonical per-unit provenance, lifecycle and SDK/TCB admission",
+    "Full 1.6 platform, desktop, installer, update/rollback, signing and publication acceptance"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}
