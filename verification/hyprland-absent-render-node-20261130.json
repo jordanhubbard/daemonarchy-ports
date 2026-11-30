@@ -1,0 +1,224 @@
+{
+  "schema": "daemonarchy/hyprland-primary-reopen@1",
+  "date": "2026-11-30",
+  "work": [
+    "ARM-004",
+    "RPI-001",
+    "SYNC-001"
+  ],
+  "status": "native-current-857-and-compatibility-270-upstream-tests-and-independent-packages-pass-physical-current-desktop-pending",
+  "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+  "candidate_port": "x11-wm/hyprland",
+  "candidate_version": "0.57.2_5",
+  "compatibility_diagnostic_version": "0.56.2_3 sealed physical package; 0.56.2_4 original-suite diagnostic (270 unit tests passed)",
+  "compatibility_original_port_commit": "b7f50a91973f73db047775a010237cae3455596a",
+  "source_changes": {
+    "patch_SHA256": "92ad714ef80571399e27d976d305c6d2dc6dcb27b0a348f5218e7841d575875e",
+    "compatibility_patch_SHA256": "b6e3d5c59c13b25d5013e5b957344376debaac2e54f635ef563fec6ecc0040c7",
+    "trigger": "Opening a named render node returns ENOENT or ENODEV",
+    "fallback": "Aquamarine reopenDRMNode on the same existing descriptor, allowRenderNode=false",
+    "primary_authentication_retained": true,
+    "permission_and_other_open_errors_still_fail": true,
+    "existing_primary_only_and_evdi_paths_preserved": true,
+    "original_patches_dependencies_options_tests_licenses_and_distinfo_preserved": true,
+    "existing_and_new_patches_both_versions_apply_zero_fuzz": true
+  },
+  "physical_observation": {
+    "API": 1600032,
+    "Hyprland_version": "0.56.2_2",
+    "Hyprland_commit": "efb50993780079460b0cbed1363e2166a2de1d9f",
+    "packaged_Aquamarine_compatibility_version": "0.15.1_4",
+    "packaged_Aquamarine_SHA256": "6cb7f47e3036ab298db37c2a2683025ae77c38851a9a9cdaa62e5795cf28f0b1",
+    "backend": "drm",
+    "DRM_primary_fd": 24,
+    "DRM_render_fd": -1,
+    "Aquamarine_backend_and_GBM_renderer_initialize": true,
+    "reported_render_device": "/dev/dri/renderD128",
+    "reported_render_device_exists": false,
+    "assertion": "Couldn't open a gbm fd",
+    "source_location": "src/render/OpenGL.cpp:348",
+    "compositor_exit": 134,
+    "corrected_diagnostic_logging": "Explicit debug.disable_logs=false exposes the assertion; prior failures remain retained",
+    "diagnostic_config_SHA256": "3586dbaddef38ffa5d2aa05df30d75cd10942d2cac8a5e4fbc9e0185037b4be9",
+    "peak_temperature_C": 51.6,
+    "physical_desktop_pass": false
+  },
+  "native_current_build_qualified": true,
+  "native_compatibility_build_qualified": true,
+  "candidate_physical_desktop_qualified": false,
+  "canonical_admitted": false,
+  "full_1_6_release_complete": false,
+  "native_compatibility_evidence": {
+    "version": "0.56.2_3",
+    "API": 1600032,
+    "architecture": "aarch64",
+    "original_phase_exit": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "original_test_discovery": 0,
+    "original_test_command_success_is_not_test_suite_qualification": true,
+    "package_SHA256": "bbf70c2334aac32600a6d2fd402824223a21ff1f3932f671ad907806de2143e0",
+    "ELF_SHA256": "9db7ff77b1dc03ea878b0853c267b5b1c2aa2bc7d6df8558988c8e04b48d4dcc",
+    "independent_archive_SHA256": "207476832c5d84e9397d6a0e2c5f45c187d92583f57a0f573c56e372458f6dad",
+    "independent_records_verified": 180
+  },
+  "candidate_physical_display": {
+    "Hyprland": "0.56.2_3",
+    "Aquamarine": "0.15.1_4",
+    "rendering": "software llvmpipe on EFI DRM fixed mode",
+    "mode": [
+      1920,
+      1080
+    ],
+    "client": "native Wayland foot --fullscreen",
+    "framebuffer_pixels": 2073600,
+    "matching_blue_pixels": 2047365,
+    "compositor_exit": 0,
+    "terminal_exit_after_deliberate_server_shutdown": 230,
+    "peak_temperature_C": 53.6,
+    "physical_framebuffer_SHA256": "6e0bd45bb96ae8fe9ff81076a8de150ae9f5627c9f8ca136937204fe047b72a1",
+    "independent_archive_SHA256": "b592a6ded970bd0b81a633de0c322ef1890e2dcb985ae81240370f7c2b5df5e3",
+    "independent_records_verified": 58,
+    "default_desktop_input_boot_and_GPU_acceleration_not_qualified": true,
+    "installed_binaries_and_package_database_unchanged": true
+  },
+  "original_suite_test_build": {
+    "first_WITH_TESTS_case": "failed in original hyprtester plugin before test cases",
+    "failed_case_archive_SHA256": "84c0ac6cc0ff03ca38e926ad074ce407aaca6628c68372771529a0c1988cbd2a",
+    "independent_records_verified": 160,
+    "diagnosis": [
+      "GNU Makefile invoked by BSD make loses Lua include flags",
+      "private macro changes libc++ ranges nested class access"
+    ],
+    "repair": [
+      "select gmake for original plugin build and declare test dependency",
+      "include ranges before private macro",
+      "enable upstream WITH_TESTS through CMAKE_TESTING_ON"
+    ],
+    "new_fresh_native_case_pending": false,
+    "original_assertions_retained": true,
+    "native_API": 1600032,
+    "native_architecture": "aarch64",
+    "compatibility_version": "0.56.2_4",
+    "effective_CMAKE_TESTING_ON": [
+      "BUILD_TESTING",
+      "WITH_TESTS"
+    ],
+    "current_port_declares_same_effective_flags": true,
+    "upstream_unit_tests_passed": 270,
+    "upstream_unit_tests_failed": 0,
+    "actual_test_time_seconds": 6.57,
+    "whole_native_case_seconds": 400.818626625,
+    "all_original_600_second_test_and_1200_second_build_deadlines_preserved": true,
+    "interactive_hyprtester_built_but_not_executed": true,
+    "independent_archive_SHA256": "7429a480d2c4912a365644549c6c213e30d0131f897efe62202fa766a1f8c6a0",
+    "second_failed_case": {
+      "reason": "missing declared GNU make test prerequisite recursively built under the parent WRKDIR override; fresh third case starts with the prerequisite present",
+      "native_test_exit": 1,
+      "archive_SHA256": "5b7a4c75b5118d532649ac53b92b8bfb93d5946460f0ad4fa09aa006d8fb5ab9",
+      "independent_records_verified": 39
+    },
+    "native_test_port_archive_SHA256": "f47cd365d82d7a63c80bf6bbdd642dd24d82cc35d919eacbc38fbdd15e95b962",
+    "current_test_patch_SHA256": "ff03363b71287aace59bc0d27d52c9c278d50a3c2ccdb050f000703c419ca9fc",
+    "test_patch_both_release_sources_applies_zero_fuzz": true,
+    "production_compatibility_package_remains_0_56_2_3": true
+  },
+  "native_current_attempts": {
+    "first_case": {
+      "version": "0.57.2_3",
+      "phase": "build/configure",
+      "exit": 1,
+      "reason": "SDK hyprutils0.14.2 is below original upstream >=0.14.3; no constraint relaxed"
+    },
+    "prerequisite": {
+      "version": "hyprutils0.14.4",
+      "SONAME": 13,
+      "all9_original_phase_exits": 0,
+      "original_Release_CTest_tests_discovered": 0,
+      "reason": "Original Release profile forces testing off; separate original Debug profile passes143 unchanged tests with the Release product retained",
+      "normal_package_upgrade_and_file_checks": true,
+      "all_other_providers_unchanged": true,
+      "package_SHA256": "7c4a27a4ed8c05eb967caf80d389795c23b96eb0c5de9545a45514d6f1828b6b",
+      "upstream_Debug_tests": {
+        "passed": 143,
+        "failed": 0,
+        "original_assertions_unchanged": true,
+        "Release_product_unchanged": true
+      }
+    },
+    "second_case": {
+      "version": "0.57.2_3",
+      "phase": "build",
+      "exit": 1,
+      "reason": "src/ipc/s2/S2.cpp uses std::replace without including algorithm; exposed by retained aarch64 no-PCH configuration",
+      "compiler": "clang19",
+      "original_flags_unchanged": true
+    },
+    "new_source_fix": {
+      "patch_SHA256": "f2d548d71bbf9b0d70d62c07c8a96c823334a369d67b44e369f83e4c01db3632",
+      "scope": "Add missing direct standard header; retain compiler, flags, original tests and no-PCH workaround",
+      "new_case_native_qualification_pending": false
+    },
+    "both_failed_cases_retained": true,
+    "third_case": {
+      "version": "0.57.2_4",
+      "original_build_exit": 0,
+      "original_test_exit": 1,
+      "tests_discovered": 857,
+      "tests_passed": 834,
+      "tests_failed": 23,
+      "failure": "capture fixture aborts looking up config after writing Config::INTEGER through pointers to BOOL options",
+      "source_observation": "nine fixture writes target seven options registered Bool; INTEGER::ptr() is an unchecked reinterpretation",
+      "repair": "use BOOL pointers with identical true/false values, including both permission-enabled cases; preserve background INTEGER and every original assertion",
+      "diagnosis_pending_new_fresh_native_case": false,
+      "patch_SHA256": "cbcabcfbac3b824fec859953988ae9eedc9946c68a4ea955987a227cf2f5c35e"
+    },
+    "fourth_case": {
+      "version": "0.57.2_5",
+      "candidate_ports_commit": "c8b13f9f6a91a86a0a1e7594703df5fdc235dd01",
+      "native_API": 1600032,
+      "architecture": "aarch64",
+      "original_phase_exit": {
+        "checksum": 0,
+        "extract": 0,
+        "patch": 0,
+        "build": 0,
+        "test": 0,
+        "stage": 0,
+        "check-plist": 0,
+        "stage-qa": 0,
+        "package": 0
+      },
+      "tests_discovered": 857,
+      "tests_passed": 857,
+      "tests_failed": 0,
+      "test_time_seconds": 23.85,
+      "whole_native_case_seconds": 554.60686825,
+      "whole_case_budget_seconds": 1200,
+      "original_build_seconds": 1200,
+      "original_test_seconds": 600,
+      "original_assertions_preserved": true,
+      "package_SHA256": "8e70c16bc832effbaa02ff3198e6683deada9e9ea1c1d770dbc68679b83b2f1f",
+      "ELF_SHA256": "7af7288e6ccda84c4f75663095d241622c64571cfe219a264fcfdb86859dbbac",
+      "all648_package_payloads_match_original_stage": true,
+      "unprivileged_extracted_binary_version_exit": 0,
+      "all_dynamic_libraries_resolved": true,
+      "independent_native_evidence_archive_SHA256": "79f8d7c02c6cfd653852d94232453f239ec087951b3ec0b3145b84e9eeabc4e1",
+      "independent_records_verified": 337,
+      "earlier_failed_cases_retained": true,
+      "original_worker_allocation_status": "failed-preserve-derived-work: later unrelated read-only USB forensics timed out; package case finished within original allocation; terminal source hashes unchanged",
+      "fresh_evidence_recovery_worker": "owned-worker-terminal, QEMU0, all buffers synced, source/ancestor/read-only artifact hashes unchanged,1675.177s within1800s",
+      "current_physical_default_desktop_qualified": false,
+      "canonical_lifecycle_qualified": false,
+      "release_qualified": false
+    }
+  }
+}

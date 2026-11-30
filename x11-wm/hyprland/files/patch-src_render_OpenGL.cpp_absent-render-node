@@ -1,0 +1,31 @@
+--- src/render/OpenGL.cpp.orig
++++ src/render/OpenGL.cpp
+@@ -52,6 +52,7 @@
+ #include <fstream>
+ #include <string>
+ #include <xf86drm.h>
++#include <cerrno>
+ #include <fcntl.h>
+ #include <gbm.h>
+ #include <filesystem>
+@@ -122,6 +123,7 @@
+ 
+ static int openRenderNode(int drmFd) {
+     auto renderName = drmGetRenderDeviceNameFromFd(drmFd);
++    const bool renderNodeNamed = renderName != nullptr;
+     if (!renderName) {
+         // This can happen on split render/display platforms, fallback to
+         // primary node
+@@ -146,6 +148,12 @@
+     LOG(Log::DEBUG, "openRenderNode got drm device {}", renderName);
+ 
+     int renderFD = open(renderName, O_RDWR | O_CLOEXEC);
++    if (renderFD < 0 && renderNodeNamed && (errno == ENOENT || errno == ENODEV)) {
++        // Reopen the same device's primary node through Aquamarine so its
++        // master authentication is retained. Other open errors remain fatal.
++        free(renderName); // NOLINT(cppcoreguidelines-no-malloc)
++        return g_pCompositor->m_aqBackend->reopenDRMNode(drmFd, false);
++    }
+     if (renderFD < 0)
+         LOG(Log::ERR, "openRenderNode failed to open drm device {}", renderName);
+ 
