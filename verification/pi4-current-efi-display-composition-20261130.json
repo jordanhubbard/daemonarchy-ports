@@ -81,11 +81,10 @@
   },
   "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
   "remaining": [
-    "Enabled EFI KMS scanout, default product desktop, attended physical Pi4 display/input, package update/rollback and remaining source/toolchain lifecycle admission remain pending.",
-    "Actual EFI scanout and default product-session controls; VirtIO framebuffer extent before/after now passes on separate native boots.",
-    "Package update/rollback and full source/toolchain/evidence lifecycle admission. AMD64 package install/delete/reinstall, all installed payloads, all7 module loads and all121 files across2 physical hosts pass; ARM default package has sealed product bytes rehashed on physical Pi4.",
-    "Attended physical Pi4 display acceptance, native SD, full RAM, original thermal limits and power/reset behavior.",
-    "Human authority review, canonical lifecycle/SDK/source admission, signed feed and full1.6 release acceptance."
+    "Enabled EFI KMS scanout and the default product desktop; attended physical Pi4 display/input and ARM package replacement.",
+    "Signed feed and full matched boot-set upgrade/rollback; local amd64 DRM package replacement and rollback now pass.",
+    "Physical Pi4 native SD, full RAM, original thermal limits, power/reset and final-media acceptance.",
+    "Human authority review, source/toolchain/evidence lifecycle admission and full1.6 release acceptance."
   ],
   "native_qualified": false,
   "package_qualified": false,
@@ -514,5 +513,63 @@
     "display_qualified": false,
     "old_failed_case_retained": "Attempted TTM before DRM was available in the temporary module path, so TTM dependency lookup failed. TTM was not retried; only the previously unrun DRM core load was completed. EFI display needs DRM core and does not need TTM.",
     "operator_console_recovery_availability_pending": true
+  },
+  "native_amd64_package_replacement_rollback": {
+    "API": 1600032,
+    "source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "baseline_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+    "candidate_ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "baseline_native_phase_exits": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "baseline_original_AMD_source_test_and_all_postguards_pass": true,
+    "baseline_sealed_packages": {
+      "packages/baseline/All/drm-612-kmod-6.12.110.1600032_7.pkg": {
+        "bytes": 4650850,
+        "SHA256": "d7b55020bef613b350efaa6f105f58c80c56db3e507458f00f64249b6e6b9736"
+      }
+    },
+    "candidate_package_SHA256": "223c7d7dbdbb9db6ab3b9b874c98efac1855ba71866e61ed0dbd4ccda6265cdf",
+    "package_versions": [
+      "6.12.110.1600032_7",
+      "6.12.110.1600032_9",
+      "6.12.110.1600032_7"
+    ],
+    "method": "Normal pkg add, pkg check, delete/reinstall, then explicit local pkg add -f replacement to revision9 and back to revision7; all7 installed module files compared byte-for-byte against the selected unpacked package after each replacement.",
+    "native_package_roundtrip_and_replacement_exit": 0,
+    "all7_baseline_modules_load_exit": 0,
+    "native_stdout_SHA256": "0c570a90d1c543a00fefd0a6b84db983ecc6e0d88f6215540f61ec234528de3e",
+    "controller_script_SHA256": "f61761f3ceaae129accffc5227561454ef771d984afcd351f58e5ce72f6bf5c2",
+    "original_native_target_elapsed_seconds": 423.5053877129976,
+    "original_phase_bound_seconds": 600,
+    "original_VM_allocation_seconds": 1200,
+    "same_VM_no_restart_or_native_target_replay": true,
+    "original_failed_readiness_observers_retained": true,
+    "independent_product_custody": {
+      "status": "all-native-products-independently-reopened-and-byte-verified",
+      "files": 121,
+      "archive_bytes": 44523520,
+      "archive_SHA256": "7945f4028506352fbf255ffd03abad0ad20d73ef59b7a6aedfa7a4a6272c795b",
+      "package_version": "6.12.110.1600032_7",
+      "ABI": "FreeBSD:16:amd64",
+      "independent_lifecycle_exits": {
+        "package-roundtrip": 0,
+        "module-load": 0
+      },
+      "elapsed_seconds": 39.908840107003925,
+      "physical_gpu_qualified": false,
+      "canonical_admitted": false
+    },
+    "two_physical_host_custody": true,
+    "scope": "Local package replacement on the exact current amd64 kernel; no signed network feed, full boot-set rollback, ARM package replacement or physical GPU acceptance claimed.",
+    "canonical_admitted": false
   }
 }
