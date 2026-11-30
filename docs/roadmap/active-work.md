@@ -492,3 +492,20 @@ Historical package and registry observations retain their original identities.
 Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
+
+### Pi4 compositor primary-device reopen
+
+With the paired Aquamarine allocator and GBM renderer repairs, the physical
+Pi4 initializes its DRM backend and reaches Hyprland's own renderer. The
+installed Hyprland 0.56.2_2 independently opens libdrm's nonexistent render-node
+name and asserts `Couldn't open a gbm fd`. Explicit diagnostic logging reveals
+this failure; the earlier failed sessions remain preserved.
+
+The current 0.57.2_2 source candidate retries only ENOENT/ENODEV through
+Aquamarine's existing authenticated same-device primary reopen operation.
+Permission failures and the original primary-only and evdi paths remain intact.
+A separately pinned 0.56.2_3 compatibility diagnostic targets the installed
+Pi4 userspace. Both versions retain their original source, patches, dependency
+and option constraints, licenses and tests. Native construction and independent
+candidate runtime acceptance remain pending in the
+[observation record](../../verification/hyprland-absent-render-node-20261130.json).
