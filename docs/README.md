@@ -34,3 +34,5 @@ the product repository's DEV-001 and COMP-001 queues retain the parent work.
 - [Pi4 graphics software integration and retained acceptance boundaries](verification/pi4-software-integration-20261130.json)
 
 - [Native XML catalog keyword expansion and private hook regression](verification/xmlcatalog-keyword-native-20261130.json)
+
+- Fontconfig observations: [fresh default checks](verification/fontconfig-fresh-default-20261126.json), [JSON-C test prerequisites](verification/fontconfig-json-c-TEST-20261126.json), [JSON-C test coverage](verification/fontconfig-json-c-test-coverage-20261126.json), [nested cache trigger](verification/fontconfig-nested-trigger-repair-20261126.json), and [older cache baseline](verification/fontconfig-older-cache-baseline-20261126.json).
