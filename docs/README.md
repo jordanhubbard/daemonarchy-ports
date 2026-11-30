@@ -92,3 +92,5 @@ boundaries; they do not establish current worker health or release admission.
 
 - [Initial Nose source3 conversion-only control, historical](verification/nose-conversion-source3-initial-control-20261126.json)
 - [Original review 0758c563 native checkpoint, historical](verification/native-checkpoint-0758c563-active-work.txt)
+
+- [Setuptools native source security regression review](verification/setuptools-source-review-20261130.json)
