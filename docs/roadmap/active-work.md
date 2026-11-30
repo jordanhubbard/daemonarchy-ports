@@ -2,11 +2,14 @@
 
 The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
 retains the opt-in EFI software KMS candidate and VirtIO extent repair together
-as revision 9. All 16,404 original EFI and 23 VirtIO helper checks plus the original
-AMD reservation checks pass on the actual patched controller source. The whole
-three-profile case remains failed after its original 300-second bound expired
-during shared-volume extraction; other profiles remain unqualified. A new
-explicit real-device control compiles on the controller but is not yet run
+as revision 9. Fresh controller checks pass all three complete source profiles:
+3,697 files with EFI enabled and 3,691 each for ARM EFI-disabled and amd64.
+Every source file byte, mode and symlink target matches the complete pinned
+upstream archive plus its independently applied selected patch delta. All
+applicable 16,404 EFI and 23 VirtIO helper cases and the original AMD reservation
+checks pass within the unchanged 300-second bound. The retained baseline is
+unchanged. Earlier location-observer and extraction-timeout cases stay failed.
+The explicit device control compiles on the controller but remains unrun
 natively. Matching 1600032 construction, sealed package/device and physical
 acceptance remain pending; historical 1600031 results and R12 stay unchanged.
 
