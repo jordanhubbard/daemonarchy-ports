@@ -6,7 +6,7 @@
     "RPI-001",
     "SYNC-001"
   ],
-  "status": "source-repair-native-construction-and-rendering-acceptance-pending",
+  "status": "native-both-ABIs-original-tests-permission-controls-and-paired-physical-Wayland-display-pass",
   "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
   "port": "x11-toolkits/aquamarine",
   "candidate_version": "0.16.0_3",
@@ -19,7 +19,7 @@
     ],
     "fallback_device": "primary name derived from the same DRM descriptor",
     "primary_node_authentication_retained": true,
-    "permission_and_other_errors_still_fail": "source guard; independent runtime negative controls pending",
+    "permission_and_other_errors_still_fail": "unprivileged EACCES rejection passes both packaged ABI versions; other errors retained by source guard",
     "GBM_fallback_patch_SHA256": "68b2524d56179809ef6201091ac5b73084aad9d43495b25820f9a7e2cd11a2a0",
     "GBM_fallback": "If normal DRM renderer initialization fails and no render descriptor is available, reuse the same already-owned GBM allocator; keep allocator alive for the renderer lifetime."
   },
@@ -63,8 +63,8 @@
     },
     "scope": "Existing installed userspace on physical current-kernel Pi4. These failures and API observations do not qualify the candidate port or full current release desktop."
   },
-  "native_build_qualified": false,
-  "native_permission_controls_qualified": false,
+  "native_build_qualified": true,
+  "native_permission_controls_qualified": true,
   "candidate_physical_compositor_qualified": false,
   "canonical_lifecycle_admitted": false,
   "full_1_6_release_complete": false,
@@ -97,6 +97,42 @@
     "GL_renderer": "llvmpipe (LLVM 19.1.7, 128 bits)",
     "GL_format_count": 76,
     "modeset_or_swap_requested": false,
-    "candidate_new_caller_fallback_built": false
+    "candidate_new_caller_fallback_built": true
+  },
+  "GBM_repair_results": {
+    "ports_commit": "a0c1cb86f00c787b7428a979ee7d3988a2859908",
+    "native_API": 1600032,
+    "architecture": "aarch64",
+    "current_version": "0.16.0_3",
+    "compatibility_version": "0.15.1_4",
+    "all9_original_phases_both_profiles_exit": 0,
+    "upstream_tests_each_profile": 4,
+    "upstream_tests_each_profile_passed": 4,
+    "all_original_TEST_ENV_entries_commands_assertions_and_deadlines_retained": true,
+    "sealed_current_package_SHA256": "d0c9168be02af0b98980c80fd91b2cc41d335c985a46be5c7eda1fcfb3469b2c",
+    "sealed_compatibility_package_SHA256": "6cb7f47e3036ab298db37c2a2683025ae77c38851a9a9cdaa62e5795cf28f0b1",
+    "both_packaged_real_render_and_forced_primary_and_unprivileged_EACCES_controls_exit": 0,
+    "independent_complete_native_evidence_SHA256": "b419f8e6b031b598d316e81f580678c0167b0c8f3e35415b40a0e5f81b2ffc7f",
+    "independently_verified_records": 1043,
+    "all_original_failure_cases_retained": true
+  },
+  "paired_physical_display": {
+    "Aquamarine": "0.15.1_4",
+    "Hyprland": "0.56.2_3",
+    "temporary_minimal_config": true,
+    "native_Wayland_client": "foot --fullscreen",
+    "mode": [
+      1920,
+      1080
+    ],
+    "matching_blue_pixels": 2047365,
+    "total_pixels": 2073600,
+    "compositor_exit": 0,
+    "terminal_exit_after_deliberate_server_shutdown": 230,
+    "peak_temperature_C": 53.6,
+    "independent_evidence_SHA256": "b592a6ded970bd0b81a633de0c322ef1890e2dcb985ae81240370f7c2b5df5e3",
+    "independently_verified_records": 58,
+    "installed_binaries_database_unchanged": true,
+    "default_desktop_input_boot_and_GPU_acceleration_not_qualified": true
   }
 }

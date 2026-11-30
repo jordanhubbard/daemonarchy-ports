@@ -521,3 +521,14 @@ same owned GBM allocator only when no render descriptor exists. Construction
 of this changed revision, candidate physical compositor rendering, and
 canonical source/SDK/lifecycle admission remain pending. The [observation record](../../verification/aquamarine-missing-render-node-20261130.json)
 keeps these source and runtime boundaries separate.
+
+The paired Aquamarine GBM repair now passes all nine original native construction
+commands and all four upstream tests for each of 0.16.0_3 and the ABI-compatible
+0.15.1_4 diagnostic. Independent packaged render/primary/EACCES controls pass;
+all 1,043 retained native evidence records are reopened and verified on another
+host. With the separate Hyprland primary-reopen repair, the physical Pi4 renders
+a fullscreen native Wayland terminal, independently verified from its actual
+1920×1080 framebuffer. This temporary software-rendered configuration is scoped
+in the [observation record](../../verification/aquamarine-missing-render-node-20261130.json);
+it does not qualify the default desktop, input, image boot, GPU acceleration or
+all 17 original release goals. Earlier failures remain retained.
