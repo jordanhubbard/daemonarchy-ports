@@ -18,6 +18,8 @@ their native tests remain implementation authority.
 
 - [FreeBSD libuv kqueue poll repair observations](verification/libuv-freebsd-kqueue-20261124.json)
 
+- [RC1 snapshot guard source control, package qualification pending](verification/omarchy-460rc1-snapshot-source-control-20261128.json)
+
 Use explicit `--repo jordanhubbard/daemonarchy-ports` for GitHub commands; the
 fork's upstream repository must not receive downstream-only reviews. The owned
 integration branch is `main`, matching the product's release checkout catalog
