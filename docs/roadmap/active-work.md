@@ -619,3 +619,32 @@ Later source-identified entries above supersede those earlier holds. The
 [initial Nose source3 conversion-only control](../verification/nose-conversion-source3-initial-control-20261126.json)
 remains separate from the cumulative source8 report. These historical reports
 do not establish present worker health, complete SDK or release admission.
+
+### Native libuv kqueue poll repair
+
+The original FreeBSD ARM64 `poll_nested_kqueue` test fails because both
+nonblocking operations reject the kqueue descriptor with `ENOTTY`. The candidate
+checks that descriptor using a zero-event, zero-timeout `kevent` call before
+accepting this specific failure. Native controls preserve a pending event and
+reject five other descriptor cases. Seven original poll cases pass; the two
+Windows-only cases keep their original skips. Test code and filters stay unchanged.
+
+The [native observation](../verification/libuv-freebsd-kqueue-20261124.json)
+binds the original and candidate source bodies. The probe relinks original test
+objects; it is separate from a fresh complete port build. The full unfiltered
+runner invokes all 451 cases: 436 pass, 12 keep original skips, and three
+pre-existing connect/UDP failures remain. Network-policy and IPv6 fixture
+qualification is still needed.
+AMD64, independent packages, normal installation and canonical lifecycle/SDK
+acceptance remain open. No kernel or network policy is changed by this repair.
+
+The preceding libuv paragraph records the initial relinked prototype. Later
+original construction and sealed/normal static/shared controls are retained
+under the libuv group in the [historical bootstrap report](../verification/native-python-bootstrap-20261124.json):
+435 of 451 cases pass, 13 retain original skips, and the same three connect/UDP
+cases fail. This is a failed full-suite result. The reviewed production patch
+reproduces the exact native-tested poll source hash from the checksum-bound
+1.52.1 distfile. Main already used revision 2 before this repair, so the
+new library is revision 3; that package identity has not been built or accepted.
+Matched-CURRENT native construction, AMD64, those network failures and canonical
+lifecycle/SDK/release acceptance remain open.
