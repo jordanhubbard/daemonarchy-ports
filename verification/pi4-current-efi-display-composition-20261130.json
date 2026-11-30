@@ -250,7 +250,7 @@
       "elapsed_seconds": 1.145372672996018,
       "device_execution_qualified": false
     },
-    "two_physical_host_custody": false,
+    "two_physical_host_custody": true,
     "failures_retained": [
       "Original private constructor had older kernel bytes despite same API; no port target ran there. Separate provisioned matched-kernel root booted and passed.",
       "First completed port campaign lacked ports-mgmt/pkg source catalog; dependency warnings retained. Separate fresh complete-catalog objects passed all original targets and empty missing stdout/stderr checks.",
@@ -259,7 +259,19 @@
     ],
     "native_construction_qualified": true,
     "physical_or_desktop_qualified": false,
-    "canonical_admitted": false
+    "canonical_admitted": false,
+    "second_physical_host_custody": {
+      "archive_SHA256": "563c22a810fe38e40cfa928e0dc81ed62c2df2d41e36ef806e1c37ac0d8594b0",
+      "archive_bytes": 11786240,
+      "all_files_independently_reopened": 163,
+      "inventory_SHA256": "c355c02da98a5d811b1119c46aa0a34f10fc713ee382656610a8720349037aa1",
+      "status": "all-declared-native-products-and-evidence-independently-reopened-and-hash-verified",
+      "receiver_architecture": "x86_64",
+      "source_architecture": "aarch64",
+      "private_worker_allocation": "distinct operator-provided Linux worker",
+      "native_tests_replayed": false,
+      "canonical_admitted": false
+    }
   },
   "actual_VirtIO_device_comparison": {
     "baseline": {
@@ -384,7 +396,20 @@
       "elapsed_seconds": 0.6220347229973413
     },
     "native_construction_pass": true,
-    "device_runtime_qualified": false
+    "device_runtime_qualified": false,
+    "two_physical_host_custody": true,
+    "second_physical_host_custody": {
+      "archive_SHA256": "727bbae0f097354e959d03bba4861ea6e33aebd69508d67b4dcd31d2bd53223e",
+      "archive_bytes": 8120320,
+      "all_files_independently_reopened": 99,
+      "inventory_SHA256": "498b830b61590614365686d1e333de0a3c67bf88059db4ada02519f41005ec88",
+      "status": "all-declared-native-products-and-evidence-independently-reopened-and-hash-verified",
+      "receiver_architecture": "x86_64",
+      "source_architecture": "aarch64",
+      "private_worker_allocation": "distinct operator-provided Linux worker",
+      "native_tests_replayed": false,
+      "canonical_admitted": false
+    }
   },
   "current_KMS_control_preparation": {
     "status": "native-current-KMS-control-and-source-staged-and-rehashed-on-physical-Pi4",
