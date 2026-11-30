@@ -28,10 +28,11 @@ separately before package qualification.
 
 Run the port's original test target to compile and execute the layout checks.
 tests/test_efi_kms_device.c supplies explicit attended device controls; it
-must not run automatically during package build/install. The composed source also checks the VirtIO custom framebuffer object extent
-and retains its separate 23-case helper test. Native device ioctl refusal and
-package acceptance for that repaired path remain pending; the EFI negative
-tests do not qualify it. No original EFI layout assertion is removed.
+must not run automatically during package build/install. The composed source
+also checks the VirtIO custom framebuffer object extent and retains its
+separate 23-case helper test. Independent native VirtIO controls now pass both
+valid layouts and all four invalid-extent refusals. The EFI negative tests do
+not qualify that separate path. No original EFI layout assertion is removed.
 
 Physical Pi 5, native GPU acceleration, WiFi, full memory, the complete
 Daemonarchy session and update/rollback remain independent release gates.
@@ -43,4 +44,13 @@ Revision 9 composes the retained EFI candidate with the VirtIO object-extent
 repair for fresh matching-CURRENT 1600032 construction and acceptance. All
 earlier native results remain bound to their recorded 1600031 kernel/header
 and package identities. Do not load that older package on the current Pi4.
-The new revision has no native package or physical display qualification yet.
+Revision 9 now passes original native package construction for ARM EFI-on,
+ARM EFI-off and amd64 default, plus normal local package upgrade/downgrade and
+deletion controls on both architectures. The current physical Pi4 passes fixed
+EFI CPU scanout, damage and page-flip controls with independent framebuffer
+pixel comparison and exact restoration. This provides no GPU acceleration.
+Default desktop/input, reboot/final-media, signed-feed/full boot-set rollback
+and canonical lifecycle acceptance remain open. Exact artifacts and original
+failed cases are retained in
+verification/pi4-current-efi-display-composition-20261130.json at the ports
+repository root. Native construction is not full release qualification.
