@@ -503,11 +503,21 @@ open as fatal. Direct native GBM and EGL initialization on the primary node
 succeeds. A corrected short-IPC/logging baseline still fails; the initial
 namespace error and both native failures remain retained.
 
-The Aquamarine 0.16.0_2 source repair falls back to the same descriptor's primary
+The Aquamarine 0.16.0_3 source repair falls back to the same descriptor's primary
 node only when opening the reported render node returns ENOENT or ENODEV.
 Primary authentication is retained, and permission/device faults remain fatal.
 Original patches, tests and dependency/option constraints are unchanged.
-Native construction, real permission controls, packaged delivery, candidate
-physical compositor rendering and canonical source/SDK/lifecycle admission
-remain pending. The [observation record](../../verification/aquamarine-missing-render-node-20261130.json)
+The first repair (0.16.0_2 and an ABI 14 compatibility build, 0.15.1_3)
+passes all nine original native port phases, all four current upstream tests,
+and independent packaged real-render-node and unprivileged EACCES controls.
+The original missing-device failure and candidate primary reopen both pass
+on the physical Pi4. Its compositor advances through allocator creation but
+still fails EGL DRM device identity lookup; that failure is retained.
+
+A native and physical non-modeset probe confirms the existing GBM renderer
+initializes GLES 3.2 llvmpipe with 76 formats on this same device. The next
+source revision retains the normal renderer attempt and falls back to the
+same owned GBM allocator only when no render descriptor exists. Construction
+of this changed revision, candidate physical compositor rendering, and
+canonical source/SDK/lifecycle admission remain pending. The [observation record](../../verification/aquamarine-missing-render-node-20261130.json)
 keeps these source and runtime boundaries separate.

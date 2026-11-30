@@ -9,7 +9,7 @@
   "status": "source-repair-native-construction-and-rendering-acceptance-pending",
   "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
   "port": "x11-toolkits/aquamarine",
-  "candidate_version": "0.16.0_2",
+  "candidate_version": "0.16.0_3",
   "source_changes": {
     "new_patch_SHA256": "b9f1b2a8dcba158c7177ed8688263562b73005655b497addb44dd8f351df8581",
     "original_patches_options_dependencies_distinfo_and_licenses_preserved": true,
@@ -19,7 +19,9 @@
     ],
     "fallback_device": "primary name derived from the same DRM descriptor",
     "primary_node_authentication_retained": true,
-    "permission_and_other_errors_still_fail": "source guard; independent runtime negative controls pending"
+    "permission_and_other_errors_still_fail": "source guard; independent runtime negative controls pending",
+    "GBM_fallback_patch_SHA256": "68b2524d56179809ef6201091ac5b73084aad9d43495b25820f9a7e2cd11a2a0",
+    "GBM_fallback": "If normal DRM renderer initialization fails and no render descriptor is available, reuse the same already-owned GBM allocator; keep allocator alive for the renderer lifetime."
   },
   "source_patch_check": {
     "upstream_Backend_CPP_SHA256": "4908c6f81e8183274c906eff4e0545555a7ac5842ba5a96df54c2383ec2620f7",
@@ -65,5 +67,36 @@
   "native_permission_controls_qualified": false,
   "candidate_physical_compositor_qualified": false,
   "canonical_lifecycle_admitted": false,
-  "full_1_6_release_complete": false
+  "full_1_6_release_complete": false,
+  "first_repair_results": {
+    "ports_commit": "29f6fc281335ce2cc3f3028157d701148f34df57",
+    "native_current_version": "0.16.0_2",
+    "native_compatibility_version": "0.15.1_3",
+    "all9_original_phases_both_profiles_exit": 0,
+    "current_original_upstream_tests": 4,
+    "current_original_upstream_tests_passed": 4,
+    "first2_failed_missing_declared_TEST_ENV_cases_retained": true,
+    "corrected_fresh_WRKDIR_uses_real_Wayland_through_original_TEST_ENV": true,
+    "tests_commands_and_assertions_unchanged": true,
+    "packaged_current_SHA256": "5485fecec9e683bb5997ec8d696a9362c047476460dc41d67e312f12e929984b",
+    "packaged_compatibility_SHA256": "c54bf047da9ed501305bd0a684a35e4c0992112ed4a0713939534aa9d52fc6db",
+    "both_packaged_real_render_device_and_unprivileged_EACCES_controls_exit": 0,
+    "physical_original_absence_and_packaged_primary_fallback_controls_exit": 0,
+    "physical_original_library_DB_mounts_modules_unchanged": true,
+    "physical_Hyprland_candidate_exit": 134,
+    "physical_Hyprland_candidate_new_failure": "reopen and GBM allocator creation pass, DRM renderer device identity lookup fails",
+    "physical_desktop_pass": false
+  },
+  "next_renderer_path_observation": {
+    "probe_source_SHA256": "9163691097d02b421d49a85c3f7d43fefc0d78d9a06e13cbda432cb329936270",
+    "probe_binary_SHA256": "b0e7ad384f299acc7fc4dcb1329bf80d3514424c6ec1790fe297e3a2be3e1ce1",
+    "native_VM_and_physical_Pi4_probe_exit": 0,
+    "DRM_device_renderer_available": false,
+    "existing_GBM_renderer_available": true,
+    "GL_version": "OpenGL ES 3.2 Mesa 26.2.2",
+    "GL_renderer": "llvmpipe (LLVM 19.1.7, 128 bits)",
+    "GL_format_count": 76,
+    "modeset_or_swap_requested": false,
+    "candidate_new_caller_fallback_built": false
+  }
 }
