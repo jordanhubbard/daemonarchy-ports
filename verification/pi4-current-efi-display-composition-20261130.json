@@ -2,7 +2,7 @@
   "schema": "daemonarchy/scoped-development-evidence@1",
   "date": "2026-11-30",
   "work": "ARM-004",
-  "status": "matching-current-native-construction-and-VirtIO-device-repair-pass-physical-EFI-pending",
+  "status": "all3-native-source-profiles-package-construction-pass-physical-EFI-activation-pending",
   "parent_ports_commit": "2ac1993f5d8d427621f3dd7f342d69d3465cea40",
   "VirtIO_fix_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/139",
   "retained_EFI_candidate_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/85",
@@ -27,7 +27,7 @@
   },
   "original_options_dependencies_distinfo_patches_licenses_and_tests_preserved": true,
   "test_target": "Always run the23-case VirtIO production helper; with EFIFB enabled also run every original16404-case EFI layout check. The existing original AMD reservation source test remains unchanged.",
-  "controller_scope": "Complete original source/helper verification for all3 profiles. Matching-kernel native baseline/default-ARM and EFI-disabled ARM construction are recorded separately; native amd64 remains unqualified.",
+  "controller_scope": "Complete source/helper verification for all3 profiles plus actual matching-current original native construction for ARM EFI-on, ARM EFI-off and amd64 default. Device and physical scopes remain explicit below.",
   "completed_EFI_enabled_controller_commands": {
     "zero_fuzz_patch_commands": 5,
     "all_patch_stderr_empty": true,
@@ -81,9 +81,9 @@
   },
   "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
   "remaining": [
-    "Native amd64 profile; enabled EFI KMS actual scanout, default product desktop, physical Pi4 display, package update/rollback and independent physical-host product custody remain pending.",
+    "Enabled EFI KMS scanout, default product desktop, attended physical Pi4 display/input, package update/rollback and remaining source/toolchain lifecycle admission remain pending.",
     "Actual EFI scanout and default product-session controls; VirtIO framebuffer extent before/after now passes on separate native boots.",
-    "Package update/rollback and independent physical-host/source/product/evidence custody; selected candidate normal install/delete/reinstall and payload checks pass.",
+    "Package update/rollback and full source/toolchain/evidence lifecycle admission. AMD64 package install/delete/reinstall, all installed payloads, all7 module loads and all121 files across2 physical hosts pass; ARM default package has sealed product bytes rehashed on physical Pi4.",
     "Attended physical Pi4 display acceptance, native SD, full RAM, original thermal limits and power/reset behavior.",
     "Human authority review, canonical lifecycle/SDK/source admission, signed feed and full1.6 release acceptance."
   ],
@@ -402,5 +402,117 @@
     "binary_bytes": 17472,
     "linked_library": "libc.so.7",
     "actual_enabled_EFI_scanout_tested": false
+  },
+  "native_amd64_default": {
+    "ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "kernel_SHA256": "20a693dbb2a0dde9323e5d25a17cf13ad3a7eb2a5e7a9686489ccd69061f8871",
+    "API": 1600032,
+    "architecture": "amd64",
+    "host": "registered operator-provided Linux x86_64 worker; KVM guest",
+    "vCPUs": 8,
+    "RAM_GiB": 16,
+    "make_jobs": 8,
+    "all5_selected_kernel_world_loader_header_files_match": true,
+    "original_phase_exits": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "original_phase_bound_seconds": 600,
+    "worker_original_bound_seconds": 1800,
+    "elapsed_seconds": 383.9303451400192,
+    "original_VirtIO_helper_cases": 23,
+    "original_AMD_source_check_pass": true,
+    "source_tools_headers_provider_postguards_pass": true,
+    "complete_missing_dependencies_stdout_and_stderr_empty": true,
+    "sealed_packages": {
+      "packages/candidate/All/drm-612-kmod-6.12.110.1600032_9.pkg": {
+        "bytes": 4639625,
+        "SHA256": "223c7d7dbdbb9db6ab3b9b874c98efac1855ba71866e61ed0dbd4ccda6265cdf"
+      }
+    },
+    "module_bytes": {
+      "amdgpu.ko": {
+        "bytes": 14952064,
+        "SHA256": "171703d5e5abf248684e540a755f5c7b78624428bfb48e9d1ea63ea464972b32"
+      },
+      "dmabuf.ko": {
+        "bytes": 60888,
+        "SHA256": "04d82bb9a3a3cc8838fbf1f2f2b14eb4aa748fc1b5f0ab38382a8c729a9914db"
+      },
+      "drm.ko": {
+        "bytes": 1210072,
+        "SHA256": "7ac2973610b6fdb52f158ee5200ea97b21af200c1ea7eccfeb332b72241cda76"
+      },
+      "i915kms.ko": {
+        "bytes": 4175200,
+        "SHA256": "75d039dcf65e800e3545c274606436180d2af94b00319a91d38ba6cf496ab230"
+      },
+      "radeonkms.ko": {
+        "bytes": 2399896,
+        "SHA256": "52c59be7c7853c2c7f670ff553e8d4fe61b4b67a874d679181cb15caf8c21be5"
+      },
+      "ttm.ko": {
+        "bytes": 102416,
+        "SHA256": "0c75ce3d6754450fa4a98075d02c14c492519cdd578e21b51b24a0e1d1688c09"
+      },
+      "virtio_gpu_drm.ko": {
+        "bytes": 124360,
+        "SHA256": "cc4f922bca49c8e6b626fcd7e3b7b594d285229c8f990ccbe5849a4c83465b70"
+      }
+    },
+    "all7_modules_native_ELF64_x86_64_verified": true,
+    "native_install_delete_reinstall_and_payload_checks_exit": 0,
+    "all_selected_modules_load_exit": 0,
+    "module_load_scope": "Exact current guest kernel; all7 selected package modules loaded. No physical GPU was passed through or accepted.",
+    "unchanged_device_control_compiles_natively": true,
+    "device_control_executed": false,
+    "independent_product_custody": {
+      "status": "all-native-products-independently-reopened-and-byte-verified",
+      "files": 121,
+      "archive_bytes": 44564480,
+      "archive_SHA256": "3907531502a7735f8db19b9ba6df5c4115895519f05787472ccf8e2aeb55d136",
+      "package_version": "6.12.110.1600032_9",
+      "ABI": "FreeBSD:16:amd64",
+      "independent_lifecycle_exits": {
+        "package-roundtrip": 0,
+        "module-load": 0
+      },
+      "elapsed_seconds": 70.19487394500175,
+      "physical_gpu_qualified": false,
+      "canonical_admitted": false
+    },
+    "native_and_controller_hosts_physically_distinct": true,
+    "original_first300s_SSH_greeting_observer_failed": true,
+    "observer_failure_boundary": "Native body was unrun. Same pinned-key VM accepted45s SSH greeting observer. Only unstarted native bodies then ran inside the same unextended1800s worker allocation; no VM restart or original target replay.",
+    "QEMU_clean_exit": 0,
+    "immutable_inputs_unchanged": true,
+    "canonical_admitted": false,
+    "physical_qualified": false
+  },
+  "physical_Pi4_core_load": {
+    "exact_current_kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "base_dependency_bytes_verified": true,
+    "package_module_bytes_verified": true,
+    "loaded": [
+      "lindebugfs",
+      "linuxkpi_hdmi",
+      "linuxkpi_video",
+      "dmabuf",
+      "drm"
+    ],
+    "DRM_core_load_exit": 0,
+    "temperature_C": 54.1,
+    "EFI_activated": false,
+    "display_qualified": false,
+    "old_failed_case_retained": "Attempted TTM before DRM was available in the temporary module path, so TTM dependency lookup failed. TTM was not retried; only the previously unrun DRM core load was completed. EFI display needs DRM core and does not need TTM.",
+    "operator_console_recovery_availability_pending": true
   }
 }
