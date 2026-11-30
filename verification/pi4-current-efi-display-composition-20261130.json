@@ -2,7 +2,7 @@
   "schema": "daemonarchy/scoped-development-evidence@1",
   "date": "2026-11-30",
   "work": "ARM-004",
-  "status": "all-three-complete-source-profiles-controller-controls-pass-native-pending",
+  "status": "matching-current-native-construction-and-VirtIO-device-repair-pass-physical-EFI-pending",
   "parent_ports_commit": "2ac1993f5d8d427621f3dd7f342d69d3465cea40",
   "VirtIO_fix_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/139",
   "retained_EFI_candidate_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/85",
@@ -27,7 +27,7 @@
   },
   "original_options_dependencies_distinfo_patches_licenses_and_tests_preserved": true,
   "test_target": "Always run the23-case VirtIO production helper; with EFIFB enabled also run every original16404-case EFI layout check. The existing original AMD reservation source test remains unchanged.",
-  "controller_scope": "Original checksum-bound archive, actual full extracted source and the port patch order. This is controller source/helper verification only; original native port targets, kernel module and package acceptance remain pending.",
+  "controller_scope": "Complete original source and helper verification for all3 profiles. Actual matching-kernel native baseline/default-ARM candidate construction is recorded separately in native_construction; native EFI-off and amd64 profiles remain unqualified.",
   "completed_EFI_enabled_controller_commands": {
     "zero_fuzz_patch_commands": 5,
     "all_patch_stderr_empty": true,
@@ -72,18 +72,18 @@
     "bytes": 3682,
     "SHA256": "311c5b0cb7e12bce979ba91399c3da2075e0e3fd348b4e153653deaa5bd01e67",
     "controller_compile_exit": 0,
-    "native_execution": false,
+    "native_execution": true,
     "positive_cases": 2,
     "range_refusal_cases": 4,
     "changes_active_scanout": false,
-    "scope": "Checks actual virtio_gpu driver identity and expected dumb-buffer geometry. Uses four ordinary metadata layouts below the preexisting core32-bit limit; huge pitch/offset rejection alone cannot prove the custom guard. Same source must run before and after the module repair."
+    "scope": "Checks actual virtio_gpu driver identity and expected dumb-buffer geometry. Uses four ordinary metadata layouts below the preexisting core32-bit limit; huge pitch/offset rejection alone cannot prove the custom guard. Same source must run before and after the module repair.",
+    "same_binary_before_after": true
   },
   "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
   "remaining": [
-    "Fresh matching-CURRENT exact native input/toolchain/header binding and original checksum/extract/patch/build/test/stage/plist/stage-QA/package targets.",
-    "Fresh native make evaluation and original construction for the selected profiles; controller whole-tree agreement does not qualify native options, modules or packages.",
-    "Same real DRM device control before and after the repair; actual scanout and default product-session controls.",
-    "Independent sealed package installation/deletion/reinstallation, update/rollback and source/product/evidence custody.",
+    "Native EFI-off ARM and amd64 profiles; EFI KMS actual scanout, default product desktop, physical Pi4 display, remaining package update/rollback and independent physical-host custody remain pending.",
+    "Actual EFI scanout and default product-session controls; VirtIO framebuffer extent before/after now passes on separate native boots.",
+    "Package update/rollback and independent physical-host/source/product/evidence custody; selected candidate normal install/delete/reinstall and payload checks pass.",
     "Attended physical Pi4 display acceptance, native SD, full RAM, original thermal limits and power/reset behavior.",
     "Human authority review, canonical lifecycle/SDK/source admission, signed feed and full1.6 release acceptance."
   ],
@@ -165,5 +165,137 @@
         "SHA256": "05a0838d3d1e099854d3fcaf60af12dc40ec04d12c1de77893bc68101708d092"
       }
     }
+  },
+  "native_construction": {
+    "kernel_source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "baseline_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+    "candidate_ports_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "native_architecture": "aarch64",
+    "accelerator": "KVM",
+    "vCPUs": 4,
+    "RAM_GiB": 16,
+    "guest_page_bytes": 4096,
+    "native_toolchain": "FreeBSD clang/LLD21.1.8, make20260704, pkg2.9.4_2, Python3.12.16_5",
+    "original_per_phase_seconds": 600,
+    "original_worker_seconds": 3600,
+    "started_UTC": "2026-11-30T05:39:28.572775+00:00",
+    "finished_UTC": "2026-11-30T05:43:51.223133+00:00",
+    "elapsed_seconds": 262.6503689700039,
+    "original_phase_exits": {
+      "baseline": {
+        "checksum": 0,
+        "extract": 0,
+        "patch": 0,
+        "build": 0,
+        "test": 0,
+        "stage": 0,
+        "check-plist": 0,
+        "stage-qa": 0,
+        "package": 0
+      },
+      "candidate": {
+        "checksum": 0,
+        "extract": 0,
+        "patch": 0,
+        "build": 0,
+        "test": 0,
+        "stage": 0,
+        "check-plist": 0,
+        "stage-qa": 0,
+        "package": 0
+      }
+    },
+    "source_kernel_files_bytes_modes_links_verified": 36935,
+    "complete_pkg_origin_source_catalog": true,
+    "both_missing_dependency_stdout_and_stderr_empty": true,
+    "original_AMD_source_tests_pass": true,
+    "native_candidate_helper_cases": {
+      "VirtIO": 23,
+      "EFI": 16404
+    },
+    "source_tools_headers_provider_registry_postguards_pass": true,
+    "source_inputs_readonly": true,
+    "normal_bootstrap_installation_no_dependency_bypass": true,
+    "sealed_packages": {
+      "packages/baseline/All/drm-612-kmod-6.12.110.1600032_7.pkg": {
+        "bytes": 402855,
+        "SHA256": "7fd4d144536c9f4a887d8b1e4155362aabe935a607709e631a0d325dcff4001c"
+      },
+      "packages/candidate/All/drm-612-kmod-6.12.110.1600032_9.pkg": {
+        "bytes": 410758,
+        "SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b"
+      }
+    },
+    "actual_module_sets": {
+      "baseline": [
+        "dmabuf.ko",
+        "drm.ko",
+        "ttm.ko",
+        "virtio_gpu_drm.ko"
+      ],
+      "candidate": [
+        "dmabuf.ko",
+        "drm.ko",
+        "efifb_drm.ko",
+        "ttm.ko",
+        "virtio_gpu_drm.ko"
+      ]
+    },
+    "independent_VM_to_controller_custody": {
+      "status": "native-products-independently-reopened-all-files-match",
+      "files": 163,
+      "archive_bytes": 11786240,
+      "archive_SHA256": "563c22a810fe38e40cfa928e0dc81ed62c2df2d41e36ef806e1c37ac0d8594b0",
+      "elapsed_seconds": 1.145372672996018,
+      "device_execution_qualified": false
+    },
+    "two_physical_host_custody": false,
+    "failures_retained": [
+      "Original private constructor had older kernel bytes despite same API; no port target ran there. Separate provisioned matched-kernel root booted and passed.",
+      "First completed port campaign lacked ports-mgmt/pkg source catalog; dependency warnings retained. Separate fresh complete-catalog objects passed all original targets and empty missing stdout/stderr checks.",
+      "First product observer expected virtio_gpu.ko; native output is virtio_gpu_drm.ko. Observer failure retained; collection resumed without rebuild or test replay.",
+      "Initial fresh GPU fixture installed and loaded baseline but base vtgpu owned the device; ioctl binary did not run. Separate boot fixture isolates base driver; original failed case retained."
+    ],
+    "native_construction_qualified": true,
+    "physical_or_desktop_qualified": false,
+    "canonical_admitted": false
+  },
+  "actual_VirtIO_device_comparison": {
+    "baseline": {
+      "version": "6.12.110.1600032_7",
+      "native_controller_exit": 0,
+      "actual_control_exit": 1,
+      "exact_fit_cases_passed": 2,
+      "invalid_extents_unexpectedly_accepted": 4,
+      "actual_driver": "virtio_gpu",
+      "pitch": 256,
+      "GEM_bytes": 16384,
+      "elapsed_seconds": 3.252756114001386,
+      "stdout_SHA256": "31cf74fdc0a6dd36b2c3f1d1ba067a6f781b874f784faa53b0cbd848c66e8d35",
+      "stderr_SHA256": "4037c16b264302b02fed34c46ef923eef50f8dcf5f1df1f7db2aa1ba59b54f6a"
+    },
+    "candidate": {
+      "version": "6.12.110.1600032_9",
+      "native_controller_exit": 0,
+      "actual_control_exit": 0,
+      "exact_fit_cases_passed": 2,
+      "invalid_extents_refused_with_EINVAL": 4,
+      "actual_driver": "virtio_gpu",
+      "pitch": 256,
+      "GEM_bytes": 16384,
+      "elapsed_seconds": 9.04743807099294,
+      "stdout_SHA256": "d2398e2ecc46734678cff98cf525e2e33fd229236d72566487a2ddbc11e37967",
+      "stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normal_install_delete_reinstall_and_registered_payload_checks_pass": true
+    },
+    "fixture": "Separate fresh boots, base vtgpu disabled by loader hint before it allocates GPU queues; after native package load devctl enable lets DRM claim device. No DRM module replacement or unload. Same unchanged C control and compiled native binary.",
+    "control_source_SHA256": "311c5b0cb7e12bce979ba91399c3da2075e0e3fd348b4e153653deaa5bd01e67",
+    "changes_active_scanout": false,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "candidate_device_qualified": true,
+    "physical_Pi4_qualified": false,
+    "retained_runtime_diagnostic": "Both profiles log sysctl_add_oid: cannot re-use hw.dri.debug; the node is already defined by the base. Device registration and every actual ioctl expectation complete; diagnostic is retained, not treated as absent."
   }
 }
