@@ -6,7 +6,7 @@
     "RPI-001",
     "SYNC-001"
   ],
-  "status": "ABI-compatible-native-build-physical-display-and-270-upstream-unit-tests-pass-current-port-pending",
+  "status": "native-current-857-and-compatibility-270-upstream-tests-and-independent-packages-pass-physical-current-desktop-pending",
   "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
   "candidate_port": "x11-wm/hyprland",
   "candidate_version": "0.57.2_5",
@@ -43,7 +43,7 @@
     "peak_temperature_C": 51.6,
     "physical_desktop_pass": false
   },
-  "native_current_build_qualified": false,
+  "native_current_build_qualified": true,
   "native_compatibility_build_qualified": true,
   "candidate_physical_desktop_qualified": false,
   "canonical_admitted": false,
@@ -143,7 +143,7 @@
       "SONAME": 13,
       "all9_original_phase_exits": 0,
       "original_Release_CTest_tests_discovered": 0,
-      "reason": "upstream sets BUILD_TESTING OFF for Release; original Debug-mode suite pending",
+      "reason": "Original Release profile forces testing off; separate original Debug profile passes143 unchanged tests with the Release product retained",
       "normal_package_upgrade_and_file_checks": true,
       "all_other_providers_unchanged": true,
       "package_SHA256": "7c4a27a4ed8c05eb967caf80d389795c23b96eb0c5de9545a45514d6f1828b6b",
@@ -165,7 +165,7 @@
     "new_source_fix": {
       "patch_SHA256": "f2d548d71bbf9b0d70d62c07c8a96c823334a369d67b44e369f83e4c01db3632",
       "scope": "Add missing direct standard header; retain compiler, flags, original tests and no-PCH workaround",
-      "new_case_native_qualification_pending": true
+      "new_case_native_qualification_pending": false
     },
     "both_failed_cases_retained": true,
     "third_case": {
@@ -178,8 +178,47 @@
       "failure": "capture fixture aborts looking up config after writing Config::INTEGER through pointers to BOOL options",
       "source_observation": "nine fixture writes target seven options registered Bool; INTEGER::ptr() is an unchecked reinterpretation",
       "repair": "use BOOL pointers with identical true/false values, including both permission-enabled cases; preserve background INTEGER and every original assertion",
-      "diagnosis_pending_new_fresh_native_case": true,
+      "diagnosis_pending_new_fresh_native_case": false,
       "patch_SHA256": "cbcabcfbac3b824fec859953988ae9eedc9946c68a4ea955987a227cf2f5c35e"
+    },
+    "fourth_case": {
+      "version": "0.57.2_5",
+      "candidate_ports_commit": "c8b13f9f6a91a86a0a1e7594703df5fdc235dd01",
+      "native_API": 1600032,
+      "architecture": "aarch64",
+      "original_phase_exit": {
+        "checksum": 0,
+        "extract": 0,
+        "patch": 0,
+        "build": 0,
+        "test": 0,
+        "stage": 0,
+        "check-plist": 0,
+        "stage-qa": 0,
+        "package": 0
+      },
+      "tests_discovered": 857,
+      "tests_passed": 857,
+      "tests_failed": 0,
+      "test_time_seconds": 23.85,
+      "whole_native_case_seconds": 554.60686825,
+      "whole_case_budget_seconds": 1200,
+      "original_build_seconds": 1200,
+      "original_test_seconds": 600,
+      "original_assertions_preserved": true,
+      "package_SHA256": "8e70c16bc832effbaa02ff3198e6683deada9e9ea1c1d770dbc68679b83b2f1f",
+      "ELF_SHA256": "7af7288e6ccda84c4f75663095d241622c64571cfe219a264fcfdb86859dbbac",
+      "all648_package_payloads_match_original_stage": true,
+      "unprivileged_extracted_binary_version_exit": 0,
+      "all_dynamic_libraries_resolved": true,
+      "independent_native_evidence_archive_SHA256": "79f8d7c02c6cfd653852d94232453f239ec087951b3ec0b3145b84e9eeabc4e1",
+      "independent_records_verified": 337,
+      "earlier_failed_cases_retained": true,
+      "original_worker_allocation_status": "failed-preserve-derived-work: later unrelated read-only USB forensics timed out; package case finished within original allocation; terminal source hashes unchanged",
+      "fresh_evidence_recovery_worker": "owned-worker-terminal, QEMU0, all buffers synced, source/ancestor/read-only artifact hashes unchanged,1675.177s within1800s",
+      "current_physical_default_desktop_qualified": false,
+      "canonical_lifecycle_qualified": false,
+      "release_qualified": false
     }
   }
 }

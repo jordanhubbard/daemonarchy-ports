@@ -521,23 +521,30 @@ WITH_TESTS flags passes all 270 discovered unit tests with zero failures, under
 the unchanged deadlines. Its missing-test-prerequisite predecessor remains
 failed. Both prior failures and the original zero-discovery result are retained.
 The interactive test driver builds but has not been executed. Current 0.57.2_5
-native construction, canonical admission and full release acceptance remain
-pending in the [observation record](../../verification/hyprland-absent-render-node-20261130.json).
+native construction and its full 857-test result are recorded below; canonical
+admission and full release acceptance remain pending in the [observation record](../../verification/hyprland-absent-render-node-20261130.json).
 
 The first current-version native build correctly refuses the SDK's older
 hyprutils 0.14.2. Native hyprutils 0.14.4 construction and normal package
 upgrade/file checks pass with the same SONAME13 and unchanged other providers;
-its Release test command discovers no tests, so upstream Debug-mode coverage
-remains pending. A fresh compositor build then exposes a missing direct
+its Release test command discovers no tests; the separate original Debug
+profile passes 143 unchanged tests. A fresh compositor build then exposes a missing direct
 `<algorithm>` include in Socket2's `std::replace` caller. Add that header while
 retaining the original compiler flags, tests and ARM no-PCH workaround. Both
-failed cases remain retained; a new current-version build is pending.
+failed cases remain retained; the corrected current-version result follows.
 
 With the include repair, current compositor construction passes and the full
 suite discovers 857 tests: 834 pass and 23 capture-fixture cases abort. Nine
 fixture writes use INTEGER pointers for seven options now registered as Bool;
 that unchecked API makes those writes unsafe. Use BOOL pointers with identical
 initial values, preserve both permission-enabled cases and every original
-assertion. A fresh native case is pending. The matching utilities library
+assertion. A fresh native case passes all 857 discovered tests with zero failures,
+then completes all nine original package phases within 554.607 seconds. Independent
+acceptance reopens the package, matches all 648 payloads to the original stage,
+resolves its libraries and runs its ELF version query unprivileged. All 337
+sealed evidence records, including original failures, are verified on another
+host. A later unrelated inspection exceeded the first worker allocation; its
+failed record is retained. The fresh evidence-recovery VM exits cleanly within
+its own 1800-second bound with all source hashes unchanged. The matching utilities library
 separately passes all 143 upstream tests in its original Debug mode; the Release
 package remains unchanged.
