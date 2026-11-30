@@ -1,0 +1,26 @@
+--- src/backend/drm/DRM.cpp.orig
++++ src/backend/drm/DRM.cpp
+@@ -897,6 +897,12 @@
+     }
+ 
+     rendererState.renderer = CDRMRenderer::attempt(backend.lock(), gpu->renderNodeFd >= 0 ? gpu->renderNodeFd : gpu->fd);
++    if (!rendererState.renderer && gpu->renderNodeFd < 0) {
++        // KMS-only devices may have no EGLDevice DRM identity. The allocator
++        // already owns an authenticated descriptor for this same device.
++        backend->log(AQ_LOG_DEBUG, "drm: initMgpu: no render node, trying the GBM allocator");
++        rendererState.renderer = CDRMRenderer::attempt(backend.lock(), newAllocator);
++    }
+ 
+     if (!rendererState.renderer) {
+         backend->log(AQ_LOG_ERROR, "drm: initMgpu: no renderer");
+@@ -1583,6 +1589,10 @@
+             backend->log(AQ_LOG_ERROR, "drm: onReady: no renderer for gl formats");
+         else {
+             auto r = CDRMRenderer::attempt(backend.lock(), gpu->renderNodeFd >= 0 ? gpu->renderNodeFd : gpu->fd);
++            if (!r && gpu->renderNodeFd < 0) {
++                backend->log(AQ_LOG_DEBUG, "drm: onReady: no render node, trying the GBM allocator");
++                r = CDRMRenderer::attempt(backend.lock(), a);
++            }
+             if (!r)
+                 backend->log(AQ_LOG_ERROR, "drm: onReady: no renderer for gl formats");
+             else {

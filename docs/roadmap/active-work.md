@@ -515,6 +515,46 @@ Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
 
+### Pi4 EFI KMS allocator reopen
+
+The physical current-kernel Pi4 recognizes the EFI KMS device and fixed mode,
+but the installed Aquamarine 0.15.1_2 / Hyprland 0.56.2_2 diagnostic session exits
+during backend initialization. libdrm supplies a render-node name that this
+KMS-only device does not expose; the allocator reopen path treats the failed
+open as fatal. Direct native GBM and EGL initialization on the primary node
+succeeds. A corrected short-IPC/logging baseline still fails; the initial
+namespace error and both native failures remain retained.
+
+The Aquamarine 0.16.0_3 source repair falls back to the same descriptor's primary
+node only when opening the reported render node returns ENOENT or ENODEV.
+Primary authentication is retained, and permission/device faults remain fatal.
+Original patches, tests and dependency/option constraints are unchanged.
+The first repair (0.16.0_2 and an ABI 14 compatibility build, 0.15.1_3)
+passes all nine original native port phases, all four current upstream tests,
+and independent packaged real-render-node and unprivileged EACCES controls.
+The original missing-device failure and candidate primary reopen both pass
+on the physical Pi4. Its compositor advances through allocator creation but
+still fails EGL DRM device identity lookup; that failure is retained.
+
+A native and physical non-modeset probe confirms the existing GBM renderer
+initializes GLES 3.2 llvmpipe with 76 formats on this same device. The next
+source revision retains the normal renderer attempt and falls back to the
+same owned GBM allocator only when no render descriptor exists. Construction
+of this changed revision, candidate physical compositor rendering, and
+canonical source/SDK/lifecycle admission remain pending. The [observation record](../../verification/aquamarine-missing-render-node-20261130.json)
+keeps these source and runtime boundaries separate.
+
+The paired Aquamarine GBM repair now passes all nine original native construction
+commands and all four upstream tests for each of 0.16.0_3 and the ABI-compatible
+0.15.1_4 diagnostic. Independent packaged render/primary/EACCES controls pass;
+all 1,043 retained native evidence records are reopened and verified on another
+host. With the separate Hyprland primary-reopen repair, the physical Pi4 renders
+a fullscreen native Wayland terminal, independently verified from its actual
+1920×1080 framebuffer. This temporary software-rendered configuration is scoped
+in the [observation record](../../verification/aquamarine-missing-render-node-20261130.json);
+it does not qualify the default desktop, input, image boot, GPU acceleration or
+all 17 original release goals. Earlier failures remain retained.
+
 ### Pi4 compositor primary-device reopen
 
 With the paired Aquamarine allocator and GBM renderer repairs, the physical
