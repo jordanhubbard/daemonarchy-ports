@@ -1,0 +1,53 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T21:13:01.772882+00:00",
+  "scope": "Fresh native AMD64 original full unittest command and complete discovery; not complete eight-target ports/package or current SDK acceptance",
+  "review_base": "f1957f3d103e5d70a8d99ecdae93a85eae072ee8",
+  "historical_ARM_source": "be0d1166092f3e99e3928b77e0c8a03856d30fbf",
+  "upstream_distfile_SHA256": "f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6",
+  "native_OS": "FreeBSD",
+  "native_CPU": "amd64",
+  "kernel_API": 1600026,
+  "compiler_and_cpp": "FreeBSD clang21.1.8",
+  "CC": "/usr/bin/cc",
+  "bootstrap_source_provenance": "Unknown for observed native Python/compiler/preprocessor; not current SDK admission",
+  "original_command": "python3 -m unittest -v",
+  "baseline": {
+    "selected": 451,
+    "passed": 444,
+    "skipped": 7,
+    "failures": 0,
+    "errors": 0
+  },
+  "patched": {
+    "selected": 451,
+    "passed": 451,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "all451_original_discovery_identities_and_order_retained": true,
+  "source_import_binding_verified": true,
+  "patches_applied_zero_fuzz": true,
+  "change": "Enable the seven original preprocessor tests on FreeBSD; existing example honors CC with its gcc fallback unchanged",
+  "installed_runtime_module_source_unchanged": true,
+  "no_package_revision_bump": "Only original tests and noninstalled example change; production module inputs stay unchanged",
+  "selected_host_and_original_inputs_unchanged": true,
+  "custody": {
+    "status": "terminal-native-pycparser-original-and-enabled-cpp-cases-retained",
+    "records": 594,
+    "archive_sha256": "ff862ce51e33e16e9f18351e90c8d94bc82b5d047dffffc0b1b3bcd69278c30b",
+    "archive_bytes": 1892544,
+    "manifest_sha256": "3f9e9c91e83697ce32038e7862095f2017fad6e3af6635c97e48d912788ec85b",
+    "independent_all_bodies_types_modes_uid_gid_links_verified": true,
+    "original_seven_skip_record_retained": true
+  },
+  "historical_ARM": "Source-pinned original eight-target construction and451-case test pass remain bound to original source and artifact identities. Earlier hardcoded-gcc prototype failure and original seven skips remain retained. No current whole-recipe admission is inferred.",
+  "remaining": [
+    "Fresh full current SDK port construction and package/invalidation checks on both architectures",
+    "Canonical per-unit source/bootstrap/lifecycle/SDK/TCB receipts",
+    "Full1.6 physical platform desktop installer update rollback signing and publication acceptance"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}
