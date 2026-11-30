@@ -23,7 +23,11 @@ post-install: <<EOD
   if [ "${status}" -gt 1 ]; then
     exit "${status}"
   fi
-  if ! printf '%s\n' "${entries}" | grep -q "^${xmlcatmgr_type} "; then
+  # Feed the entries literally: pkg expands percent escapes in keyword scripts.
+  if ! grep -q "^${xmlcatmgr_type} " <<EOF
+${entries}
+EOF
+  then
     ${xmlcatmgr_cmd} add "${xmlcatmgr_type}" "${cat}" || exit "$?"
   fi
 EOD

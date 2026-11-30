@@ -32,3 +32,5 @@ the product repository's DEV-001 and COMP-001 queues retain the parent work.
 - [Current-kernel EFI/VirtIO display composition and pending acceptance](../verification/pi4-current-efi-display-composition-20261130.json)
 
 - [Pi4 graphics software integration and retained acceptance boundaries](verification/pi4-software-integration-20261130.json)
+
+- [Native XML catalog keyword expansion and private hook regression](verification/xmlcatalog-keyword-native-20261130.json)
