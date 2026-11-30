@@ -610,3 +610,12 @@ failed record is retained. The fresh evidence-recovery VM exits cleanly within
 its own 1800-second bound with all source hashes unchanged. The matching utilities library
 separately passes all 143 upstream tests in its original Debug mode; the Release
 package remains unchanged.
+
+### Earlier native checkpoint retained as history
+
+The [original review 0758c563 checkpoint](../verification/native-checkpoint-0758c563-active-work.txt)
+retains its earlier Python conversion and Nose installation holds verbatim.
+Later source-identified entries above supersede those earlier holds. The
+[initial Nose source3 conversion-only control](../verification/nose-conversion-source3-initial-control-20261126.json)
+remains separate from the cumulative source8 report. These historical reports
+do not establish present worker health, complete SDK or release admission.
