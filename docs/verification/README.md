@@ -38,3 +38,5 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [typogrify-jinja-native-20261130.json](typogrify-jinja-native-20261130.json)
 - [pycparser-cpp-native-20261130.json](pycparser-cpp-native-20261130.json)
 - [idna-test-dependency-review-20261130.json](idna-test-dependency-review-20261130.json)
+
+- [Jinja2 original async-test dependency review](jinja2-trio-dependency-review-20261130.json)
