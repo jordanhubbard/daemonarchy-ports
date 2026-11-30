@@ -1,0 +1,57 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T20:50:04.212317+00:00",
+  "scope": "Fresh native AMD64 installed libgpg-error1.61 static consumer and private metadata causal control; no fresh port source build or package installation",
+  "review_base": "ded1049bb09397da32c75bcbb7aa2b5806d71fa3",
+  "original_ARM_native_source": "486f80fdbab7188d158d8bf23634a9d0ae9c1539",
+  "native_OS": "FreeBSD",
+  "native_CPU": "amd64",
+  "kernel_API": 1600026,
+  "observed_package": "libgpg-error 1.61 security/libgpg-error",
+  "bootstrap_source_provenance": "Unknown; observed installed archive and headers, not an admitted current SDK producer",
+  "same_original_archive_SHA256": "798617ccd6802422eded9c104dc0af2289d1def5f77790f7e2073512fbeb9229",
+  "exact_committed_consumer_SHA256": "97ef576e880ddbcad5ab53c28f4a26f72e79c594a796c6ef6bfdd80be210fd8b",
+  "unpatched_advertised_static_metadata_link_exit": 1,
+  "original_linker_failure": "Undefined libintl symbols; preserved complete stderr",
+  "only_functional_metadata_change": "Append -lintl to a private copy of Libs.private; original installed files unchanged",
+  "fixed_link_exit": 0,
+  "fixed_runtime_exit": 0,
+  "runtime_binding": "Original libgpg-error archive is selected explicitly; actual runtime links libintl.so.8 and contains no libgpg-error DSO dependency",
+  "fixed_binary_SHA256": "d44d2911b624f90b0b613af92bb606c84a31036debb99f97aec0c4c02813e969",
+  "unprivileged_worker_mutex_and_selected_bootstrap_bytes_unchanged": true,
+  "custody": {
+    "status": "terminal-native-libgpg-error-causal-case-retained",
+    "records": 26,
+    "archive_sha256": "003496c25747c110c93882b49ce183e588e740b68e78c6b199321b03469e1059",
+    "archive_bytes": 87670,
+    "manifest_sha256": "6931af0536028a460354f9877f7c3b7ddb676bdd13b290a058a4e01a2c70085e",
+    "independent_all_bodies_types_modes_uid_gid_links_verified": true,
+    "original_linker_failure_retained": true
+  },
+  "historical_ARM_boundary": {
+    "report_review": 104,
+    "report_source": "2335b65b266254d81460651458c44d22d18aa1d2",
+    "report_path": "docs/verification/native-python-bootstrap-20261124.json",
+    "group": "Fixed libgpg-error default NLS static metadata and real consumers",
+    "three_independent_eight_target_variants": [
+      "default DOCS/NLS:1 original program plus new static regression",
+      "DOCS/NLS/TEST:15 original programs plus new static regression",
+      "DOCS/TEST without NLS:15 original programs plus new static regression"
+    ],
+    "original_failures_and_skips": 0,
+    "NLS_off_has_no_gettext_link_or_runtime_dependency": true,
+    "default_private_and_normal_commands_each": 24,
+    "source_private_custody_nodes": 7008,
+    "normal_custody_nodes": 84,
+    "not_promoted_to_new_revision": true
+  },
+  "integration_change": "Increment inherited PORTREVISION1 to2 so newly published private link metadata triggers package replacement; original patches and regression remain unchanged",
+  "remaining": [
+    "Fresh eight-target and original selected tests for current SDKs on both architectures",
+    "Normal package upgrade and sealed acceptance at final1.61_2 revision",
+    "Complete current bootstrap/source provenance and canonical per-unit lifecycle SDK/TCB receipts",
+    "Full1.6 platform desktop installer update rollback signing and publication gates"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

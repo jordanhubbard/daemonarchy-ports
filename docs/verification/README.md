@@ -32,3 +32,4 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [xxd-original-default-20261126.json](xxd-original-default-20261126.json)
 - [glib-freebsd-upstream-tests-20261125.json](glib-freebsd-upstream-tests-20261125.json)
 - [glib-upstream-review-20261130.json](glib-upstream-review-20261130.json)
+- [libgpg-error-static-native-20261130.json](libgpg-error-static-native-20261130.json)
