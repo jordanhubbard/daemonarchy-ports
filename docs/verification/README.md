@@ -35,3 +35,4 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [libgpg-error-static-native-20261130.json](libgpg-error-static-native-20261130.json)
 - [desktop-file-implements-native-20261130.json](desktop-file-implements-native-20261130.json)
 - [gi-bootstrap-test-env-review-20261130.json](gi-bootstrap-test-env-review-20261130.json)
+- [typogrify-jinja-native-20261130.json](typogrify-jinja-native-20261130.json)
