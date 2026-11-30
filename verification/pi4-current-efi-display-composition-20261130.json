@@ -82,7 +82,7 @@
   "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
   "remaining": [
     "Enabled EFI KMS scanout and the default product desktop; attended physical Pi4 display/input.",
-    "Signed feed and full matched boot-set upgrade/rollback; ARM physical staging-root normal solver transactions pass. AMD64 needs normal solver cleanup acceptance beyond the retained pkg add -f byte-replacement checks.",
+    "Signed feed and full matched boot-set upgrade/rollback; normal local package transactions pass in the amd64 active VM root and physical Pi4 separate staging root.",
     "Physical Pi4 native SD, full RAM, original thermal limits, power/reset, active-root package transactions and final-media acceptance.",
     "Human authority review, source/toolchain/evidence lifecycle admission and full1.6 release acceptance."
   ],
@@ -619,6 +619,44 @@
       "canonical_admitted": false
     },
     "scope": "Actual native physical Pi4 package transactions in a separate staging root. Live root remains read-only; EFI driver inactive. No installed-system boot, signed feed, full boot-set rollback or desktop acceptance claimed.",
+    "canonical_admitted": false
+  },
+  "native_amd64_normal_solver_upgrade_rollback": {
+    "API": 1600032,
+    "kernel_SHA256": "20a693dbb2a0dde9323e5d25a17cf13ad3a7eb2a5e7a9686489ccd69061f8871",
+    "all5_selected_kernel_world_loader_header_hashes_match": true,
+    "vCPUs": 4,
+    "RAM_GiB": 4,
+    "accelerator": "KVM",
+    "purpose": "normal active-root package solver transactions with existing sealed packages; no native build targets replayed",
+    "method": "pkg install -y -l; explicit -f version replacement for upgrade and downgrade; normal scripts and dependency/ABI checks retained",
+    "baseline_package_SHA256": "d7b55020bef613b350efaa6f105f58c80c56db3e507458f00f64249b6e6b9736",
+    "candidate_package_SHA256": "223c7d7dbdbb9db6ab3b9b874c98efac1855ba71866e61ed0dbd4ccda6265cdf",
+    "payload_SHA256": "c5fce261ed15713fd84ea518171cf1bc7b289fc2bfc966040604715f913f876f",
+    "all7_package_module_ELF_machines_and_installed_bytes_verified": true,
+    "actual_solver_upgrade_then_downgrade": true,
+    "obsolete_license_payloads_removed_after_each_transaction": true,
+    "delete_removes_all7_modules_licenses_and_registration": true,
+    "all_package_payload_checks_pass": true,
+    "base_file_hashes_provider_list_and_loaded_modules_restored": true,
+    "independent_custody": {
+      "status": "all-native-case-files-independently-reopened-and-byte-verified",
+      "files": 46,
+      "bytes": 55470080,
+      "SHA256": "6e1f1859ae5c07f4b03dcbd5e58347f7c9295fc49ad1948cd4ba0dbd74b04c42",
+      "native_exits": {
+        "preflight": 0,
+        "transaction": 0
+      },
+      "two_physical_hosts": true,
+      "canonical_admitted": false
+    },
+    "whole_VM_bound_seconds": 600,
+    "transaction_bound_seconds": 180,
+    "QEMU_clean_exit": 0,
+    "worker_elapsed_seconds": 139.28516925800068,
+    "immutable_inputs_unchanged": true,
+    "scope": "Normal active-root transactions in the exact-current native amd64 VM. No signed feed or full installed boot-set rollback acceptance claimed.",
     "canonical_admitted": false
   }
 }
