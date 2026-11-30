@@ -11,7 +11,7 @@
   "port": "x11-toolkits/aquamarine",
   "candidate_version": "0.16.0_2",
   "source_changes": {
-    "new_patch_SHA256": "4761e2da47765d263cac93188dce79bc6b502d393d29f227078b6fbe1b08bdf6",
+    "new_patch_SHA256": "b9f1b2a8dcba158c7177ed8688263562b73005655b497addb44dd8f351df8581",
     "original_patches_options_dependencies_distinfo_and_licenses_preserved": true,
     "fallback_only_on_open_errors": [
       "ENOENT",

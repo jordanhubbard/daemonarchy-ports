@@ -1,15 +1,14 @@
 --- src/backend/Backend.cpp.orig
 +++ src/backend/Backend.cpp
-@@ -4,6 +4,8 @@
+@@ -4,6 +4,7 @@
  #include <aquamarine/backend/DRM.hpp>
  #include <aquamarine/backend/Null.hpp>
  #include <aquamarine/allocator/GBM.hpp>
 +#include <cerrno>
-+#include <cstring>
  #include <hyprutils/os/FileDescriptor.hpp>
  #include <ranges>
  #include <sys/timerfd.h>
-@@ -366,6 +368,19 @@
+@@ -366,6 +367,19 @@
      log(AQ_LOG_DEBUG, std::format("reopenDRMNode: opening node {}", name));
  
      int newFD = open(name, O_RDWR | O_CLOEXEC);
