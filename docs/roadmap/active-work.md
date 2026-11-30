@@ -1,5 +1,14 @@
 # Native ports development
 
+The [VirtIO framebuffer extent repair](../../verification/drm-virtio-framebuffer-bounds-development-20261130.json)
+adds a full GEM-object range check to the existing custom framebuffer callback.
+The exact original callback accepts four invalid ranges in the retained
+controller diagnostic; the repaired callback rejects all four, keeps the exact-fit
+case and balances every reference. All 23 production-helper cases and zero-fuzz
+patch application pass. Matching-CURRENT original port construction, real device
+ioctl/modeset controls and package acceptance remain pending. This source repair
+does not modify R12 or qualify the physical Pi4 display.
+
 ### [ ] PORT-UNIT-001 — Qualify original port and shared make composition
 
 - **Priority:** P1

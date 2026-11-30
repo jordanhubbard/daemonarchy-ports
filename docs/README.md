@@ -25,3 +25,5 @@ the product repository's DEV-001 and COMP-001 queues retain the parent work.
 - [LZO2 original self-tests and pkg-config header failure](verification/lzo2-pkgconf-native-findings-20261126.json)
 
 - [Pixman image-fill and loader-hook repair, native qualification](verification/pixman-fill-qualified-20261126.json)
+
+- [VirtIO framebuffer object-extent controller regression](../verification/drm-virtio-framebuffer-bounds-development-20261130.json)

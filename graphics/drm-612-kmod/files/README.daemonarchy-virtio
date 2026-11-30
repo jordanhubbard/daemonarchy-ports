@@ -28,3 +28,17 @@ Hyprland requires a VirGL-enabled host display (virtio-vga-gl or
 virtio-gpu-gl-pci). The 2D-only device is not a supported Hyprland path.
 Load virtio_gpu_drm during rc startup, never from loader.conf. Venus/Vulkan,
 multi-head and module unloading are not qualified by these checks.
+
+Framebuffer object extents
+--------------------------
+
+The custom VirtIO framebuffer callback validates its complete byte range
+against the looked-up GEM object before creating the framebuffer. The check
+includes pitch, offset and the visible bytes of the final row, uses 64-bit
+arithmetic, and releases the lookup reference when refusing an invalid range.
+It preserves the driver's framebuffer container and its fence field.
+
+The port's test target runs 23 cases against that production extent helper,
+including exact fits, a short object, padded rows, nonzero offsets and ranges
+above 4 GiB. Native kernel/device ioctl, package installation and display
+acceptance are separate requirements for the changed module.

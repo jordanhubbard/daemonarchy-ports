@@ -1,6 +1,6 @@
 PORTNAME=	drm-612-kmod
 DISTVERSION=	${DRM_KMOD_DISTVERSION}
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES=	graphics kld
 
 .include "Makefile.version"
@@ -57,5 +57,11 @@ MAKE_ENV+=	MAKEOBJDIRPREFIX=${WRKSRC}/obj
 pre-build:
 		${MKDIR} ${WRKSRC}/obj
 		(cd ${WRKSRC} ; ${SETENV} ${MAKE_ENV} ${MAKE_CMD} obj)
+
+do-test:
+	${CC} ${CFLAGS} -std=c11 -Wall -Wextra -Werror \
+	    ${WRKSRC}/tests/test_virtio_fb_layout.c \
+	    -o ${WRKDIR}/test-virtio-fb-layout ${LDFLAGS}
+	${WRKDIR}/test-virtio-fb-layout
 
 .include <bsd.port.mk>
