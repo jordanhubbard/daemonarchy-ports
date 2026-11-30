@@ -1,12 +1,16 @@
 {
   "schema": "daemonarchy/hyprland-primary-reopen@1",
   "date": "2026-11-30",
-  "work": ["ARM-004", "RPI-001", "SYNC-001"],
-  "status": "physical-failure-reproduced-source-repair-native-build-pending",
+  "work": [
+    "ARM-004",
+    "RPI-001",
+    "SYNC-001"
+  ],
+  "status": "ABI-compatible-native-build-physical-display-and-270-upstream-unit-tests-pass-current-port-pending",
   "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
   "candidate_port": "x11-wm/hyprland",
-  "candidate_version": "0.57.2_2",
-  "compatibility_diagnostic_version": "0.56.2_3",
+  "candidate_version": "0.57.2_3",
+  "compatibility_diagnostic_version": "0.56.2_4 (test-recipe repair pending); physical package remains 0.56.2_3",
   "compatibility_original_port_commit": "b7f50a91973f73db047775a010237cae3455596a",
   "source_changes": {
     "patch_SHA256": "92ad714ef80571399e27d976d305c6d2dc6dcb27b0a348f5218e7841d575875e",
@@ -40,8 +44,91 @@
     "physical_desktop_pass": false
   },
   "native_current_build_qualified": false,
-  "native_compatibility_build_qualified": false,
+  "native_compatibility_build_qualified": true,
   "candidate_physical_desktop_qualified": false,
   "canonical_admitted": false,
-  "full_1_6_release_complete": false
+  "full_1_6_release_complete": false,
+  "native_compatibility_evidence": {
+    "version": "0.56.2_3",
+    "API": 1600032,
+    "architecture": "aarch64",
+    "original_phase_exit": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "original_test_discovery": 0,
+    "original_test_command_success_is_not_test_suite_qualification": true,
+    "package_SHA256": "bbf70c2334aac32600a6d2fd402824223a21ff1f3932f671ad907806de2143e0",
+    "ELF_SHA256": "9db7ff77b1dc03ea878b0853c267b5b1c2aa2bc7d6df8558988c8e04b48d4dcc",
+    "independent_archive_SHA256": "207476832c5d84e9397d6a0e2c5f45c187d92583f57a0f573c56e372458f6dad",
+    "independent_records_verified": 180
+  },
+  "candidate_physical_display": {
+    "Hyprland": "0.56.2_3",
+    "Aquamarine": "0.15.1_4",
+    "rendering": "software llvmpipe on EFI DRM fixed mode",
+    "mode": [
+      1920,
+      1080
+    ],
+    "client": "native Wayland foot --fullscreen",
+    "framebuffer_pixels": 2073600,
+    "matching_blue_pixels": 2047365,
+    "compositor_exit": 0,
+    "terminal_exit_after_deliberate_server_shutdown": 230,
+    "peak_temperature_C": 53.6,
+    "physical_framebuffer_SHA256": "6e0bd45bb96ae8fe9ff81076a8de150ae9f5627c9f8ca136937204fe047b72a1",
+    "independent_archive_SHA256": "b592a6ded970bd0b81a633de0c322ef1890e2dcb985ae81240370f7c2b5df5e3",
+    "independent_records_verified": 58,
+    "default_desktop_input_boot_and_GPU_acceleration_not_qualified": true,
+    "installed_binaries_and_package_database_unchanged": true
+  },
+  "original_suite_test_build": {
+    "first_WITH_TESTS_case": "failed in original hyprtester plugin before test cases",
+    "failed_case_archive_SHA256": "84c0ac6cc0ff03ca38e926ad074ce407aaca6628c68372771529a0c1988cbd2a",
+    "independent_records_verified": 160,
+    "diagnosis": [
+      "GNU Makefile invoked by BSD make loses Lua include flags",
+      "private macro changes libc++ ranges nested class access"
+    ],
+    "repair": [
+      "select gmake for original plugin build and declare test dependency",
+      "include ranges before private macro",
+      "enable upstream WITH_TESTS through CMAKE_TESTING_ON"
+    ],
+    "new_fresh_native_case_pending": false,
+    "original_assertions_retained": true,
+    "native_API": 1600032,
+    "native_architecture": "aarch64",
+    "compatibility_version": "0.56.2_4",
+    "effective_CMAKE_TESTING_ON": [
+      "BUILD_TESTING",
+      "WITH_TESTS"
+    ],
+    "current_port_declares_same_effective_flags": true,
+    "upstream_unit_tests_passed": 270,
+    "upstream_unit_tests_failed": 0,
+    "actual_test_time_seconds": 6.57,
+    "whole_native_case_seconds": 400.818626625,
+    "all_original_600_second_test_and_1200_second_build_deadlines_preserved": true,
+    "interactive_hyprtester_built_but_not_executed": true,
+    "independent_archive_SHA256": "7429a480d2c4912a365644549c6c213e30d0131f897efe62202fa766a1f8c6a0",
+    "second_failed_case": {
+      "reason": "missing declared GNU make test prerequisite recursively built under the parent WRKDIR override; fresh third case starts with the prerequisite present",
+      "native_test_exit": 1,
+      "archive_SHA256": "5b7a4c75b5118d532649ac53b92b8bfb93d5946460f0ad4fa09aa006d8fb5ab9",
+      "independent_records_verified": 39
+    },
+    "native_test_port_archive_SHA256": "f47cd365d82d7a63c80bf6bbdd642dd24d82cc35d919eacbc38fbdd15e95b962",
+    "current_test_patch_SHA256": "ff03363b71287aace59bc0d27d52c9c278d50a3c2ccdb050f000703c419ca9fc",
+    "test_patch_both_release_sources_applies_zero_fuzz": true,
+    "production_compatibility_package_remains_0_56_2_3": true
+  }
 }

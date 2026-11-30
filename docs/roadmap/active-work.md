@@ -501,11 +501,25 @@ installed Hyprland 0.56.2_2 independently opens libdrm's nonexistent render-node
 name and asserts `Couldn't open a gbm fd`. Explicit diagnostic logging reveals
 this failure; the earlier failed sessions remain preserved.
 
-The current 0.57.2_2 source candidate retries only ENOENT/ENODEV through
-Aquamarine's existing authenticated same-device primary reopen operation.
-Permission failures and the original primary-only and evdi paths remain intact.
-A separately pinned 0.56.2_3 compatibility diagnostic targets the installed
-Pi4 userspace. Both versions retain their original source, patches, dependency
-and option constraints, licenses and tests. Native construction and independent
-candidate runtime acceptance remain pending in the
-[observation record](../../verification/hyprland-absent-render-node-20261130.json).
+The current 0.57.2_3 source candidate retries only ENOENT/ENODEV through
+Aquamarine's authenticated same-device primary reopen operation. Permission
+failures and the existing primary-only and evdi paths remain intact. The exact
+0.56.2_3 compatibility package passes all nine original construction commands
+and independent package/runtime checks. Paired with Aquamarine 0.15.1_4 it
+renders a fullscreen native Wayland terminal on the physical Pi4: the real
+1920×1080 framebuffer contains 2,047,365 matching blue pixels. The compositor
+exits zero; the terminal receives status 230 after deliberate server shutdown.
+This temporary software-rendered configuration does not qualify the default
+desktop, input, image boot or GPU acceleration.
+
+The original production test command discovered zero tests. Enabling upstream
+WITH_TESTS exposes original plugin build errors: BSD make misreads its GNU
+Makefile and a private macro changes libc++ ranges class access. Retain every
+original test, use declared GNU make for the plugin and include ranges before
+the macro. A fresh 0.56.2_4 case with both original BUILD_TESTING and upstream
+WITH_TESTS flags passes all 270 discovered unit tests with zero failures, under
+the unchanged deadlines. Its missing-test-prerequisite predecessor remains
+failed. Both prior failures and the original zero-discovery result are retained.
+The interactive test driver builds but has not been executed. Current 0.57.2_3
+native construction, canonical admission and full release acceptance remain
+pending in the [observation record](../../verification/hyprland-absent-render-node-20261130.json).
