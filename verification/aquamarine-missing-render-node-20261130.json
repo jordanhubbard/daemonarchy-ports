@@ -1,0 +1,69 @@
+{
+  "schema": "daemonarchy/aquamarine-kms-primary-fallback@1",
+  "date": "2026-11-30",
+  "work": [
+    "ARM-004",
+    "RPI-001",
+    "SYNC-001"
+  ],
+  "status": "source-repair-native-construction-and-rendering-acceptance-pending",
+  "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+  "port": "x11-toolkits/aquamarine",
+  "candidate_version": "0.16.0_2",
+  "source_changes": {
+    "new_patch_SHA256": "4761e2da47765d263cac93188dce79bc6b502d393d29f227078b6fbe1b08bdf6",
+    "original_patches_options_dependencies_distinfo_and_licenses_preserved": true,
+    "fallback_only_on_open_errors": [
+      "ENOENT",
+      "ENODEV"
+    ],
+    "fallback_device": "primary name derived from the same DRM descriptor",
+    "primary_node_authentication_retained": true,
+    "permission_and_other_errors_still_fail": "source guard; independent runtime negative controls pending"
+  },
+  "source_patch_check": {
+    "upstream_Backend_CPP_SHA256": "4908c6f81e8183274c906eff4e0545555a7ac5842ba5a96df54c2383ec2620f7",
+    "upstream_versions_with_identical_Backend_CPP": [
+      "0.15.1",
+      "0.16.0"
+    ],
+    "original_and_new_patches_apply_with_zero_fuzz": true
+  },
+  "physical_baseline": {
+    "API": 1600032,
+    "GPU_driver": "efifb_drm",
+    "fixed_mode": [
+      1920,
+      1080
+    ],
+    "Hyprland_version": "0.56.2_2",
+    "Aquamarine_version": "0.15.1_2",
+    "initial_native_compositor_exit": 134,
+    "corrected_short_IPC_logging_baseline_exit": 134,
+    "first_IPC_path_length_error_retained": true,
+    "corrected_baseline_removes_IPC_path_error_but_backend_still_fails": true,
+    "native_libdrm_observation": {
+      "primary_node": "/dev/dri/card0",
+      "reported_render_name": "/dev/dri/renderD128",
+      "render_node_exists": false,
+      "empty_lease_return": -22,
+      "primary_descriptor_is_master": true
+    },
+    "native_GBM_EGL_primary_probe": {
+      "GBM_device_created": true,
+      "GBM_backend": "drm",
+      "EGL_display_initialized": true,
+      "EGL_version": [
+        1,
+        5
+      ],
+      "modeset_or_swap_requested": false
+    },
+    "scope": "Existing installed userspace on physical current-kernel Pi4. These failures and API observations do not qualify the candidate port or full current release desktop."
+  },
+  "native_build_qualified": false,
+  "native_permission_controls_qualified": false,
+  "candidate_physical_compositor_qualified": false,
+  "canonical_lifecycle_admitted": false,
+  "full_1_6_release_complete": false
+}

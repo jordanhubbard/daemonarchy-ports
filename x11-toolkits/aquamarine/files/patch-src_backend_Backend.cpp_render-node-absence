@@ -1,0 +1,31 @@
+--- src/backend/Backend.cpp.orig
++++ src/backend/Backend.cpp
+@@ -4,6 +4,8 @@
+ #include <aquamarine/backend/DRM.hpp>
+ #include <aquamarine/backend/Null.hpp>
+ #include <aquamarine/allocator/GBM.hpp>
++#include <cerrno>
++#include <cstring>
+ #include <hyprutils/os/FileDescriptor.hpp>
+ #include <ranges>
+ #include <sys/timerfd.h>
+@@ -366,6 +368,19 @@
+     log(AQ_LOG_DEBUG, std::format("reopenDRMNode: opening node {}", name));
+ 
+     int newFD = open(name, O_RDWR | O_CLOEXEC);
++    // Some libdrm implementations can name a render node that this KMS-only
++    // device does not expose. Retry only that absence on the same device's
++    // primary node; permission and other device errors must remain fatal.
++    if (newFD < 0 && allowRenderNode && (errno == ENOENT || errno == ENODEV)) {
++        char* primary = drmGetDeviceNameFromFd2(drmFD);
++        if (primary && std::strcmp(name, primary) != 0) {
++            log(AQ_LOG_DEBUG, std::format("reopenDRMNode: render node {} is absent, trying primary node {}", name, primary));
++            free(name);
++            name = primary;
++            newFD = open(name, O_RDWR | O_CLOEXEC);
++        } else
++            free(primary);
++    }
+     if (newFD < 0) {
+         log(AQ_LOG_ERROR, std::format("reopenDRMNode: failed to open node {}", name));
+         free(name);

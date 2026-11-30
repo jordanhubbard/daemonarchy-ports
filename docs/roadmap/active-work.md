@@ -492,3 +492,22 @@ Historical package and registry observations retain their original identities.
 Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
+
+### Pi4 EFI KMS allocator reopen
+
+The physical current-kernel Pi4 recognizes the EFI KMS device and fixed mode,
+but the installed Aquamarine 0.15.1_2 / Hyprland 0.56.2_2 diagnostic session exits
+during backend initialization. libdrm supplies a render-node name that this
+KMS-only device does not expose; the allocator reopen path treats the failed
+open as fatal. Direct native GBM and EGL initialization on the primary node
+succeeds. A corrected short-IPC/logging baseline still fails; the initial
+namespace error and both native failures remain retained.
+
+The Aquamarine 0.16.0_2 source repair falls back to the same descriptor's primary
+node only when opening the reported render node returns ENOENT or ENODEV.
+Primary authentication is retained, and permission/device faults remain fatal.
+Original patches, tests and dependency/option constraints are unchanged.
+Native construction, real permission controls, packaged delivery, candidate
+physical compositor rendering and canonical source/SDK/lifecycle admission
+remain pending. The [observation record](../../verification/aquamarine-missing-render-node-20261130.json)
+keeps these source and runtime boundaries separate.
