@@ -94,3 +94,5 @@ boundaries; they do not establish current worker health or release admission.
 - [Original review 0758c563 native checkpoint, historical](verification/native-checkpoint-0758c563-active-work.txt)
 
 - [Setuptools native source security regression review](verification/setuptools-source-review-20261130.json)
+
+- [Python DTrace native source patch and regeneration review](verification/python312-dtrace-source-review-20261130.json)
