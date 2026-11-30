@@ -8,6 +8,7 @@ their native tests remain implementation authority.
 - [Active native work](roadmap/active-work.md)
 - [Ninja upstream test setup and native observations](verification/ninja-unit-tests-20261124.json)
 - [Offline XML entity and catalog-upgrade observations](verification/xmlcharent-public-catalog-20261125.json)
+- [Pathspec ancestor exclusion and native package checks](verification/pathspec-ancestor-exclusion-20261124.json)
 
 Use explicit `--repo jordanhubbard/daemonarchy-ports` for GitHub commands; the
 fork's upstream repository must not receive downstream-only reviews. The owned
@@ -25,3 +26,9 @@ the product repository's DEV-001 and COMP-001 queues retain the parent work.
 - [LZO2 original self-tests and pkg-config header failure](verification/lzo2-pkgconf-native-findings-20261126.json)
 
 - [Pixman image-fill and loader-hook repair, native qualification](verification/pixman-fill-qualified-20261126.json)
+
+- [VirtIO framebuffer object-extent controller regression](../verification/drm-virtio-framebuffer-bounds-development-20261130.json)
+
+- [Current-kernel EFI/VirtIO display composition and pending acceptance](../verification/pi4-current-efi-display-composition-20261130.json)
+
+- [Pi4 graphics software integration and retained acceptance boundaries](verification/pi4-software-integration-20261130.json)

@@ -1,5 +1,27 @@
 # Native ports development
 
+The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
+retains the opt-in EFI software KMS candidate and VirtIO extent repair together
+as revision 9. Fresh controller checks pass all three complete source profiles:
+3,697 files with EFI enabled and 3,691 each for ARM EFI-disabled and amd64.
+Every source file byte, mode and symlink target matches the complete pinned
+upstream archive plus its independently applied selected patch delta. All
+applicable 16,404 EFI and 23 VirtIO helper cases and the original AMD reservation
+checks pass within the unchanged 300-second bound. The retained baseline is
+unchanged. Earlier location-observer and extraction-timeout cases stay failed.
+The explicit device control compiles on the controller but remains unrun
+natively. Matching 1600032 construction, sealed package/device and physical
+acceptance remain pending; historical 1600031 results and R12 stay unchanged.
+
+The [VirtIO framebuffer extent repair](../../verification/drm-virtio-framebuffer-bounds-development-20261130.json)
+adds a full GEM-object range check to the existing custom framebuffer callback.
+The exact original callback accepts four invalid ranges in the retained
+controller diagnostic; the repaired callback rejects all four, keeps the exact-fit
+case and balances every reference. All 23 production-helper cases and zero-fuzz
+patch application pass. Matching-CURRENT original port construction, real device
+ioctl/modeset controls and package acceptance remain pending. This source repair
+does not modify R12 or qualify the physical Pi4 display.
+
 ### [ ] PORT-UNIT-001 — Qualify original port and shared make composition
 
 - **Priority:** P1
@@ -492,3 +514,99 @@ Historical package and registry observations retain their original identities.
 Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
+
+### Pi4 EFI KMS allocator reopen
+
+The physical current-kernel Pi4 recognizes the EFI KMS device and fixed mode,
+but the installed Aquamarine 0.15.1_2 / Hyprland 0.56.2_2 diagnostic session exits
+during backend initialization. libdrm supplies a render-node name that this
+KMS-only device does not expose; the allocator reopen path treats the failed
+open as fatal. Direct native GBM and EGL initialization on the primary node
+succeeds. A corrected short-IPC/logging baseline still fails; the initial
+namespace error and both native failures remain retained.
+
+The Aquamarine 0.16.0_3 source repair falls back to the same descriptor's primary
+node only when opening the reported render node returns ENOENT or ENODEV.
+Primary authentication is retained, and permission/device faults remain fatal.
+Original patches, tests and dependency/option constraints are unchanged.
+The first repair (0.16.0_2 and an ABI 14 compatibility build, 0.15.1_3)
+passes all nine original native port phases, all four current upstream tests,
+and independent packaged real-render-node and unprivileged EACCES controls.
+The original missing-device failure and candidate primary reopen both pass
+on the physical Pi4. Its compositor advances through allocator creation but
+still fails EGL DRM device identity lookup; that failure is retained.
+
+A native and physical non-modeset probe confirms the existing GBM renderer
+initializes GLES 3.2 llvmpipe with 76 formats on this same device. The next
+source revision retains the normal renderer attempt and falls back to the
+same owned GBM allocator only when no render descriptor exists. Construction
+of this changed revision, candidate physical compositor rendering, and
+canonical source/SDK/lifecycle admission remain pending. The [observation record](../../verification/aquamarine-missing-render-node-20261130.json)
+keeps these source and runtime boundaries separate.
+
+The paired Aquamarine GBM repair now passes all nine original native construction
+commands and all four upstream tests for each of 0.16.0_3 and the ABI-compatible
+0.15.1_4 diagnostic. Independent packaged render/primary/EACCES controls pass;
+all 1,043 retained native evidence records are reopened and verified on another
+host. With the separate Hyprland primary-reopen repair, the physical Pi4 renders
+a fullscreen native Wayland terminal, independently verified from its actual
+1920×1080 framebuffer. This temporary software-rendered configuration is scoped
+in the [observation record](../../verification/aquamarine-missing-render-node-20261130.json);
+it does not qualify the default desktop, input, image boot, GPU acceleration or
+all 17 original release goals. Earlier failures remain retained.
+
+### Pi4 compositor primary-device reopen
+
+With the paired Aquamarine allocator and GBM renderer repairs, the physical
+Pi4 initializes its DRM backend and reaches Hyprland's own renderer. The
+installed Hyprland 0.56.2_2 independently opens libdrm's nonexistent render-node
+name and asserts `Couldn't open a gbm fd`. Explicit diagnostic logging reveals
+this failure; the earlier failed sessions remain preserved.
+
+The current 0.57.2_5 source candidate retries only ENOENT/ENODEV through
+Aquamarine's authenticated same-device primary reopen operation. Permission
+failures and the existing primary-only and evdi paths remain intact. The exact
+0.56.2_3 compatibility package passes all nine original construction commands
+and independent package/runtime checks. Paired with Aquamarine 0.15.1_4 it
+renders a fullscreen native Wayland terminal on the physical Pi4: the real
+1920×1080 framebuffer contains 2,047,365 matching blue pixels. The compositor
+exits zero; the terminal receives status 230 after deliberate server shutdown.
+This temporary software-rendered configuration does not qualify the default
+desktop, input, image boot or GPU acceleration.
+
+The original production test command discovered zero tests. Enabling upstream
+WITH_TESTS exposes original plugin build errors: BSD make misreads its GNU
+Makefile and a private macro changes libc++ ranges class access. Retain every
+original test, use declared GNU make for the plugin and include ranges before
+the macro. A fresh 0.56.2_4 case with both original BUILD_TESTING and upstream
+WITH_TESTS flags passes all 270 discovered unit tests with zero failures, under
+the unchanged deadlines. Its missing-test-prerequisite predecessor remains
+failed. Both prior failures and the original zero-discovery result are retained.
+The interactive test driver builds but has not been executed. Current 0.57.2_5
+native construction and its full 857-test result are recorded below; canonical
+admission and full release acceptance remain pending in the [observation record](../../verification/hyprland-absent-render-node-20261130.json).
+
+The first current-version native build correctly refuses the SDK's older
+hyprutils 0.14.2. Native hyprutils 0.14.4 construction and normal package
+upgrade/file checks pass with the same SONAME13 and unchanged other providers;
+its Release test command discovers no tests; the separate original Debug
+profile passes 143 unchanged tests. A fresh compositor build then exposes a missing direct
+`<algorithm>` include in Socket2's `std::replace` caller. Add that header while
+retaining the original compiler flags, tests and ARM no-PCH workaround. Both
+failed cases remain retained; the corrected current-version result follows.
+
+With the include repair, current compositor construction passes and the full
+suite discovers 857 tests: 834 pass and 23 capture-fixture cases abort. Nine
+fixture writes use INTEGER pointers for seven options now registered as Bool;
+that unchecked API makes those writes unsafe. Use BOOL pointers with identical
+initial values, preserve both permission-enabled cases and every original
+assertion. A fresh native case passes all 857 discovered tests with zero failures,
+then completes all nine original package phases within 554.607 seconds. Independent
+acceptance reopens the package, matches all 648 payloads to the original stage,
+resolves its libraries and runs its ELF version query unprivileged. All 337
+sealed evidence records, including original failures, are verified on another
+host. A later unrelated inspection exceeded the first worker allocation; its
+failed record is retained. The fresh evidence-recovery VM exits cleanly within
+its own 1800-second bound with all source hashes unchanged. The matching utilities library
+separately passes all 143 upstream tests in its original Debug mode; the Release
+package remains unchanged.

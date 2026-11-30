@@ -1,0 +1,163 @@
+{
+  "schema": "daemonarchy-ports.zstd-security-development/v1",
+  "date": "2026-11-28",
+  "scope": "Native original port and sealed package development evidence; canonical Component, complete SDK/TCB/lifecycle and release admission remain open",
+  "base_ports_revision": "131cd72239551711cef66391fabe26ff1cf54b97",
+  "origin": "archivers/zstd",
+  "version": "1.5.7_4",
+  "security": {
+    "cve": "CVE-2026-124851",
+    "upstream_fix": "https://github.com/meta/zstd/pull/5023",
+    "upstream_commit": "0c9d297531a9f15a717ff24604afc0843b3b1427",
+    "patch_sha256": "2176c334507fc30afee13a34f0ae524ae5b8a2fc43aadf2c4bcbe792806f054d",
+    "patched_decompressor_sha256": "8b926462567512c2c71fbcfe4d53fa991821720dd666e6fb23f9ca01692762d1",
+    "independent_second_host_zero_fuzz_patch_same_bytes": true,
+    "prior_revision3_was_only_CPE_metadata_rebuild": true,
+    "fresh_unmodified_official_advisory_sha256": "0461d9c8a7a961d347eeea7638bff463074478e80f7bdaeddc7231900b679329",
+    "actual_original_vulnerability_gate_exit": 0
+  },
+  "native": {
+    "os": "FreeBSD",
+    "architecture": "amd64",
+    "kernel_userland_headers_osreldate": 1600032,
+    "compiler": "selected base cc",
+    "jobs": 4,
+    "uid": 65534,
+    "default_foreground_signals_verified": true,
+    "selected_options": "LZ4",
+    "build_dependency": "gmake4.4.1",
+    "library_dependency": "liblz4-1.11.1,1",
+    "original_targets": [
+      {
+        "target": "check-vulnerable",
+        "exit": 0,
+        "elapsed_seconds": 0.10453634599980433
+      },
+      {
+        "target": "checksum",
+        "exit": 0,
+        "elapsed_seconds": 2.640488266999455
+      },
+      {
+        "target": "extract",
+        "exit": 0,
+        "elapsed_seconds": 0.23876287500024773
+      },
+      {
+        "target": "patch",
+        "exit": 0,
+        "elapsed_seconds": 0.08371387500119454
+      },
+      {
+        "target": "configure",
+        "exit": 0,
+        "elapsed_seconds": 0.12418260699996608
+      },
+      {
+        "target": "build",
+        "exit": 0,
+        "elapsed_seconds": 10.362964202999137
+      },
+      {
+        "target": "test",
+        "exit": 0,
+        "elapsed_seconds": 33.397283661000984
+      },
+      {
+        "target": "stage",
+        "exit": 0,
+        "elapsed_seconds": 0.023119228000723524
+      },
+      {
+        "target": "package",
+        "exit": 0,
+        "elapsed_seconds": 0.6356921900005545
+      }
+    ],
+    "original_test_target": "check",
+    "test_scope": "Upstream check selects test-zstd and omits long tests; full upstream test/fuzztest/test-all not claimed",
+    "retained_test_notes": [
+      "Skipping large data tests",
+      "one shell [: : bad number diagnostic; original check exits0; raw stdout/stderr retained"
+    ]
+  },
+  "sealed_package": {
+    "bytes": 525816,
+    "sha256": "82954684297cbbfae666d575c674b6a195cd70fb812e92c9ffea7ce0b838a6ab",
+    "origin": "archivers/zstd",
+    "payloads": 29,
+    "all_manifest_checksums_stage_bytes_types_modes_links_verified": true,
+    "archive_numeric_owners": [
+      [
+        65534,
+        65534
+      ]
+    ],
+    "archive_named_effective_owner": "root:wheel",
+    "numeric_and_named_owner_distinction_retained": true,
+    "original_ldconfig_hooks_preserved": true,
+    "six_history_boundary_cases": {
+      "old_vulnerable_library_exit": 1,
+      "old_failures": 3,
+      "new_sealed_library_exit": 0,
+      "new_failures": 0,
+      "client_sha256": "fe70cc574808354a8dfc85af540b4a1bfd9b7f8728d42e5bb861d452f8270db9",
+      "scope": "Direct streaming-history helper boundary coverage; no full malicious-stream reproduction or literal-padding runtime coverage claim"
+    }
+  },
+  "preservation": {
+    "all_normal_prefix_registry_selected_base_accounts_loader_mount_guards_passed": true,
+    "complete_frozen_ports_tree_before_after_verified": true,
+    "no_normal_installation": true,
+    "no_release_pin_change": true,
+    "earlier_wrong_origin_fixture_retained_and_refused": true
+  },
+  "limits": {
+    "arm64_not_executed": true,
+    "canonical_component_admitted": false,
+    "release_qualified": false
+  },
+  "private_SDK_original_installation": {
+    "namespace": "Independent current amd64 prefix/registry clone with disjoint inodes and exact initial metadata/hardlinks",
+    "proposed_providers": 34,
+    "original_zstd_upgrade": "1.5.7_2 -> 1.5.7_4",
+    "original_Lua_install": "5.3.6_1",
+    "original_LLVM_install": "19.1.7_5",
+    "all_original_ldconfig_hooks_completed": true,
+    "forced_install_or_script_bypass": false,
+    "installed_payloads_verified": {
+      "zstd": 29,
+      "lua53": 24,
+      "llvm19": 11201
+    },
+    "installed_numeric_and_named_ownership": "root:wheel (0:0)",
+    "all_other31_original_provider_complete_SQL_rows_preserved": true,
+    "current_Python3_12_16_5_preserved": true,
+    "fresh_advisory_admission": "Only the two already source-qualified Python ranges changed in a private fresh feed; all other advisory bytes remain exact. Original official Python refusal retained. No zstd/LLVM advisory bypass.",
+    "fresh_private_advisory_sha256": "2204174131101b65c7701f425ff883c44dc778edf78fdd12a8862f1109d4401e",
+    "matching_lib32_input": {
+      "source_revision": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+      "archive_sha256": "9928913dca1a33aea8938af79889e24277c7bcd68a679ce07066cc69eaaf18ce",
+      "bytes": 68494272,
+      "all_archive_members_verified": 733,
+      "usr_lib32_members_mounted_privately": 697,
+      "original_missing_32bit_library_refusal_retained": true,
+      "successful_prior_transactions_not_replayed": true
+    },
+    "actual_selected_compiler_consumers": [
+      "C64 compile/run",
+      "C++20 64 compile/run",
+      "C32 compile/run",
+      "C++20 32 compile/run"
+    ],
+    "normal_prefix_registry_base_accounts_loader_mounts_preserved": true,
+    "full_canonical_SDK_TCB_lifecycle_not_admitted": true
+  },
+  "private_evidence_custody": {
+    "scope": "Original zstd target/payload/boundary and LLVM fetch/advisory records before private SDK install; later SDK results are a separate retained case",
+    "archive_bytes": 446228480,
+    "archive_sha256": "f22f6c41552d4ea5a0b40a33fb52a1ed2bc58a80775ca9fb307f2d8b54bac3e2",
+    "members": 161,
+    "two_hosts_independently_reopened_every_member": true
+  }
+}

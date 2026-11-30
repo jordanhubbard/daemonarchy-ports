@@ -1,0 +1,111 @@
+--- drivers/gpu/drm/virtio/virtgpu_display.c.orig
++++ drivers/gpu/drm/virtio/virtgpu_display.c
+@@ -34,6 +34,7 @@
+ #include <drm/drm_simple_kms_helper.h>
+ 
+ #include "virtgpu_drv.h"
++#include "virtgpu_fb_layout.h"
+ 
+ #define XRES_MIN    32
+ #define YRES_MIN    32
+@@ -308,6 +309,13 @@
+ 	if (!obj)
+ 		return ERR_PTR(-EINVAL);
+ 
++	/* Validate the complete userspace view, including the last partial row. */
++	if (!virtio_gpu_fb_layout_valid(mode_cmd->width, mode_cmd->height,
++	    mode_cmd->pitches[0], mode_cmd->offsets[0], obj->size)) {
++		drm_gem_object_put(obj);
++		return ERR_PTR(-EINVAL);
++	}
++
+ 	virtio_gpu_fb = kzalloc(sizeof(*virtio_gpu_fb), GFP_KERNEL);
+ 	if (virtio_gpu_fb == NULL) {
+ 		drm_gem_object_put(obj);
+--- /dev/null
++++ drivers/gpu/drm/virtio/virtgpu_fb_layout.h
+@@ -0,0 +1,31 @@
++/* SPDX-License-Identifier: MIT */
++#ifndef VIRTGPU_FB_LAYOUT_H
++#define VIRTGPU_FB_LAYOUT_H
++
++#ifdef _KERNEL
++#include <sys/types.h>
++#else
++#include <stdint.h>
++#endif
++
++/* The caller admits only the two supported packed 32-bit pixel formats. */
++static inline int
++virtio_gpu_fb_layout_valid(uint32_t width, uint32_t height, uint32_t pitch,
++    uint32_t offset, uint64_t object_size)
++{
++	uint64_t min_pitch, end;
++
++	if (width == 0 || height == 0)
++		return (0);
++	min_pitch = (uint64_t)width * 4;
++	if (min_pitch > 0xffffffffULL || pitch < min_pitch)
++		return (0);
++	/*
++	 * No padding is required after the last row. With min_pitch <= pitch
++	 * and 32-bit height/pitch/offset, this sum cannot overflow uint64_t.
++	 */
++	end = (uint64_t)(height - 1) * pitch + min_pitch + offset;
++	return (end <= object_size);
++}
++
++#endif
+--- /dev/null
++++ tests/test_virtio_fb_layout.c
+@@ -0,0 +1,50 @@
++/* SPDX-License-Identifier: MIT */
++#include <assert.h>
++#include <stdint.h>
++#include <stdio.h>
++#include "../drivers/gpu/drm/virtio/virtgpu_fb_layout.h"
++
++int
++main(void)
++{
++	static const struct {
++		uint32_t width, height, pitch, offset;
++		uint64_t object_size;
++		int valid;
++	} cases[] = {
++		{64, 64, 256, 0, 16384, 1},
++		{64, 64, 256, 0, 16383, 0},
++		{64, 64, 256, 4, 16388, 1},
++		{64, 64, 256, 4, 16384, 0},
++		{64, 2, 512, 0, 768, 1},
++		{64, 2, 512, 0, 767, 0},
++		{1, 1, 0xfffffffcU, 0, 4, 1},
++		{1, 1, 4, 0xfffffffcU, 0x100000000ULL, 1},
++		{1, 1, 4, 0xfffffffcU, 0xffffffffULL, 0},
++		{64, 2, 0xfffffffcU, 0, 0x1000000fcULL, 1},
++		{64, 2, 0xfffffffcU, 0, 0x1000000fbULL, 0},
++		{64, 64, 0xfffffffcU, 0, 16384, 0},
++		{64, 64, 256, 0xfffffffcU, 16384, 0},
++		{0, 1, 4, 0, 4, 0},
++		{1, 0, 4, 0, 4, 0},
++		{1, 1, 0, 0, 4, 0},
++		{64, 64, 255, 0, 16384, 0},
++		{1, 1, 4, 0, 0, 0},
++		{0x3fffffffU, 1, 0xfffffffcU, 0, 0xfffffffcULL, 1},
++		{0x40000000U, 1, 0xffffffffU, 0, UINT64_MAX, 0},
++		{UINT32_MAX, UINT32_MAX, UINT32_MAX, UINT32_MAX,
++		    UINT64_MAX, 0},
++		{1, UINT32_MAX, 0xfffffffcU, UINT32_MAX,
++		    0xfffffffb0000000bULL, 1},
++		{1, UINT32_MAX, 0xfffffffcU, UINT32_MAX,
++		    0xfffffffb0000000aULL, 0},
++	};
++	unsigned int i;
++
++	for (i = 0; i < sizeof(cases) / sizeof(cases[0]); i++)
++		assert(virtio_gpu_fb_layout_valid(cases[i].width,
++		    cases[i].height, cases[i].pitch, cases[i].offset,
++		    cases[i].object_size) == cases[i].valid);
++	printf("VirtIO framebuffer extent: %u layout/refusal cases passed\n", i);
++	return (0);
++}

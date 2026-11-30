@@ -196,8 +196,29 @@ phase installed-ownership installed_ownership
 phase desktop-version env -u OMARCHY_PATH /usr/local/bin/omarchy-version
 expected_version=$(make -C "$port" -V PKGVERSION)
 test "$(cat "$out/desktop-version.stdout")" = "$expected_version"
-phase architecture-x86 /usr/local/bin/omarchy-hw-x86
+architecture_not_x86()
+{
+    architecture_status=0
+    /usr/local/bin/omarchy-hw-x86 || architecture_status=$?
+    printf '%s\n' "$architecture_status"
+    test "$architecture_status" -eq 1
+}
+case "$(uname -m)" in
+    amd64|x86_64)
+        phase architecture-x86 /usr/local/bin/omarchy-hw-x86
+        expected_platform=x86
+        ;;
+    arm64|aarch64)
+        phase architecture-aarch64 /usr/local/bin/omarchy-hw-aarch64
+        phase architecture-not-x86 architecture_not_x86
+        expected_platform=aarch64
+        ;;
+    *)
+        printf 'Unsupported native qualification architecture: %s\n' "$(uname -m)" >&2
+        exit 1
+        ;;
+esac
 phase platform /usr/local/bin/omarchy-hw-platform
-test "$(cat "$out/platform.stdout")" = x86
+test "$(cat "$out/platform.stdout")" = "$expected_platform"
 pkg query '%n-%v %q' >"$out/bootstrap-after.txt"
 printf '%s\n' 'Selected FreeBSD port package/install checks only. Full CURRENT closure, native GUI, complete Component lifecycle and physical hardware remain unqualified.' >"$out/scope.txt"
