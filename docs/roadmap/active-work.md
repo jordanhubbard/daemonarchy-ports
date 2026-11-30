@@ -501,7 +501,7 @@ installed Hyprland 0.56.2_2 independently opens libdrm's nonexistent render-node
 name and asserts `Couldn't open a gbm fd`. Explicit diagnostic logging reveals
 this failure; the earlier failed sessions remain preserved.
 
-The current 0.57.2_4 source candidate retries only ENOENT/ENODEV through
+The current 0.57.2_5 source candidate retries only ENOENT/ENODEV through
 Aquamarine's authenticated same-device primary reopen operation. Permission
 failures and the existing primary-only and evdi paths remain intact. The exact
 0.56.2_3 compatibility package passes all nine original construction commands
@@ -520,7 +520,7 @@ the macro. A fresh 0.56.2_4 case with both original BUILD_TESTING and upstream
 WITH_TESTS flags passes all 270 discovered unit tests with zero failures, under
 the unchanged deadlines. Its missing-test-prerequisite predecessor remains
 failed. Both prior failures and the original zero-discovery result are retained.
-The interactive test driver builds but has not been executed. Current 0.57.2_4
+The interactive test driver builds but has not been executed. Current 0.57.2_5
 native construction, canonical admission and full release acceptance remain
 pending in the [observation record](../../verification/hyprland-absent-render-node-20261130.json).
 
@@ -532,3 +532,12 @@ remains pending. A fresh compositor build then exposes a missing direct
 `<algorithm>` include in Socket2's `std::replace` caller. Add that header while
 retaining the original compiler flags, tests and ARM no-PCH workaround. Both
 failed cases remain retained; a new current-version build is pending.
+
+With the include repair, current compositor construction passes and the full
+suite discovers 857 tests: 834 pass and 23 capture-fixture cases abort. Nine
+fixture writes use INTEGER pointers for seven options now registered as Bool;
+that unchecked API makes those writes unsafe. Use BOOL pointers with identical
+initial values, preserve both permission-enabled cases and every original
+assertion. A fresh native case is pending. The matching utilities library
+separately passes all 143 upstream tests in its original Debug mode; the Release
+package remains unchanged.

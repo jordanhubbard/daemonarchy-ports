@@ -9,7 +9,7 @@
   "status": "ABI-compatible-native-build-physical-display-and-270-upstream-unit-tests-pass-current-port-pending",
   "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
   "candidate_port": "x11-wm/hyprland",
-  "candidate_version": "0.57.2_4",
+  "candidate_version": "0.57.2_5",
   "compatibility_diagnostic_version": "0.56.2_3 sealed physical package; 0.56.2_4 original-suite diagnostic (270 unit tests passed)",
   "compatibility_original_port_commit": "b7f50a91973f73db047775a010237cae3455596a",
   "source_changes": {
@@ -146,7 +146,13 @@
       "reason": "upstream sets BUILD_TESTING OFF for Release; original Debug-mode suite pending",
       "normal_package_upgrade_and_file_checks": true,
       "all_other_providers_unchanged": true,
-      "package_SHA256": "7c4a27a4ed8c05eb967caf80d389795c23b96eb0c5de9545a45514d6f1828b6b"
+      "package_SHA256": "7c4a27a4ed8c05eb967caf80d389795c23b96eb0c5de9545a45514d6f1828b6b",
+      "upstream_Debug_tests": {
+        "passed": 143,
+        "failed": 0,
+        "original_assertions_unchanged": true,
+        "Release_product_unchanged": true
+      }
     },
     "second_case": {
       "version": "0.57.2_3",
@@ -161,6 +167,19 @@
       "scope": "Add missing direct standard header; retain compiler, flags, original tests and no-PCH workaround",
       "new_case_native_qualification_pending": true
     },
-    "both_failed_cases_retained": true
+    "both_failed_cases_retained": true,
+    "third_case": {
+      "version": "0.57.2_4",
+      "original_build_exit": 0,
+      "original_test_exit": 1,
+      "tests_discovered": 857,
+      "tests_passed": 834,
+      "tests_failed": 23,
+      "failure": "capture fixture aborts looking up config after writing Config::INTEGER through pointers to BOOL options",
+      "source_observation": "nine fixture writes target seven options registered Bool; INTEGER::ptr() is an unchecked reinterpretation",
+      "repair": "use BOOL pointers with identical true/false values, including both permission-enabled cases; preserve background INTEGER and every original assertion",
+      "diagnosis_pending_new_fresh_native_case": true,
+      "patch_SHA256": "cbcabcfbac3b824fec859953988ae9eedc9946c68a4ea955987a227cf2f5c35e"
+    }
   }
 }
