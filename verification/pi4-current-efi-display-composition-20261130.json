@@ -296,6 +296,29 @@
     "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
     "candidate_device_qualified": true,
     "physical_Pi4_qualified": false,
-    "retained_runtime_diagnostic": "Both profiles log sysctl_add_oid: cannot re-use hw.dri.debug; the node is already defined by the base. Device registration and every actual ioctl expectation complete; diagnostic is retained, not treated as absent."
+    "retained_runtime_diagnostic": "Both profiles log sysctl_add_oid: cannot re-use hw.dri.debug; the node is already defined by the base. Device registration and every actual ioctl expectation complete; diagnostic is retained, not treated as absent.",
+    "both_fresh_VMs_clean_QEMU_exit": 0,
+    "both_immutable_fixture_raw_and_ISO_inputs_unchanged": true
+  },
+  "native_EFI_default_off": {
+    "actual_kldload_exit": 0,
+    "activation_variable_absent_or_zero": true,
+    "device_not_attached": true,
+    "no_new_DRM_nodes": true,
+    "all9_installed_package_payload_checks_pass": true,
+    "original_observer_failure_retained": "kldstat -m used an unqualified module registration name; actual module load passed. Continuation used kldstat -n on the already loaded module file, then finished remaining original checks without a module-load replay.",
+    "continuation_elapsed_seconds": 17.129775789013365,
+    "stdout_SHA256": "f96c00cfc312a6a1339ac9e1b5a12378e406da354f4be998f838230a08593d84",
+    "enabled_scanout_qualified": false
+  },
+  "physical_Pi4_staging": {
+    "exact_kernel_matches_constructor": true,
+    "package": "drm-612-kmod-6.12.110.1600032_9.pkg",
+    "bytes": 410758,
+    "SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b",
+    "transferred_bytes_rehashed_on_physical_Pi4": true,
+    "package_installed": false,
+    "module_loaded": false,
+    "display_qualified": false
   }
 }
