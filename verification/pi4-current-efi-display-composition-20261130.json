@@ -81,9 +81,9 @@
   },
   "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
   "remaining": [
-    "Enabled EFI KMS scanout and the default product desktop; attended physical Pi4 display/input.",
+    "Default product desktop and attended physical Pi4 HDMI/input; native fixed EFI CPU scanout and independent physical pixel controls now pass.",
     "Signed feed and full matched boot-set upgrade/rollback; normal local package transactions pass in the amd64 active VM root and physical Pi4 separate staging root.",
-    "Physical Pi4 native SD, full RAM, original thermal limits, power/reset, active-root package transactions and final-media acceptance.",
+    "Physical Pi4 native SD, full RAM, original thermal stress limits, power/reset, active-root package transactions and final-media acceptance.",
     "Human authority review, source/toolchain/evidence lifecycle admission and full1.6 release acceptance."
   ],
   "native_qualified": false,
@@ -682,6 +682,95 @@
     "worker_elapsed_seconds": 139.28516925800068,
     "immutable_inputs_unchanged": true,
     "scope": "Normal active-root transactions in the exact-current native amd64 VM. No signed feed or full installed boot-set rollback acceptance claimed.",
+    "canonical_admitted": false
+  },
+  "physical_Pi4_enabled_EFI_scanout": {
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "package_SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b",
+    "EFI_module_SHA256": "26da77b6d8c51df5fc0c551bd5f75d8d14245c3d8693468d4b9670fc8fbbece2",
+    "native_control_source_SHA256": "61560295bbccd514c753f297fba38e0560acad44285ed9b648f72034367585e6",
+    "native_control_binary_SHA256": "f2ef0bc1754d750b0f1b6f9f319e9e912db910343d458bd9f2ea20b22f70bc71",
+    "activation_exit": 0,
+    "primary_DRM_node_created": true,
+    "fixed_mode": [
+      1920,
+      1080
+    ],
+    "pitch_bytes": 7680,
+    "native_KMS_exit": 0,
+    "original_control_hold_seconds": 30,
+    "original_controller_seconds": 165,
+    "elapsed_seconds": 91.45982967299642,
+    "invalid_extent_controls": [
+      "undersized GEM refused EINVAL22",
+      "oversized pitch refused EOVERFLOW34",
+      "oversized offset refused EOVERFLOW34"
+    ],
+    "phase_results": {
+      "pattern": {
+        "phase": "pattern",
+        "visible_pixels_copied": 2073600,
+        "mapped_frame_SHA256": "cf7fa7b2e16c14c528216e23639233766e9d18632572a82a2bc60f80aab762c2",
+        "visible_RGB_SHA256": "3aa3e7f51d495506c5c5223f6e50200ff2995af6fe8e8433c1a3b81e5b8ea5f6",
+        "monotonic": 40871.524253492,
+        "visible_pixels_checked": 2073600,
+        "mismatches": 0,
+        "first_mismatches": []
+      },
+      "dirty": {
+        "phase": "dirty",
+        "visible_pixels_copied": 2073600,
+        "mapped_frame_SHA256": "c49a6d8d6d696ccdc88d4fb31d377aedae53cc050e06b9fd96d05b09e0961a80",
+        "visible_RGB_SHA256": "a708f1a1b3d827feeab01c43439dc6150706ed67fd4bfc2a8e7a3a28960574d2",
+        "monotonic": 40901.548972828,
+        "visible_pixels_checked": 2073600,
+        "mismatches": 0,
+        "first_mismatches": []
+      },
+      "flip": {
+        "phase": "flip",
+        "visible_pixels_copied": 2073600,
+        "mapped_frame_SHA256": "95712d9b9a530689a61ae24352fee011ca8a6fe725b6bb41d9da523e185d97d3",
+        "visible_RGB_SHA256": "527dd834c4ab908b024c1826ae0b9338d41f9f0245a63a52e292d11e6a28e569",
+        "monotonic": 40931.595493557,
+        "visible_pixels_checked": 2073600,
+        "mismatches": 0,
+        "first_mismatches": []
+      }
+    },
+    "physical_framebuffer_source": "Original EFI GOP extent validated from exact current-kernel loader MODINFOMD_EFI_FB metadata through the named preload_kmdp symbol; bounded read-only kernel metadata and read-only physical mapping, no physical-memory scan.",
+    "metadata_SHA256": "54e111bbe5dd30493086c1c1943219994eb980e268e09cb7ea0bed1caa16d26c",
+    "independent_receiver_visible_pixel_comparisons": 6220800,
+    "independent_receiver_mismatches": 0,
+    "original_framebuffer_bytes_and_RGB_restored": true,
+    "peak_temperature_C": 56.0,
+    "original_temperature_stop_C": 75,
+    "independent_two_physical_host_custody": {
+      "status": "all-native-case-files-and-physical-framebuffer-patterns-independently-reopened-and-verified",
+      "files": 29,
+      "archive_bytes": 563200,
+      "archive_SHA256": "f922f70ff85e9e6c2c31b3e76bfee64c674ce7a4bffef2a7c2b8084f94ae6109",
+      "independent_visible_pixel_comparisons": 6220800,
+      "independent_mismatches": 0,
+      "two_physical_hosts": true,
+      "peak_temperature_C": 56.0,
+      "first_failed_observer_case_retained": true,
+      "corrected_case_control_reexecution_explicit": true,
+      "native_KMS_exit": 0,
+      "original_physical_framebuffer_restored": true,
+      "default_desktop_qualified": false,
+      "GPU_acceleration_qualified": false,
+      "canonical_admitted": false
+    },
+    "first_interrupted_case_preserved": true,
+    "first_case_failure": "Observer used select.DefaultSelector instead of selectors.DefaultSelector. Native control was interrupted; progress before interruption was not captured. This case remains failed and unqualified.",
+    "corrected_case_control_reexecution_explicit": true,
+    "corrected_case_changes": "Correct selector API verified natively before execution; independent GOP mapping recovered from validated current-boot metadata; physical mismatch assertions deferred until original control restores the old framebuffer. Original C binary, assertions and30s holds unchanged.",
+    "runtime_only_no_boot_config_or_image_changes": true,
+    "scope": "Current-package native physical Pi4 fixed EFI CPU scanout, damage update, page-flip event and physical framebuffer restoration. No GPU acceleration, human HDMI/input observation, default product desktop or reboot persistence acceptance claimed.",
+    "default_desktop_qualified": false,
+    "physical_GPU_acceleration_qualified": false,
     "canonical_admitted": false
   }
 }
