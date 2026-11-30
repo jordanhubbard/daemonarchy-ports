@@ -27,3 +27,5 @@ the product repository's DEV-001 and COMP-001 queues retain the parent work.
 - [Pixman image-fill and loader-hook repair, native qualification](verification/pixman-fill-qualified-20261126.json)
 
 - [VirtIO framebuffer object-extent controller regression](../verification/drm-virtio-framebuffer-bounds-development-20261130.json)
+
+- [Current-kernel EFI/VirtIO display composition and pending acceptance](../verification/pi4-current-efi-display-composition-20261130.json)

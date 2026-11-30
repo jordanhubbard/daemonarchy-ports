@@ -1,0 +1,101 @@
+{
+  "schema": "daemonarchy/scoped-development-evidence@1",
+  "date": "2026-11-30",
+  "work": "ARM-004",
+  "status": "current-kernel-EFI-and-VirtIO-source-composed-partial-controller-checks-native-pending",
+  "parent_ports_commit": "2ac1993f5d8d427621f3dd7f342d69d3465cea40",
+  "VirtIO_fix_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/139",
+  "retained_EFI_candidate_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/85",
+  "retained_EFI_candidate_commit": "0750efbd1461c157813244b585b6e2144412d518",
+  "new_port_revision": 9,
+  "intended_kernel_source": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+  "intended_OSVERSION": 1600032,
+  "original_upstream_archive": {
+    "url": "https://codeload.github.com/freebsd/drm-kmod/tar.gz/drm_v6.12.110_1",
+    "bytes": 44087047,
+    "SHA256": "9c99c05c3269271ca6ea19ccdca53b27517b1d6b679065fc5c3dfc2682ddfaef",
+    "matches_unchanged_port_distinfo": true,
+    "elapsed_seconds": 41.061427106003975
+  },
+  "retained_EFI_incremental_patch": {
+    "bytes": 38289,
+    "SHA256": "9ddf75af385eb6e253eb87653457c27c8f08082150b62e7bd175027566ec169d"
+  },
+  "retained_VirtIO_bounds_patch": {
+    "bytes": 3271,
+    "SHA256": "5e24d4f55a6fc674370c2a9ae011eaceda4d7056a3cde377757efe8ae54cc9de"
+  },
+  "original_options_dependencies_distinfo_patches_licenses_and_tests_preserved": true,
+  "test_target": "Always run the23-case VirtIO production helper; with EFIFB enabled also run every original16404-case EFI layout check. The existing original AMD reservation source test remains unchanged.",
+  "controller_scope": "Original checksum-bound archive, actual full extracted source and the port patch order. This is controller source/helper verification only; original native port targets, kernel module and package acceptance remain pending.",
+  "completed_EFI_enabled_controller_commands": {
+    "zero_fuzz_patch_commands": 5,
+    "all_patch_stderr_empty": true,
+    "production_tests": {
+      "aarch64-EFIFB-on-EFI-run.stdout": {
+        "output": "EFI scanout layout: 16404 positive/bounds/refusal checks passed",
+        "bytes": 64,
+        "SHA256": "b987b73675f8c5f9dd73558ed152f6cbd2402617d9f2bb8cf61b0f7e23c0dc16"
+      },
+      "aarch64-EFIFB-on-virtio-run.stdout": {
+        "output": "VirtIO framebuffer extent: 23 layout/refusal cases passed",
+        "bytes": 58,
+        "SHA256": "671a5e6a8c3eecaf8666050ac0f65b317f23e0537188e80add20484fbf5ec8f9"
+      },
+      "aarch64-EFIFB-on-original-amdgpu-reservation.stdout": {
+        "output": "PASS: production EFI framebuffer sizing, captured MacBook overlap, missing metadata, other GPU, range bounds, overflow, existing larger reservation",
+        "bytes": 148,
+        "SHA256": "b04de8e7f2a3af27f59402ba5a9931a67ec977aad22918493b3cebda7f36879d"
+      }
+    }
+  },
+  "whole_three_profile_case": {
+    "status": "failed-original300s-allocation-exhausted-during-shared-volume-extraction",
+    "SIGTERM_exit": 143,
+    "deadline_seconds": 300,
+    "remaining_ARM_EFIFB_off_and_amd64_profiles_unqualified": true,
+    "partial_source_and_logs_preserved": true,
+    "first_location_observer_failure_preserved": true,
+    "location_observer_correction": "The EFI source directory is efifb/ at repository root, as the original patch specifies.",
+    "waiting_process_observed_state": "D:balance_dirty_pages",
+    "failed_initial_receipt": {
+      "bytes": 1688,
+      "SHA256": "acc893daa8a875fa2b2562bc8c88b1809aba65c8ed44c80d449727cff1aaf6fd"
+    },
+    "deadline_stop_receipt": {
+      "bytes": 353,
+      "SHA256": "0ffcc0079f709d5d91fc6d44dab26ef200011575edd8d982801a508c87cbcd95"
+    }
+  },
+  "explicit_device_control": {
+    "source": "graphics/drm-612-kmod/files/test-virtio-fb-device.c",
+    "bytes": 3682,
+    "SHA256": "311c5b0cb7e12bce979ba91399c3da2075e0e3fd348b4e153653deaa5bd01e67",
+    "controller_compile_exit": 0,
+    "native_execution": false,
+    "positive_cases": 2,
+    "range_refusal_cases": 4,
+    "changes_active_scanout": false,
+    "scope": "Checks actual virtio_gpu driver identity and expected dumb-buffer geometry. Uses four ordinary metadata layouts below the preexisting core32-bit limit; huge pitch/offset rejection alone cannot prove the custom guard. Same source must run before and after the module repair."
+  },
+  "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
+  "remaining": [
+    "Fresh matching-CURRENT exact native input/toolchain/header binding and original checksum/extract/patch/build/test/stage/plist/stage-QA/package targets.",
+    "Complete ARM EFIFB-off and amd64 source selections; no completed-profile claim follows from the controller deadline failure.",
+    "Same real DRM device control before and after the repair; actual scanout and default product-session controls.",
+    "Independent sealed package installation/deletion/reinstallation, update/rollback and source/product/evidence custody.",
+    "Attended physical Pi4 display acceptance, native SD, full RAM, original thermal limits and power/reset behavior.",
+    "Human authority review, canonical lifecycle/SDK/source admission, signed feed and full1.6 release acceptance."
+  ],
+  "native_qualified": false,
+  "package_qualified": false,
+  "physical_qualified": false,
+  "R12_image_modified": false,
+  "canonical_lifecycle_admitted": false,
+  "release_complete": false,
+  "verification": {
+    "two_committed_locks_current": true,
+    "authority_and_receipt": "fail: stale human documentation authority review; no attestation synthesized",
+    "authority_expected_digest": "1f99ab1361350ffca4f63a145784cda4d73e5b51b849a2a9cab15cd0db38f379"
+  }
+}

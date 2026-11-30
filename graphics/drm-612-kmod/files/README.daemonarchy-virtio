@@ -42,3 +42,20 @@ The port's test target runs 23 cases against that production extent helper,
 including exact fits, a short object, padded rows, nonzero offsets and ranges
 above 4 GiB. Native kernel/device ioctl, package installation and display
 acceptance are separate requirements for the changed module.
+
+Native object-extent control
+----------------------------
+
+files/test-virtio-fb-device.c is an explicit disposable-VM device control.
+Compile it against the observed libdrm headers, then pass the primary DRM node
+and --disposable-virtio-test. It refuses drivers other than virtio_gpu and
+requires the expected 64x64 dumb-buffer geometry. It creates/removes framebuffers
+without modesetting or changing active scanout. Two positive cases surround four
+ordinary, core-admissible object-range refusal cases. Every unexpected accepted
+framebuffer is removed before reporting failure.
+
+The core already rejects ranges whose pitch/height/offset exceed its 32-bit
+limit. Those controller overflow cases alone cannot prove the new custom
+callback guard is active. This device control instead uses an extra row, a
+four-byte offset, a doubled stride and an object-sized offset, all below that
+core limit. Actual before/after native device results remain required.
