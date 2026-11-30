@@ -27,7 +27,7 @@
   },
   "original_options_dependencies_distinfo_patches_licenses_and_tests_preserved": true,
   "test_target": "Always run the23-case VirtIO production helper; with EFIFB enabled also run every original16404-case EFI layout check. The existing original AMD reservation source test remains unchanged.",
-  "controller_scope": "Complete original source and helper verification for all3 profiles. Actual matching-kernel native baseline/default-ARM candidate construction is recorded separately in native_construction; native EFI-off and amd64 profiles remain unqualified.",
+  "controller_scope": "Complete original source/helper verification for all3 profiles. Matching-kernel native baseline/default-ARM and EFI-disabled ARM construction are recorded separately; native amd64 remains unqualified.",
   "completed_EFI_enabled_controller_commands": {
     "zero_fuzz_patch_commands": 5,
     "all_patch_stderr_empty": true,
@@ -81,7 +81,7 @@
   },
   "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
   "remaining": [
-    "Native EFI-off ARM and amd64 profiles; EFI KMS actual scanout, default product desktop, physical Pi4 display, remaining package update/rollback and independent physical-host custody remain pending.",
+    "Native amd64 profile; enabled EFI KMS actual scanout, default product desktop, physical Pi4 display, package update/rollback and independent physical-host product custody remain pending.",
     "Actual EFI scanout and default product-session controls; VirtIO framebuffer extent before/after now passes on separate native boots.",
     "Package update/rollback and independent physical-host/source/product/evidence custody; selected candidate normal install/delete/reinstall and payload checks pass.",
     "Attended physical Pi4 display acceptance, native SD, full RAM, original thermal limits and power/reset behavior.",
@@ -319,6 +319,88 @@
     "transferred_bytes_rehashed_on_physical_Pi4": true,
     "package_installed": false,
     "module_loaded": false,
-    "display_qualified": false
+    "display_qualified": false,
+    "all5_extracted_module_hashes_match_native_sealed_products": {
+      "dmabuf.ko": "d6759ebfd34024adb3a49b3c9ef500e33f07aa402f71c8e81cc1920a6077fa84",
+      "drm.ko": "aba38f74752fceb132e67c515cf28703f6a666729e905bf8f8ad9fc486e9257a",
+      "efifb_drm.ko": "26da77b6d8c51df5fc0c551bd5f75d8d14245c3d8693468d4b9670fc8fbbece2",
+      "ttm.ko": "d33a6b89e2f1b0a3dfbd771cf0d398d5794dbe3d171843bbc2f81eee5a41f5a4",
+      "virtio_gpu_drm.ko": "acf50eadc281a83d03fd55a72b998d7b852f14c7fd27322770e5b5fcabaeb1d4"
+    },
+    "temporary_payload_prepared": true,
+    "root_filesystem": "read-only live ISO; no package root installation or physical module load"
+  },
+  "native_ARM_EFI_off": {
+    "ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "options_override": "OPTIONS_UNSET=EFIFB",
+    "observed_package_options": {
+      "EFIFB": "off"
+    },
+    "fresh_objects": true,
+    "original_phase_exits": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "original_per_phase_seconds": 600,
+    "new_role_whole_seconds": 1200,
+    "elapsed_seconds": 160.02189817099134,
+    "native_VirtIO_helper_cases": 23,
+    "original_AMD_source_check_pass": true,
+    "source_header_tool_provider_postguards_pass": true,
+    "empty_missing_dependency_stdout_and_stderr": true,
+    "sealed_packages": {
+      "packages/candidate/All/drm-612-kmod-6.12.110.1600032_9.pkg": {
+        "bytes": 402427,
+        "SHA256": "fe914a8be9a6b0d1512aa98dada702bd33d751627f9f2d9dd231a144630e1e9c"
+      }
+    },
+    "independently_verified_products": {
+      "status": "native-ARM-EFI-off-package-and-unchanged-KMS-control-products-independently-verified",
+      "files": 99,
+      "archive_bytes": 8120320,
+      "archive_SHA256": "727bbae0f097354e959d03bba4861ea6e33aebd69508d67b4dcd31d2bd53223e",
+      "module_set": [
+        "dmabuf.ko",
+        "drm.ko",
+        "ttm.ko",
+        "virtio_gpu_drm.ko"
+      ],
+      "package_version": "6.12.110.1600032_9",
+      "package_options": {
+        "EFIFB": "off"
+      },
+      "KMS_control_SHA256": "f2ef0bc1754d750b0f1b6f9f319e9e912db910343d458bd9f2ea20b22f70bc71",
+      "KMS_control_bytes": 17472,
+      "KMS_control_executed": false,
+      "elapsed_seconds": 0.6220347229973413
+    },
+    "native_construction_pass": true,
+    "device_runtime_qualified": false
+  },
+  "current_KMS_control_preparation": {
+    "status": "native-current-KMS-control-and-source-staged-and-rehashed-on-physical-Pi4",
+    "binary_SHA256": "f2ef0bc1754d750b0f1b6f9f319e9e912db910343d458bd9f2ea20b22f70bc71",
+    "source_SHA256": "61560295bbccd514c753f297fba38e0560acad44285ed9b648f72034367585e6",
+    "physical_libc_matches_native_constructor": true,
+    "helper_executed": false,
+    "module_loaded": false,
+    "source_from": "unchanged original tests/test_efi_kms_device.c in retained EFI patch after full forward-application source verification",
+    "native_compile_flags": "-std=c11 -Wall -Wextra -Werror",
+    "header_provider_filename": "libdrm-2.4.134.1.pkg",
+    "header_provider_SHA256": "f77593bf5a8ff8e2263e24667688a07dff8e2b01538bf265740174ecf2ab6436",
+    "header_provider_source_admitted": false,
+    "binary_bytes": 17472,
+    "linked_library": "libc.so.7",
+    "actual_enabled_EFI_scanout_tested": false
   }
 }
