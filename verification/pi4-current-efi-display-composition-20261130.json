@@ -81,9 +81,9 @@
   },
   "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
   "remaining": [
-    "Enabled EFI KMS scanout and the default product desktop; attended physical Pi4 display/input and ARM package replacement.",
-    "Signed feed and full matched boot-set upgrade/rollback; local amd64 DRM package replacement and rollback now pass.",
-    "Physical Pi4 native SD, full RAM, original thermal limits, power/reset and final-media acceptance.",
+    "Enabled EFI KMS scanout and the default product desktop; attended physical Pi4 display/input.",
+    "Signed feed and full matched boot-set upgrade/rollback; ARM physical staging-root normal solver transactions pass. AMD64 needs normal solver cleanup acceptance beyond the retained pkg add -f byte-replacement checks.",
+    "Physical Pi4 native SD, full RAM, original thermal limits, power/reset, active-root package transactions and final-media acceptance.",
     "Human authority review, source/toolchain/evidence lifecycle admission and full1.6 release acceptance."
   ],
   "native_qualified": false,
@@ -570,6 +570,55 @@
     },
     "two_physical_host_custody": true,
     "scope": "Local package replacement on the exact current amd64 kernel; no signed network feed, full boot-set rollback, ARM package replacement or physical GPU acceptance claimed.",
+    "canonical_admitted": false,
+    "obsolete_file_cleanup_qualified": false,
+    "qualification_limit_discovered_by_physical_ARM_case": "pkg add -f preserves replaced payload bytes but leaves obsolete files; a separate physical ARM case found stale old-version licenses and an unowned candidate-only EFI module after rollback. The amd64 result remains exact7-module byte replacement evidence, not full upgrade/rollback cleanup acceptance."
+  },
+  "physical_Pi4_staging_root_package_transactions": {
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "baseline_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+    "candidate_ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "baseline_package_SHA256": "7fd4d144536c9f4a887d8b1e4155362aabe935a607709e631a0d325dcff4001c",
+    "candidate_package_SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b",
+    "normal_solver_transaction": {
+      "exit": 0,
+      "elapsed_seconds": 2.7883387140173,
+      "payload_SHA256": "b2b6f1c5c1cde2eb4321d6cd34a54614429307894271ea3b781ae2a46077d9a5",
+      "method": "pkg install -y -l; -f for explicit replacement/rollback; scripts enabled; no ABI/dependency bypass",
+      "original_failed_pkg_add_case_preserved": true,
+      "original_module_license_cleanup_and_live_state_assertions_preserved": true,
+      "scope": "distinct fresh staging-root normal solver transaction on physical Pi4; boot-set and signed-feed acceptance pending"
+    },
+    "actual_solver_reported_upgrade_then_downgrade": true,
+    "all4_baseline_and5_candidate_installed_modules_match_package_bytes": true,
+    "obsolete_license_files_removed_by_normal_solver": true,
+    "candidate_only_EFI_module_removed_on_rollback": true,
+    "final_package_delete_removes_all_package_modules_and_registration": true,
+    "all_registered_payload_checks_pass": true,
+    "live_package_providers_database_module_state_and_mounts_unchanged": true,
+    "original_forced_add_failure": {
+      "first_case_exit": 1,
+      "old_version_license_files_retained_on_forced_add": true,
+      "previously_unstarted_rollback_exit": 1,
+      "candidate_only_EFI_module_retained_unowned_after_forced_add_rollback": true,
+      "orphan_EFI_SHA256": "26da77b6d8c51df5fc0c551bd5f75d8d14245c3d8693468d4b9670fc8fbbece2",
+      "failed_case_preserved": true,
+      "normal_solver_case_uses_distinct_transaction_method_and_fresh_staging_root": true,
+      "original_cleanup_assertions_unchanged": true
+    },
+    "independent_custody": {
+      "status": "all-physical-native-case-files-independently-reopened-and-hash-verified",
+      "files": 90,
+      "bytes": 7936000,
+      "SHA256": "43c7db062351779404e0e75f627e50950d4a27c60d87339feceaaccbb8b354a1",
+      "two_physical_hosts": true,
+      "original_failure_orphan_EFI_module_reverified": true,
+      "normal_solver_case_has_no_EFI_module_after_rollback_and_delete": true,
+      "live_providers_database_loaded_modules_mounts_identical": true,
+      "canonical_admitted": false
+    },
+    "scope": "Actual native physical Pi4 package transactions in a separate staging root. Live root remains read-only; EFI driver inactive. No installed-system boot, signed feed, full boot-set rollback or desktop acceptance claimed.",
     "canonical_admitted": false
   }
 }
