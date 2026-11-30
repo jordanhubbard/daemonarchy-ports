@@ -37,3 +37,4 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [gi-bootstrap-test-env-review-20261130.json](gi-bootstrap-test-env-review-20261130.json)
 - [typogrify-jinja-native-20261130.json](typogrify-jinja-native-20261130.json)
 - [pycparser-cpp-native-20261130.json](pycparser-cpp-native-20261130.json)
+- [idna-test-dependency-review-20261130.json](idna-test-dependency-review-20261130.json)
