@@ -1,0 +1,9 @@
+--- src/ipc/s2/S2.cpp.orig
++++ src/ipc/s2/S2.cpp
+@@ -1,4 +1,6 @@
+ #include "S2.hpp"
++
++#include <algorithm>
+ 
+ #include "Unix.hpp"
+ 

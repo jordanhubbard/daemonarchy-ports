@@ -501,7 +501,7 @@ installed Hyprland 0.56.2_2 independently opens libdrm's nonexistent render-node
 name and asserts `Couldn't open a gbm fd`. Explicit diagnostic logging reveals
 this failure; the earlier failed sessions remain preserved.
 
-The current 0.57.2_3 source candidate retries only ENOENT/ENODEV through
+The current 0.57.2_4 source candidate retries only ENOENT/ENODEV through
 Aquamarine's authenticated same-device primary reopen operation. Permission
 failures and the existing primary-only and evdi paths remain intact. The exact
 0.56.2_3 compatibility package passes all nine original construction commands
@@ -520,6 +520,15 @@ the macro. A fresh 0.56.2_4 case with both original BUILD_TESTING and upstream
 WITH_TESTS flags passes all 270 discovered unit tests with zero failures, under
 the unchanged deadlines. Its missing-test-prerequisite predecessor remains
 failed. Both prior failures and the original zero-discovery result are retained.
-The interactive test driver builds but has not been executed. Current 0.57.2_3
+The interactive test driver builds but has not been executed. Current 0.57.2_4
 native construction, canonical admission and full release acceptance remain
 pending in the [observation record](../../verification/hyprland-absent-render-node-20261130.json).
+
+The first current-version native build correctly refuses the SDK's older
+hyprutils 0.14.2. Native hyprutils 0.14.4 construction and normal package
+upgrade/file checks pass with the same SONAME13 and unchanged other providers;
+its Release test command discovers no tests, so upstream Debug-mode coverage
+remains pending. A fresh compositor build then exposes a missing direct
+`<algorithm>` include in Socket2's `std::replace` caller. Add that header while
+retaining the original compiler flags, tests and ARM no-PCH workaround. Both
+failed cases remain retained; a new current-version build is pending.

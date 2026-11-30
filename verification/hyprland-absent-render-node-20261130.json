@@ -9,8 +9,8 @@
   "status": "ABI-compatible-native-build-physical-display-and-270-upstream-unit-tests-pass-current-port-pending",
   "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
   "candidate_port": "x11-wm/hyprland",
-  "candidate_version": "0.57.2_3",
-  "compatibility_diagnostic_version": "0.56.2_4 (test-recipe repair pending); physical package remains 0.56.2_3",
+  "candidate_version": "0.57.2_4",
+  "compatibility_diagnostic_version": "0.56.2_3 sealed physical package; 0.56.2_4 original-suite diagnostic (270 unit tests passed)",
   "compatibility_original_port_commit": "b7f50a91973f73db047775a010237cae3455596a",
   "source_changes": {
     "patch_SHA256": "92ad714ef80571399e27d976d305c6d2dc6dcb27b0a348f5218e7841d575875e",
@@ -130,5 +130,37 @@
     "current_test_patch_SHA256": "ff03363b71287aace59bc0d27d52c9c278d50a3c2ccdb050f000703c419ca9fc",
     "test_patch_both_release_sources_applies_zero_fuzz": true,
     "production_compatibility_package_remains_0_56_2_3": true
+  },
+  "native_current_attempts": {
+    "first_case": {
+      "version": "0.57.2_3",
+      "phase": "build/configure",
+      "exit": 1,
+      "reason": "SDK hyprutils0.14.2 is below original upstream >=0.14.3; no constraint relaxed"
+    },
+    "prerequisite": {
+      "version": "hyprutils0.14.4",
+      "SONAME": 13,
+      "all9_original_phase_exits": 0,
+      "original_Release_CTest_tests_discovered": 0,
+      "reason": "upstream sets BUILD_TESTING OFF for Release; original Debug-mode suite pending",
+      "normal_package_upgrade_and_file_checks": true,
+      "all_other_providers_unchanged": true,
+      "package_SHA256": "7c4a27a4ed8c05eb967caf80d389795c23b96eb0c5de9545a45514d6f1828b6b"
+    },
+    "second_case": {
+      "version": "0.57.2_3",
+      "phase": "build",
+      "exit": 1,
+      "reason": "src/ipc/s2/S2.cpp uses std::replace without including algorithm; exposed by retained aarch64 no-PCH configuration",
+      "compiler": "clang19",
+      "original_flags_unchanged": true
+    },
+    "new_source_fix": {
+      "patch_SHA256": "f2d548d71bbf9b0d70d62c07c8a96c823334a369d67b44e369f83e4c01db3632",
+      "scope": "Add missing direct standard header; retain compiler, flags, original tests and no-PCH workaround",
+      "new_case_native_qualification_pending": true
+    },
+    "both_failed_cases_retained": true
   }
 }
