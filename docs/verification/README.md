@@ -30,3 +30,5 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [xmlcatalog-keyword-native-20261130.json](xmlcatalog-keyword-native-20261130.json)
 - [xmlcharent-public-catalog-20261125.json](xmlcharent-public-catalog-20261125.json)
 - [xxd-original-default-20261126.json](xxd-original-default-20261126.json)
+- [glib-freebsd-upstream-tests-20261125.json](glib-freebsd-upstream-tests-20261125.json)
+- [glib-upstream-review-20261130.json](glib-upstream-review-20261130.json)
