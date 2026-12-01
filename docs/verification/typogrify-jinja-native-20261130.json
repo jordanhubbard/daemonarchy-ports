@@ -1,0 +1,78 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T21:03:08.865414+00:00",
+  "scope": "Fresh native AMD64 exact original task-selected pytest cases and additive Jinja doctest; no Invoke/uv provisioning, stock port test bridge or package qualification",
+  "review_base": "4116edd341bb5cda76a46bfe3e400de2fcd2f188",
+  "historical_ARM_source": "4b88c3c22a3b89057eaf5a901ee0c48128fb7c89",
+  "upstream_distfile_SHA256": "f0aa004e98032a6e6be4c9da65e7eb7150e36ca3bf508adbcda82b4d003e61ee",
+  "native": {
+    "OS": "FreeBSD",
+    "CPU": "amd64",
+    "kernel_API": 1600026,
+    "observed_versions": {
+      "python": "3.12.14 (main, Sep 26 2026, 01:14:54) [Clang 21.1.8 (https://github.com/llvm/llvm-project.git llvmorg-21.1.8-0-g2078da",
+      "dependencies": {
+        "pytest": "9.1.1",
+        "Jinja2": "3.1.6",
+        "MarkupSafe": "3.0.3",
+        "smartypants": "2.0.2"
+      }
+    },
+    "bootstrap_source_provenance": "Unknown for observed installed Python, pytest, Jinja2, MarkupSafe and smartypants; no current SDK admission",
+    "unprivileged_existing_worker_mutex": true
+  },
+  "original_task_command": "pytest -W ignore::DeprecationWarning --doctest-modules typogrify/filters.py typogrify/packages/titlecase/tests.py",
+  "additional_coverage": "Append typogrify/templatetags/jinja_filters.py as one new doctest case; junitxml adds reporting only",
+  "variants": {
+    "original": {
+      "cases": 41,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "junit_SHA256": "fc6afd18403b735c9f1d0ba1afe084be8eac1d1147c4ac84a75e9a502342e478"
+    },
+    "new-doctest-old-handler": {
+      "cases": 42,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "junit_SHA256": "477cf1b5680c5d74874b261190c926e482c8768a67fac0dc47234ac5b2997eb3"
+    },
+    "patched": {
+      "cases": 42,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "junit_SHA256": "87eea12877d94e761980f965b2700a4b3fbaf42b96f81da2f0f542f6ce4e7fa9"
+    }
+  },
+  "causal_control": "Apply the committed doctest, restore only the old e.message handler: original41 cases pass, new doctest fails with AttributeError. Full committed patch passes all42.",
+  "all_original_41_case_identities_retained": true,
+  "new_case_identities": [
+    [
+      "typogrify.templatetags.jinja_filters",
+      "typogrify.templatetags.jinja_filters.make_safe"
+    ]
+  ],
+  "source_import_binding": "Each process imports the selected fresh source namespace, verified against its actual module path; installed Typogrify cannot mask the candidate",
+  "patches_applied_zero_fuzz": true,
+  "selected_host_and_inputs_unchanged": true,
+  "custody": {
+    "status": "terminal-native-typogrify-original-causal-patched-cases-retained",
+    "records": 500,
+    "archive_sha256": "6495aa6b37bbf8072eebbbd4e2509b409cf5f728bf0335a66bd4373a91c6bac5",
+    "archive_bytes": 2737635,
+    "manifest_sha256": "d2f43fc7d3b56c2b049f7bea9e1a3aa5a8e61bdf4d3951dc48d3d1f2e6a209c1",
+    "independent_all_bodies_types_modes_uid_gid_links_verified": true,
+    "original_negative_control_retained": true
+  },
+  "historical_ARM": "Source-pinned eight-target and original41+additive1 pytest, sealed and normal package observations remain separate; they are not promoted across current shared-Mk/dependency changes.",
+  "remaining": [
+    "Fresh current SDK full port construction and package lifecycle on both architectures",
+    "Invoke/uv setup, lint and optional coverage-plugin workflows remain unqualified",
+    "Canonical per-unit source/bootstrap/lifecycle/SDK/TCB admission",
+    "Full1.6 physical platform desktop installer update rollback signing and publication acceptance"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

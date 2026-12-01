@@ -1,7 +1,7 @@
 PORTNAME=	hyprland
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.57.2
-PORTREVISION=	1
+PORTREVISION=	5
 CATEGORIES=	x11-wm wayland
 MASTER_SITES=	https://github.com/hyprwm/Hyprland/releases/download/${DISTVERSIONFULL}/
 DISTNAME=	source-${DISTVERSIONFULL}
@@ -38,7 +38,8 @@ LIB_DEPENDS=	libcanberra.so:audio/libcanberra \
 		libinput.so:x11/libinput \
 		libxkbcommon.so:x11/libxkbcommon
 RUN_DEPENDS=	hyprland-dialog:x11/hyprland-guiutils
-TEST_DEPENDS=	googletest>0:devel/googletest
+TEST_DEPENDS=	googletest>0:devel/googletest \
+		gmake:devel/gmake
 
 USES=		cmake:testing compiler:c++23-lang gl gnome lua:55 pkgconfig \
 		python:build readline xorg
@@ -46,6 +47,8 @@ USES=		cmake:testing compiler:c++23-lang gl gnome lua:55 pkgconfig \
 USE_GL=		egl gbm opengl
 USE_GNOME=	cairo glib20 pango
 USE_XORG=	pixman xcursor
+
+CMAKE_TESTING_ON= BUILD_TESTING WITH_TESTS
 
 CMAKE_ON=	NO_SYSTEMD
 CMAKE_OFF=	CMAKE_CXX_SCAN_FOR_MODULES # avoid devel/llvm*

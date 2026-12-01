@@ -1,0 +1,28 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T21:30:08.082226+00:00",
+  "scope": "Declare exact upstream required test dependency; no repaired native property-suite result or SDK admission claimed",
+  "review_base": "a91c83955a836ef14ef60e85a53f57300a30eefc",
+  "upstream_distfile_SHA256": "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44",
+  "verified_upstream_extra_requirements": {
+    "all": [
+      "hypothesis >= 6.141.1"
+    ]
+  },
+  "unconditional_original_property_test_import_verified": true,
+  "original_HYPOTHESIS_PROFILE_selection_unchanged": true,
+  "original_property_assertions_and_settings_unchanged": true,
+  "current_selected_Hypothesis_version": "6.170.15",
+  "required_current_default_closure": "Rust/maturin and every original default Hypothesis option/dependency remain required; do not substitute an older easier dependency or disable options/properties",
+  "original_native_result": "Original ARM suite reports6426 cases, one missing-Hypothesis import error and one original skip. This is a failed result and remains so.",
+  "original_failed_custody_SHA256": "bdf2921f6cd6836dc156c70b18e88184a979bd73652df9b0f8657eecea85c730",
+  "no_native_suite_executed_during_this_review": true,
+  "no_runtime_dependency_version_options_or_test_selection_change": true,
+  "remaining": [
+    "Build complete current default Hypothesis6.170.15 Rust and Python dependency closure",
+    "Rerun every original IDNA property/conformance case on both current native SDKs, preserving original skips and deadlines",
+    "Canonical per-unit source/bootstrap/lifecycle/SDK/TCB and full1.6 release acceptance"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

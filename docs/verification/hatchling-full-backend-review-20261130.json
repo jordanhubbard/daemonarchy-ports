@@ -1,0 +1,74 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T23:29:32.899925+00:00",
+  "scope": "Supplemental Linux x86_64/Python3.14 original Hatchling backend test execution; not native FreeBSD or matched CURRENT admission",
+  "upstream_commit": "4a8bd728cad2a99d95e2e6814ddd852b3c4e5a23",
+  "original_source_files_preserved": 549,
+  "patched_port_production_Python_files_equal_full_upstream": 68,
+  "original_backend_modules": 23,
+  "discovered_cases": 1155,
+  "JUnit_case_identities_equal_discovery": true,
+  "outcomes": {
+    "passed": 1101,
+    "skipped": 54,
+    "failed": 0,
+    "errors": 0
+  },
+  "original_skip_reasons": {
+    "Not running on macOS": 2,
+    "requires support for ARM on macOS": 3,
+    "Not running on Windows": 19,
+    "Cargo not present in the environment": 30
+  },
+  "Cargo_optional_cases_not_executed": 30,
+  "source_default_test_requirements_and_extras_preserved": true,
+  "no_test_filters_or_assertion_edits": true,
+  "resources": {
+    "CPUs": 4,
+    "whole_seconds": 3600,
+    "test_phase_seconds": 1800,
+    "initial_memory_floor": 0.5,
+    "running_memory_floor": 0.15,
+    "initial_disk_GiB": 500,
+    "running_disk_GiB": 200
+  },
+  "actual_test_elapsed_seconds": 5.634807455004193,
+  "critical_observed_versions": {
+    "pytest": "9.1.1",
+    "pathspec": "1.1.1",
+    "uv": "0.13.10",
+    "hatchling": "1.33.0",
+    "hatch": "1.18.3.dev4"
+  },
+  "JUnit_SHA256": "44cf15c1f052eca18343fe72b3c96ca3885c05f7b282c9f1018374c1a8913c06",
+  "source_input_receipt": {
+    "source_commit": "4a8bd728cad2a99d95e2e6814ddd852b3c4e5a23",
+    "source_files_verified": 549,
+    "input_archive_SHA256": "aca55c7fb441b9ada378799b3b54e925fd710f61af574fe3b0892ce9d4a68123",
+    "archive_bytes": 13045142,
+    "profile": "Supplemental LinuxPython3.14 originalbackend suite with current critical pytest/pathspec/UV versions; not native FreeBSD or complete port-closure admission"
+  },
+  "prior_failed_setup": "r1 lacks system ensurepip; no tests began, original source preserved. r2 uses hash-bound private UV bootstrap and does not change host packages.",
+  "bootstrap_provenance": "Observed PyPI wheel seeds and host Python; no canonical source-built SDK provenance asserted",
+  "native_FreeBSD_full_suite_qualified": false,
+  "canonical_admitted": false,
+  "release_qualified": false,
+  "upstream_review": {
+    "URL": "https://github.com/pypa/hatch/pull/2445",
+    "state": "open, unmerged at review",
+    "base": "740565ac2929597cb9def8d46338cbef6493fc8d",
+    "head": "4a8bd728cad2a99d95e2e6814ddd852b3c4e5a23"
+  },
+  "port_input": {
+    "candidate_commit": "b66159e37bf82a4ef51715fb27d90a1d4eddb10b",
+    "hatchling_version": "1.33.0_1",
+    "source_sdist_sha256": "4c422bd4d554fcff5de5b73e9596f85e41e9f97f7e553d8f7595ecb31a627bef",
+    "patch_application": "zero fuzz; all 68 implementation Python files match complete upstream backend"
+  },
+  "historical_native_observation": "hatchling-scoped-ignore-20261124.json; its source identity and historical native construction/31-case checks remain unchanged.",
+  "remaining": [
+    "Native FreeBSD complete original backend suite with its complete test provider closure on matched CURRENT",
+    "Native AMD64 port construction and sealed package acceptance",
+    "Canonical per-unit lifecycle, SDK and complete release qualification"
+  ]
+}

@@ -1,0 +1,776 @@
+{
+  "schema": "daemonarchy/scoped-development-evidence@1",
+  "date": "2026-11-30",
+  "work": "ARM-004",
+  "status": "all3-native-source-profiles-package-construction-pass-physical-EFI-activation-pending",
+  "parent_ports_commit": "2ac1993f5d8d427621f3dd7f342d69d3465cea40",
+  "VirtIO_fix_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/139",
+  "retained_EFI_candidate_PR": "https://github.com/jordanhubbard/daemonarchy-ports/pull/85",
+  "retained_EFI_candidate_commit": "0750efbd1461c157813244b585b6e2144412d518",
+  "new_port_revision": 9,
+  "intended_kernel_source": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+  "intended_OSVERSION": 1600032,
+  "original_upstream_archive": {
+    "url": "https://codeload.github.com/freebsd/drm-kmod/tar.gz/drm_v6.12.110_1",
+    "bytes": 44087047,
+    "SHA256": "9c99c05c3269271ca6ea19ccdca53b27517b1d6b679065fc5c3dfc2682ddfaef",
+    "matches_unchanged_port_distinfo": true,
+    "elapsed_seconds": 41.061427106003975
+  },
+  "retained_EFI_incremental_patch": {
+    "bytes": 38289,
+    "SHA256": "9ddf75af385eb6e253eb87653457c27c8f08082150b62e7bd175027566ec169d"
+  },
+  "retained_VirtIO_bounds_patch": {
+    "bytes": 3271,
+    "SHA256": "5e24d4f55a6fc674370c2a9ae011eaceda4d7056a3cde377757efe8ae54cc9de"
+  },
+  "original_options_dependencies_distinfo_patches_licenses_and_tests_preserved": true,
+  "test_target": "Always run the23-case VirtIO production helper; with EFIFB enabled also run every original16404-case EFI layout check. The existing original AMD reservation source test remains unchanged.",
+  "controller_scope": "Complete source/helper verification for all3 profiles plus actual matching-current original native construction for ARM EFI-on, ARM EFI-off and amd64 default. Device and physical scopes remain explicit below.",
+  "completed_EFI_enabled_controller_commands": {
+    "zero_fuzz_patch_commands": 5,
+    "all_patch_stderr_empty": true,
+    "production_tests": {
+      "aarch64-EFIFB-on-EFI-run.stdout": {
+        "output": "EFI scanout layout: 16404 positive/bounds/refusal checks passed",
+        "bytes": 64,
+        "SHA256": "b987b73675f8c5f9dd73558ed152f6cbd2402617d9f2bb8cf61b0f7e23c0dc16"
+      },
+      "aarch64-EFIFB-on-virtio-run.stdout": {
+        "output": "VirtIO framebuffer extent: 23 layout/refusal cases passed",
+        "bytes": 58,
+        "SHA256": "671a5e6a8c3eecaf8666050ac0f65b317f23e0537188e80add20484fbf5ec8f9"
+      },
+      "aarch64-EFIFB-on-original-amdgpu-reservation.stdout": {
+        "output": "PASS: production EFI framebuffer sizing, captured MacBook overlap, missing metadata, other GPU, range bounds, overflow, existing larger reservation",
+        "bytes": 148,
+        "SHA256": "b04de8e7f2a3af27f59402ba5a9931a67ec977aad22918493b3cebda7f36879d"
+      }
+    }
+  },
+  "whole_three_profile_case": {
+    "status": "failed-original300s-allocation-exhausted-during-shared-volume-extraction",
+    "SIGTERM_exit": 143,
+    "deadline_seconds": 300,
+    "remaining_ARM_EFIFB_off_and_amd64_profiles_unqualified": true,
+    "partial_source_and_logs_preserved": true,
+    "first_location_observer_failure_preserved": true,
+    "location_observer_correction": "The EFI source directory is efifb/ at repository root, as the original patch specifies.",
+    "waiting_process_observed_state": "D:balance_dirty_pages",
+    "failed_initial_receipt": {
+      "bytes": 1688,
+      "SHA256": "acc893daa8a875fa2b2562bc8c88b1809aba65c8ed44c80d449727cff1aaf6fd"
+    },
+    "deadline_stop_receipt": {
+      "bytes": 353,
+      "SHA256": "0ffcc0079f709d5d91fc6d44dab26ef200011575edd8d982801a508c87cbcd95"
+    }
+  },
+  "explicit_device_control": {
+    "source": "graphics/drm-612-kmod/files/test-virtio-fb-device.c",
+    "bytes": 3682,
+    "SHA256": "311c5b0cb7e12bce979ba91399c3da2075e0e3fd348b4e153653deaa5bd01e67",
+    "controller_compile_exit": 0,
+    "native_execution": true,
+    "positive_cases": 2,
+    "range_refusal_cases": 4,
+    "changes_active_scanout": false,
+    "scope": "Checks actual virtio_gpu driver identity and expected dumb-buffer geometry. Uses four ordinary metadata layouts below the preexisting core32-bit limit; huge pitch/offset rejection alone cannot prove the custom guard. Same source must run before and after the module repair.",
+    "same_binary_before_after": true
+  },
+  "historical_native_results": "The copied20261122 records remain exact historical1600031 source/header/package evidence. They do not qualify revision9 or current1600032.",
+  "remaining": [
+    "Default product desktop and attended physical Pi4 HDMI/input; native fixed EFI CPU scanout and independent physical pixel controls now pass.",
+    "Signed feed and full matched boot-set upgrade/rollback; normal local package transactions pass in the amd64 active VM root and physical Pi4 separate staging root.",
+    "Physical Pi4 native SD, full RAM, original thermal stress limits, power/reset, active-root package transactions and final-media acceptance.",
+    "Human authority review, source/toolchain/evidence lifecycle admission and full1.6 release acceptance."
+  ],
+  "native_qualified": false,
+  "package_qualified": false,
+  "physical_qualified": false,
+  "R12_image_modified": false,
+  "canonical_lifecycle_admitted": false,
+  "release_complete": false,
+  "verification": {
+    "two_committed_locks_current": true,
+    "authority_and_receipt": "fail: stale human documentation authority review; no attestation synthesized",
+    "authority_expected_digest": "1f99ab1361350ffca4f63a145784cda4d73e5b51b849a2a9cab15cd0db38f379"
+  },
+  "completed_full_source_profiles": {
+    "started_UTC": "2026-11-30T04:26:49.825354+00:00",
+    "finished_UTC": "2026-11-30T04:28:38.137893+00:00",
+    "elapsed_seconds": 108.31254092001473,
+    "whole_seconds": 300,
+    "complete_original_archive_file_count": 3657,
+    "baseline_file_count": 3697,
+    "profiles": {
+      "aarch64-EFIFB-on": {
+        "complete_source_count": 3697,
+        "every_file_mode_link_and_byte_matches_full_upstream_plus_independent_forward_patch": true,
+        "forward_zero_fuzz_patch_count": 5,
+        "retained_backup_artifacts": 0,
+        "tests": {
+          "VirtIO": "VirtIO framebuffer extent: 23 layout/refusal cases passed",
+          "EFI": "EFI scanout layout: 16404 positive/bounds/refusal checks passed",
+          "original_AMD_reservation": "PASS: production EFI framebuffer sizing, captured MacBook overlap, missing metadata, other GPU, range bounds, overflow, existing larger reservation"
+        },
+        "EFI_present": true,
+        "VirtIO_callback_SHA256": "9e1fe5e43001c66e74c32fb8649470b8cec8da19ef9b35a75987a92e998a55a7"
+      },
+      "aarch64-EFIFB-off": {
+        "complete_source_count": 3691,
+        "every_file_mode_link_and_byte_matches_full_upstream_plus_independent_forward_patch": true,
+        "forward_zero_fuzz_patch_count": 4,
+        "retained_backup_artifacts": 0,
+        "tests": {
+          "VirtIO": "VirtIO framebuffer extent: 23 layout/refusal cases passed",
+          "original_AMD_reservation": "PASS: production EFI framebuffer sizing, captured MacBook overlap, missing metadata, other GPU, range bounds, overflow, existing larger reservation"
+        },
+        "EFI_present": false,
+        "VirtIO_callback_SHA256": "9e1fe5e43001c66e74c32fb8649470b8cec8da19ef9b35a75987a92e998a55a7"
+      },
+      "amd64-default": {
+        "complete_source_count": 3691,
+        "every_file_mode_link_and_byte_matches_full_upstream_plus_independent_forward_patch": true,
+        "forward_zero_fuzz_patch_count": 3,
+        "retained_backup_artifacts": 0,
+        "tests": {
+          "VirtIO": "VirtIO framebuffer extent: 23 layout/refusal cases passed",
+          "original_AMD_reservation": "PASS: production EFI framebuffer sizing, captured MacBook overlap, missing metadata, other GPU, range bounds, overflow, existing larger reservation"
+        },
+        "EFI_present": false,
+        "VirtIO_callback_SHA256": "9e1fe5e43001c66e74c32fb8649470b8cec8da19ef9b35a75987a92e998a55a7"
+      }
+    },
+    "entire_retained_baseline_bytes_modes_and_symlink_targets_unchanged": true,
+    "prior_failures_unchanged": true,
+    "method": "Clone the complete retained source; detach all possible patch targets into private inodes before mutation. Independently apply the selected original forward patch order to its upstream footprint, then compare every source file byte/mode/link against the complete upstream archive with that exact delta. Retained baseline file bytes, modes and symlink targets match before/after; only hard-link counts are expected to change.",
+    "retained_receipts": {
+      "full_source_result": {
+        "bytes": 5682,
+        "SHA256": "039bdffd0d6ba17921bc32e8988ea90f0af017e8820d30902eca7b98b9f42d75"
+      },
+      "actual_terminal_supervisor": {
+        "bytes": 237,
+        "SHA256": "78e7ebeb15d84029224c89d4ab47328bbdc68606e061edc7febc93d6ffb11e5c"
+      },
+      "baseline_before": {
+        "bytes": 590316,
+        "SHA256": "05a0838d3d1e099854d3fcaf60af12dc40ec04d12c1de77893bc68101708d092"
+      },
+      "baseline_after": {
+        "bytes": 590316,
+        "SHA256": "05a0838d3d1e099854d3fcaf60af12dc40ec04d12c1de77893bc68101708d092"
+      }
+    }
+  },
+  "native_construction": {
+    "kernel_source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "baseline_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+    "candidate_ports_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "native_architecture": "aarch64",
+    "accelerator": "KVM",
+    "vCPUs": 4,
+    "RAM_GiB": 16,
+    "guest_page_bytes": 4096,
+    "native_toolchain": "FreeBSD clang/LLD21.1.8, make20260704, pkg2.9.4_2, Python3.12.16_5",
+    "original_per_phase_seconds": 600,
+    "original_worker_seconds": 3600,
+    "started_UTC": "2026-11-30T05:39:28.572775+00:00",
+    "finished_UTC": "2026-11-30T05:43:51.223133+00:00",
+    "elapsed_seconds": 262.6503689700039,
+    "original_phase_exits": {
+      "baseline": {
+        "checksum": 0,
+        "extract": 0,
+        "patch": 0,
+        "build": 0,
+        "test": 0,
+        "stage": 0,
+        "check-plist": 0,
+        "stage-qa": 0,
+        "package": 0
+      },
+      "candidate": {
+        "checksum": 0,
+        "extract": 0,
+        "patch": 0,
+        "build": 0,
+        "test": 0,
+        "stage": 0,
+        "check-plist": 0,
+        "stage-qa": 0,
+        "package": 0
+      }
+    },
+    "source_kernel_files_bytes_modes_links_verified": 36935,
+    "complete_pkg_origin_source_catalog": true,
+    "both_missing_dependency_stdout_and_stderr_empty": true,
+    "original_AMD_source_tests_pass": true,
+    "native_candidate_helper_cases": {
+      "VirtIO": 23,
+      "EFI": 16404
+    },
+    "source_tools_headers_provider_registry_postguards_pass": true,
+    "source_inputs_readonly": true,
+    "normal_bootstrap_installation_no_dependency_bypass": true,
+    "sealed_packages": {
+      "packages/baseline/All/drm-612-kmod-6.12.110.1600032_7.pkg": {
+        "bytes": 402855,
+        "SHA256": "7fd4d144536c9f4a887d8b1e4155362aabe935a607709e631a0d325dcff4001c"
+      },
+      "packages/candidate/All/drm-612-kmod-6.12.110.1600032_9.pkg": {
+        "bytes": 410758,
+        "SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b"
+      }
+    },
+    "actual_module_sets": {
+      "baseline": [
+        "dmabuf.ko",
+        "drm.ko",
+        "ttm.ko",
+        "virtio_gpu_drm.ko"
+      ],
+      "candidate": [
+        "dmabuf.ko",
+        "drm.ko",
+        "efifb_drm.ko",
+        "ttm.ko",
+        "virtio_gpu_drm.ko"
+      ]
+    },
+    "independent_VM_to_controller_custody": {
+      "status": "native-products-independently-reopened-all-files-match",
+      "files": 163,
+      "archive_bytes": 11786240,
+      "archive_SHA256": "563c22a810fe38e40cfa928e0dc81ed62c2df2d41e36ef806e1c37ac0d8594b0",
+      "elapsed_seconds": 1.145372672996018,
+      "device_execution_qualified": false
+    },
+    "two_physical_host_custody": true,
+    "failures_retained": [
+      "Original private constructor had older kernel bytes despite same API; no port target ran there. Separate provisioned matched-kernel root booted and passed.",
+      "First completed port campaign lacked ports-mgmt/pkg source catalog; dependency warnings retained. Separate fresh complete-catalog objects passed all original targets and empty missing stdout/stderr checks.",
+      "First product observer expected virtio_gpu.ko; native output is virtio_gpu_drm.ko. Observer failure retained; collection resumed without rebuild or test replay.",
+      "Initial fresh GPU fixture installed and loaded baseline but base vtgpu owned the device; ioctl binary did not run. Separate boot fixture isolates base driver; original failed case retained."
+    ],
+    "native_construction_qualified": true,
+    "physical_or_desktop_qualified": false,
+    "canonical_admitted": false,
+    "second_physical_host_custody": {
+      "archive_SHA256": "563c22a810fe38e40cfa928e0dc81ed62c2df2d41e36ef806e1c37ac0d8594b0",
+      "archive_bytes": 11786240,
+      "all_files_independently_reopened": 163,
+      "inventory_SHA256": "c355c02da98a5d811b1119c46aa0a34f10fc713ee382656610a8720349037aa1",
+      "status": "all-declared-native-products-and-evidence-independently-reopened-and-hash-verified",
+      "receiver_architecture": "x86_64",
+      "source_architecture": "aarch64",
+      "private_worker_allocation": "distinct operator-provided Linux worker",
+      "native_tests_replayed": false,
+      "canonical_admitted": false
+    }
+  },
+  "actual_VirtIO_device_comparison": {
+    "baseline": {
+      "version": "6.12.110.1600032_7",
+      "native_controller_exit": 0,
+      "actual_control_exit": 1,
+      "exact_fit_cases_passed": 2,
+      "invalid_extents_unexpectedly_accepted": 4,
+      "actual_driver": "virtio_gpu",
+      "pitch": 256,
+      "GEM_bytes": 16384,
+      "elapsed_seconds": 3.252756114001386,
+      "stdout_SHA256": "31cf74fdc0a6dd36b2c3f1d1ba067a6f781b874f784faa53b0cbd848c66e8d35",
+      "stderr_SHA256": "4037c16b264302b02fed34c46ef923eef50f8dcf5f1df1f7db2aa1ba59b54f6a"
+    },
+    "candidate": {
+      "version": "6.12.110.1600032_9",
+      "native_controller_exit": 0,
+      "actual_control_exit": 0,
+      "exact_fit_cases_passed": 2,
+      "invalid_extents_refused_with_EINVAL": 4,
+      "actual_driver": "virtio_gpu",
+      "pitch": 256,
+      "GEM_bytes": 16384,
+      "elapsed_seconds": 9.04743807099294,
+      "stdout_SHA256": "d2398e2ecc46734678cff98cf525e2e33fd229236d72566487a2ddbc11e37967",
+      "stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normal_install_delete_reinstall_and_registered_payload_checks_pass": true
+    },
+    "fixture": "Separate fresh boots, base vtgpu disabled by loader hint before it allocates GPU queues; after native package load devctl enable lets DRM claim device. No DRM module replacement or unload. Same unchanged C control and compiled native binary.",
+    "control_source_SHA256": "311c5b0cb7e12bce979ba91399c3da2075e0e3fd348b4e153653deaa5bd01e67",
+    "changes_active_scanout": false,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "candidate_device_qualified": true,
+    "physical_Pi4_qualified": false,
+    "retained_runtime_diagnostic": "Both profiles log sysctl_add_oid: cannot re-use hw.dri.debug; the node is already defined by the base. Device registration and every actual ioctl expectation complete; diagnostic is retained, not treated as absent.",
+    "both_fresh_VMs_clean_QEMU_exit": 0,
+    "both_immutable_fixture_raw_and_ISO_inputs_unchanged": true
+  },
+  "native_EFI_default_off": {
+    "actual_kldload_exit": 0,
+    "activation_variable_absent_or_zero": true,
+    "device_not_attached": true,
+    "no_new_DRM_nodes": true,
+    "all9_installed_package_payload_checks_pass": true,
+    "original_observer_failure_retained": "kldstat -m used an unqualified module registration name; actual module load passed. Continuation used kldstat -n on the already loaded module file, then finished remaining original checks without a module-load replay.",
+    "continuation_elapsed_seconds": 17.129775789013365,
+    "stdout_SHA256": "f96c00cfc312a6a1339ac9e1b5a12378e406da354f4be998f838230a08593d84",
+    "enabled_scanout_qualified": false
+  },
+  "physical_Pi4_staging": {
+    "exact_kernel_matches_constructor": true,
+    "package": "drm-612-kmod-6.12.110.1600032_9.pkg",
+    "bytes": 410758,
+    "SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b",
+    "transferred_bytes_rehashed_on_physical_Pi4": true,
+    "package_installed": false,
+    "module_loaded": false,
+    "display_qualified": false,
+    "all5_extracted_module_hashes_match_native_sealed_products": {
+      "dmabuf.ko": "d6759ebfd34024adb3a49b3c9ef500e33f07aa402f71c8e81cc1920a6077fa84",
+      "drm.ko": "aba38f74752fceb132e67c515cf28703f6a666729e905bf8f8ad9fc486e9257a",
+      "efifb_drm.ko": "26da77b6d8c51df5fc0c551bd5f75d8d14245c3d8693468d4b9670fc8fbbece2",
+      "ttm.ko": "d33a6b89e2f1b0a3dfbd771cf0d398d5794dbe3d171843bbc2f81eee5a41f5a4",
+      "virtio_gpu_drm.ko": "acf50eadc281a83d03fd55a72b998d7b852f14c7fd27322770e5b5fcabaeb1d4"
+    },
+    "temporary_payload_prepared": true,
+    "root_filesystem": "read-only live ISO; no package root installation or physical module load"
+  },
+  "native_ARM_EFI_off": {
+    "ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "options_override": "OPTIONS_UNSET=EFIFB",
+    "observed_package_options": {
+      "EFIFB": "off"
+    },
+    "fresh_objects": true,
+    "original_phase_exits": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "original_per_phase_seconds": 600,
+    "new_role_whole_seconds": 1200,
+    "elapsed_seconds": 160.02189817099134,
+    "native_VirtIO_helper_cases": 23,
+    "original_AMD_source_check_pass": true,
+    "source_header_tool_provider_postguards_pass": true,
+    "empty_missing_dependency_stdout_and_stderr": true,
+    "sealed_packages": {
+      "packages/candidate/All/drm-612-kmod-6.12.110.1600032_9.pkg": {
+        "bytes": 402427,
+        "SHA256": "fe914a8be9a6b0d1512aa98dada702bd33d751627f9f2d9dd231a144630e1e9c"
+      }
+    },
+    "independently_verified_products": {
+      "status": "native-ARM-EFI-off-package-and-unchanged-KMS-control-products-independently-verified",
+      "files": 99,
+      "archive_bytes": 8120320,
+      "archive_SHA256": "727bbae0f097354e959d03bba4861ea6e33aebd69508d67b4dcd31d2bd53223e",
+      "module_set": [
+        "dmabuf.ko",
+        "drm.ko",
+        "ttm.ko",
+        "virtio_gpu_drm.ko"
+      ],
+      "package_version": "6.12.110.1600032_9",
+      "package_options": {
+        "EFIFB": "off"
+      },
+      "KMS_control_SHA256": "f2ef0bc1754d750b0f1b6f9f319e9e912db910343d458bd9f2ea20b22f70bc71",
+      "KMS_control_bytes": 17472,
+      "KMS_control_executed": false,
+      "elapsed_seconds": 0.6220347229973413
+    },
+    "native_construction_pass": true,
+    "device_runtime_qualified": false,
+    "two_physical_host_custody": true,
+    "second_physical_host_custody": {
+      "archive_SHA256": "727bbae0f097354e959d03bba4861ea6e33aebd69508d67b4dcd31d2bd53223e",
+      "archive_bytes": 8120320,
+      "all_files_independently_reopened": 99,
+      "inventory_SHA256": "498b830b61590614365686d1e333de0a3c67bf88059db4ada02519f41005ec88",
+      "status": "all-declared-native-products-and-evidence-independently-reopened-and-hash-verified",
+      "receiver_architecture": "x86_64",
+      "source_architecture": "aarch64",
+      "private_worker_allocation": "distinct operator-provided Linux worker",
+      "native_tests_replayed": false,
+      "canonical_admitted": false
+    }
+  },
+  "current_KMS_control_preparation": {
+    "status": "native-current-KMS-control-and-source-staged-and-rehashed-on-physical-Pi4",
+    "binary_SHA256": "f2ef0bc1754d750b0f1b6f9f319e9e912db910343d458bd9f2ea20b22f70bc71",
+    "source_SHA256": "61560295bbccd514c753f297fba38e0560acad44285ed9b648f72034367585e6",
+    "physical_libc_matches_native_constructor": true,
+    "helper_executed": false,
+    "module_loaded": false,
+    "source_from": "unchanged original tests/test_efi_kms_device.c in retained EFI patch after full forward-application source verification",
+    "native_compile_flags": "-std=c11 -Wall -Wextra -Werror",
+    "header_provider_filename": "libdrm-2.4.134.1.pkg",
+    "header_provider_SHA256": "f77593bf5a8ff8e2263e24667688a07dff8e2b01538bf265740174ecf2ab6436",
+    "header_provider_source_admitted": false,
+    "binary_bytes": 17472,
+    "linked_library": "libc.so.7",
+    "actual_enabled_EFI_scanout_tested": false
+  },
+  "native_amd64_default": {
+    "ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "kernel_SHA256": "20a693dbb2a0dde9323e5d25a17cf13ad3a7eb2a5e7a9686489ccd69061f8871",
+    "API": 1600032,
+    "architecture": "amd64",
+    "host": "registered operator-provided Linux x86_64 worker; KVM guest",
+    "vCPUs": 8,
+    "RAM_GiB": 16,
+    "make_jobs": 8,
+    "all5_selected_kernel_world_loader_header_files_match": true,
+    "original_phase_exits": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "original_phase_bound_seconds": 600,
+    "worker_original_bound_seconds": 1800,
+    "elapsed_seconds": 383.9303451400192,
+    "original_VirtIO_helper_cases": 23,
+    "original_AMD_source_check_pass": true,
+    "source_tools_headers_provider_postguards_pass": true,
+    "complete_missing_dependencies_stdout_and_stderr_empty": true,
+    "sealed_packages": {
+      "packages/candidate/All/drm-612-kmod-6.12.110.1600032_9.pkg": {
+        "bytes": 4639625,
+        "SHA256": "223c7d7dbdbb9db6ab3b9b874c98efac1855ba71866e61ed0dbd4ccda6265cdf"
+      }
+    },
+    "module_bytes": {
+      "amdgpu.ko": {
+        "bytes": 14952064,
+        "SHA256": "171703d5e5abf248684e540a755f5c7b78624428bfb48e9d1ea63ea464972b32"
+      },
+      "dmabuf.ko": {
+        "bytes": 60888,
+        "SHA256": "04d82bb9a3a3cc8838fbf1f2f2b14eb4aa748fc1b5f0ab38382a8c729a9914db"
+      },
+      "drm.ko": {
+        "bytes": 1210072,
+        "SHA256": "7ac2973610b6fdb52f158ee5200ea97b21af200c1ea7eccfeb332b72241cda76"
+      },
+      "i915kms.ko": {
+        "bytes": 4175200,
+        "SHA256": "75d039dcf65e800e3545c274606436180d2af94b00319a91d38ba6cf496ab230"
+      },
+      "radeonkms.ko": {
+        "bytes": 2399896,
+        "SHA256": "52c59be7c7853c2c7f670ff553e8d4fe61b4b67a874d679181cb15caf8c21be5"
+      },
+      "ttm.ko": {
+        "bytes": 102416,
+        "SHA256": "0c75ce3d6754450fa4a98075d02c14c492519cdd578e21b51b24a0e1d1688c09"
+      },
+      "virtio_gpu_drm.ko": {
+        "bytes": 124360,
+        "SHA256": "cc4f922bca49c8e6b626fcd7e3b7b594d285229c8f990ccbe5849a4c83465b70"
+      }
+    },
+    "all7_modules_native_ELF64_x86_64_verified": true,
+    "native_install_delete_reinstall_and_payload_checks_exit": 0,
+    "all_selected_modules_load_exit": 0,
+    "module_load_scope": "Exact current guest kernel; all7 selected package modules loaded. No physical GPU was passed through or accepted.",
+    "unchanged_device_control_compiles_natively": true,
+    "device_control_executed": false,
+    "independent_product_custody": {
+      "status": "all-native-products-independently-reopened-and-byte-verified",
+      "files": 121,
+      "archive_bytes": 44564480,
+      "archive_SHA256": "3907531502a7735f8db19b9ba6df5c4115895519f05787472ccf8e2aeb55d136",
+      "package_version": "6.12.110.1600032_9",
+      "ABI": "FreeBSD:16:amd64",
+      "independent_lifecycle_exits": {
+        "package-roundtrip": 0,
+        "module-load": 0
+      },
+      "elapsed_seconds": 70.19487394500175,
+      "physical_gpu_qualified": false,
+      "canonical_admitted": false
+    },
+    "native_and_controller_hosts_physically_distinct": true,
+    "original_first300s_SSH_greeting_observer_failed": true,
+    "observer_failure_boundary": "Native body was unrun. Same pinned-key VM accepted45s SSH greeting observer. Only unstarted native bodies then ran inside the same unextended1800s worker allocation; no VM restart or original target replay.",
+    "QEMU_clean_exit": 0,
+    "immutable_inputs_unchanged": true,
+    "canonical_admitted": false,
+    "physical_qualified": false
+  },
+  "physical_Pi4_core_load": {
+    "exact_current_kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "base_dependency_bytes_verified": true,
+    "package_module_bytes_verified": true,
+    "loaded": [
+      "lindebugfs",
+      "linuxkpi_hdmi",
+      "linuxkpi_video",
+      "dmabuf",
+      "drm"
+    ],
+    "DRM_core_load_exit": 0,
+    "temperature_C": 54.1,
+    "EFI_activated": false,
+    "display_qualified": false,
+    "old_failed_case_retained": "Attempted TTM before DRM was available in the temporary module path, so TTM dependency lookup failed. TTM was not retried; only the previously unrun DRM core load was completed. EFI display needs DRM core and does not need TTM.",
+    "operator_console_recovery_availability_pending": true
+  },
+  "native_amd64_package_replacement_rollback": {
+    "API": 1600032,
+    "source_commit": "9720a99c26cbe281d84b86e9a88a82e8c34d091d",
+    "baseline_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+    "candidate_ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "baseline_native_phase_exits": {
+      "checksum": 0,
+      "extract": 0,
+      "patch": 0,
+      "build": 0,
+      "test": 0,
+      "stage": 0,
+      "check-plist": 0,
+      "stage-qa": 0,
+      "package": 0
+    },
+    "baseline_original_AMD_source_test_and_all_postguards_pass": true,
+    "baseline_sealed_packages": {
+      "packages/baseline/All/drm-612-kmod-6.12.110.1600032_7.pkg": {
+        "bytes": 4650850,
+        "SHA256": "d7b55020bef613b350efaa6f105f58c80c56db3e507458f00f64249b6e6b9736"
+      }
+    },
+    "candidate_package_SHA256": "223c7d7dbdbb9db6ab3b9b874c98efac1855ba71866e61ed0dbd4ccda6265cdf",
+    "package_versions": [
+      "6.12.110.1600032_7",
+      "6.12.110.1600032_9",
+      "6.12.110.1600032_7"
+    ],
+    "method": "Normal pkg add, pkg check, delete/reinstall, then explicit local pkg add -f replacement to revision9 and back to revision7; all7 installed module files compared byte-for-byte against the selected unpacked package after each replacement.",
+    "native_package_roundtrip_and_replacement_exit": 0,
+    "all7_baseline_modules_load_exit": 0,
+    "native_stdout_SHA256": "0c570a90d1c543a00fefd0a6b84db983ecc6e0d88f6215540f61ec234528de3e",
+    "controller_script_SHA256": "f61761f3ceaae129accffc5227561454ef771d984afcd351f58e5ce72f6bf5c2",
+    "original_native_target_elapsed_seconds": 423.5053877129976,
+    "original_phase_bound_seconds": 600,
+    "original_VM_allocation_seconds": 1200,
+    "same_VM_no_restart_or_native_target_replay": true,
+    "original_failed_readiness_observers_retained": true,
+    "independent_product_custody": {
+      "status": "all-native-products-independently-reopened-and-byte-verified",
+      "files": 121,
+      "archive_bytes": 44523520,
+      "archive_SHA256": "7945f4028506352fbf255ffd03abad0ad20d73ef59b7a6aedfa7a4a6272c795b",
+      "package_version": "6.12.110.1600032_7",
+      "ABI": "FreeBSD:16:amd64",
+      "independent_lifecycle_exits": {
+        "package-roundtrip": 0,
+        "module-load": 0
+      },
+      "elapsed_seconds": 39.908840107003925,
+      "physical_gpu_qualified": false,
+      "canonical_admitted": false
+    },
+    "two_physical_host_custody": true,
+    "scope": "Local package replacement on the exact current amd64 kernel; no signed network feed, full boot-set rollback, ARM package replacement or physical GPU acceptance claimed.",
+    "canonical_admitted": false,
+    "obsolete_file_cleanup_qualified": false,
+    "qualification_limit_discovered_by_physical_ARM_case": "pkg add -f preserves replaced payload bytes but leaves obsolete files; a separate physical ARM case found stale old-version licenses and an unowned candidate-only EFI module after rollback. The amd64 result remains exact7-module byte replacement evidence, not full upgrade/rollback cleanup acceptance."
+  },
+  "physical_Pi4_staging_root_package_transactions": {
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "baseline_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+    "candidate_ports_code_commit": "4c16cb17f7f88ed054e1447542155c36e837498b",
+    "baseline_package_SHA256": "7fd4d144536c9f4a887d8b1e4155362aabe935a607709e631a0d325dcff4001c",
+    "candidate_package_SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b",
+    "normal_solver_transaction": {
+      "exit": 0,
+      "elapsed_seconds": 2.7883387140173,
+      "payload_SHA256": "b2b6f1c5c1cde2eb4321d6cd34a54614429307894271ea3b781ae2a46077d9a5",
+      "method": "pkg install -y -l; -f for explicit replacement/rollback; scripts enabled; no ABI/dependency bypass",
+      "original_failed_pkg_add_case_preserved": true,
+      "original_module_license_cleanup_and_live_state_assertions_preserved": true,
+      "scope": "distinct fresh staging-root normal solver transaction on physical Pi4; boot-set and signed-feed acceptance pending"
+    },
+    "actual_solver_reported_upgrade_then_downgrade": true,
+    "all4_baseline_and5_candidate_installed_modules_match_package_bytes": true,
+    "obsolete_license_files_removed_by_normal_solver": true,
+    "candidate_only_EFI_module_removed_on_rollback": true,
+    "final_package_delete_removes_all_package_modules_and_registration": true,
+    "all_registered_payload_checks_pass": true,
+    "live_package_providers_database_module_state_and_mounts_unchanged": true,
+    "original_forced_add_failure": {
+      "first_case_exit": 1,
+      "old_version_license_files_retained_on_forced_add": true,
+      "previously_unstarted_rollback_exit": 1,
+      "candidate_only_EFI_module_retained_unowned_after_forced_add_rollback": true,
+      "orphan_EFI_SHA256": "26da77b6d8c51df5fc0c551bd5f75d8d14245c3d8693468d4b9670fc8fbbece2",
+      "failed_case_preserved": true,
+      "normal_solver_case_uses_distinct_transaction_method_and_fresh_staging_root": true,
+      "original_cleanup_assertions_unchanged": true
+    },
+    "independent_custody": {
+      "status": "all-physical-native-case-files-independently-reopened-and-hash-verified",
+      "files": 90,
+      "bytes": 7936000,
+      "SHA256": "43c7db062351779404e0e75f627e50950d4a27c60d87339feceaaccbb8b354a1",
+      "two_physical_hosts": true,
+      "original_failure_orphan_EFI_module_reverified": true,
+      "normal_solver_case_has_no_EFI_module_after_rollback_and_delete": true,
+      "live_providers_database_loaded_modules_mounts_identical": true,
+      "canonical_admitted": false
+    },
+    "scope": "Actual native physical Pi4 package transactions in a separate staging root. Live root remains read-only; EFI driver inactive. No installed-system boot, signed feed, full boot-set rollback or desktop acceptance claimed.",
+    "canonical_admitted": false
+  },
+  "native_amd64_normal_solver_upgrade_rollback": {
+    "API": 1600032,
+    "kernel_SHA256": "20a693dbb2a0dde9323e5d25a17cf13ad3a7eb2a5e7a9686489ccd69061f8871",
+    "all5_selected_kernel_world_loader_header_hashes_match": true,
+    "vCPUs": 4,
+    "RAM_GiB": 4,
+    "accelerator": "KVM",
+    "purpose": "normal active-root package solver transactions with existing sealed packages; no native build targets replayed",
+    "method": "pkg install -y -l; explicit -f version replacement for upgrade and downgrade; normal scripts and dependency/ABI checks retained",
+    "baseline_package_SHA256": "d7b55020bef613b350efaa6f105f58c80c56db3e507458f00f64249b6e6b9736",
+    "candidate_package_SHA256": "223c7d7dbdbb9db6ab3b9b874c98efac1855ba71866e61ed0dbd4ccda6265cdf",
+    "payload_SHA256": "c5fce261ed15713fd84ea518171cf1bc7b289fc2bfc966040604715f913f876f",
+    "all7_package_module_ELF_machines_and_installed_bytes_verified": true,
+    "actual_solver_upgrade_then_downgrade": true,
+    "obsolete_license_payloads_removed_after_each_transaction": true,
+    "delete_removes_all7_modules_licenses_and_registration": true,
+    "all_package_payload_checks_pass": true,
+    "base_file_hashes_provider_list_and_loaded_modules_restored": true,
+    "independent_custody": {
+      "status": "all-native-case-files-independently-reopened-and-byte-verified",
+      "files": 46,
+      "bytes": 55470080,
+      "SHA256": "6e1f1859ae5c07f4b03dcbd5e58347f7c9295fc49ad1948cd4ba0dbd74b04c42",
+      "native_exits": {
+        "preflight": 0,
+        "transaction": 0
+      },
+      "two_physical_hosts": true,
+      "canonical_admitted": false
+    },
+    "whole_VM_bound_seconds": 600,
+    "transaction_bound_seconds": 180,
+    "QEMU_clean_exit": 0,
+    "worker_elapsed_seconds": 139.28516925800068,
+    "immutable_inputs_unchanged": true,
+    "scope": "Normal active-root transactions in the exact-current native amd64 VM. No signed feed or full installed boot-set rollback acceptance claimed.",
+    "canonical_admitted": false
+  },
+  "physical_Pi4_enabled_EFI_scanout": {
+    "API": 1600032,
+    "kernel_SHA256": "1029de7fe9d27b923c37700e82b14fb1b5119444ec1d3148f4af4bac5ffc27b0",
+    "package_SHA256": "e468897d967c21bec95d4a4f185cdc874fb5c4ad3cfd5ab550ce2f7e82000f4b",
+    "EFI_module_SHA256": "26da77b6d8c51df5fc0c551bd5f75d8d14245c3d8693468d4b9670fc8fbbece2",
+    "native_control_source_SHA256": "61560295bbccd514c753f297fba38e0560acad44285ed9b648f72034367585e6",
+    "native_control_binary_SHA256": "f2ef0bc1754d750b0f1b6f9f319e9e912db910343d458bd9f2ea20b22f70bc71",
+    "activation_exit": 0,
+    "primary_DRM_node_created": true,
+    "fixed_mode": [
+      1920,
+      1080
+    ],
+    "pitch_bytes": 7680,
+    "native_KMS_exit": 0,
+    "original_control_hold_seconds": 30,
+    "original_controller_seconds": 165,
+    "elapsed_seconds": 91.45982967299642,
+    "invalid_extent_controls": [
+      "undersized GEM refused EINVAL22",
+      "oversized pitch refused EOVERFLOW34",
+      "oversized offset refused EOVERFLOW34"
+    ],
+    "phase_results": {
+      "pattern": {
+        "phase": "pattern",
+        "visible_pixels_copied": 2073600,
+        "mapped_frame_SHA256": "cf7fa7b2e16c14c528216e23639233766e9d18632572a82a2bc60f80aab762c2",
+        "visible_RGB_SHA256": "3aa3e7f51d495506c5c5223f6e50200ff2995af6fe8e8433c1a3b81e5b8ea5f6",
+        "monotonic": 40871.524253492,
+        "visible_pixels_checked": 2073600,
+        "mismatches": 0,
+        "first_mismatches": []
+      },
+      "dirty": {
+        "phase": "dirty",
+        "visible_pixels_copied": 2073600,
+        "mapped_frame_SHA256": "c49a6d8d6d696ccdc88d4fb31d377aedae53cc050e06b9fd96d05b09e0961a80",
+        "visible_RGB_SHA256": "a708f1a1b3d827feeab01c43439dc6150706ed67fd4bfc2a8e7a3a28960574d2",
+        "monotonic": 40901.548972828,
+        "visible_pixels_checked": 2073600,
+        "mismatches": 0,
+        "first_mismatches": []
+      },
+      "flip": {
+        "phase": "flip",
+        "visible_pixels_copied": 2073600,
+        "mapped_frame_SHA256": "95712d9b9a530689a61ae24352fee011ca8a6fe725b6bb41d9da523e185d97d3",
+        "visible_RGB_SHA256": "527dd834c4ab908b024c1826ae0b9338d41f9f0245a63a52e292d11e6a28e569",
+        "monotonic": 40931.595493557,
+        "visible_pixels_checked": 2073600,
+        "mismatches": 0,
+        "first_mismatches": []
+      }
+    },
+    "physical_framebuffer_source": "Original EFI GOP extent validated from exact current-kernel loader MODINFOMD_EFI_FB metadata through the named preload_kmdp symbol; bounded read-only kernel metadata and read-only physical mapping, no physical-memory scan.",
+    "metadata_SHA256": "54e111bbe5dd30493086c1c1943219994eb980e268e09cb7ea0bed1caa16d26c",
+    "independent_receiver_visible_pixel_comparisons": 6220800,
+    "independent_receiver_mismatches": 0,
+    "original_framebuffer_bytes_and_RGB_restored": true,
+    "peak_temperature_C": 56.0,
+    "original_temperature_stop_C": 75,
+    "independent_two_physical_host_custody": {
+      "status": "all-native-case-files-and-physical-framebuffer-patterns-independently-reopened-and-verified",
+      "files": 29,
+      "archive_bytes": 563200,
+      "archive_SHA256": "f922f70ff85e9e6c2c31b3e76bfee64c674ce7a4bffef2a7c2b8084f94ae6109",
+      "independent_visible_pixel_comparisons": 6220800,
+      "independent_mismatches": 0,
+      "two_physical_hosts": true,
+      "peak_temperature_C": 56.0,
+      "first_failed_observer_case_retained": true,
+      "corrected_case_control_reexecution_explicit": true,
+      "native_KMS_exit": 0,
+      "original_physical_framebuffer_restored": true,
+      "default_desktop_qualified": false,
+      "GPU_acceleration_qualified": false,
+      "canonical_admitted": false
+    },
+    "first_interrupted_case_preserved": true,
+    "first_case_failure": "Observer used select.DefaultSelector instead of selectors.DefaultSelector. Native control was interrupted; progress before interruption was not captured. This case remains failed and unqualified.",
+    "corrected_case_control_reexecution_explicit": true,
+    "corrected_case_changes": "Correct selector API verified natively before execution; independent GOP mapping recovered from validated current-boot metadata; physical mismatch assertions deferred until original control restores the old framebuffer. Original C binary, assertions and30s holds unchanged.",
+    "runtime_only_no_boot_config_or_image_changes": true,
+    "scope": "Current-package native physical Pi4 fixed EFI CPU scanout, damage update, page-flip event and physical framebuffer restoration. No GPU acceleration, human HDMI/input observation, default product desktop or reboot persistence acceptance claimed.",
+    "default_desktop_qualified": false,
+    "physical_GPU_acceleration_qualified": false,
+    "canonical_admitted": false
+  }
+}

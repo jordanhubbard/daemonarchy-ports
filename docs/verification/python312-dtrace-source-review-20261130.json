@@ -1,0 +1,117 @@
+{
+  "scope": "Native FreeBSD BSD-patch and upstream generator source control; not interpreter build or native suite acceptance",
+  "source_receipt_sha256": "656ca1fdff8f99e5d5a537271fc0cba08c7fb53f40da50a3fdec49270f9de602",
+  "kernel_OSVERSION": "1600029",
+  "patch_results": [
+    {
+      "patch": "7f936694dbc0dc0dbb07d98fa668776c4e4ca595.patch",
+      "strip": 1,
+      "exit": 0
+    },
+    {
+      "patch": "43e495d6f4e0efe6e7a54625d559f2f656f36916.patch",
+      "strip": 1,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Lib_test_test__dtrace.py",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Lib_test_test__tools_test__freeze.py",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Makefile.pre.in",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Misc__python-config.sh.in",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Python_bytecodes.c",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Python_ceval.c",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Python_ceval__macros.h",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Python_generated__cases.c.h",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-Tools_freeze_test_freeze.py",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-configure",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-configure-config-args",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-security-Lib_imaplib.py",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-security-Lib_poplib.py",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-security-Lib_test_test_imaplib.py",
+      "strip": 0,
+      "exit": 0
+    },
+    {
+      "patch": "patch-security-Lib_test_test_poplib.py",
+      "strip": 0,
+      "exit": 0
+    }
+  ],
+  "generator_help_exit": 0,
+  "canonical_or_release_acceptance": false,
+  "generation_comparison": {
+    "Python/generated_cases.c.h": {
+      "original_sha256": "b5d48de878f6a11079874839bc46039f4c6fc870f7d9c3016ef428b3ecb0654b",
+      "generated_sha256": "b5d48de878f6a11079874839bc46039f4c6fc870f7d9c3016ef428b3ecb0654b",
+      "byte_equal": true,
+      "original_unchanged": true
+    },
+    "Python/opcode_metadata.h": {
+      "original_sha256": "3137b92191582d9855c5bc71ebcf3cd2d12a5da01ca690708932fdaa22d6014c",
+      "generated_sha256": "3137b92191582d9855c5bc71ebcf3cd2d12a5da01ca690708932fdaa22d6014c",
+      "byte_equal": true,
+      "original_unchanged": true
+    }
+  },
+  "controller_failure_retained": "GNU patch --fuzz=0 rejected the existing IMAP security insertion-only hunk despite its three exact source context lines. The native FreeBSD BSD-patch -F0 run applies every unchanged patch successfully. No production patch was altered to satisfy the controller.",
+  "current_package_revision": 6,
+  "historical_results": "Original native full-suite/default/optional/freeze results in PR81 retain original source/package identities and do not qualify this new revision6 or matched CURRENT closure.",
+  "remaining": [
+    "Fresh matched-CURRENT default and optional-tracing native construction/full original suites",
+    "Fresh revision6 package/sealed/installed/update/rollback acceptance",
+    "Optional ARM fasttrap implementation and actual tracing acceptance",
+    "Canonical Component/SDK/lifecycle and complete 1.6 release requirements"
+  ]
+}
