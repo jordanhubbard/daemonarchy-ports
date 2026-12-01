@@ -9,7 +9,23 @@
  extern "C" int __sys_sigaction(int signum, const struct sigaction *act,
                                 struct sigaction *oldact);
  #  endif
-@@ -440,11 +440,20 @@
+@@ -240,7 +240,14 @@
+ #    endif
+ }
+ #  else
+-void InitTlsSize() {}
++void InitTlsSize() {
++#    if SANITIZER_FREEBSD
++  // The loader advertises when dlpi_tls_data is the calling thread TLS.
++  // Avoid re-entering the TLS interceptor while dl_iterate_phdr holds its lock.
++  g_use_dlpi_tls_data =
++      dlsym(RTLD_DEFAULT, "_rtld_version_dlpi_tls_data") != nullptr;
++#    endif
++}
+ #  endif  // SANITIZER_GLIBC && !SANITIZER_GO
+
+ // On glibc x86_64, ThreadDescriptorSize() needs to be precise due to the usage
+@@ -440,11 +447,20 @@
    dl_iterate_phdr(CollectStaticTlsBlocks, &ranges);
    uptr len = ranges.size();
    Sort(ranges.begin(), len);
