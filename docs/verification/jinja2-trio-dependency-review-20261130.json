@@ -1,0 +1,28 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T22:06:57.455641+00:00",
+  "scope": "Declare upstream-required Trio test dependency; no current matching-SDK qualification inferred",
+  "review_base": "ea90db29a344e2c3043e708121e33b055c2696c1",
+  "preserved_candidate": "fe4134be3413f1921c0ab04905f664bb5277e98b",
+  "reviewed_merge": "65bbe052d3b879b0c41385e8a3c9f6532749a521",
+  "upstream_distfile_SHA256": "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d",
+  "upstream_test_requirements": [
+    "pytest",
+    "trio"
+  ],
+  "both_original_async_modules_import_Trio_unconditionally": true,
+  "runtime_dependencies_options_version_and_original_assertions_unchanged_by_review": true,
+  "delta_from_historical_native_candidate": "Current owned main additionally retains PORTREVISION=2 and the lowercase babel package-prefix repair. Historical native results are not promoted to these changed bytes.",
+  "historical_report_reference": "https://github.com/jordanhubbard/daemonarchy-ports/pull/106",
+  "historical_result_scope": "PR106 retains original missing-Trio collection failure plus 909 passed/zero-skips at 8ff82a27e4a8f3c580a3947b1333be7c9b6ea4c7 and independent private/normal controls. This review does not independently reopen that historical capsule or claim a new native pass.",
+  "historical_fixed_capsule_SHA256": "bf2c904c0dd7f9c5efdeb0e4fd76020c55503dbde7f905276bd8f1b671a3644e",
+  "historical_failed_capsule_SHA256": "ec6f413746f346832c6a6e93abff72bacae511f2493e858198af3caa8ea3e590",
+  "no_native_suite_executed_during_this_review": true,
+  "remaining": [
+    "Build and qualify full original default Trio self-suite dependency closure",
+    "Run the unchanged original Jinja2 suite and sealed/default/lifecycle controls on both fresh matching CURRENT SDKs",
+    "Canonical per-unit source/bootstrap/lifecycle/SDK/TCB and all original1.6 release gates"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

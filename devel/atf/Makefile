@@ -1,5 +1,6 @@
 PORTNAME=	atf
 DISTVERSION=	0.26
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/freebsd/${PORTNAME}/releases/download/${PORTNAME}-${DISTVERSION}/
 
@@ -11,6 +12,9 @@ LICENSE=	BSD3CLAUSE
 
 USES=		autoreconf compiler:c++20-lang libtool llvm pathfix
 USE_LDCONFIG=	yes
+
+# Keep the C standard flag out of CC, also used in require.progs metadata.
+USE_CSTD=	gnu23
 
 GNU_CONFIGURE=	yes
 

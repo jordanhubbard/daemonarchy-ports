@@ -1,0 +1,96 @@
+{
+  "schema": "daemonarchy/scoped-development-evidence@1",
+  "date": "2026-11-30",
+  "work": "ARM-004",
+  "status": "VirtIO-custom-framebuffer-object-extent-guard-controller-controls-pass-native-unrun",
+  "base_ports_commit": "bbf52e026db3ee418e34fdb634c78f738fb4cbed",
+  "original_VirtIO_patch_SHA256": "7a670b5a95415b1a22c77029e054ec3454b1d001d6f6d458efc74e0116ad0418",
+  "incremental_patch_SHA256": "5e24d4f55a6fc674370c2a9ae011eaceda4d7056a3cde377757efe8ae54cc9de",
+  "original_source_patches_distinfo_options_dependencies_and_tests_preserved": true,
+  "original_port_revision": 7,
+  "new_port_revision": 8,
+  "problem": "The custom VirtIO framebuffer callback looks up a GEM object and registers the userspace layout without checking that pitch, height and offset fit the object. The pinned core drm_framebuffer_init registers objects and performs no extent validation. The separate opt-in EFI helper validation does not cover this custom callback.",
+  "repair": "Validate the complete packed32-bit framebuffer extent using64-bit arithmetic before allocation/registration; include the last visible row without requiring trailing padding, and release the GEM lookup reference on refusal. Keep the driver-specific framebuffer/fence container.",
+  "controller_compiler": {
+    "observed_version": "aarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "binary_SHA256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
+    "complete_toolchain_source_admitted": false
+  },
+  "before": {
+    "status": "actual-custom-framebuffer-callback-reproduces-four-invalid-buffer-acceptances",
+    "observed_UTC": "2026-11-30T03:43:27.274155+00:00",
+    "production_patch_SHA256": "7a670b5a95415b1a22c77029e054ec3454b1d001d6f6d458efc74e0116ad0418",
+    "callback_harness_SHA256": "c26fe50961a681a3eb71f92e1d2c61b1c1e99ced0e6ead390b14f4b1c418e31a",
+    "build_exit": 0,
+    "run_exit": 1,
+    "invalid_acceptances": 4,
+    "scope": "Exact extracted production create/init bodies compiled against minimal allocation/refcount/core-registration stubs. Positive exact-fit case and no leaked references. This is a callback-logic diagnostic, not a native DRM ioctl or physical display result."
+  },
+  "after": {
+    "status": "patched-production-helper-and-actual-callback-bounds-controls-pass",
+    "observed_UTC": "2026-11-30T03:56:39.903046+00:00",
+    "patch_SHA256": "5e24d4f55a6fc674370c2a9ae011eaceda4d7056a3cde377757efe8ae54cc9de",
+    "zero_fuzz_patch_exit": 0,
+    "production_helper_case_count": 23,
+    "production_helper_exit": 0,
+    "actual_callback_same_original_five_cases_exit": 0,
+    "actual_callback_positive_and_four_refusals_pass": true,
+    "GEM_references_balanced_in_all_five_callback_cases": true,
+    "original_before_failure_preserved": true,
+    "original_test_cases_and_expectations_unchanged": true,
+    "native_kernel_device_ioctl_qualified": false,
+    "package_qualified": false,
+    "physical_display_qualified": false
+  },
+  "scope": "Exact extracted production callback/init bodies compiled with minimal allocation/refcount/core-registration stubs, plus the production layout helper from the actual zero-fuzz patch result. All five original callback cases and their expected outcomes are unchanged. This does not establish native DRM ioctl or package behavior.",
+  "retained_private_artifacts": {
+    "actual-virtio-callback-bounds-before.c": {
+      "bytes": 3862,
+      "SHA256": "c26fe50961a681a3eb71f92e1d2c61b1c1e99ced0e6ead390b14f4b1c418e31a"
+    },
+    "callback-before-run.stdout": {
+      "bytes": 344,
+      "SHA256": "9e14eb9d3b913ae5f915b9f0b3ffed535b914ea5c82ef4b611434dd5bacc6485"
+    },
+    "actual-virtio-callback-bounds-after.c": {
+      "bytes": 4360,
+      "SHA256": "4c0819b9e063de6a5f97c151fbb164aa97ece9e7007935cc776371878a578697"
+    },
+    "callback-after-run.stdout": {
+      "bytes": 344,
+      "SHA256": "3144a8543ee47acb1fa026807e2261debdef185b1eb64105819c8a08df0cd99f"
+    },
+    "production-helper-tests.stdout": {
+      "bytes": 58,
+      "SHA256": "671a5e6a8c3eecaf8666050ac0f65b317f23e0537188e80add20484fbf5ec8f9"
+    },
+    "bounds-patch-apply.stdout": {
+      "bytes": 156,
+      "SHA256": "ac6ba5d073d347ab8d7adb3a11e98e05e6a8dcdf8b1d33a3d6a6b32e9355f4f2"
+    },
+    "upstream-drm_framebuffer.c": {
+      "bytes": 34420,
+      "SHA256": "31a4bc7e90f549f2a07929294d6645039023448effe319ff2098b0a7fcd5b450"
+    }
+  },
+  "related_EFI_candidate": "https://github.com/jordanhubbard/daemonarchy-ports/pull/85",
+  "limitations": [
+    "Fresh matching-CURRENT original checksum/patch/build/test/stage/plist/stage-QA/package targets remain unrun.",
+    "Real DRM ioctl refusals, modeset/scanout, installation and recovery remain unrun for the changed module.",
+    "The older EFI candidate package targets kernel/header1600031; R12 uses1600032. No old module was loaded on the physical Pi4.",
+    "The existing EFI layout/device controls and all original test assertions remain required when composing the opt-in candidate.",
+    "No bootstrap/toolchain/SDK/TCB admission, canonical Component receipt, signed feed or1.6 release acceptance."
+  ],
+  "native_qualified": false,
+  "package_qualified": false,
+  "physical_display_qualified": false,
+  "canonical_lifecycle_admission": false,
+  "R12_image_modified": false,
+  "release_complete": false,
+  "verification": {
+    "two_committed_locks_current": true,
+    "authority_and_receipt_gates": "fail: stale human documentation authority review; no attestation synthesized",
+    "authority_expected_digest": "51beb22970e6e777fa79874ad7ae7965dcae7a5fa7b42470e99c8616f78e627e",
+    "initial_sparse_layout_validation_failure_retained": true
+  }
+}
