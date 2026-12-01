@@ -1,5 +1,15 @@
 # Native ports development
 
+The [Qt6 tools packaging correction](../verification/qt6-tools-kmap-packaging-native-20261201.json)
+declares the original keyboard-map converter's three linked libraries, includes
+both tool paths and declares desktop-file-utils use. Native AMD64 stage QA,
+complete plist checking, normal packaging and unprivileged binary/header
+conversion pass using the retained successful C++ build/stage. Normal package
+installation, payload/dependency checks, deletion and SDK restoration pass.
+Original producer and preparation failures remain retained. Fresh full producers
+on both architectures, full upstream and canonical SDK/lifecycle evidence,
+desktop/image acceptance and release closure remain open.
+
 The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
 retains the opt-in EFI software KMS candidate and VirtIO extent repair together
 as revision 9. Fresh controller checks pass all three complete source profiles:
