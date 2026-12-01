@@ -1,0 +1,85 @@
+{
+  "schema": "daemonarchy/desktop-file-utils-cache-cleanup-native@1",
+  "scope": "Original port/native manual bridge only; not canonical lifecycle, full release closure or ARM qualification.",
+  "source_ports_base": "811c5242c7e0f4fd6f944f80cfcbc73347d3b89e",
+  "port_source_commit": "54a7065e6013e3a28e032ff1239154616a839047",
+  "origin": "devel/desktop-file-utils",
+  "package_version": "0.29_2",
+  "problem": {
+    "original_package_version": "0.29_1",
+    "original_native_failure": "Poudriere deinstall leftovers: share/applications/intent.cache",
+    "original_result_retained": true
+  },
+  "change": "Clean both mimeinfo.cache and intent.cache, then remove the cache directory only when empty; increment PORTREVISION to2.",
+  "native_worker": {
+    "OS": "FreeBSD",
+    "architecture": "amd64",
+    "virtualization": "bhyve",
+    "vCPUs": 4,
+    "RAM_GiB": 10,
+    "source_revision": "e63a89ed5d7a6e39eb6e085621ee19f6d9a56de3",
+    "kernel_SHA256": "be05731c880a3e6beec8acc7dc63a85bfea34822d26b905676775c60fec897eb",
+    "compiler_SHA256": "edec5e5335dc0b9eeddfb36ac59ad65e60441e100da5f468533f6e7f805226b8"
+  },
+  "controls": {
+    "original_and_effective_ports_files_verified_before_and_after": 184694,
+    "only_changed_original_files": {
+      "devel/desktop-file-utils/Makefile": "a45e50ab5eb67b2f73b6ba6e36d8b56a7a832e39fe0da19cf6a81c5ef2116009",
+      "devel/desktop-file-utils/files/desktop-file-utils.ucl.in": "d9e2f34ba23e44b575adf8217b45717dd33feec696a0d5fe767232edfb55248f"
+    },
+    "build_actor_UID": 65534,
+    "build_actor_GID": 65534,
+    "package_install_and_deinstall_actor": "root",
+    "jobs": 4,
+    "original_make_config_SHA256": "5736ada5abb3eec72f37c1bfd2e4bbfb63fa076648e2ee8bd058dce848513649"
+  },
+  "original_targets": [
+    "checksum",
+    "extract",
+    "patch",
+    "configure",
+    "build",
+    "test",
+    "stage",
+    "check-plist",
+    "package"
+  ],
+  "upstream_tests": [
+    {
+      "name": "intent-cache",
+      "result": "PASS"
+    },
+    {
+      "name": "implements-terminator",
+      "result": "PASS"
+    }
+  ],
+  "native_package": {
+    "bytes": 52301,
+    "SHA256": "7f997b85648bbce3573bb45be91fa45fac4fc9924fb94681f56768bcefc9bcb4"
+  },
+  "consumer_results": {
+    "empty_directory_install_deinstall_and_complete_prefix_body_metadata_comparison": "PASS",
+    "populated_directory_install_deinstall_preserves_unrelated_desktop_file_and_parent": "PASS",
+    "both_generated_caches_removed": "PASS",
+    "installed_dependency_inventory_unchanged": "PASS",
+    "all_normal_pkg_payload_and_dependency_checks": "PASS",
+    "original_source_and_core_guards": "PASS"
+  },
+  "recorded_UTC": "2026-12-01T09:52:02.407703+00:00",
+  "remaining": [
+    "Changed port must pass the original Poudriere build/test/deinstall gate in the matched release closure.",
+    "ARM native package and consumer qualification.",
+    "Final feed/image, desktop, physical platforms and canonical Component/SDK/lifecycle qualification remain separate."
+  ],
+  "upstream_source_archive": {
+    "name": "desktop-file-utils-0.29.tar.xz",
+    "SHA256": "661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0"
+  },
+  "private_complete_native_proof": {
+    "bytes": 1642869,
+    "SHA256": "ddb9edcddbb10a416e662651f67a3951a1b253f97dee55724871522ad17acebf",
+    "independent_full_byte_copy_verified": true
+  },
+  "canonical_lifecycle_receipt_earned": false
+}
