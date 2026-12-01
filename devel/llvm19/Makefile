@@ -176,6 +176,8 @@ LLD_DESC=		Install lld, the LLVM linker
 LLDB_BUILD_DEPENDS=	\
 	${PYTHON_PKGNAMEPREFIX}pexpect>0:misc/py-pexpect@${PY_FLAVOR} \
 	swig:devel/swig
+# LLDB's original API-test builder invokes GNU make on FreeBSD.
+LLDB_TEST_DEPENDS=	gmake:devel/gmake
 LLDB_CMAKE_ON= \
 	-DLua_EXECUTABLE=${LUA_BASE}/bin/${LUA_CMD} \
 	-DLUA_INCLUDE_DIR=${LOCALBASE}/include/lua${LUA_VER_STR} \
