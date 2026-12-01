@@ -98,3 +98,5 @@ boundaries; they do not establish current worker health or release admission.
 - [Setuptools native source security regression review](verification/setuptools-source-review-20261130.json)
 
 - [Python DTrace native source patch and regeneration review](verification/python312-dtrace-source-review-20261130.json)
+
+- [Composed Mono and Herdr native source controls and remaining package qualification](verification/composed-mono-herdr-source-review-20261130.json)
