@@ -1,6 +1,6 @@
 {
   "schema": "daemonarchy/desktop-file-utils-cache-cleanup-native@1",
-  "scope": "Original port/native manual bridge only; not canonical lifecycle, full release closure or ARM qualification.",
+  "scope": "Original manual native port and complete targeted Poudriere qualification on amd64; canonical lifecycle, complete release closure and ARM remain open.",
   "source_ports_base": "811c5242c7e0f4fd6f944f80cfcbc73347d3b89e",
   "port_source_commit": "54a7065e6013e3a28e032ff1239154616a839047",
   "origin": "devel/desktop-file-utils",
@@ -68,7 +68,7 @@
   },
   "recorded_UTC": "2026-12-01T09:52:02.407703+00:00",
   "remaining": [
-    "Changed port must pass the original Poudriere build/test/deinstall gate in the matched release closure.",
+    "Complete the matched main release closure with the selected fix; targeted original Poudriere gate now passes.",
     "ARM native package and consumer qualification.",
     "Final feed/image, desktop, physical platforms and canonical Component/SDK/lifecycle qualification remain separate."
   ],
@@ -81,5 +81,54 @@
     "SHA256": "ddb9edcddbb10a416e662651f67a3951a1b253f97dee55724871522ad17acebf",
     "independent_full_byte_copy_verified": true
   },
-  "canonical_lifecycle_receipt_earned": false
+  "canonical_lifecycle_receipt_earned": false,
+  "targeted_Poudriere": {
+    "status": "PASS",
+    "poudriere_version": "3.4.8",
+    "native_case": "R6",
+    "vCPUs": 4,
+    "RAM_GiB": 8,
+    "source_revision": "e63a89ed5d7a6e39eb6e085621ee19f6d9a56de3",
+    "kernel_SHA256": "be05731c880a3e6beec8acc7dc63a85bfea34822d26b905676775c60fec897eb",
+    "arguments": [
+      "bulk",
+      "-J1:1",
+      "-C",
+      "-t",
+      "-r",
+      "-w",
+      "devel/desktop-file-utils"
+    ],
+    "exit": 0,
+    "built": 1,
+    "failed": 0,
+    "skipped": 0,
+    "fetched": 0,
+    "upstream_tests": [
+      {
+        "name": "desktop-file-utils:intent-cache",
+        "result": "OK",
+        "duration": 0.04177284240722656,
+        "returncode": 0
+      },
+      {
+        "name": "desktop-file-utils:implements-terminator",
+        "result": "OK",
+        "duration": 0.0952141284942627,
+        "returncode": 0
+      }
+    ],
+    "native_package": {
+      "bytes": 52350,
+      "SHA256": "754537b99fbd28c57b478e9567f09d800dbee29081dd414dab937e7006fc704f"
+    },
+    "original_failed_cases_retained": true,
+    "setup_failures": "Earlier cases stopped before the original upstream tests because of cache indexing, nested mount propagation and hook context/discovery errors. R6 uses the same fixed source, original actor and original tests.",
+    "complete_native_proof": {
+      "bytes": 114501,
+      "SHA256": "cf2d4f3ac6b26cce70b5eaeb23fc7256e4baaecee06b09bfd8b238a9abfbab1c",
+      "independent_full_byte_copy_verified": true
+    },
+    "recorded_UTC": "2026-12-01T11:10:46.561616+00:00"
+  }
 }
