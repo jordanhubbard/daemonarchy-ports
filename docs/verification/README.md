@@ -40,3 +40,5 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [idna-test-dependency-review-20261130.json](idna-test-dependency-review-20261130.json)
 
 - [Jinja2 original async-test dependency review](jinja2-trio-dependency-review-20261130.json)
+
+- [.NET bootstrap node-reuse control](dotnet-bootstrap-node-reuse-native-20261201.json)
