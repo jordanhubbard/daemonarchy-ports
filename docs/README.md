@@ -100,3 +100,5 @@ boundaries; they do not establish current worker health or release admission.
 - [Python DTrace native source patch and regeneration review](verification/python312-dtrace-source-review-20261130.json)
 
 - [Composed Mono and Herdr native source controls and remaining package qualification](verification/composed-mono-herdr-source-review-20261130.json)
+
+- [RabbitMQ native source overlay review and remaining suite qualification](verification/rabbitmq-native-source-review-20261201.json)

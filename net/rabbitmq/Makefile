@@ -1,6 +1,6 @@
 PORTNAME=	rabbitmq
 DISTVERSION=	4.4.1
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}-server/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-server-${DISTVERSION}
@@ -15,7 +15,7 @@ LICENSE=	MPL20
 LICENSE_FILE=	${WRKSRC}/LICENSE-MPL-RabbitMQ
 
 BUILD_DEPENDS=	7zz:archivers/7-zip \
-		elixir>=1.17:lang/elixir \
+		elixir>=1.17<1.21:lang/elixir \
 		erlang-runtime${_ERLANG_VER}>=${_ERLANG_VER}:lang/erlang-runtime${_ERLANG_VER} \
 		git:devel/git@lite \
 		rsync:net/rsync

@@ -1,0 +1,77 @@
+{
+  "scope": "Native FreeBSD source overlay and patch control only, not a new RabbitMQ build/test/package result",
+  "kernel_OSVERSION": "1600029",
+  "upstream_inputs": [
+    {
+      "file": "rabbitmq-server-4.4.1.tar.xz",
+      "SHA256": "dbe50d6e29a9e3842f42baa780814e0218a5e77cf2175fd46ca731f3f68acf9d"
+    },
+    {
+      "file": "rabbitmq-rabbitmq-server-aa914c53d2f40f4be3d3a8738d0d5018ea1537e4_GH0.tar.gz",
+      "SHA256": "6c6dc400733e914fe54d824fe345677c0c21fc8412144993d4acc15c0e8e96f4"
+    }
+  ],
+  "complete_checkout_files_and_links_retained_exactly": 3727,
+  "publisher_only_files_preserved": 857,
+  "original_native_CP_Rp_overlay_exit": 0,
+  "all4_native_BSD_patch_F0": [
+    {
+      "patch": "patch-cli-compatible-fixture",
+      "exit": 0
+    },
+    {
+      "patch": "patch-deps_rabbit_test_feature__flags__SUITE.erl",
+      "exit": 0
+    },
+    {
+      "patch": "patch-erlang.mk",
+      "exit": 0
+    },
+    {
+      "patch": "patch-sbin_rabbitmq-defaults.in",
+      "exit": 0
+    }
+  ],
+  "changed_original_paths": [
+    "erlang.mk",
+    "deps/rabbit/test/feature_flags_SUITE.erl",
+    "deps/rabbit/scripts/rabbitmq-defaults",
+    "deps/rabbitmq_cli/test/fixtures/plugins/plugins_with_version_requirements/mock_rabbitmq_plugin_for_3_8-0.1.0/ebin/mock_rabbitmq_plugin_for_3_8.app"
+  ],
+  "changed_file_SHA256": {
+    "erlang.mk": [
+      "file",
+      420,
+      "169a4edbd7793147811fd3ea1d8e094c66240d1ad4f3cfd2b2a1162881c0298a"
+    ],
+    "deps/rabbit/test/feature_flags_SUITE.erl": [
+      "file",
+      420,
+      "4d64a9516a5afd45f6abb66fb44c55ac558538589a4333f3d5209b79bc5ee377"
+    ],
+    "deps/rabbit/scripts/rabbitmq-defaults": [
+      "file",
+      493,
+      "d5eab0cd7beb7788a1a577ed2d7412285f190a7320a98619780732bdf07f605a"
+    ],
+    "deps/rabbitmq_cli/test/fixtures/plugins/plugins_with_version_requirements/mock_rabbitmq_plugin_for_3_8-0.1.0/ebin/mock_rabbitmq_plugin_for_3_8.app": [
+      "file",
+      420,
+      "91e6fac2b6c142233a7d9b5946cf1f49e4d7551ffc243c842a33dc83704d9346"
+    ]
+  },
+  "elapsed_seconds": 3.022774318998927,
+  "canonical_or_release_acceptance": false,
+  "observed_UTC": "2026-12-01T00:20:38.937829+00:00",
+  "new_package_revision": 2,
+  "dependency_metadata_correction": "Elixir >=1.17,<1.21 now agrees with the unchanged build-time compatibility guard. The historical native selected Elixir1.19.7 remains in range.",
+  "controller_observer_failure_retained": "The Python copytree overlay observer refused already-existing identical symlinks. Actual native original CP -Rp succeeds and independently matches every checkout file/link; no fixture was removed or changed.",
+  "historical_full_suite_result": "Complete original core run:3053 passed,1 failed,9 user skips,22 auto skips. EUnit2, PropEr26 properties/2600 trials and Bats20 passed separately after the original dispatcher stopped. Five component/plugin failures remain retained; no full-core or full-upstream pass.",
+  "port_test_bridge": "No executable upstream test target is declared by the original port. An empty make test is not test coverage; complete original core/CLI/plugin execution and a retained per-unit test bridge remain required.",
+  "remaining": [
+    "Fresh revision2 matched-CURRENT construction, sealed/normal service and package lifecycle",
+    "Complete original core/CLI/plugin suites and unresolved FIFO-DLX/component failures",
+    "Selected flavors/architectures, update/rollback and canonical SDK/lifecycle/full1.6 acceptance"
+  ],
+  "bootstrap_provenance": "Observed native BSD patch, Python and shell; complete source-built SDK provenance not established."
+}
