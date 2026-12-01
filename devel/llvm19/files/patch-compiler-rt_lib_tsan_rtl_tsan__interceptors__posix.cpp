@@ -1,5 +1,10 @@
 --- compiler-rt/lib/tsan/rtl/tsan_interceptors_posix.cpp.orig
 +++ compiler-rt/lib/tsan/rtl/tsan_interceptors_posix.cpp
+@@ -61,3 +61,3 @@
+-#ifdef __mips__
++#if defined(__mips__) || SANITIZER_FREEBSD
+ const int kSigCount = 129;
+ #else
 @@ -1325,7 +1325,15 @@
 
  TSAN_INTERCEPTOR(int, pthread_mutex_init, void *m, void *a) {
