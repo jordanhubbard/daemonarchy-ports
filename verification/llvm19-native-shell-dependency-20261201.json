@@ -1,0 +1,138 @@
+{
+  "schema": "daemonarchy/llvm19-native-shell-dependency-development@1",
+  "recorded_date": "2026-12-01",
+  "scope": "Native matched-CURRENT ARM64 construction, failed first unfiltered run and separately diagnosed shell dependency. No full-suite, lifecycle, canonical admission or release pass.",
+  "tested_ports_review_commit": "a89d2671ceb95b701fee1b157798d03fc3054e3a",
+  "ports_base_commit": "811c5242c7e0f4fd6f944f80cfcbc73347d3b89e",
+  "source_commit": "e63a89ed5d7a6e39eb6e085621ee19f6d9a56de3",
+  "target": "FreeBSD:16:aarch64",
+  "normal_producer": {
+    "queued": 23,
+    "built": 23,
+    "failed": 0,
+    "skipped": 0,
+    "fetched": 0,
+    "bulk_exit": 0,
+    "LLVM_package_bytes": 271929615,
+    "LLVM_package_SHA256": "17bcc94aacfec11a86c7f92a44cfe08289d482e70c0e5a148e838ede4e5db046",
+    "scope": "Original native Poudriere test/stage/plist/package gates; full upstream check-all is separate."
+  },
+  "first_unfiltered_run": {
+    "original_make_exit": 1,
+    "underlying_check_all_exit": 137,
+    "started_UTC": "2026-12-01T11:49:17.815602+00:00",
+    "finished_UTC": "2026-12-01T12:26:33.743593+00:00",
+    "last_reported_progress": "80111 of 87029",
+    "observed_FAIL_lines": 73,
+    "failure_suites": {
+      "AddressSanitizer-Unit": 4,
+      "AddressSanitizer-aarch64-freebsd": 3,
+      "AddressSanitizer-aarch64-freebsd-dynamic": 3,
+      "Clang": 1,
+      "LLVM": 33,
+      "MemorySanitizer-AARCH64": 7,
+      "OMPT multiplex": 2,
+      "SanitizerCommon-asan-aarch64-FreeBSD": 7,
+      "SanitizerCommon-msan-aarch64-FreeBSD": 8,
+      "SanitizerCommon-tsan-aarch64-FreeBSD": 5
+    },
+    "final_JSON_XML_reports_present": false,
+    "kernel_terminated_runner_for_failed_memory_reclaim": true,
+    "actor_uid": 65534,
+    "actor_gid": 65534,
+    "jobs": 4,
+    "outer_bound_seconds": 10800,
+    "filtered": false,
+    "retried": false,
+    "scope": "Partial failed run; observed FAIL lines are not a complete result inventory. A kernel memory kill is not a pass. Other unsuccessful outcomes remain unresolved."
+  },
+  "complete_failed_work_retention": {
+    "archive_bytes": 2438136818,
+    "archive_SHA256": "e3c7426388f2455bf7baecec4310128ecd2ed137cf004cba8b25e3c79ed20ccb",
+    "manifest_SHA256": "85ed29f95eb4404ae9d223db82e3bc86f8abb7f97886de97ef7752ca1510b8b1",
+    "native_source_before_after_identical": true,
+    "native_decode_check_passed": true,
+    "independent_copy_SHA256_verified": true,
+    "independent_exact_replay_claimed": false
+  },
+  "separate_shell_controls": {
+    "actor_uid": 65534,
+    "actor_gid": 65534,
+    "actual_shell_bodies": {
+      "/bin/sh": "3439ebdb039174595e452d3f2ad82e415548191ee4a94f6d8b67227e3b71cd7c",
+      "/usr/local/bin/bash": "e121f688a3d7b4a7510755a5b656841dde0d640111d471d5c726de7c7de0885a"
+    },
+    "actual_Bash_package": "bash 5.3.20 shells/bash FreeBSD:16:aarch64",
+    "cases": [
+      {
+        "control": "hex-printf",
+        "shell": "/bin/sh",
+        "exit": 0,
+        "actual_hex": "786566786262786266",
+        "expected_hex": "efbbbf",
+        "matches": false
+      },
+      {
+        "control": "hex-printf",
+        "shell": "/usr/local/bin/bash",
+        "exit": 0,
+        "actual_hex": "efbbbf",
+        "expected_hex": "efbbbf",
+        "matches": true
+      },
+      {
+        "control": "combined-redirection",
+        "shell": "/bin/sh",
+        "exit": 0,
+        "actual_hex": "",
+        "expected_hex": "6f75740a6572720a",
+        "matches": false
+      },
+      {
+        "control": "combined-redirection",
+        "shell": "/usr/local/bin/bash",
+        "exit": 0,
+        "actual_hex": "6f75740a6572720a",
+        "expected_hex": "6f75740a6572720a",
+        "matches": true
+      },
+      {
+        "control": "redirection-glob",
+        "shell": "/bin/sh",
+        "exit": 2,
+        "actual_hex": "",
+        "expected_hex": "676c6f620a",
+        "matches": false
+      },
+      {
+        "control": "redirection-glob",
+        "shell": "/usr/local/bin/bash",
+        "exit": 0,
+        "actual_hex": "676c6f620a",
+        "expected_hex": "676c6f620a",
+        "matches": true
+      }
+    ],
+    "scope": "Three isolated shell primitives, not upstream testcase reruns; old full-test work/SDK/result remain unchanged."
+  },
+  "recipe_correction": {
+    "change": "Declare bash:shells/bash alongside existing psutil TEST_DEPENDS; upstream LIT discovers real Bash through its existing getBashPath code.",
+    "original_Makefile_SHA256": "c86362280c59960516237354e645f5ffb55661e9a703600bbfe490289a7168d8",
+    "candidate_Makefile_SHA256": "5ca3ff0a3740295bbf67b9fcbbdec943dfc0ace150d205ba9f56d5b4830fc4ee",
+    "original_native_make_metadata_passed": true,
+    "actual_TEST_DEPENDS": [
+      "bash:shells/bash",
+      "py312-psutil>=0:sysutils/py-psutil@py312",
+      "/usr/local/bin/python3.12:lang/python312"
+    ],
+    "running_original_overlay_unchanged": true,
+    "full_upstream_tests_with_corrected_dependency_passed": false
+  },
+  "remaining": [
+    "Correct the memory-bound full-test fixture and investigate all actual unsuccessful outcomes without filters or retries.",
+    "Qualify original complete suites on both architectures with the corrected source dependency closure.",
+    "Finish independent installed-product and disposable-VM lifecycle acceptance, exact SDK/provenance admission and full release gates."
+  ],
+  "canonical_receipt_earned": false,
+  "release_qualified": false
+}

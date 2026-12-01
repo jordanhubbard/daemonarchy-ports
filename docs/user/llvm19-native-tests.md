@@ -2,8 +2,37 @@
 
 ## Current candidate and qualification boundary
 
+### Matched CURRENT construction and shell dependency, December 1
+
+The [native development record](../../verification/llvm19-native-shell-dependency-20261201.json)
+binds source `e63a89ed`, ports base `811c5242` and review `a89d2671`.
+The original ARM64 Poudriere producer completes all 23 packages with no failed,
+skipped or fetched packages. Its LLVM package is retained and independently
+copied. This is normal package construction; full upstream qualification is
+separate.
+
+The first original unfiltered ARM64 `do-test` exits 1 after the kernel kills
+the LIT Python runner for failed memory reclaim. The last reported progress is
+80,111 of 87,029, with 73 observed FAIL lines and no final JSON/XML report.
+Those counts describe a partial failed run. Complete failed work is retained
+with matching before/after manifests, a native archive decode check and an
+independently hash-verified archive copy. No passing full-suite result or exact
+independent replay is claimed.
+
+The recipe now declares Bash as a test dependency. Upstream LIT already finds
+Bash when installed and otherwise falls back to `/bin/sh`; the source scripts
+use Bash hexadecimal printf escapes, combined redirection and redirection
+globbing. Separate native controls as real nobody reproduce all three
+incompatibilities with FreeBSD sh and pass with genuine Bash. The original
+native make metadata query selects Bash alongside psutil and Python. No test
+body, assertion, expected result, filter or retry policy changes, and the old
+failed run remains failed. Full qualification with this dependency correction,
+resolution of the memory failure and all other unsuccessful outcomes remain
+open. The older detailed observations below retain their original pins.
+
 The review candidate is `llvm19-19.1.7_7`; no new package is published.
-Its current 94 port files include the newest one-line aligned-search fix.
+Its current 94 port files retain the aligned-search fix and declare Bash
+as an upstream-test dependency.
 R419 fresh checksum/full patch and strict 160,727-node comparison pass, and
 R416/R417 private runtime checks pass all 17 original memory-search methods.
 R421 normal configure/default build and R427 actual normal runtime pass.

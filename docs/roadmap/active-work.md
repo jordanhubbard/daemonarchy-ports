@@ -1,5 +1,14 @@
 # Native ports development
 
+The [December 1 LLVM development record](../../verification/llvm19-native-shell-dependency-20261201.json)
+adds a diagnosed Bash test dependency after genuine matched-CURRENT ARM64
+construction. The first original unfiltered command remains failed and partial:
+the kernel kills its runner for memory exhaustion after 80,111 of 87,029
+reported progress, with 73 observed FAIL lines. Separate shell controls and
+original make metadata pass; they do not replace full upstream qualification.
+Complete failed work is retained. Both-architecture full-suite, installed
+consumer, canonical lifecycle and release acceptance remain open.
+
 The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
 retains the opt-in EFI software KMS candidate and VirtIO extent repair together
 as revision 9. Fresh controller checks pass all three complete source profiles:

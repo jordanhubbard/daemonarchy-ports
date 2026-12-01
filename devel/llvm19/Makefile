@@ -15,7 +15,9 @@ WWW=		https://llvm.org/
 .include "${.CURDIR}/../llvm-devel/Makefile.LICENSE"
 
 LIB_DEPENDS=	libzstd.so:archivers/zstd
-TEST_DEPENDS=	${PYTHON_PKGNAMEPREFIX}psutil>=0:sysutils/py-psutil@${PY_FLAVOR}
+# Upstream LIT scripts require Bash redirections and printf escapes.
+TEST_DEPENDS=	bash:shells/bash \
+		${PYTHON_PKGNAMEPREFIX}psutil>=0:sysutils/py-psutil@${PY_FLAVOR}
 
 FLAVORS=	default lite
 FLAVOR?=	${FLAVORS:[1]}
