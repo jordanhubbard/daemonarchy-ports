@@ -1,0 +1,89 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-12-01T15:00:26.497635+00:00",
+  "scope": "Native bootstrap behavior and original make expansion controls for a build-setting repair. Full fresh dotnet source producer remains pending.",
+  "original_ports_base": "811c5242c7e0f4fd6f944f80cfcbc73347d3b89e",
+  "original_failure": {
+    "origin": "lang/dotnet",
+    "version": "10.0.14",
+    "bootstrap_SDK": "10.0.112",
+    "bootstrap_runtime": "10.0.12",
+    "result": "Real source build failed after the matched lib32 correction. ReadRepoInfoFromSourceManifest entered GetPossibleRunningNodes; Process.GetProcessesByName encountered Sysctl1 ESRCH3 while a process disappeared.",
+    "failed_complete_work_archive_SHA256": "8d80ed0d9dfe04101f65aa1e91c57768762d7677f57538f3b3577ecfeec0ef14",
+    "earlier_lib32_failure": "Separate original failure; already corrected with real matching lib32, not a version alias."
+  },
+  "change": "Set MSBUILDDISABLENODEREUSE=1 in build-only DOTNET_ENV and bump default PORTREVISION to1. Disposable build nodes need no cross-invocation reuse. Source-build flags, parallelism, produced runtime features and assertions unchanged.",
+  "native": {
+    "OS": "FreeBSD",
+    "CPU": "amd64",
+    "OSVERSION": 1600032,
+    "actor_UID": 65534,
+    "SDK_scope": "Actual retained original bootstrap SDK under readonly mount in an isolated matching world, using genuine recorded runtime dependency packages. Bootstrap binaries are observed inputs; unknown upstream producer provenance remains unknown."
+  },
+  "original_source_observation": [
+    "XMake reads MSBUILDDISABLENODEREUSE.",
+    "BuildParameters constructor and setter force EnableNodeReuse false when the environment value is1.",
+    "GetNodes only scans reusable processes when node reuse is enabled.",
+    "The produced newer runtime already has an ESRCH/InvalidOperationException handling patch; this setting addresses its older bootstrap runtime."
+  ],
+  "actual_native_controls": {
+    "Microsoft_Build_DLL_SHA256": "5f84f96031601681af7b2c273e10e49da9113400be43e4daee5797be5b2feb08",
+    "reflection_explicit_property_true_environment_0_exit": 0,
+    "reflection_explicit_property_true_environment_1_observed_false_exit": 0,
+    "real_MSBuild_project_build_configured_four_nodes_reuse_disabled_exit": 0,
+    "four_child_output_files_record_node_count_4": true,
+    "genuine_additional_dependencies": [
+      {
+        "name": "libunwind-devel",
+        "file": "libunwind-devel-g20261022_1.pkg",
+        "bytes": 171538,
+        "SHA256": "8adc13b8449f2bae62a5f5a17564a1f6e102b70af9e91ee9e7ea6febd88c9113"
+      },
+      {
+        "name": "libinotify",
+        "file": "libinotify-20240724_3.pkg",
+        "bytes": 28449,
+        "SHA256": "68a21b37b1c96a501b196be994c704b3245683570025fbff7267a80f485f5c14"
+      },
+      {
+        "name": "compat13x",
+        "file": "compat13x-amd64-13.5.1305000.20250911.pkg",
+        "bytes": 2646242,
+        "SHA256": "52fcf593c34e4561a4d7d2f514e8904f9f41bbd6aa97c5a912b80fd4ff8d6eed"
+      }
+    ],
+    "source_Makefile_SHA256": "0ecb09ebad0401271762045ca318d324cc2a74e7e71cf10bf7b2130ed3bca88b",
+    "native_make_expansion": {
+      "original": {
+        "PKGNAME": "dotnet-10.0.14",
+        "DOTNET_ENV": "PYTHON=/usr/local/bin/python3.12 CMAKE_LIBRARY_PATH=/usr/local/libunwind11/lib  CMAKE_INCLUDE_PATH=/usr/local/libunwind11/include  CPATH=/usr/local/libunwind11/include",
+        "MAKE_JOBS_NUMBER": "4",
+        "DOTNET_BUILD_SH_EXTRA_FLAGS": "--source-build",
+        "DOTNET_BUILD_SH_SOURCELINK_FLAG": "--release-manifest release.json",
+        "BOOTSTRAP_SDKVERSION": "10.0.112",
+        "CONFIGURE_ARGS": "",
+        "TEST_TARGET": ""
+      },
+      "corrected": {
+        "PKGNAME": "dotnet-10.0.14_1",
+        "DOTNET_ENV": "PYTHON=/usr/local/bin/python3.12 MSBUILDDISABLENODEREUSE=1 CMAKE_LIBRARY_PATH=/usr/local/libunwind11/lib  CMAKE_INCLUDE_PATH=/usr/local/libunwind11/include  CPATH=/usr/local/libunwind11/include",
+        "MAKE_JOBS_NUMBER": "4",
+        "DOTNET_BUILD_SH_EXTRA_FLAGS": "--source-build",
+        "DOTNET_BUILD_SH_SOURCELINK_FLAG": "--release-manifest release.json",
+        "BOOTSTRAP_SDKVERSION": "10.0.112",
+        "CONFIGURE_ARGS": "",
+        "TEST_TARGET": ""
+      }
+    }
+  },
+  "retained_preparation_failures": [
+    "SDK info in the smaller Qt fixture initially lacked the real libunwind11 runtime; actual recorded libunwind-devel, libinotify and compat13x archives were installed normally in that disposable world.",
+    "First dependency filename discovery assumed a numeric version; libunwind-devel has a g-prefixed snapshot version. No upstream source build or tests had started."
+  ],
+  "remaining": [
+    "Fresh full native source construction, original selected tests and sealed package/installed consumer acceptance on both architectures.",
+    "Canonical per-unit SDK/provenance/lifecycle and complete image/release qualification."
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

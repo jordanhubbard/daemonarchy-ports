@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Bind the 1.6 ports checkout candidates to the reviewed sources used by native
+  package construction. Both ABI-labelled seeds pass native isolated installation,
+  strict Git integrity and unprivileged source-access checks. Signed feeds and
+  final release qualification remain pending.
+
 - Add `security/t2-touchid`, KaiT2en's Apple T2 Touch ID bridge for fprintd
   (upstream commit `16b58080ebc8`, GPL-3.0-or-later with its attribution
   term), patched for FreeBSD and disabled by default, and a default-on
