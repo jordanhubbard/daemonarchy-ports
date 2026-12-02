@@ -718,14 +718,14 @@ The 252 aggregate skip attribution gap and canonical/release gates remain open.
 - **Priority:** P0
 - **Owner:** Original ports release integration
 - **Direction:** Deliver a commit-backed ports snapshot containing the reviewed changes used by the 1.6 native package build, with coherent optional checkout seeds.
-- **Conclusion:** The frozen native tree uses main 811c5242 plus PRs 145 through 148, while the retained ports checkout seed describes only 811c5242. Consolidate those existing reviewed inputs without changing the live build or claiming release acceptance. The owned daemonarchy ref is behind main at this observation; preserve both ancestries.
+- **Conclusion:** In progress. [The integrated snapshot](../../verification/integrated-native-ports-inputs-20261202.json) preserves selected main and all four review heads. Read-only comparison verifies 184,763 exact files, zero source mismatches or extras, and seven explicit documentation/report differences. The live build remains unchanged. The original native checkout producers are running for both explicit ABI labels; native consumers, signed feeds and release acceptance remain open.
 - **Depends on:** none
 - **Completion prerequisites:** none
 - **Implementation:**
-  - [ ] Merge current main and the four reviewed heads into an isolated branch without rewriting published history.
+  - [x] Merge current main and the four reviewed heads into an isolated branch without rewriting published history.
   - [ ] Verify all selected live native port files against the integrated Git tree and prepare exact source checkout inputs.
 - **Evidence:**
-  - [ ] Reviewed native overlay files, modes and inventory match the integrated commit; all original assertions and failed evidence remain retained.
+  - [x] Reviewed native overlay files, modes and inventory match the integrated commit; all original assertions and failed evidence remain retained.
   - [ ] Native package and checkout consumers use the same selected source identity; full feeds, canonical receipts and final media remain separately required.
 
 ### Pi4 EFI KMS allocator reopen

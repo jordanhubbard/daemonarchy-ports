@@ -47,6 +47,8 @@ admission and installed target execution remain unfinished.
 ## Current work
 
 The [active queue](docs/roadmap/active-work.md) owns PORT-UNIT-001.
+PORT-INTEGRATE-001 also binds the selected 1.6 package-build inputs to coherent
+optional checkout seeds; it grants no canonical or release acceptance.
 The [unit guide](docs/user/ports-units.md) defines the first closure and the
 [acceptance map](docs/architecture/design-traceability.md) keeps outstanding
 requirements visible. All implementation bytes stay in their original places.

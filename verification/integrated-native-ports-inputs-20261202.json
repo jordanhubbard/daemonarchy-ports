@@ -1,0 +1,77 @@
+{
+  "schema": "daemonarchy/integrated-native-ports-inputs@1",
+  "observed_UTC": "2026-12-02T23:05:20.581912+00:00",
+  "scope": "Commit-backed optional ports checkout candidate matching the original port sources used by the live frozen 31-root ARM package build. No complete feed, canonical receipt, final media or release qualification.",
+  "source_commit": "74c6c78d8520d29c0264aae04a1b98fe9d13e877",
+  "source_tree": "7765ae9509788e33c076102af05efe12d89d2bdf",
+  "selected_main": "811c5242c7e0f4fd6f944f80cfcbc73347d3b89e",
+  "retained_review_heads": {
+    "145": "b61886785e1fc52d32a5f047cce93291bb42a9ea",
+    "146": "f29c24f587107e11b707f2c5649efda76b6807c1",
+    "147": "76fa0b19fcf5a64968597b48b46d13e0f58f6d8d",
+    "148": "d655a47c240cecd0c16d2c5f34512da601d8fa4c"
+  },
+  "comparison": {
+    "expected_files": 184770,
+    "exact_file_bodies_and_executable_modes": 184763,
+    "source_mismatches": [],
+    "source_extras": [],
+    "documentation_and_review_differences": [
+      {
+        "path": "docs/README.md",
+        "reason": "body",
+        "expected_blob": "e4a0c9a4ac0d101f36d06f94cb7fd5670a7e1e08",
+        "live_blob": "693cf6f574d772fb366b9cf4983125f901f87164"
+      },
+      {
+        "path": "docs/roadmap/active-work.md",
+        "reason": "body",
+        "expected_blob": "b0075a54677d112b8d3bd8be1ae0d7e442bac440",
+        "live_blob": "ae4a9b89ed633b7674c0a3215e3d13db42db80a6"
+      },
+      {
+        "path": "docs/verification/README.md",
+        "reason": "body",
+        "expected_blob": "1a59b90c6630e9be3e8fc453325ff48ff6bb8781",
+        "live_blob": "b33a10eab69931d508ff46bbae8ba3fcbc3ab5e1"
+      },
+      {
+        "path": "docs/verification/desktop-file-utils-intent-cache-native-20261201.json",
+        "reason": "absent"
+      },
+      {
+        "path": "docs/verification/dotnet-bootstrap-node-reuse-native-20261201.json",
+        "reason": "absent"
+      },
+      {
+        "path": "docs/verification/qt6-tools-kmap-packaging-native-20261201.json",
+        "reason": "absent"
+      },
+      {
+        "path": "verification/llvm19-shared-atomic-development-20261202.json",
+        "reason": "absent"
+      }
+    ],
+    "extra_paths": [],
+    "read_only": true,
+    "passed": true
+  },
+  "checkout_production": {
+    "state": "in-progress",
+    "producer": "Original scripts/build-checkout-packages.py from product candidate",
+    "producer_SHA256": "df312a3768748b8e7c59e908a2e129c57f71981c5fa427cabb63d92820c9465a",
+    "native_host_architecture": "aarch64",
+    "target_ABIs": [
+      "FreeBSD:16:aarch64",
+      "FreeBSD:16:amd64"
+    ],
+    "kind": "source-only data packages; no machine-code cross compilation",
+    "installed_consumers_complete": false
+  },
+  "canonical_verification": {
+    "locks_current": 2,
+    "authority": "stale human documentation review",
+    "receipt": "not admitted"
+  },
+  "release_qualified": false
+}
