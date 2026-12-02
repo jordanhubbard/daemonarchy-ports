@@ -1,6 +1,6 @@
 PORTNAME=	llvm
 DISTVERSION=	19.1.7
-PORTREVISION=	8
+PORTREVISION=	9
 CATEGORIES=	devel lang
 MASTER_SITES=	https://github.com/llvm/llvm-project/releases/download/llvmorg-${DISTVERSION}/
 #MASTER_SITES=	https://github.com/llvm/llvm-project/releases/download/llvmorg-${DISTVERSION:S/rc/-rc/}/
@@ -297,6 +297,10 @@ USES+=		gnome
 
 .if ${PORT_OPTIONS:MCOMPILER_RT}
 LLVM_ENABLE_PROJECTS+=	compiler-rt
+.if ${ARCH} == "amd64" || ${ARCH} == "aarch64"
+# The native sanitizer tests load this shared runtime through dlopen().
+CMAKE_ARGS+=	-DCOMPILER_RT_BUILD_STANDALONE_LIBATOMIC=ON
+.endif
 .endif
 
 .if ${PORT_OPTIONS:MEXTRAS}
@@ -466,6 +470,9 @@ _CRTLIBDIR=	${_CRTBASEDIR}/lib
 _COMPILER_RT_LIBS=
 .for CRT_ARCH in ${COMPILER_RT_ARCHS}
 _COMPILER_RT_LIBS:= ${_COMPILER_RT_LIBS} ${COMPILER_RT_LIBS_${CRT_ARCH}:S|^|${_CRTLIBDIR}/${CRT_ARCH}-portbld-${OPSYS:tl}${OSREL}/|}
+.if ${ARCH} == "amd64" || ${ARCH} == "aarch64"
+_COMPILER_RT_LIBS+=	${_CRTLIBDIR}/${CRT_ARCH}-portbld-${OPSYS:tl}${OSREL}/libclang_rt.atomic.so
+.endif
 .endfor
 
 COMPILER_RT_IGNORELISTS=
