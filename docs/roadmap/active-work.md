@@ -12,6 +12,17 @@ Original producer and preparation failures remain retained. Fresh full producers
 on both architectures, full upstream and canonical SDK/lifecycle evidence,
 desktop/image acceptance and release closure remain open.
 
+The [.NET bootstrap node-reuse repair](../verification/dotnet-bootstrap-node-reuse-native-20261201.json)
+sets the supported build-only environment control after the original matched-SDK
+source build failed while scanning short-lived processes. Native unprivileged
+controls execute the actual retained bootstrap Microsoft.Build assembly: explicitly
+setting node reuse true remains true without the control and becomes false with
+it. A real MSBuild project configured for four nodes completes all four child
+outputs. Original native make expansion confirms source-build flags, job count
+and bootstrap selection remain unchanged. The failed full build remains failed;
+fresh full producers, package consumers and canonical/release acceptance remain
+open.
+
 The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
 retains the opt-in EFI software KMS candidate and VirtIO extent repair together
 as revision 9. Fresh controller checks pass all three complete source profiles:
