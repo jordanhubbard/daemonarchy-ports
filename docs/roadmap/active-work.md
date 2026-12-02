@@ -492,3 +492,18 @@ Historical package and registry observations retain their original identities.
 Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
+
+### [ ] PORT-INTEGRATE-001 — Unify selected 1.6 native build inputs and checkout seeds
+
+- **Priority:** P0
+- **Owner:** Original ports release integration
+- **Direction:** Deliver a commit-backed ports snapshot containing the reviewed changes used by the 1.6 native package build, with coherent optional checkout seeds.
+- **Conclusion:** The frozen native tree uses main 811c5242 plus PRs 145 through 148, while the retained ports checkout seed describes only 811c5242. Consolidate those existing reviewed inputs without changing the live build or claiming release acceptance. The owned daemonarchy ref is behind main at this observation; preserve both ancestries.
+- **Depends on:** none
+- **Completion prerequisites:** none
+- **Implementation:**
+  - [ ] Merge current main and the four reviewed heads into an isolated branch without rewriting published history.
+  - [ ] Verify all selected live native port files against the integrated Git tree and prepare exact source checkout inputs.
+- **Evidence:**
+  - [ ] Reviewed native overlay files, modes and inventory match the integrated commit; all original assertions and failed evidence remain retained.
+  - [ ] Native package and checkout consumers use the same selected source identity; full feeds, canonical receipts and final media remain separately required.
