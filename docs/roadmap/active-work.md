@@ -1,5 +1,7 @@
 # Native ports development
 
+The [desktop-file-utils intent cache cleanup](../verification/desktop-file-utils-intent-cache-native-20261201.json) repairs the retained CURRENT amd64 bulk deinstall failure without weakening its leftover checks. Both original upstream tests, native packaging, empty/populated-directory consumers and the complete targeted Poudriere build/install/deinstall run pass on the corrected source/kernel. The main release closure and ARM qualification remain open.
+
 The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
 retains the opt-in EFI software KMS candidate and VirtIO extent repair together
 as revision 9. Fresh controller checks pass all three complete source profiles:
