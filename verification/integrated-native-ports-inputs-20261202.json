@@ -57,7 +57,7 @@
     "passed": true
   },
   "checkout_production": {
-    "state": "in-progress",
+    "state": "produced-and-natively-consumed",
     "producer": "Original scripts/build-checkout-packages.py from product candidate",
     "producer_SHA256": "df312a3768748b8e7c59e908a2e129c57f71981c5fa427cabb63d92820c9465a",
     "native_host_architecture": "aarch64",
@@ -66,12 +66,205 @@
       "FreeBSD:16:amd64"
     ],
     "kind": "source-only data packages; no machine-code cross compilation",
-    "installed_consumers_complete": false
+    "installed_consumers_complete": true,
+    "artifacts": {
+      "aarch64": {
+        "artifacts": [
+          {
+            "file": "ports.json",
+            "bytes": 715,
+            "SHA256": "db0a204105bcbd947867f49d754f443388931d55435139a8fb928c5423c80962"
+          },
+          {
+            "file": "daemonarchy-ports-checkout-000-20261202.g74c6c78d8520_1.pkg",
+            "bytes": 249985421,
+            "SHA256": "14537eeda495e96378fb533e45f8549dd68d6f38744443ec91a52b610e455fd0"
+          }
+        ],
+        "packages": [
+          {
+            "name": "daemonarchy-ports-checkout-000",
+            "version": "20261202.g74c6c78d8520_1",
+            "ABI": "FreeBSD:16:aarch64"
+          }
+        ]
+      },
+      "amd64": {
+        "artifacts": [
+          {
+            "file": "ports.json",
+            "bytes": 715,
+            "SHA256": "77b0974d8a221c2356b57553767b94d904e8021342148bc46da64e908ee83886"
+          },
+          {
+            "file": "daemonarchy-ports-checkout-000-20261202.g74c6c78d8520_1.pkg",
+            "bytes": 250006750,
+            "SHA256": "a8e1e30f24b6741baac43c72a0f2a68e3f9f4df4a67ccaed76e26d0ae7f1ba4e"
+          }
+        ],
+        "packages": [
+          {
+            "name": "daemonarchy-ports-checkout-000",
+            "version": "20261202.g74c6c78d8520_1",
+            "ABI": "FreeBSD:16:amd64"
+          }
+        ]
+      }
+    }
   },
   "canonical_verification": {
     "locks_current": 2,
     "authority": "stale human documentation review",
     "receipt": "not admitted"
   },
-  "release_qualified": false
+  "release_qualified": false,
+  "native_consumers": {
+    "aarch64": {
+      "passed": true,
+      "commands": [
+        {
+          "name": "native-isolated-pkg-install",
+          "exit": 0
+        },
+        {
+          "name": "unchanged-public-materializer",
+          "exit": 0
+        },
+        {
+          "name": "full-strict-Git-fsck",
+          "exit": 0
+        },
+        {
+          "name": "actual-unprivileged-full-source-read",
+          "exit": 0
+        }
+      ],
+      "materialized_checkout": {
+        "commit": "74c6c78d8520d29c0264aae04a1b98fe9d13e877",
+        "tree": "7765ae9509788e33c076102af05efe12d89d2bdf",
+        "tracked_files": 184770,
+        "remotes": "origin\thttps://github.com/jordanhubbard/daemonarchy-ports.git (fetch)\norigin\thttps://github.com/jordanhubbard/daemonarchy-ports.git (push)\nupstream\thttps://github.com/freebsd/freebsd-ports.git (fetch)\nupstream\thttps://github.com/freebsd/freebsd-ports.git (push)\n"
+      },
+      "actual_native_source_permissions": {
+        "source_regular_files": 184770,
+        "source_and_metadata_symlinks": 0,
+        "Git_metadata_files": 9,
+        "directories": 48751,
+        "all_directory_and_regular_modes_match": true,
+        "unprivileged_read": {
+          "actual_UID": 65534,
+          "source_reads": 4,
+          "committed_executable_access": true
+        }
+      },
+      "main_package_database_unchanged": true,
+      "native_FreeBSD_version": 1600032,
+      "scope": "Source-only isolated package/materializer acceptance; no installed product, new-current-kernel or final-media acceptance."
+    },
+    "amd64": {
+      "passed": true,
+      "commands": [
+        {
+          "name": "native-isolated-pkg-install",
+          "exit": 0
+        },
+        {
+          "name": "unchanged-public-materializer",
+          "exit": 0
+        },
+        {
+          "name": "full-strict-Git-fsck",
+          "exit": 0
+        },
+        {
+          "name": "actual-unprivileged-full-source-read",
+          "exit": 0
+        }
+      ],
+      "materialized_checkout": {
+        "commit": "74c6c78d8520d29c0264aae04a1b98fe9d13e877",
+        "tree": "7765ae9509788e33c076102af05efe12d89d2bdf",
+        "tracked_files": 184770,
+        "remotes": "origin\thttps://github.com/jordanhubbard/daemonarchy-ports.git (fetch)\norigin\thttps://github.com/jordanhubbard/daemonarchy-ports.git (push)\nupstream\thttps://github.com/freebsd/freebsd-ports.git (fetch)\nupstream\thttps://github.com/freebsd/freebsd-ports.git (push)\n"
+      },
+      "actual_native_source_permissions": {
+        "source_regular_files": 184770,
+        "source_and_metadata_symlinks": 0,
+        "Git_metadata_files": 9,
+        "directories": 48751,
+        "all_directory_and_regular_modes_match": true,
+        "unprivileged_read": {
+          "actual_UID": 65534,
+          "source_reads": 4,
+          "committed_executable_access": true
+        }
+      },
+      "main_package_database_unchanged": true,
+      "native_FreeBSD_version": 1600026,
+      "scope": "Source-only isolated package/materializer acceptance; no installed product, new-current-kernel or final-media acceptance."
+    }
+  },
+  "closed_controls": {
+    "scope": "Closed native ports-source comparison, original source-only package producers and both native consumers. Package files held separately by ABI. No final release acceptance.",
+    "aarch64_controls": {
+      "file": "integrated-ports-arm-controls-20261202-r1.tar",
+      "bytes": 6135808,
+      "SHA256": "99b79818d7bf97025b03c4150883c7bdf8d4b85418deb21b2cdf020dee1198d8",
+      "files": 35
+    },
+    "amd64_controls": {
+      "file": "integrated-ports-amd64-controls-20261202-r1.tar",
+      "bytes": 389120,
+      "SHA256": "fb6bd15e8bb35590f1574583468f66b4a54fdf46b87c3b078c2cdc92888facbc",
+      "files": 17
+    }
+  },
+  "independent_custody": {
+    "matching_full_artifact_bytes_on_two_physical_hosts": true,
+    "artifacts": [
+      {
+        "file": "inventory.json",
+        "bytes": 1326,
+        "SHA256": "cbca5da7bf842065d7ce4567bd062bf1265853b191ca6380eb9aa124823191b6"
+      },
+      {
+        "file": "controls-inventory.json",
+        "bytes": 608,
+        "SHA256": "860eb1c865c2c3429406e0825e36c17a173fa8834ae59e9cffacd51408f30afb"
+      },
+      {
+        "file": "aarch64/ports.json",
+        "bytes": 715,
+        "SHA256": "db0a204105bcbd947867f49d754f443388931d55435139a8fb928c5423c80962"
+      },
+      {
+        "file": "aarch64/daemonarchy-ports-checkout-000-20261202.g74c6c78d8520_1.pkg",
+        "bytes": 249985421,
+        "SHA256": "14537eeda495e96378fb533e45f8549dd68d6f38744443ec91a52b610e455fd0"
+      },
+      {
+        "file": "amd64/ports.json",
+        "bytes": 715,
+        "SHA256": "77b0974d8a221c2356b57553767b94d904e8021342148bc46da64e908ee83886"
+      },
+      {
+        "file": "amd64/daemonarchy-ports-checkout-000-20261202.g74c6c78d8520_1.pkg",
+        "bytes": 250006750,
+        "SHA256": "a8e1e30f24b6741baac43c72a0f2a68e3f9f4df4a67ccaed76e26d0ae7f1ba4e"
+      },
+      {
+        "file": "integrated-ports-arm-controls-20261202-r1.tar",
+        "bytes": 6135808,
+        "SHA256": "99b79818d7bf97025b03c4150883c7bdf8d4b85418deb21b2cdf020dee1198d8"
+      },
+      {
+        "file": "integrated-ports-amd64-controls-20261202-r1.tar",
+        "bytes": 389120,
+        "SHA256": "fb6bd15e8bb35590f1574583468f66b4a54fdf46b87c3b078c2cdc92888facbc"
+      }
+    ],
+    "closed_control_files_independently_reopened": 52,
+    "both_isolated_package_registries_independently_checked": true,
+    "inspector_failure_retained": "An initial in-memory SQLite deserialize could not open its journal-mode header; immutable file-copy inspection passes. No native case or original suite was retried."
+  }
 }

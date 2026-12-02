@@ -713,20 +713,20 @@ Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
 
-### [ ] PORT-INTEGRATE-001 — Unify selected 1.6 native build inputs and checkout seeds
+### [x] PORT-INTEGRATE-001 — Unify selected 1.6 native build inputs and checkout seeds
 
 - **Priority:** P0
 - **Owner:** Original ports release integration
 - **Direction:** Deliver a commit-backed ports snapshot containing the reviewed changes used by the 1.6 native package build, with coherent optional checkout seeds.
-- **Conclusion:** In progress. [The integrated snapshot](../../verification/integrated-native-ports-inputs-20261202.json) preserves selected main and all four review heads. Read-only comparison verifies 184,763 exact files, zero source mismatches or extras, and seven explicit documentation/report differences. The live build remains unchanged. The original native checkout producers are running for both explicit ABI labels; native consumers, signed feeds and release acceptance remain open.
+- **Conclusion:** Completed the source-seed deliverable. The [pinned snapshot and closed native evidence](../../verification/integrated-native-ports-inputs-20261202.json) bind the selected build sources to both explicit-ABI checkout packages. ARM and AMD64 consumers install each package in an isolated root, run the production materializer and strict Git checks, verify all 184,770 files and modes, and pass actual UID-65534 reads without changing the host package database. Both physical custody hosts independently reopen the closed artifact bytes, reports and isolated package registries. Full binary feeds, canonical receipts, signed publication, final media and all original release goals remain separately open.
 - **Depends on:** none
 - **Completion prerequisites:** none
 - **Implementation:**
   - [x] Merge current main and the four reviewed heads into an isolated branch without rewriting published history.
-  - [ ] Verify all selected live native port files against the integrated Git tree and prepare exact source checkout inputs.
+  - [x] Verify all selected live native port files against the integrated Git tree and prepare exact source checkout inputs.
 - **Evidence:**
   - [x] Reviewed native overlay files, modes and inventory match the integrated commit; all original assertions and failed evidence remain retained.
-  - [ ] Native package and checkout consumers use the same selected source identity; full feeds, canonical receipts and final media remain separately required.
+  - [x] Native package and checkout consumers use the same selected source identity; full feeds, canonical receipts and final media remain separately required.
 
 ### Pi4 EFI KMS allocator reopen
 
