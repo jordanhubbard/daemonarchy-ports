@@ -1,0 +1,76 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T20:56:02.343713+00:00",
+  "scope": "Fresh native AMD64 original source configure/build/default Meson tests and exact committed list regression; not complete eight-target ports/package qualification",
+  "review_base": "f3bf6b61e9dd97749d81b711368d74c5f4122638",
+  "original_ARM_source": "0c46d1810ffcbb14aebff4f3a4cf5f215c11b72c",
+  "upstream_distfile_SHA256": "661f225be4c667abc4962f075717db4252b63c84480f6d37b26050d029da8fa0",
+  "normative_sources": [
+    "https://specifications.freedesktop.org/desktop-entry/latest/recognized-keys.html",
+    "https://specifications.freedesktop.org/desktop-entry/latest/value-types.html"
+  ],
+  "native": {
+    "OS": "FreeBSD",
+    "CPU": "amd64",
+    "kernel_API": 1600026,
+    "GLib_and_Gio": "2.88.3",
+    "bootstrap_source_provenance": "Unknown for observed installed GLib/Gio and native build tools; not admitted current SDK producers",
+    "unprivileged_existing_worker_mutex": true
+  },
+  "unpatched_control": {
+    "fresh_configure_build_and_original_cache_test_exit": 0,
+    "exact_committed_new_regression_exit": 1,
+    "valid_empty_plain_and_all_four_invalid_controls_pass": true,
+    "valid_terminated_and_multiple_terminated_lists_rejected": true
+  },
+  "patched": {
+    "both_patches_zero_fuzz": true,
+    "fresh_configure_build_and_full_Meson_test_exit": 0,
+    "program_results": [
+      {
+        "name": "desktop-file-utils:intent-cache",
+        "result": "OK",
+        "exit": 0
+      },
+      {
+        "name": "desktop-file-utils:implements-terminator",
+        "result": "OK",
+        "exit": 0
+      }
+    ],
+    "new_eight_scenarios": [
+      "empty",
+      "plain",
+      "terminated",
+      "multiple-terminated",
+      "interior-empty",
+      "trailing-empty",
+      "leading-empty",
+      "invalid-interface"
+    ],
+    "exact_discovery_commands_match_execution": true,
+    "original_cache_script_body_and_assertions_unchanged": true,
+    "port_declared_shebang_adjustment_only": "/bin/bash to /usr/local/bin/bash",
+    "native_program_skips_or_failures": 0,
+    "testlog_SHA256": "53468597dcd415eb1f8d2afc398a13a889da64058085a27d863368e862a7e8a2"
+  },
+  "observer_error": "Initial result reader expected an unqualified Meson name and raised StopIteration after both tests passed. Read-only completion matches exact project-qualified names and commands against original discovery. Original error retained; no tests or builds replayed.",
+  "selected_host_and_original_inputs_unchanged": true,
+  "custody": {
+    "status": "terminal-native-desktop-file-source-cases-and-observer-error-retained",
+    "records": 371,
+    "archive_sha256": "79fc2bb1d6211172b52cbd9f6b819fb42de67ca06c0b2b26d319418e644ce1b3",
+    "archive_bytes": 785918,
+    "manifest_sha256": "86d3fa6eb98003ea80823a9b7fb2b112d0edb79f1e3ad95e6dac2651b3578dfb",
+    "independent_all_bodies_types_modes_uid_gid_links_verified": true,
+    "original_negative_control_and_observer_failure_retained": true
+  },
+  "historical_ARM": "Original source pin remains separate: eight construction targets, both default Meson programs and sealed/normal20-command acceptance retained in PR104 source-pinned bootstrap record. Historical packages are not requalified by this fresh upstream-source run.",
+  "remaining": [
+    "Fresh complete eight-target ports construction and actual package upgrade at current head",
+    "Matching complete current SDK and producer provenance on both architectures",
+    "Canonical per-unit lifecycle/SDK/TCB and full platform/release acceptance"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

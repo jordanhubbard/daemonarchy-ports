@@ -1,0 +1,20 @@
+--- hyprtester/plugin/build.sh.orig
++++ hyprtester/plugin/build.sh
+@@ -1,4 +1,4 @@
+ #!/bin/sh
+ 
+-make clean
+-make all LUA_INCLUDES="${1}"
++gmake clean
++gmake all LUA_INCLUDES="${1}"
+--- hyprtester/plugin/src/main.cpp.orig
++++ hyprtester/plugin/src/main.cpp
+@@ -8,6 +8,8 @@
+ #include <vector>
+ #include <array>
+ #include <tuple>
++
++#include <ranges>
+ 
+ #define private   public
+ #define protected public

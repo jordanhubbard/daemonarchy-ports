@@ -1,0 +1,56 @@
+{
+  "scope": "Native FreeBSD amd64 source security regression only; not matched CURRENT, package or complete upstream suite acceptance",
+  "exit": 0,
+  "elapsed_seconds": 4.43629751726985,
+  "original_source_files": 514,
+  "source_unchanged": true,
+  "source_receipt_SHA256": "114bd1b9b717654a18470701e263b6d4ad3b11cb8c91122bed9458bda972fdf2",
+  "selected_test_cases": 18,
+  "kernel_OSVERSION": "1600026",
+  "Python": "3.12.14 (main, Sep 26 2026, 01:14:54) [Clang 21.1.8 (https://github.com/llvm/llvm-project.git llvmorg-21.1.8-0-g2078da",
+  "stderr_SHA256": "ce0e96a718160387c7c1df5b98d3304cea1cacc7d4ca4e3e769e34281f45442a",
+  "bootstrap_provenance": "Observed installed Python and pytest provider; complete source-built SDK provenance not established",
+  "canonical_or_release_acceptance": false,
+  "actual_outcomes": {
+    "run": 18,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "pytest_provider": {
+    "provider": "pytest",
+    "version": "9.1.1",
+    "sha256": "ee37885c9583f843390684dfb496907f87a0905128e7a3cf4ad227f49ff34c2d"
+  },
+  "production_module_SHA256": "2946a5e9920600731ca79c7b50b7072a3280fdbe30d50005bbd6ef0e3863e82b",
+  "prior_setup_failure": "r1 produced two unittest loader errors before any test execution; source unchanged. Original logs retained. r2 uses a different allocated worker with real pytest installed; no test dependency stub or host installation.",
+  "XML_review": [
+    {
+      "year": "2023",
+      "prior_records": 369,
+      "new_records": 369,
+      "modified": [
+        "1b38aec4-4149-4c7d-851c-3c4de3a1fbd0"
+      ],
+      "added": [],
+      "all_other_records_byte_identical": true
+    },
+    {
+      "year": "2026",
+      "prior_records": 690,
+      "new_records": 691,
+      "modified": [
+        "690144e9-4f88-11f1-982e-00a098b42aeb"
+      ],
+      "added": [
+        "5e63ecc4-23ac-4f2f-b01a-0ac4e942f3e4"
+      ],
+      "all_other_records_byte_identical": true
+    }
+  ],
+  "remaining": [
+    "Complete original setuptools suite",
+    "Matched CURRENT package construction/acceptance and all selected flavors/architectures",
+    "Canonical lifecycle/SDK and full 1.6 release acceptance"
+  ]
+}

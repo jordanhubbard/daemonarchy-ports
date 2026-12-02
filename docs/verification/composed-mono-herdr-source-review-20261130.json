@@ -1,0 +1,346 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-12-01T00:11:47.362891+00:00",
+  "scope": "Reviewed Mono13/Herdr7 source composition and native FreeBSD source-command controls; not a fresh product or full-suite result",
+  "source_selection": {
+    "Mono_origin_candidate": "83acbb845aa48af241af50af318749adac7c9ad4",
+    "Herdr_origin_candidate": "fa35f5a2bd7e4c4cacedb0343e0d118100f42bcd",
+    "retained_Omarchy_version": "4.6.0-rc1_2",
+    "all_other_non_documentation_files_equal_selected_composition": true,
+    "histories_integrated": [
+      {
+        "PR": "72",
+        "candidate": "83acbb845aa48af241af50af318749adac7c9ad4",
+        "conflicts_resolved": [
+          "docs/roadmap/active-work.md"
+        ],
+        "non_documentation_tree_unchanged_from_selected_composition": true
+      },
+      {
+        "PR": "74",
+        "candidate": "259306a972c6a2419833396d12b09c6be6fde88d",
+        "conflicts_resolved": [
+          "docs/roadmap/active-work.md",
+          "lang/mono5.20/Makefile",
+          "sysutils/herdr/Makefile"
+        ],
+        "non_documentation_tree_unchanged_from_selected_composition": true
+      },
+      {
+        "PR": "75",
+        "candidate": "ee1616ee17bfe7a7f7a0a4ecc0bc6de21a282ac1",
+        "conflicts_resolved": [
+          "docs/roadmap/active-work.md",
+          "lang/mono5.20/Makefile"
+        ],
+        "non_documentation_tree_unchanged_from_selected_composition": true
+      },
+      {
+        "PR": "79",
+        "candidate": "fa35f5a2bd7e4c4cacedb0343e0d118100f42bcd",
+        "conflicts_resolved": [],
+        "non_documentation_tree_unchanged_from_selected_composition": true
+      }
+    ]
+  },
+  "native_Mono": {
+    "status": "native-original-test-restoration-and-all-selected-patches-pass",
+    "scope": "Native FreeBSD source restoration and patch controls, not native Mono construction, suite or package acceptance",
+    "whole_seconds": 900,
+    "minimum_free_GiB": 94,
+    "maximum_owned_GiB": 20,
+    "owner_PID": 8227,
+    "canonical_or_release_acceptance": false,
+    "initial_capacity": {
+      "disk_free_bytes": 912282378240,
+      "RAM_free_plus_inactive_bytes": 25498996736,
+      "RAM_total_bytes": 33708625920
+    },
+    "verified_original_inputs": [
+      {
+        "file": "mono-5.20.1.34.tar.bz2",
+        "SHA256": "cd91d44cf62515796ba90dfdc274bb33471c25a2f1a262689a3bdc0a672b7c8b",
+        "bytes": 246845984
+      },
+      {
+        "file": "monolite-linux-1051000004-latest.tar.gz",
+        "SHA256": "209804685ba87ecc5838addc8f089e858bfad4c7627c26d118f4f6889648e0cd",
+        "bytes": 4820712
+      },
+      {
+        "file": "mono-mono-feca91f7eb1b440a6520cf754370b98271339d1a_GH0.tar.gz",
+        "SHA256": "49265b237621781c02974ebc15d46e7b1d28adf16b566e4173efb9d4ac0d907c",
+        "bytes": 72846885
+      },
+      {
+        "file": "mono-xunit-binaries-bb583470c7fc9f5b8369a4c273176c8202f00b1a_GH0.tar.gz",
+        "SHA256": "09fce83d542a816c33eeac492b04a8501c12d53ba7b842aa65acef868da6b3bf",
+        "bytes": 411575
+      }
+    ],
+    "capacity": {
+      "disk_free_bytes": 910782205952,
+      "RAM_free_plus_inactive_bytes": 23367127040,
+      "RAM_total_bytes": 33708625920
+    },
+    "phases": [
+      {
+        "name": "original-test-input-restoration",
+        "exit": 0
+      },
+      {
+        "name": "patch-configure.ac",
+        "exit": 0
+      },
+      {
+        "name": "patch-external_boringssl_CMakeLists.txt",
+        "exit": 0
+      },
+      {
+        "name": "patch-external_boringssl_crypto_cpu-aarch64-linux.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mcs_class_Mono.Security_Mono.Security.X509_X509StoreManager.cs",
+        "exit": 0
+      },
+      {
+        "name": "patch-mcs_class_aot-compiler_Makefile",
+        "exit": 0
+      },
+      {
+        "name": "patch-mcs_tools_mdoc_Makefile",
+        "exit": 0
+      },
+      {
+        "name": "patch-mcs_tools_mono-configuration-crypto_lib_Mono.Configuration.Crypto_KeyContainerCollection.cs",
+        "exit": 0
+      },
+      {
+        "name": "patch-mcs_tools_xbuild_data_12.0_Microsoft.CSharp.targets",
+        "exit": 0
+      },
+      {
+        "name": "patch-mcs_tools_xbuild_data_14.0_Microsoft.CSharp.targets",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_btls_CMakeLists.txt",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_eglib_gfile-posix.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_mini_Makefile.am.in",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_mini_aot-compiler.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_mini_driver.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_mini_exceptions-ppc.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_mini_mini-posix.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_mini_mini-ppc.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_sgen_sgen-archdep.h",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_tests_Makefile.am",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_utils_mono-proclib.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_utils_mono-sigcontext.h",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_utils_mono-state.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-mono_utils_mono-threads.c",
+        "exit": 0
+      },
+      {
+        "name": "patch-runtime_Makefile.am",
+        "exit": 0
+      },
+      {
+        "name": "patch-scripts_mono-heapviz",
+        "exit": 0
+      },
+      {
+        "name": "ARM-extra-patch",
+        "exit": 0
+      }
+    ],
+    "original_release_nodes_preserved": 86299,
+    "restored_missing_nodes": 3485,
+    "owned_allocated_bytes": 1556498432,
+    "kernel_OSVERSION": "1600029",
+    "final_capacity": {
+      "disk_free_bytes": 910782205952,
+      "RAM_free_plus_inactive_bytes": 23353491456,
+      "RAM_total_bytes": 33708625920
+    },
+    "elapsed_seconds": 145.25697379099984
+  },
+  "Mono_context_only_patch_refresh": {
+    "original-default": {
+      "exit": 0,
+      "postimage_SHA256": "6ee80ba8d656f18a39ee8064a58f84b51babc953e6cc119e5ccdb58f301a2488"
+    },
+    "refreshed-F0": {
+      "exit": 0,
+      "postimage_SHA256": "6ee80ba8d656f18a39ee8064a58f84b51babc953e6cc119e5ccdb58f301a2488"
+    }
+  },
+  "Mono_prior_failed_control": {
+    "status": "retained",
+    "reason": "Old GENMDESC patch context names cpu-wasm.h without its current mini-ops.h prerequisite. Strict BSD-patch -F0 refuses it. Refreshed context reproduces exactly the old default-patch postimage; no build rule or assertion changes."
+  },
+  "native_Herdr": {
+    "scope": "Native FreeBSD AMD64 complete Herdr port-patch source control only, not a new native build/test/package result",
+    "kernel_OSVERSION": "1600029",
+    "source_receipt_SHA256": "df363eef7a37c278845994471fcd3183db8fe80cb74c75d99700a8f80067f1cb",
+    "upstream_archive_SHA256": "a2486b09a8153630f6a19e72606ba1c961a6194bce13c09cba67ccce5e4252de",
+    "all24_native_BSD_patch_F0": [
+      {
+        "patch": "patch-Cargo.lock",
+        "exit": 0
+      },
+      {
+        "patch": "patch-crates_ghostty-vt_build.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-docs_next_api_herdr-api.schema.json",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_api_schema_plugins.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_app_api.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_app_api_plugins_manifest.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_app_api_plugins_mod.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_cli_plugin.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_client_endpoint_ssh_metadata.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_integration_env.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_integration_tests.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_platform_freebsd.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_platform_mod.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_remote_attach.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-src_update.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_api__ping.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_auto__detect.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_cli_harness.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_cli_plugins.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_fixtures_plugin-smoke_herdr-plugin.toml",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_live_handoff.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_machine__api.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-tests_support_mod.rs",
+        "exit": 0
+      },
+      {
+        "patch": "patch-vendor_libghostty-vt_pkg_simdutf_vendor_simdutf.h",
+        "exit": 0
+      }
+    ],
+    "patched_source_files": 2957,
+    "complete_patched_file_body_manifest_SHA256": "673b3348403747e016223e4795a5303ff817e8b3f6ef67d4c7a0f82a9c6df72c"
+  },
+  "bootstrap_boundary": "Observed native base BSD patch, Python and shell; complete source-built SDK provenance not established. Original pinned monolite/xUnit binaries remain explicit bootstrap/test inputs, not newly source-built SDK products.",
+  "historical_native_results": "Retained original Mono revision12 package and failed full suite, revision13 prerequisite controls, Herdr revision7 sealed integration/full-suite success and earlier unexplained timeout all keep their exact original identities. No failure is waived.",
+  "remaining": [
+    "Fresh Mono revision13 complete build/package and unchanged full original check -k target, fixtures, failures and lifecycle",
+    "Fresh Herdr construction, full original suite and sealed/normal lifecycle on matching CURRENT without private base-library overrides",
+    "Current desktop package/installed snapshot/update/rollback acceptance",
+    "Complete source-built dependency closure and canonical Component/SDK/lifecycle and full1.6 acceptance"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false,
+  "portable_original_controller_suite": {
+    "discovered": 40,
+    "passed": 39,
+    "skipped": 1,
+    "failed": 0,
+    "original_discovery_command": "python3 -B -m unittest discover -s Tools/daemonarchy -p test_*.py",
+    "original_sources_assertions_and_deadlines_unchanged": true,
+    "native_or_release_acceptance": false
+  }
+}

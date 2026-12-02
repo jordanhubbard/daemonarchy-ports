@@ -1,0 +1,92 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T20:40:00.689498+00:00",
+  "scope": "XMLcharent original offline tests and actual pkg-generated private XML/SGML catalog scripts; integration evidence, not complete current package or release qualification",
+  "review_base": "d5b8b9b66d56877563c8c38c12cf3804af9a7e64",
+  "integration_base": "a6b8a6d9063b7da0377ed26569de3d558a659543",
+  "native": {
+    "OS": "FreeBSD",
+    "CPU": "amd64",
+    "kernel_API": 1600026,
+    "unprivileged_actor": true,
+    "same_root_owned_worker_mutex": true,
+    "selected_base_kernel_compiler_pkg_database_and_global_catalog_bytes_unchanged": true,
+    "bootstrap_source_provenance": "Unknown; observed native tools are not admitted current SDK producers"
+  },
+  "xmlcharent": {
+    "distfile_SHA256": "d73b6bee025a031fd641679652b852c8add72d834e4085f5c9351c2c5d4b51be",
+    "old_catalog_bridge_exit": 1,
+    "exact_original_bridge_exit": 0,
+    "unchanged_cases_passed": [
+      "iso-lat1.ent PUBLIC resolution and character value",
+      "iso-lat2.ent PUBLIC resolution and character value",
+      "iso-grk1.ent PUBLIC resolution and character value",
+      "iso-grk2.ent PUBLIC resolution and character value",
+      "iso-cyr1.ent PUBLIC resolution and character value",
+      "iso-cyr2.ent PUBLIC resolution and character value",
+      "iso-num.ent PUBLIC resolution and character value",
+      "iso-dia.ent PUBLIC resolution and character value",
+      "iso-pub.ent PUBLIC resolution and character value",
+      "iso-box.ent PUBLIC resolution and character value",
+      "iso-tech.ent PUBLIC resolution and character value",
+      "iso-grk3.ent PUBLIC resolution and character value",
+      "iso-grk4.ent PUBLIC resolution and character value",
+      "iso-amso.ent PUBLIC resolution and character value",
+      "iso-amsb.ent PUBLIC resolution and character value",
+      "iso-amsr.ent PUBLIC resolution and character value",
+      "iso-amsn.ent PUBLIC resolution and character value",
+      "iso-amsa.ent PUBLIC resolution and character value",
+      "iso-amsc.ent PUBLIC resolution and character value",
+      "missing PUBLIC catalog rejected without a signal",
+      "catalog recovery preserves character value"
+    ],
+    "catalog_and_original_test_unchanged_since_review_base": true
+  },
+  "keyword_repair": {
+    "cause": "pkg expands percent-s in keyword scripts as the payload size; a 25-byte fixture produces printf percent-25-s, adding leading spaces to short lookup output and breaking the anchored entry-type check",
+    "causal_control": "Actual native package-generated hook registers short XML/SGML entries once, then repeated post-install exits 1 with duplicate-entry error",
+    "rejected_fix": "Doubling the percent still produced the size-expanded format on observed pkg 2.8.4; failed candidate retained",
+    "fix": "Feed lookup output to grep with a literal here-document, avoiding pkg percent expansion",
+    "exact_inputs": {
+      "xmlcatmgr.ucl": "b1cf4bf9765f531cbd4ae9dece84b4f83921d2914186b727f176ea6b2d717289",
+      "test_xmlcatmgr_keyword_native.py": "16cae9a30f83eefd8840b4258faf07a4f73109e4c8a6aac2f07e19e31c43517d"
+    },
+    "permanent_regression": "Tools/daemonarchy/test_xmlcatmgr_keyword_native.py",
+    "command": "python3 Tools/daemonarchy/test_xmlcatmgr_keyword_native.py Keywords/xmlcatmgr.ucl /absolute/fresh/workdir",
+    "exact_permanent_regression_exit": 0,
+    "checks": [
+      "native pkg creates real fixture archive and expands original keyword",
+      "fresh XML and SGML registration",
+      "repeated registration preserves catalog bytes, mtime, mode and ownership",
+      "missing nextCatalog restored while same-identifier public entry survives",
+      "malformed XML returns nonsignal exit 1 and preserves both catalog files",
+      "valid recovery",
+      "generated deinstallation removes only typed registrations",
+      "unrelated XML and SGML user entries and same-identifier public entry survive"
+    ],
+    "no_live_package_installation_or_upgrade_performed": true
+  },
+  "retained_observer_errors": [
+    "Initial malformed-parser observer expected an exit greater than 1; actual xmlcatmgr reports 1. Corrected regression requires observed nonsignal exit 1 and unchanged catalog state.",
+    "Unpatched duplicate-registration observer also required unchanged mtime; duplicate failure can rewrite metadata. Corrected candidate still must preserve bytes and metadata on successful repeated installation."
+  ],
+  "custody": {
+    "status": "all-seven-terminal-native-cases-retained",
+    "records": 432,
+    "archive_sha256": "36273895efa7ded263e04801d9064def3c199e6da915a7e359f5993fcb40940b",
+    "archive_bytes": 146604,
+    "manifest_sha256": "9f6bc64e94e1f4c70d9d4b269669737deae13aa9bba98148a12ff288e7d30389",
+    "independent_all_bodies_types_modes_uid_gid_links_verified": true,
+    "failed_cases_retained": true
+  },
+  "historical_scope": "Existing source-pinned ARM normal package upgrades, sealed checks and paired legacy DocBook module checks remain in xmlcharent-public-catalog-20261125.json; unrelated historical package totals are not fresh release acceptance",
+  "remaining": [
+    "Fresh full eight-target ports construction and actual normal upgrade at this final keyword revision",
+    "All shared keyword consumers need exact current package qualification; impacted-origin inventory is not qualification",
+    "Current matching complete source SDK and trusted toolchain closure",
+    "Canonical per-unit provenance, lifecycle and release receipts",
+    "Physical platform acceptance and remaining full 1.6 release gates"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

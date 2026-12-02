@@ -1,0 +1,67 @@
+{
+  "schema": "daemonarchy/scoped-development-evidence@1",
+  "date": "2026-11-30",
+  "work": [
+    "ARM-004",
+    "RPI-001",
+    "SYNC-001",
+    "RELEASE-FLOW-001"
+  ],
+  "status": "tested-software-integrated-physical-and-release-gates-open",
+  "integrated_main": "eb1aaffd1323dfb07767154f4803309f36af7288",
+  "release_1_6_fast_forward_verified": true,
+  "products": [
+    {
+      "product": "Hyprland",
+      "native_qualified_review_head": "cb7604faebebeb772c74b9bedee4f81a56137054",
+      "integrated_PR": 142,
+      "merge_commit": "deb8bdc98ec3f058bc6dae28a93da78c7565e39e",
+      "exact_tested_port_tree_preserved_at_integration": true
+    },
+    {
+      "product": "Aquamarine",
+      "native_qualified_review_head": "14cc16cfd55e1b36f3fc3cbfc275392ab7d68076",
+      "integrated_PR": 141,
+      "merge_commit": "026ca83ad994bb3f9babac16dc6beffab254e0c6",
+      "exact_tested_port_tree_preserved_at_integration": true
+    },
+    {
+      "product": "DRM",
+      "native_qualified_review_head": "c45fbf2e0f3efd2310341efaef9dae5846abc2b1",
+      "integrated_PR": 140,
+      "merge_commit": "eb1aaffd1323dfb07767154f4803309f36af7288",
+      "exact_tested_port_tree_preserved_at_integration": true
+    }
+  ],
+  "native_results": {
+    "Hyprland_current": "all nine original phases and 857/857 upstream tests; 648 packaged payloads match original stage",
+    "Hyprutils": "143 unchanged original Debug tests; original Release zero-discovery retained",
+    "Aquamarine": "all nine phases and four original tests each for current and ABI-compatible builds; packaged render/primary/EACCES controls pass",
+    "DRM": "current ARM EFI-on/off and amd64 original construction; 23 VirtIO and 16404 EFI helper cases; actual native device and normal local solver controls pass",
+    "native_sources_changed_by_integration": false,
+    "native_builds_replayed_for_integration": false
+  },
+  "source_custody": {
+    "all_original_failed_cases_and_artifact_bytes_retained": true,
+    "historical_1600031_results_not_promoted_to_1600032": true,
+    "EFI_patch_from_PR85_SHA256": "9ddf75af385eb6e253eb87653457c27c8f08082150b62e7bd175027566ec169d",
+    "EFI_pkg_plist_from_PR85_SHA256": "05dd1dfa33f3db08213c9d72d73e3640ef07476653bfa20c6d040c1422ef2bfe",
+    "PR139_contained_by_ancestry": true,
+    "PR85_and_PR86_closed_as_superseded": true,
+    "source_branches_preserved": true
+  },
+  "documentation_only_followup": [
+    "Correct stale revision-9 README claims using already-retained native results; no recipe, patch, package payload or test body changed."
+  ],
+  "remaining": [
+    "physical Pi4 boot and default desktop/input on exact new media",
+    "native SD, full RAM, original thermal limits, power/reset and complete peripherals",
+    "signed feed and full matched boot-set upgrade/rollback",
+    "current source/toolchain admission, human authority review and canonical lifecycle receipts",
+    "all 17 original Daemonarchy 1.6 goals"
+  ],
+  "R14_image_changed": false,
+  "R14_stick_written": false,
+  "canonical_lifecycle_admitted": false,
+  "release_complete": false
+}

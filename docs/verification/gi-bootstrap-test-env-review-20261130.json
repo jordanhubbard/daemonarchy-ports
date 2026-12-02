@@ -1,0 +1,41 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-11-30T20:59:10.594468+00:00",
+  "scope": "Integrate bootstrap-only test environment repair; historical native results stay bound to original source/artifacts",
+  "review_base": "3f9d86f77090dc22ac9c8866f382fe7c223535c6",
+  "native_source": "af07b9b82fd4d0db8b7932aa41f671cb367f5dc8",
+  "origin_inputs_equal_native_source": true,
+  "makefile_SHA256": "3d65afb1d39b3684d54f54a7ad912ba7497924a57cb5b6d2a916e368b8872a1b",
+  "implementation_review": [
+    "Only FLAVOR=bootstrap receives the existing build PKG_CONFIG_LIBDIR and original LDFLAGS in TEST_ENV",
+    "Current meson.mk explicitly appends MESON_TESTTHREADS to TEST_ENV; bsd.port.mk uses TEST_ENV for the test launcher",
+    "Bootstrap pkgconfig link is already created by the original post-extract target; this reuses its namespace",
+    "Default flavor, test source/assertions/selection, dependencies and options remain unchanged",
+    "Shipping payload contract unchanged, so no package revision bump"
+  ],
+  "historical_native_record": {
+    "review": 104,
+    "source": "2335b65b266254d81460651458c44d22d18aa1d2",
+    "path": "docs/verification/native-python-bootstrap-20261124.json",
+    "component": "gobject-introspection@bootstrap",
+    "construction_targets_passed": 8,
+    "original_Meson_programs": {
+      "OK": 64,
+      "FAIL": 0,
+      "SKIP": 0
+    },
+    "package_SHA256": "78849ee2b70debf3fe67476823100480eb26bf44eabca7d016209f8fd255814d",
+    "sealed_and_normal_commands_each": 27,
+    "earlier_missing_metadata_and_linker_failures_retained": true,
+    "repaired_original_Python_pkgconfig_integrity_step_stays_historical": true
+  },
+  "fresh_native_execution_during_review": false,
+  "remaining": [
+    "Fresh full bootstrap construction and unchanged64-program suite on both current SDK architectures",
+    "Default flavor and current whole-recipe package/runtime acceptance remain separate",
+    "Canonical per-unit source/bootstrap/lifecycle/SDK/TCB admission",
+    "Full1.6 platform desktop installer update rollback signing and publication gates"
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}

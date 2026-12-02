@@ -1,5 +1,34 @@
 # Native ports development
 
+The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
+retains the opt-in EFI software KMS candidate and VirtIO extent repair together
+as revision 9. Fresh controller checks pass all three complete source profiles:
+3,697 files with EFI enabled and 3,691 each for ARM EFI-disabled and amd64.
+Every source file byte, mode and symlink target matches the complete pinned
+upstream archive plus its independently applied selected patch delta. All
+applicable 16,404 EFI and 23 VirtIO helper cases and the original AMD reservation
+checks pass within the unchanged 300-second bound. The retained baseline is
+unchanged. Earlier location-observer and extraction-timeout cases stay failed.
+The explicit device control compiles on the controller but remains unrun
+natively. Matching 1600032 construction, sealed package/device and physical
+acceptance remain pending; historical 1600031 results and R12 stay unchanged.
+
+The [VirtIO framebuffer extent repair](../../verification/drm-virtio-framebuffer-bounds-development-20261130.json)
+adds a full GEM-object range check to the existing custom framebuffer callback.
+The exact original callback accepts four invalid ranges in the retained
+controller diagnostic; the repaired callback rejects all four, keeps the exact-fit
+case and balances every reference. All 23 production-helper cases and zero-fuzz
+patch application pass. Matching-CURRENT original port construction, real device
+ioctl/modeset controls and package acceptance remain pending. This source repair
+does not modify R12 or qualify the physical Pi4 display.
+
+### [ ] PORT-BRCM-001 — Qualify Broadcom packages and Pi SDIO operation
+
+- **Owner:** net/if_brcmfmac-kmod and matching source/kernel profiles.
+- **Direction:** Retain all downstream PCIe/security patches while enabling aarch64 development and original FreeBSD CTF generation.
+- **Evidence:** [Native package and independent consumer results](../user/brcmfmac-native-packages.md) cover arm64 GENERIC-MMCCAM and amd64 GENERIC, original package scripts, complete payload checks and two installed-driver cycles. The amd64 base SDIO dependency requires reboot for cleanup; a real same-disk reboot restored the original module list.
+- **Remaining:** Physical PCIe/SDIO radios, Pi power/pin/firmware integration, association/traffic/recovery, native SD/Ethernet regression, final CURRENT closure and canonical provenance/SDK/lifecycle admission. No signed feed or release acceptance is implied.
+
 ### [ ] PORT-UNIT-001 — Qualify original port and shared make composition
 
 - **Priority:** P1
@@ -34,6 +63,174 @@ profile/toolchain admission remain the next work; this rebind grants no receipt.
   - [ ] Build/package/install the selected ports in the disposable native worker and inspect every original test outcome.
   - [ ] Qualify the matching CURRENT package closure and independent virtual-fprintd/software failure behavior.
 - **Evidence:** Native phase logs and package manifests remain separate from canonical Component/SDK/lifecycle receipts. No physical Touch ID success is claimed; physical sensor acceptance is outside this execution.
+
+
+
+### [ ] PORT-MONO-001 — Qualify ARM64 Mono bootstrap compiler serialization
+
+- **Priority:** P1
+- **Owner:** lang/mono5.20 native ARM64 port
+- **Direction:** Complete the existing ARM64 Roslyn serialization at direct bootstrap compiler calls without reducing default build concurrency or dependencies.
+- **Conclusion:** The original full selected ARM64 closure crashes in Mono and skips four dependents. Two direct bootstrap calls omit the existing serialization flags; the candidate is not yet natively qualified. Product issue #333 tracks this work.
+- **Depends on:** Daemonarchy issue #333 and COMP-001
+- **Implementation:**
+  - [ ] Extend the existing aarch64-only patch to both direct BOOTSTRAP_MCS calls and bump PORTREVISION; preserve all original options, distfiles and four make jobs.
+- **Evidence:**
+  - [ ] Preserve the original native SIGSEGV log and exact source/patch identities; qualify a full default-options native build/package, original tests and all skipped dependents before complete selected-closure and release acceptance.
+
+The native source99 diagnostic builds of both the original revision and the
+bootstrap serialization candidate completed, so the original source97 build
+crash is not yet reproduced under that newer kernel. The candidate's original
+`make test` (`check -k`, four make jobs, default X11 and all test dependencies)
+failed: Roslyn compilation crashed, some upstream test inputs were missing,
+and the sampling profiler aborted after `clock_nanosleep` returned EOPNOTSUPP.
+The complete failed work directory, cores, logs and reports are retained on
+healthy storage. These failures remain release qualification gaps.
+
+A separate native clock probe reproduced the profiler's incorrect selection of
+the unsupported process CPU sleep clock. A follow-up port patch selects it only
+after a successful probe and retains the existing monotonic clock fallback.
+The fallback passed the standalone native probe. Rebuilding the actual runtime
+with that one source change then passed all nine unchanged original profiler
+checks, including the previously aborting sampling case. The original port
+source, all 174 cached package bytes and the host guards remained unchanged in
+that declared runtime experiment; both its closed evidence and the earlier full
+failure archive are verified on two healthy hosts. The remaining original tests,
+a complete revised-port build and the affected closure still require
+qualification. No complete Mono test or causal bootstrap crash-repair pass is
+claimed.
+
+The same diagnostic worker also reproduced the original test compiler's
+SIGSEGV/abort once in three invocations of the unchanged `builtin-types.cs`
+input. Adding only `/parallel-` compiled all three paired invocations; all five
+produced executables each passed their 80 original runtime cases. The ARM64-only
+workaround now also covers the direct compiler definitions in `mono/mini` and
+`mono/tests`, retaining four make jobs and the complete test selection.
+
+The release tarball omits three required test sources and seven xUnit binaries.
+Restore those inputs from the exact original Mono 5.20.1.34 tag commit
+`feca91f7eb1b440a6520cf754370b98271339d1a` and its xUnit submodule commit
+`bb583470c7fc9f5b8369a4c273176c8202f00b1a`, with checksum-bound distfiles.
+These upstream prebuilt test tools do not establish source-built SDK provenance.
+The complete revised original test target and a clean revision 7 port build
+remain qualification requirements.
+
+The retained-workdir follow-up completed with 249 passing cases in five XML
+reports, but its full target still failed on further omitted test inputs. Its
+generated compiler rules also remained old under disabled maintainer mode, so
+it does not qualify the new compiler flags. An expanded audit found 3,472
+missing original-tag test files (about 16 MB), including the NUnit launcher,
+shared test helpers and runtime fixtures. A revision 8 follow-up restores the
+original test trees without overwriting existing files or downstream patches.
+The existing monodoc test files match the original api-doc-tools submodule;
+restoring the test directories makes their original relative paths resolve.
+A clean original autoreconf/configure/build/package and the complete revised
+test target remain required; the failed workdir and raw reports are retained
+and verified on two healthy hosts.
+
+The clean revision 8 native build completed and activated the intended compiler
+flags. Its full original test target still failed: the gc-descriptor compiler
+has a separate definition without the ARM workaround; FreeBSD's empty AOT
+suffix aliases AOT recipes to ordinary DLL targets; and six original-tag test
+inputs remain absent outside the previously restored trees. The retained run
+includes 27,914 passing mini test executions across 23 optimization combinations
+and 293 passing XML cases, but these do not qualify the complete target. All
+original reports, the compiler core and the complete workdir are preserved on
+two healthy hosts. The produced revision 8 package is also preserved separately;
+the first observer checked only an absent convenience repository path.
+
+Revision 9 extends the existing ARM compiler workaround to every remaining
+Mono test compiler definition, assigns the ELF AOT suffix on FreeBSD and
+restores the remaining original-tag resource/remote-executor/xbuild fixtures
+without overwriting source. Default options, four make jobs and all original
+test groups remain selected. Complete native patch/extraction checks, a clean
+revised build and the full upstream test target remain required.
+
+### [ ] PORT-HERDR-001 — Bind the required Zig compiler series
+
+- **Owner:** sysutils/herdr and its vendored libghostty-vt build.
+- **Direction:** Retain the original default build and bind its actual compiler requirement through the shared Zig framework.
+- **Implementation:** Select `USES=zig:016` and bump PORTREVISION. The current unversioned Zig port supplies 0.17, while the vendored Ghostty build requires 0.16 and fails with removed Build API members under 0.17. The existing `lang/zig016` origin supplies the required compiler at the existing command path.
+- **Evidence:** The original default AMD64 source99/ports2ba0 bulk reached the actual vendored Ghostty compile and failed with both the version requirement and missing `Build.build_root`. The complete failed log and frozen port inputs are preserved on two healthy hosts. Actual native FreeBSD metadata resolves the original compiler dependency to `lang/zig` 0.17 and the candidate to `lang/zig016` 0.16, retaining the original Cargo flags, four jobs and options in the isolated view. A clean source-built compiler/package build, original runtime controls and the complete selected closure still require qualification; no passing build or SDK/lifecycle receipt is implied by this repair.
+
+
+The fresh revision 9 build on the complete current ports source tree first
+rebuilt all 21 stale test-support dependencies successfully, but failed before
+packaging or upstream tests during compiler AOT generation. Giving FreeBSD its
+proper `.so` AOT suffix exposes an original GNU Make whitespace bug: two compiler
+profile options expand into separate arguments, and Mono treats the second
+`,profile=...` argument as an assembly path. Actual native GNU Make 4.4.1 and the
+two unchanged source profile files reproduce that argument split. Defining the
+separator as one literal space preserves both profiles in one AOT option.
+Revision 10 applies that narrow original Makefile correction and keeps all AOT
+work, default options, four jobs and original tests selected. The failed full
+revision 9 work directory and all output remain retained; full revised native
+build, package, original tests and affected current closure are still required.
+
+The isolated actual compiler follow-up reproduces the original malformed
+argument failure. With the separator corrected, Mono reads both unchanged
+profiles and compiles all 132 selected compiler methods, then fails because
+the default native jail has no `as`. Bind the real GNU assembler through the
+shared binutils support, selecting only AS and retaining the base compiler and
+linker; retain it as a runtime dependency for `mono --aot` too. The next native
+control uses a verified source-built binutils package in a private directory,
+with no installation on the live worker. Full port/package/test and current
+closure qualification remain required after these focused controls.
+
+The corrected native AOT control now completes with both original profiles:
+all 132 methods compile, GNU assembler 2.44 assembles the output and the base
+linker produces an ELF64 AArch64 shared image. The original runtime, compiler,
+mscorlib and profile inputs remain byte-identical, and host state is unchanged.
+The source-built assembler and Zstd dependency were extracted into a private
+directory; no packages were installed on the live worker. The original argument
+failure and missing-assembler failure remain preserved alongside the successful
+control. Native ports metadata confirms only AS switches to binutils; base
+CC/CXX/LD, default MONOLITE/NLS/X11, four jobs, the six test-support dependencies
+and the full `check -k` target remain selected. These focused checks do not
+qualify a complete revision 10 build, package, upstream tests or release closure.
+
+The complete revision 10 build gets past AOT argument assembly and all six
+compiler AOT image generations, but aborts when Roslyn starts to build mscorlib.
+The ARM64 PLT decoder expects ADRP/ADD; FreeBSD LLD 21 relaxes nearby sequences
+to NOP/ADR. The original core, all runtime/compiler/AOT inputs and complete
+failed workdir are retained on two healthy hosts with source/cache/host guards.
+An actual native control generates each of the six assembly objects once and
+links those same objects both ways. Default linking reproduces the exact
+trampoline assertion; adding only `--no-relax` preserves every PLT entry and
+runs the compiler with all six AOT images loaded. All original input bytes stay
+unchanged. Revision 11 selects that native AOT linker flag on FreeBSD ARM64,
+preserving AOT, the base compiler/linker, four jobs, profiles and original tests.
+A clean revised port build, package and full original upstream tests remain
+required; the successful controlled compiler startup is bounded evidence.
+
+### [ ] PORT-HERDR-001 — Bind the required Zig compiler series
+
+- **Owner:** sysutils/herdr and its vendored libghostty-vt build.
+- **Direction:** Retain the original default build and bind its actual compiler requirement through the shared Zig framework.
+- **Implementation:** Select `USES=zig:016` and bump PORTREVISION. The current unversioned Zig port supplies 0.17, while the vendored Ghostty build requires 0.16 and fails with removed Build API members under 0.17. The existing `lang/zig016` origin supplies the required compiler at the existing command path.
+- **Evidence:** The original default AMD64 source99/ports2ba0 bulk reached the actual vendored Ghostty compile and failed with both the version requirement and missing `Build.build_root`. The complete failed log and frozen port inputs are preserved on two healthy hosts. Actual native FreeBSD metadata resolves the original compiler dependency to `lang/zig` 0.17 and the candidate to `lang/zig016` 0.16, retaining the original Cargo flags, four jobs and options in the isolated view. A clean source-built compiler/package build, original runtime controls and the complete selected closure still require qualification; no passing build or SDK/lifecycle receipt is implied by this repair.
+
+### [ ] PORT-DESKTOP-002 — Qualify current desktop package snapshots
+
+- **Owner:** x11-wm/omarchy and the retained FreeBSD adapter.
+- **Direction:** Package the reviewed current desktop and native adapter without treating their focused tests as complete release acceptance.
+- **Implementation:** Select Omarchy `853c91cea133c203fe199329b85278dc213ccf9c` and adapter `0c139ec87394775ea948a8ad945c9a8035ef3485`, retaining the existing dated package version with PORTREVISION 1. Update the network patch to preserve upstream's `switchingNetwork` term and the existing FreeBSD NetworkManager guard. Refresh the package inventory for the exact added/deleted sources and native adaptation, including the translation watcher and privileged firmware helper.
+- **Evidence:** Both complete source archives match every Git blob, mode and path (5,709 desktop and 87 adapter files) and are verified on two healthy hosts. Original native checksum/extract/patch/FreeBSD adaptation succeeds in a fresh private view after the one network hunk rebase; the first failed patch, reject and complete workdir remain preserved. The first observer's environment-directory override mistake was stopped and preserved, then corrected with native make command-line variables and explicit directory checks. Original port files and host/jail package inventories remain unchanged. The adapted firmware helper has its native Bash interpreter with `-p` retained. The candidate package list follows the original install mapping; actual native build/package/staging/check-plist/install, installed helper/policy and GUI behavior, complete current source/ports closure and per-unit SDK/lifecycle acceptance remain required.
+
+The first actual native desktop package run resolves its original dependencies,
+verifies both source checksums and reaches staging, but developer QA rejects
+three new script interpreters. Extend the original shebang selection to the
+console-font Python script and app scaffold. Preserve the firmware helper's
+`-p` flag when rewriting the retained dev-link command copy. The normal main
+command was already rewritten correctly. Keep developer stage QA, package,
+plist and install checks enabled. Preserve the complete original selected work
+directory on both success and failure in subsequent native workflow artifacts;
+the first run's complete uploaded raw logs remain retained. Original native
+package/staging/plist/install qualification still requires a fresh corrected run.
+
+The snapshot diagnostics above retain their original November 18 input identities.
+After synchronization this branch keeps the newer snapshot selected by owned
+main below; those historical results do not qualify a replacement snapshot.
 
 ### Current Omarchy snapshot for SYNC-001
 
@@ -507,3 +704,330 @@ The 252 aggregate skip attribution gap and canonical/release gates remain open.
 - **Evidence:**
   - [ ] Reviewed native overlay files, modes and inventory match the integrated commit; all original assertions and failed evidence remain retained.
   - [ ] Native package and checkout consumers use the same selected source identity; full feeds, canonical receipts and final media remain separately required.
+
+### Pi4 EFI KMS allocator reopen
+
+The physical current-kernel Pi4 recognizes the EFI KMS device and fixed mode,
+but the installed Aquamarine 0.15.1_2 / Hyprland 0.56.2_2 diagnostic session exits
+during backend initialization. libdrm supplies a render-node name that this
+KMS-only device does not expose; the allocator reopen path treats the failed
+open as fatal. Direct native GBM and EGL initialization on the primary node
+succeeds. A corrected short-IPC/logging baseline still fails; the initial
+namespace error and both native failures remain retained.
+
+The Aquamarine 0.16.0_3 source repair falls back to the same descriptor's primary
+node only when opening the reported render node returns ENOENT or ENODEV.
+Primary authentication is retained, and permission/device faults remain fatal.
+Original patches, tests and dependency/option constraints are unchanged.
+The first repair (0.16.0_2 and an ABI 14 compatibility build, 0.15.1_3)
+passes all nine original native port phases, all four current upstream tests,
+and independent packaged real-render-node and unprivileged EACCES controls.
+The original missing-device failure and candidate primary reopen both pass
+on the physical Pi4. Its compositor advances through allocator creation but
+still fails EGL DRM device identity lookup; that failure is retained.
+
+A native and physical non-modeset probe confirms the existing GBM renderer
+initializes GLES 3.2 llvmpipe with 76 formats on this same device. The next
+source revision retains the normal renderer attempt and falls back to the
+same owned GBM allocator only when no render descriptor exists. Construction
+of this changed revision, candidate physical compositor rendering, and
+canonical source/SDK/lifecycle admission remain pending. The [observation record](../../verification/aquamarine-missing-render-node-20261130.json)
+keeps these source and runtime boundaries separate.
+
+The paired Aquamarine GBM repair now passes all nine original native construction
+commands and all four upstream tests for each of 0.16.0_3 and the ABI-compatible
+0.15.1_4 diagnostic. Independent packaged render/primary/EACCES controls pass;
+all 1,043 retained native evidence records are reopened and verified on another
+host. With the separate Hyprland primary-reopen repair, the physical Pi4 renders
+a fullscreen native Wayland terminal, independently verified from its actual
+1920×1080 framebuffer. This temporary software-rendered configuration is scoped
+in the [observation record](../../verification/aquamarine-missing-render-node-20261130.json);
+it does not qualify the default desktop, input, image boot, GPU acceleration or
+all 17 original release goals. Earlier failures remain retained.
+
+### Pi4 compositor primary-device reopen
+
+With the paired Aquamarine allocator and GBM renderer repairs, the physical
+Pi4 initializes its DRM backend and reaches Hyprland's own renderer. The
+installed Hyprland 0.56.2_2 independently opens libdrm's nonexistent render-node
+name and asserts `Couldn't open a gbm fd`. Explicit diagnostic logging reveals
+this failure; the earlier failed sessions remain preserved.
+
+The current 0.57.2_5 source candidate retries only ENOENT/ENODEV through
+Aquamarine's authenticated same-device primary reopen operation. Permission
+failures and the existing primary-only and evdi paths remain intact. The exact
+0.56.2_3 compatibility package passes all nine original construction commands
+and independent package/runtime checks. Paired with Aquamarine 0.15.1_4 it
+renders a fullscreen native Wayland terminal on the physical Pi4: the real
+1920×1080 framebuffer contains 2,047,365 matching blue pixels. The compositor
+exits zero; the terminal receives status 230 after deliberate server shutdown.
+This temporary software-rendered configuration does not qualify the default
+desktop, input, image boot or GPU acceleration.
+
+The original production test command discovered zero tests. Enabling upstream
+WITH_TESTS exposes original plugin build errors: BSD make misreads its GNU
+Makefile and a private macro changes libc++ ranges class access. Retain every
+original test, use declared GNU make for the plugin and include ranges before
+the macro. A fresh 0.56.2_4 case with both original BUILD_TESTING and upstream
+WITH_TESTS flags passes all 270 discovered unit tests with zero failures, under
+the unchanged deadlines. Its missing-test-prerequisite predecessor remains
+failed. Both prior failures and the original zero-discovery result are retained.
+The interactive test driver builds but has not been executed. Current 0.57.2_5
+native construction and its full 857-test result are recorded below; canonical
+admission and full release acceptance remain pending in the [observation record](../../verification/hyprland-absent-render-node-20261130.json).
+
+The first current-version native build correctly refuses the SDK's older
+hyprutils 0.14.2. Native hyprutils 0.14.4 construction and normal package
+upgrade/file checks pass with the same SONAME13 and unchanged other providers;
+its Release test command discovers no tests; the separate original Debug
+profile passes 143 unchanged tests. A fresh compositor build then exposes a missing direct
+`<algorithm>` include in Socket2's `std::replace` caller. Add that header while
+retaining the original compiler flags, tests and ARM no-PCH workaround. Both
+failed cases remain retained; the corrected current-version result follows.
+
+With the include repair, current compositor construction passes and the full
+suite discovers 857 tests: 834 pass and 23 capture-fixture cases abort. Nine
+fixture writes use INTEGER pointers for seven options now registered as Bool;
+that unchecked API makes those writes unsafe. Use BOOL pointers with identical
+initial values, preserve both permission-enabled cases and every original
+assertion. A fresh native case passes all 857 discovered tests with zero failures,
+then completes all nine original package phases within 554.607 seconds. Independent
+acceptance reopens the package, matches all 648 payloads to the original stage,
+resolves its libraries and runs its ELF version query unprivileged. All 337
+sealed evidence records, including original failures, are verified on another
+host. A later unrelated inspection exceeded the first worker allocation; its
+failed record is retained. The fresh evidence-recovery VM exits cleanly within
+its own 1800-second bound with all source hashes unchanged. The matching utilities library
+separately passes all 143 upstream tests in its original Debug mode; the Release
+package remains unchanged.
+
+### Earlier native checkpoint retained as history
+
+The [original review 0758c563 checkpoint](../verification/native-checkpoint-0758c563-active-work.txt)
+retains its earlier Python conversion and Nose installation holds verbatim.
+Later source-identified entries above supersede those earlier holds. The
+[initial Nose source3 conversion-only control](../verification/nose-conversion-source3-initial-control-20261126.json)
+remains separate from the cumulative source8 report. These historical reports
+do not establish present worker health, complete SDK or release admission.
+
+### Native libuv kqueue poll repair
+
+The original FreeBSD ARM64 `poll_nested_kqueue` test fails because both
+nonblocking operations reject the kqueue descriptor with `ENOTTY`. The candidate
+checks that descriptor using a zero-event, zero-timeout `kevent` call before
+accepting this specific failure. Native controls preserve a pending event and
+reject five other descriptor cases. Seven original poll cases pass; the two
+Windows-only cases keep their original skips. Test code and filters stay unchanged.
+
+The [native observation](../verification/libuv-freebsd-kqueue-20261124.json)
+binds the original and candidate source bodies. The probe relinks original test
+objects; it is separate from a fresh complete port build. The full unfiltered
+runner invokes all 451 cases: 436 pass, 12 keep original skips, and three
+pre-existing connect/UDP failures remain. Network-policy and IPv6 fixture
+qualification is still needed.
+AMD64, independent packages, normal installation and canonical lifecycle/SDK
+acceptance remain open. No kernel or network policy is changed by this repair.
+
+The preceding libuv paragraph records the initial relinked prototype. Later
+original construction and sealed/normal static/shared controls are retained
+under the libuv group in the [historical bootstrap report](../verification/native-python-bootstrap-20261124.json):
+435 of 451 cases pass, 13 retain original skips, and the same three connect/UDP
+cases fail. This is a failed full-suite result. The reviewed production patch
+reproduces the exact native-tested poll source hash from the checksum-bound
+1.52.1 distfile. Main already used revision 2 before this repair, so the
+new library is revision 3; that package identity has not been built or accepted.
+Matched-CURRENT native construction, AMD64, those network failures and canonical
+lifecycle/SDK/release acceptance remain open.
+
+### [ ] PORT-MONO-001 — Qualify ARM64 Mono bootstrap compiler serialization
+
+- **Priority:** P1
+- **Owner:** lang/mono5.20 native ARM64 port
+- **Direction:** Complete the existing ARM64 Roslyn serialization at direct bootstrap compiler calls without reducing default build concurrency or dependencies.
+- **Conclusion:** The original full selected ARM64 closure crashes in Mono and skips four dependents. Two direct bootstrap calls omit the existing serialization flags; the candidate is not yet natively qualified. Product issue #333 tracks this work.
+- **Depends on:** Daemonarchy issue #333 and COMP-001
+- **Implementation:**
+  - [ ] Extend the existing aarch64-only patch to both direct BOOTSTRAP_MCS calls and bump PORTREVISION; preserve all original options, distfiles and four make jobs.
+- **Evidence:**
+  - [ ] Preserve the original native SIGSEGV log and exact source/patch identities; qualify a full default-options native build/package, original tests and all skipped dependents before complete selected-closure and release acceptance.
+
+The native source99 diagnostic builds of both the original revision and the
+bootstrap serialization candidate completed, so the original source97 build
+crash is not yet reproduced under that newer kernel. The candidate's original
+`make test` (`check -k`, four make jobs, default X11 and all test dependencies)
+failed: Roslyn compilation crashed, some upstream test inputs were missing,
+and the sampling profiler aborted after `clock_nanosleep` returned EOPNOTSUPP.
+The complete failed work directory, cores, logs and reports are retained on
+healthy storage. These failures remain release qualification gaps.
+
+A separate native clock probe reproduced the profiler's incorrect selection of
+the unsupported process CPU sleep clock. A follow-up port patch selects it only
+after a successful probe and retains the existing monotonic clock fallback.
+The fallback passed the standalone native probe. Rebuilding the actual runtime
+with that one source change then passed all nine unchanged original profiler
+checks, including the previously aborting sampling case. The original port
+source, all 174 cached package bytes and the host guards remained unchanged in
+that declared runtime experiment; both its closed evidence and the earlier full
+failure archive are verified on two healthy hosts. The remaining original tests,
+a complete revised-port build and the affected closure still require
+qualification. No complete Mono test or causal bootstrap crash-repair pass is
+claimed.
+
+The same diagnostic worker also reproduced the original test compiler's
+SIGSEGV/abort once in three invocations of the unchanged `builtin-types.cs`
+input. Adding only `/parallel-` compiled all three paired invocations; all five
+produced executables each passed their 80 original runtime cases. The ARM64-only
+workaround now also covers the direct compiler definitions in `mono/mini` and
+`mono/tests`, retaining four make jobs and the complete test selection.
+
+The release tarball omits three required test sources and seven xUnit binaries.
+Restore those inputs from the exact original Mono 5.20.1.34 tag commit
+`feca91f7eb1b440a6520cf754370b98271339d1a` and its xUnit submodule commit
+`bb583470c7fc9f5b8369a4c273176c8202f00b1a`, with checksum-bound distfiles.
+These upstream prebuilt test tools do not establish source-built SDK provenance.
+The complete revised original test target and a clean revision 7 port build
+remain qualification requirements.
+
+The retained-workdir follow-up completed with 249 passing cases in five XML
+reports, but its full target still failed on further omitted test inputs. Its
+generated compiler rules also remained old under disabled maintainer mode, so
+it does not qualify the new compiler flags. An expanded audit found 3,472
+missing original-tag test files (about 16 MB), including the NUnit launcher,
+shared test helpers and runtime fixtures. A revision 8 follow-up restores the
+original test trees without overwriting existing files or downstream patches.
+The existing monodoc test files match the original api-doc-tools submodule;
+restoring the test directories makes their original relative paths resolve.
+A clean original autoreconf/configure/build/package and the complete revised
+test target remain required; the failed workdir and raw reports are retained
+and verified on two healthy hosts.
+
+The clean revision 8 native build completed and activated the intended compiler
+flags. Its full original test target still failed: the gc-descriptor compiler
+has a separate definition without the ARM workaround; FreeBSD's empty AOT
+suffix aliases AOT recipes to ordinary DLL targets; and six original-tag test
+inputs remain absent outside the previously restored trees. The retained run
+includes 27,914 passing mini test executions across 23 optimization combinations
+and 293 passing XML cases, but these do not qualify the complete target. All
+original reports, the compiler core and the complete workdir are preserved on
+two healthy hosts. The produced revision 8 package is also preserved separately;
+the first observer checked only an absent convenience repository path.
+
+Revision 9 extends the existing ARM compiler workaround to every remaining
+Mono test compiler definition, assigns the ELF AOT suffix on FreeBSD and
+restores the remaining original-tag resource/remote-executor/xbuild fixtures
+without overwriting source. Default options, four make jobs and all original
+test groups remain selected. Complete native patch/extraction checks, a clean
+revised build and the full upstream test target remain required.
+
+
+The fresh revision 9 build on the complete current ports source tree first
+rebuilt all 21 stale test-support dependencies successfully, but failed before
+packaging or upstream tests during compiler AOT generation. Giving FreeBSD its
+proper `.so` AOT suffix exposes an original GNU Make whitespace bug: two compiler
+profile options expand into separate arguments, and Mono treats the second
+`,profile=...` argument as an assembly path. Actual native GNU Make 4.4.1 and the
+two unchanged source profile files reproduce that argument split. Defining the
+separator as one literal space preserves both profiles in one AOT option.
+Revision 10 applies that narrow original Makefile correction and keeps all AOT
+work, default options, four jobs and original tests selected. The failed full
+revision 9 work directory and all output remain retained; full revised native
+build, package, original tests and affected current closure are still required.
+
+The isolated actual compiler follow-up reproduces the original malformed
+argument failure. With the separator corrected, Mono reads both unchanged
+profiles and compiles all 132 selected compiler methods, then fails because
+the default native jail has no `as`. Bind the real GNU assembler through the
+shared binutils support, selecting only AS and retaining the base compiler and
+linker; retain it as a runtime dependency for `mono --aot` too. The next native
+control uses a verified source-built binutils package in a private directory,
+with no installation on the live worker. Full port/package/test and current
+closure qualification remain required after these focused controls.
+
+The corrected native AOT control now completes with both original profiles:
+all 132 methods compile, GNU assembler 2.44 assembles the output and the base
+linker produces an ELF64 AArch64 shared image. The original runtime, compiler,
+mscorlib and profile inputs remain byte-identical, and host state is unchanged.
+The source-built assembler and Zstd dependency were extracted into a private
+directory; no packages were installed on the live worker. The original argument
+failure and missing-assembler failure remain preserved alongside the successful
+control. Native ports metadata confirms only AS switches to binutils; base
+CC/CXX/LD, default MONOLITE/NLS/X11, four jobs, the six test-support dependencies
+and the full `check -k` target remain selected. These focused checks do not
+qualify a complete revision 10 build, package, upstream tests or release closure.
+
+The complete revision 10 build gets past AOT argument assembly and all six
+compiler AOT image generations, but aborts when Roslyn starts to build mscorlib.
+The ARM64 PLT decoder expects ADRP/ADD; FreeBSD LLD 21 relaxes nearby sequences
+to NOP/ADR. The original core, all runtime/compiler/AOT inputs and complete
+failed workdir are retained on two healthy hosts with source/cache/host guards.
+An actual native control generates each of the six assembly objects once and
+links those same objects both ways. Default linking reproduces the exact
+trampoline assertion; adding only `--no-relax` preserves every PLT entry and
+runs the compiler with all six AOT images loaded. All original input bytes stay
+unchanged. Revision 11 selects that native AOT linker flag on FreeBSD ARM64,
+preserving AOT, the base compiler/linker, four jobs, profiles and original tests.
+A clean revised port build, package and full original upstream tests remain
+required; the successful controlled compiler startup is bounded evidence.
+
+The clean revision 11 native ARM64 run passes the previous Roslyn AOT startup
+failure and reaches staging, but its original `check-plist` gate refuses seven
+unlisted compiler AOT images. All seven staged files are independently reopened
+as ELF64 AArch64 shared images. The testport launcher returns zero despite the
+recorded port failure; the independent failed-row check correctly stops before
+upstream tests. The complete retained workdir and raw logs are preserved and
+verified on two healthy hosts, and all 184,085 source inputs, 176 original seed
+packages and host guards remain unchanged. No revision 11 package or full-test
+acceptance is claimed.
+
+Revision 12 explicitly lists those seven existing payloads on the FreeBSD
+targets whose upstream configure enables system AOT by default: aarch64, amd64
+and i386. Other supported targets keep their original selection. AOT generation,
+compiler/linker choices, default options, four jobs and all upstream test groups
+remain selected. Native metadata, a clean revised build/package and the complete
+original upstream tests remain required; the package-list correction does not
+qualify the selected closure, SDK or release.
+
+
+The complete clean revision 12 ARM64 package build passes, including check-plist
+and all seven compiler AOT images. The actual 90,239,621-byte package has SHA256
+`00a04ff4fa9b18f4af6ef019cd5209bf0f2d20fe9d93cb9b616b6d94472854a7`.
+Its original full `make test` / `check -k` command then runs for 37 minutes and
+exits 1. All source inputs, 176 seed packages and host postguards pass. The full
+workdir, raw logs and all 114 retained report products are independently archived
+and verified on two healthy hosts. Of those products, 107 XML reports retain
+46,628 case records, including failures, errors and original ignored outcomes.
+Repeated upstream profile runs can overwrite reports; these counts are not a
+claim of complete unique coverage, and no failure or ignored case is waived.
+
+The failed run exposes missing libgdiplus and SQLite test libraries, GNU patch's
+`--binary` requirement in the original mdoc tests, and an upstream runtime rule
+named `mcs-do-xunit-run-test-profiles` while check invokes
+`mcs-do-run-xunit-test-profiles`. Revision 13 declares the three test packages,
+lets mdoc select GNU patch through the test environment and makes that existing
+xUnit recipe reachable under its caller's name. Original test groups, default
+options, four jobs and native build tools remain selected. Other retained test
+failures still require diagnosis; these prerequisite and rule corrections do
+not establish a full-test pass, affected-dependent qualification or current
+source/ports/SDK/lifecycle/release acceptance. A fresh clean native build and
+the complete original target remain required.
+
+### FreeBSD update snapshot configuration (Daemonarchy issue 334)
+
+The current desktop still lets the historical snapshot-service migration reach
+Linux Snapper setup on FreeBSD. The port now guards that shared setup leaf by
+operating system. FreeBSD keeps the existing `omarchy-snapshot` boot-environment
+backend; Linux keeps its original Snapper configuration and timer operations.
+The historical migration and the runner's completion markers and stop-on-failure
+behavior are unchanged. The package revision increases to distinguish the fix.
+
+Private shell controls reproduce the original missing-Snapper exit 127, then
+complete the migration with the patched leaf. Another migration's exit 17 still
+stops the runner without writing its completion marker. Executed and sourced
+leaf controls pass, and Linux configuration bytes, modes and service arguments
+match the original. Native FreeBSD ARM64 controls also reject the old leaf and
+accept the patched leaf as nobody, without invoking Snapper or systemctl or
+creating their configuration files. The native driver retains that check for
+the actual installed file. These source controls do not establish a new package,
+an installed-product pass, a full desktop update or lifecycle/release acceptance;
+the revised native package and installed checks remain required.
+
