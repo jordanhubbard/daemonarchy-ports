@@ -1,0 +1,21 @@
+{
+  "schema": "daemonarchy/pinta-aarch64-compiler-development@1",
+  "status": "candidate-workaround; full native QA pending",
+  "scope": "New failure exposed after mono-addins succeeds; original Pinta failure retained and no unchanged retry.",
+  "original_package": "pinta-1.7.1_4",
+  "candidate_package": "pinta-1.7.1_5",
+  "compiler_exit": 134,
+  "observed_failure": "Roslyn native SIGSEGV during Pinta.Core concurrent method compilation, followed by compiler abort",
+  "log_SHA256": "2cb7715c34e1049fc7a4a566775bfe5dd634482409594a2c4f09312fc3bba858",
+  "work_archive_SHA256": "cdf3624f196ea2656fd726ef71a0feaecfb52f4ebc9edf0c9dd4d594d966d4ad",
+  "failure_packet_manifest_SHA256": "70d1c6cc764b95829222c1d068437f27ebe1c3911769709e77447ec4a923601a",
+  "change": "Apply the same aarch64 xbuild CompilerResponseFile=/parallel- configuration already validated for mono-addins; preserve original arguments and targets",
+  "original_generated_Makefile_XBUILD": "/usr/local/bin/xbuild",
+  "original_build_commands": [
+    "$(XBUILD) Pinta.sln",
+    "$(XBUILD) Pinta.Install.proj /target:CompileTranslations"
+  ],
+  "candidate_native_build_run": false,
+  "original_whole_constructor_running": true,
+  "release_qualified": false
+}

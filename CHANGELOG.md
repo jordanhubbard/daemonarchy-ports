@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fetch cliamp's checksum-pinned module file through GitHub's contents API,
+  separately from its source archive. Apply the AArch64 xbuild compiler
+  workaround to Pinta as well; its full package qualification remains pending.
+
 - Apply Mono 5.20's AArch64 compiler-parallelism workaround to the
   `mono-addins` xbuild consumer; preserve other architectures' compiler flags.
 
