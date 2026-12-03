@@ -53,5 +53,15 @@
     "Per-unit SDK and canonical lifecycle receipt",
     "Complete release and hardware acceptance"
   ],
-  "release_qualified": false
+  "release_qualified": false,
+  "independent_custody": {
+    "status": "passed-independent-complete-native-fixture-custody",
+    "members": 15479,
+    "payload_bytes": 410371046,
+    "archive_bytes": 447795200,
+    "archive_SHA256": "c35c8cee331d2af9030ed41cc76a9368e72db81d4f1534fc6e1bb9f614fdc9fe",
+    "manifest_SHA256": "79bac7b77ca05b3dbfff0771f2269f243b19079d30aa8ded966f2c98f90901d1",
+    "source_bytes_modes_owners_verified": true,
+    "normal_package_and_release_qualified": false
+  }
 }
