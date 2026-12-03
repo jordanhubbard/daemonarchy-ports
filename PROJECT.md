@@ -37,12 +37,18 @@ coverage or admitted execution. The product repository retains a direct native
 make probe that built LZ4, ran its default upstream checks and created a pkg;
 that probe is not a Literate AI lifecycle receipt or a qualified Component pkg.
 Original-source adoption now records the clean Git tree without moving source.
-The installed Standard binding selects framework revision `5b9afcd7c9016341620695b9110ec073809d239c`
-and its complete evidence policy. At that recorded binding checkpoint, project authority and both FreeBSD/pkg
-locks validated through the installed CLI. The subsequent documentation review
-is stale; both locks remain current. Verification still fails on the missing
-current test receipt. Exact native profiles, toolchain custody, original input
-admission and installed target execution remain unfinished.
+The earlier Standard-binding checkpoint recorded framework revision
+`5b9afcd7c9016341620695b9110ec073809d239c` and successful authority/lock checks.
+The current project definition selects Standard distribution
+`sha256:f9ae1b8a4ce07c73f2ded62b73117f681fa12cfdf95c40cc66f3b727ebda6c2b`
+and policy
+`sha256:a5ca0d6d13daff0199f218c5e4af723a2cec87b927e75dd3a731c511b5d85ac7`.
+These declared identities preserve all sixteen required evidence kinds; they do
+not establish native execution or bootstrap source provenance. Use
+`litai project validate .` and `litai verify .` for current status. Both committed
+FreeBSD/pkg locks remain current at the December 3 review; the current test
+receipt is still missing. Exact native profiles, toolchain custody, original
+input admission and installed target execution remain unfinished.
 
 ## Current work
 

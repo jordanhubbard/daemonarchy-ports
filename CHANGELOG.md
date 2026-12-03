@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Clarify current Standard selections and historical binding evidence in the
+  ports developer documentation, keeping native acceptance limits explicit.
+
 - Select load-only 16-byte atomics on FreeBSD AArch64 CPUs advertising LSE2,
   preserving the older-CPU fallback. Native development consumers pass; normal
   package qualification and older-CPU read-only atomics remain open.

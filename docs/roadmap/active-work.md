@@ -54,6 +54,8 @@ does not modify R12 or qualify the physical Pi4 display.
 
 ### [ ] PORT-UNIT-001 — Qualify original port and shared make composition
 
+- **Documentation reconciliation, December 3:** Review the current two retained Components, selected Flavors, source/workflow/routing boundaries and declared documentation against the project definition. Historical Standard-binding observations remain historical; current declared identities are stated separately. Canonical documentation review records the caller's completed review; this update records an agent review and makes no claim of human approval, native acceptance or a passing receipt. The earlier attribution of a human-only prohibition to the product RELEASE-FLOW-001 item was incorrect.
+
 - **Priority:** P1
 - **Owner:** Original port contracts and retained native lifecycle
 - **Direction:** Unify source and ports build targets through installed litai-dev in the parallel workspace, preserving regular upstream imports.
