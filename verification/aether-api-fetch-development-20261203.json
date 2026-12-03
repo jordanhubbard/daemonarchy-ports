@@ -1,0 +1,57 @@
+{
+  "schema": "daemonarchy/development-evidence@1",
+  "work_id": "PORT-AETHER-001",
+  "status": "passed-native-clean-fetch-checksum-only",
+  "date": "2026-12-03",
+  "platform": "FreeBSD ARM64 16.0-CURRENT ABI 1600032",
+  "package": "aether-4.30.0_2",
+  "source_failure": {
+    "prior_package": "aether-4.30.0_1",
+    "phase": "fetch",
+    "raw_go_mod_HTTP_status": 404,
+    "fallback_error": "source archive offered as go.mod; expected 1485 bytes, received 9011931; original size check correctly refuses it"
+  },
+  "repair": "Use explicitly grouped GitHub contents API raw-response fetch for pinned go.mod; retain original source archive and frontend cache routes.",
+  "distinfo_unchanged": true,
+  "distinfo_SHA256": "68f889242ea09682015971795b63bd381cd67b492bfb27f5ffafe4c40ff3984e",
+  "Makefile_SHA256": "7f751b7372689eecfeaf0984a9f20ff582233fa27fec0da8d4cf362361ccc9bf",
+  "pinned_module": {
+    "bytes": 1485,
+    "SHA256": "7f9ec554912719cb66a6d38289c4dbe3863be1b124871c1bb70e489022f64ebf"
+  },
+  "native_checks": [
+    {
+      "name": "variables",
+      "exit": 0,
+      "UID": 65534,
+      "timeout_seconds": 30,
+      "seconds": 0.0691404480021447,
+      "stdout_SHA256": "19631091846512438afda07bf4a431fd87394b71932efa68199ce89dae6e0846",
+      "stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "checksum",
+      "exit": 0,
+      "UID": 65534,
+      "timeout_seconds": 600,
+      "seconds": 15.58985726299943,
+      "stdout_SHA256": "44af8a5636ba5268b0c572813f4985ad762550d5164a50190ae014667d595d73",
+      "stderr_SHA256": "9e1484b876fe2f8ef260f389e90013cc34b200352aab9374c420cc2090d62a93"
+    }
+  ],
+  "native_context": {
+    "empty_private_distfiles_before_fetch": true,
+    "signed_Go_checksum_service": "sum.golang.org",
+    "Go_binary_SHA256": "58de23bf91f8d94bc5eaf072d61857fa2df5d52720a5d805e0fca56c030c6ea2",
+    "bootstrap_source_provenance": "not established",
+    "package_installation": false,
+    "active_aggregate_inputs_changed": false
+  },
+  "remaining": [
+    "Normal full revised package and original tests",
+    "Installed application and desktop acceptance",
+    "Per-unit SDK and canonical lifecycle receipt",
+    "Complete release and hardware acceptance"
+  ],
+  "release_qualified": false
+}

@@ -1054,3 +1054,15 @@ the actual installed file. These source controls do not establish a new package,
 an installed-product pass, a full desktop update or lifecycle/release acceptance;
 the revised native package and installed checks remain required.
 
+### [ ] PORT-AETHER-001 — Restore checksum-bound Aether module fetch
+
+- **Priority:** high
+- **Owner:** daemonarchy-maintainers
+- **Direction:** Fetch the pinned Aether go.mod through the GitHub contents API when the raw-content URL fails, retaining all source checksums and native build requirements.
+- **Conclusion:** Original native fetch/checksum passes in a fresh private ARM64 fixture; full revised package, original tests and installed desktop acceptance remain required.
+- **Depends on:** none
+- **Completion prerequisites:** none
+- **Implementation:**
+  - [ ] x11-themes/aether/Makefile
+- **Evidence:**
+  - [ ] verification/aether-api-fetch-development-20261203.json
