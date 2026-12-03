@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Apply Mono 5.20's AArch64 compiler-parallelism workaround to the
+  `mono-addins` xbuild consumer; preserve other architectures' compiler flags.
+
 - Bind the 1.6 ports checkout candidates to the reviewed sources used by native
   package construction. Both ABI-labelled seeds pass native isolated installation,
   strict Git integrity and unprivileged source-access checks. Signed feeds and
