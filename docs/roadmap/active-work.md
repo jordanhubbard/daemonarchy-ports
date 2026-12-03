@@ -1,5 +1,28 @@
 # Native ports development
 
+The [desktop-file-utils intent cache cleanup](../verification/desktop-file-utils-intent-cache-native-20261201.json) repairs the retained CURRENT amd64 bulk deinstall failure without weakening its leftover checks. Both original upstream tests, native packaging, empty/populated-directory consumers and the complete targeted Poudriere build/install/deinstall run pass on the corrected source/kernel. The main release closure and ARM qualification remain open.
+
+The [Qt6 tools packaging correction](../verification/qt6-tools-kmap-packaging-native-20261201.json)
+declares the original keyboard-map converter's three linked libraries, includes
+both tool paths and declares desktop-file-utils use. Native AMD64 stage QA,
+complete plist checking, normal packaging and unprivileged binary/header
+conversion pass using the retained successful C++ build/stage. Normal package
+installation, payload/dependency checks, deletion and SDK restoration pass.
+Original producer and preparation failures remain retained. Fresh full producers
+on both architectures, full upstream and canonical SDK/lifecycle evidence,
+desktop/image acceptance and release closure remain open.
+
+The [.NET bootstrap node-reuse repair](../verification/dotnet-bootstrap-node-reuse-native-20261201.json)
+sets the supported build-only environment control after the original matched-SDK
+source build failed while scanning short-lived processes. Native unprivileged
+controls execute the actual retained bootstrap Microsoft.Build assembly: explicitly
+setting node reuse true remains true without the control and becomes false with
+it. A real MSBuild project configured for four nodes completes all four child
+outputs. Original native make expansion confirms source-build flags, job count
+and bootstrap selection remain unchanged. The failed full build remains failed;
+fresh full producers, package consumers and canonical/release acceptance remain
+open.
+
 The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
 retains the opt-in EFI software KMS candidate and VirtIO extent repair together
 as revision 9. Fresh controller checks pass all three complete source profiles:
@@ -30,6 +53,8 @@ does not modify R12 or qualify the physical Pi4 display.
 - **Remaining:** Physical PCIe/SDIO radios, Pi power/pin/firmware integration, association/traffic/recovery, native SD/Ethernet regression, final CURRENT closure and canonical provenance/SDK/lifecycle admission. No signed feed or release acceptance is implied.
 
 ### [ ] PORT-UNIT-001 — Qualify original port and shared make composition
+
+- **Documentation reconciliation, December 3:** Review the current two retained Components, selected Flavors, source/workflow/routing boundaries and declared documentation against the project definition. Historical Standard-binding observations remain historical; current declared identities are stated separately. Canonical documentation review records the caller's completed review; this update records an agent review and makes no claim of human approval, native acceptance or a passing receipt. The earlier attribution of a human-only prohibition to the product RELEASE-FLOW-001 item was incorrect.
 
 - **Priority:** P1
 - **Owner:** Original port contracts and retained native lifecycle
@@ -690,6 +715,21 @@ Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
 
+### [x] PORT-INTEGRATE-001 — Unify selected 1.6 native build inputs and checkout seeds
+
+- **Priority:** P0
+- **Owner:** Original ports release integration
+- **Direction:** Deliver a commit-backed ports snapshot containing the reviewed changes used by the 1.6 native package build, with coherent optional checkout seeds.
+- **Conclusion:** Completed the source-seed deliverable. The [pinned snapshot and closed native evidence](../../verification/integrated-native-ports-inputs-20261202.json) bind the selected build sources to both explicit-ABI checkout packages. ARM and AMD64 consumers install each package in an isolated root, run the production materializer and strict Git checks, verify all 184,770 files and modes, and pass actual UID-65534 reads without changing the host package database. Both physical custody hosts independently reopen the closed artifact bytes, reports and isolated package registries. Full binary feeds, canonical receipts, signed publication, final media and all original release goals remain separately open.
+- **Depends on:** none
+- **Completion prerequisites:** none
+- **Implementation:**
+  - [x] Merge current main and the four reviewed heads into an isolated branch without rewriting published history.
+  - [x] Verify all selected live native port files against the integrated Git tree and prepare exact source checkout inputs.
+- **Evidence:**
+  - [x] Reviewed native overlay files, modes and inventory match the integrated commit; all original assertions and failed evidence remain retained.
+  - [x] Native package and checkout consumers use the same selected source identity; full feeds, canonical receipts and final media remain separately required.
+
 ### Pi4 EFI KMS allocator reopen
 
 The physical current-kernel Pi4 recognizes the EFI KMS device and fixed mode,
@@ -1016,3 +1056,21 @@ the actual installed file. These source controls do not establish a new package,
 an installed-product pass, a full desktop update or lifecycle/release acceptance;
 the revised native package and installed checks remain required.
 
+### [ ] PORT-LLVM-001 — Repair LSE2-capable AArch64 atomic loads and preserve older CPU behavior
+
+- **Priority:** P0
+- **Owner:** devel/llvm19 compiler-rt retained source and native runtime consumers
+- **Direction:** Resolve the retained ARM64 original atomic API crash through a runtime capability-selected load implementation, preserving exact upstream tests and the full enrolled CPU scope.
+- **Conclusion:** The native crash writes read-only aligned128-bit input through an exclusive-store loop. A private runtime HWCAP_USCAT dispatch passes the unchanged original test on a capable guest and preserves writable fallback on physical Cortex-A72. Carry the bounded repair into the port; older-CPU read-only128 behavior and complete package/runtime acceptance remain open. Existing upstream LLVM issue61770 records the matching defect.
+- **Depends on:** PORT-UNIT-001
+- **Completion prerequisites:** none
+- **Implementation:**
+  - [x] Add the FreeBSD AArch64 aligned16 runtime dispatch to retained compiler-rt source and bump the port revision without changing distfiles, options or other atomic operations.
+  - [x] Retain additive original-consumer, concurrency, absent/error capability, export and physical older-CPU fallback fixtures and their failed preparation records.
+- **Evidence:**
+  - [x] The private normal-build-style DSO passes the unchanged original atomic API test, 800,000 concurrent generic/explicit loads and eight read-only controls; all 59 exported names/types remain present. Applying the actual port patch with zero fuzz/offset and rebuilding produces that identical DSO. Complete package acceptance remains separate.
+  - [x] Real Cortex-A72 without USCAT passes 8,000 writable loads as UID65534 on CPU0 while its console stays alive. Separate capability/error coverage controls show 0/0/8,000 specialized-helper entries. The pre-LSE2 read-only128 limitation stays unresolved.
+  - [ ] Normal native port build, stage, plist, QA, package and independent installed consumers plus required complete native suites qualify the final source revision before closure.
+
+- **Development evidence:** [Native source, original consumers, failed preparations and independent readback](../../verification/llvm19-aarch64-lse2-development-20261203.json). Normal port/package and complete original test qualification remain the next unchecked action.
+- **Upstream issue:** [llvm/llvm-project#61770](https://github.com/llvm/llvm-project/issues/61770).

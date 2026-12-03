@@ -29,17 +29,20 @@ Packaging, build directories and ABI/toolchain choices belong in the selected
 Flavors and reviewed retained profile. Do not execute a whole-tree wrapper and
 call it per-origin Component acceptance.
 
-## Current operator boundary
+## Operator boundary and historical binding checkpoint
 
 The reviewed adoption record in `.literate/original-adoption.json` binds the
 initial clean project commit and tree; original implementation remains in place.
-The complete Standard policy is bound to the installed framework wheel from
-`5b9afcd7c9016341620695b9110ec073809d239c`, distribution identity
+The earlier Standard-binding checkpoint recorded framework revision
+`5b9afcd7c9016341620695b9110ec073809d239c` and distribution identity
 `sha256:01c193fa8e09bfd5c38eee2d5aaa71594421c1e67840fad46d40b1740c4a8bc9`.
+That checkpoint passed `litai project validate .` and
+`litai lock . --target freebsd --check`. It is historical evidence.
 
-At the recorded binding checkpoint, that exact installed CLI passed
-`litai project validate .` and `litai lock . --target freebsd --check`.
-The current documentation review is stale; both locks remain current. `litai verify .` fails because
+The current distribution and policy selections live in `literate.project.json`;
+`PROJECT.md` records their declared identities and
+acceptance limits. Current status comes from `litai project validate .` and
+`litai verify .`. Both committed locks remain current at the December 3 review;
 `verification/current.json` has not been earned. A source/ports build command
 requires the reviewed retained manifest and executable profile, exact toolchain
 closure, explicit plan authorization and actual native acceptance; those remain
