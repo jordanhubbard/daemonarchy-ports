@@ -17,5 +17,7 @@
   ],
   "candidate_native_build_run": false,
   "original_whole_constructor_running": true,
-  "release_qualified": false
+  "release_qualified": false,
+  "native_ARCH_metadata": "AArch64 response-file selected, amd64 compiler arguments unchanged; both metadata commands exit0",
+  "original_failure_independently_preserved": true
 }

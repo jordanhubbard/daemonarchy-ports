@@ -21,5 +21,16 @@
   "first_copied_mode700_preflight_failure_retained": true,
   "first_preflight_fetch_and_checksum_unrun": true,
   "active_constructor_unchanged": true,
-  "release_qualified": false
+  "release_qualified": false,
+  "independent_custody": {
+    "status": "passed-independent-clean-fetch-and-original-pinta-custody",
+    "UTC": "2026-12-03T17:23:52.695007+00:00",
+    "clean_fetch_packet_members": 9,
+    "manifest_SHA256": "7752afd01e1b1965e50a58d564d656ff4f96c45adeaae7f70bfa80ca727a9231",
+    "clean_mod_and_archive_fetch_and_checksum_exit": 0,
+    "distinfo_unchanged": true,
+    "pinta_original_failure_members": 2,
+    "pinta_failure_manifest_SHA256": "70d1c6cc764b95829222c1d068437f27ebe1c3911769709e77447ec4a923601a",
+    "compile_or_release_qualified": false
+  }
 }
