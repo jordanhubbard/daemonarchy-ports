@@ -1,7 +1,7 @@
 PORTNAME=	mono-addins
 PORTVERSION=	1.3
 DISTVERSIONPREFIX=	${PORTNAME}-
-PORTREVISION=	5
+PORTREVISION=	6
 CATEGORIES=	devel
 
 MAINTAINER=	ports@FreeBSD.org
@@ -29,5 +29,13 @@ GTK2_CONFIGURE_ENABLE=	gui
 GTK3_CONFIGURE_ENABLE=	gui-gtk3
 
 PLIST_SUB+=	VER=1.0.0
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == aarch64
+# Match Mono 5.20's existing AArch64 Roslyn /parallel- workaround in consumers.
+# https://github.com/mono/mono/issues/7017
+MAKE_ARGS+=	XBUILD="${LOCALBASE}/bin/xbuild /property:CompilerResponseFile=${FILESDIR}/csc-aarch64.rsp"
+.endif
 
 .include <bsd.port.mk>
