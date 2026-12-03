@@ -1,6 +1,6 @@
 {
   "schema": "daemonarchy/pinta-aarch64-compiler-development@1",
-  "status": "candidate-workaround; full native QA pending",
+  "status": "complete managed solution compiles with candidate workaround; normal port/package and runtime QA pending",
   "scope": "New failure exposed after mono-addins succeeds; original Pinta failure retained and no unchanged retry.",
   "original_package": "pinta-1.7.1_4",
   "candidate_package": "pinta-1.7.1_5",
@@ -15,9 +15,76 @@
     "$(XBUILD) Pinta.sln",
     "$(XBUILD) Pinta.Install.proj /target:CompileTranslations"
   ],
-  "candidate_native_build_run": false,
+  "candidate_native_build_run": true,
   "original_whole_constructor_running": true,
   "release_qualified": false,
   "native_ARCH_metadata": "AArch64 response-file selected, amd64 compiler arguments unchanged; both metadata commands exit0",
-  "original_failure_independently_preserved": true
+  "original_failure_independently_preserved": true,
+  "candidate_native_build_scope": "Original failing Pinta.Core Csc command and complete default Pinta.sln Rebuild in a private relocated SDK; not the normal package construction",
+  "candidate_native_port_package_QA_run": false,
+  "native_UID": 65534,
+  "native_OS_arch": "FreeBSD arm64",
+  "core_compile": {
+    "exit": 0,
+    "elapsed_seconds": 1.7222199839998211,
+    "output": {
+      "bytes": 411136,
+      "SHA256": "954003de156cec10dbc23203f69fae37a866e5a1b1475b34d7e3996c0506dadf"
+    },
+    "original_work_unchanged": true
+  },
+  "solution_rebuild": {
+    "exit": 0,
+    "elapsed_seconds": 9.488543102999756,
+    "compiler_invocations_with_response_file": 7,
+    "Pinta_managed_outputs": 7,
+    "Pinta_exe_SHA256": "e3f862f50b5e2665724ba07b218708d00f88f2dbca9aecf56bc17e40a40686cb",
+    "stdout_SHA256": "ecb7f6464d14d1fd5509f21cd867ef6a04ab65d382fc09826013dc5236e29c81",
+    "stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "original_work_unchanged": true
+  },
+  "scoped_sdk": {
+    "Mono_source_build_provenance": "unknown",
+    "provider_packages": [
+      {
+        "name": "gtk-sharp20-2.12.45_7.pkg",
+        "SHA256": "0efccdf8bce4f4c93ba6efe6319607e48be0e8618c4828a4f7d0f49e453bc79f",
+        "bytes": 3261455
+      },
+      {
+        "name": "mono-addins-1.3_6.pkg",
+        "SHA256": "d55fc75797face06a762ac912d5ecd8fb85689080f53d69c93e1674ab5cec2b0",
+        "bytes": 491256
+      }
+    ],
+    "relocation": "Private original Mono, gtk-sharp and mono-addins references; no live-workstation package installation",
+    "runtime_boundary": "The fixture also copies framework reference assemblies locally. Its output directory is not asserted to be an installed runnable distribution."
+  },
+  "independent_compilation_custody": {
+    "status": "passed-independent-Pinta-managed-compilation-custody",
+    "UTC": "2026-12-03T17:45:25.923549+00:00",
+    "packet_members": 31,
+    "manifest_SHA256": "03afb060052d8550e550e5ac182b7d158e1a72dee1df016a466568c8587a6194",
+    "native_UID": 65534,
+    "original_work_SHA256": "cdf3624f196ea2656fd726ef71a0feaecfb52f4ebc9edf0c9dd4d594d966d4ad",
+    "core_compile_exit": 0,
+    "solution_rebuild_exit": 0,
+    "compiler_invocations_with_response_file": 7,
+    "Pinta_managed_outputs": 7,
+    "Pinta_EXE_SHA256": "e3f862f50b5e2665724ba07b218708d00f88f2dbca9aecf56bc17e40a40686cb",
+    "earlier_SDK_reference_and_CLI_property_failures_retained": true,
+    "translation_staging_package_or_GUI_qualified": false,
+    "complete_release_qualified": false
+  },
+  "earlier_diagnostic_failures": {
+    "core_first": "Reader double-relocated SDK prefixes; compiler reported missing references. Corrected one-pass mapping validates every reference before execution.",
+    "solution_first": "CLI semicolon search-path value parsed as additional properties; failed before project evaluation. Identical list moved to environment property.",
+    "original_failures_retained": true,
+    "producer_original_Pinta_case_retried_unchanged": false
+  },
+  "remaining": [
+    "Normal native port build including translations, stage, package and QA in the next changed-input case after the current aggregate stops.",
+    "Original upstream test and installed GUI/runtime acceptance.",
+    "Complete source/TCB/lifecycle and final distribution qualification."
+  ]
 }
