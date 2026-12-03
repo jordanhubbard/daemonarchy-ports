@@ -1054,3 +1054,21 @@ the actual installed file. These source controls do not establish a new package,
 an installed-product pass, a full desktop update or lifecycle/release acceptance;
 the revised native package and installed checks remain required.
 
+### [ ] PORT-LLVM-001 — Repair LSE2-capable AArch64 atomic loads and preserve older CPU behavior
+
+- **Priority:** P0
+- **Owner:** devel/llvm19 compiler-rt retained source and native runtime consumers
+- **Direction:** Resolve the retained ARM64 original atomic API crash through a runtime capability-selected load implementation, preserving exact upstream tests and the full enrolled CPU scope.
+- **Conclusion:** The native crash writes read-only aligned128-bit input through an exclusive-store loop. A private runtime HWCAP_USCAT dispatch passes the unchanged original test on a capable guest and preserves writable fallback on physical Cortex-A72. Carry the bounded repair into the port; older-CPU read-only128 behavior and complete package/runtime acceptance remain open. Existing upstream LLVM issue61770 records the matching defect.
+- **Depends on:** PORT-UNIT-001
+- **Completion prerequisites:** none
+- **Implementation:**
+  - [x] Add the FreeBSD AArch64 aligned16 runtime dispatch to retained compiler-rt source and bump the port revision without changing distfiles, options or other atomic operations.
+  - [x] Retain additive original-consumer, concurrency, absent/error capability, export and physical older-CPU fallback fixtures and their failed preparation records.
+- **Evidence:**
+  - [x] The private normal-build-style DSO passes the unchanged original atomic API test, 800,000 concurrent generic/explicit loads and eight read-only controls; all 59 exported names/types remain present. Applying the actual port patch with zero fuzz/offset and rebuilding produces that identical DSO. Complete package acceptance remains separate.
+  - [x] Real Cortex-A72 without USCAT passes 8,000 writable loads as UID65534 on CPU0 while its console stays alive. Separate capability/error coverage controls show 0/0/8,000 specialized-helper entries. The pre-LSE2 read-only128 limitation stays unresolved.
+  - [ ] Normal native port build, stage, plist, QA, package and independent installed consumers plus required complete native suites qualify the final source revision before closure.
+
+- **Development evidence:** [Native source, original consumers, failed preparations and independent readback](../../verification/llvm19-aarch64-lse2-development-20261203.json). Normal port/package and complete original test qualification remain the next unchecked action.
+- **Upstream issue:** [llvm/llvm-project#61770](https://github.com/llvm/llvm-project/issues/61770).

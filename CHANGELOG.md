@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Select load-only 16-byte atomics on FreeBSD AArch64 CPUs advertising LSE2,
+  preserving the older-CPU fallback. Native development consumers pass; normal
+  package qualification and older-CPU read-only atomics remain open.
+
 - Fetch cliamp's checksum-pinned module file through GitHub's contents API,
   separately from its source archive. Apply the AArch64 xbuild compiler
   workaround to Pinta as well; its full package qualification remains pending.

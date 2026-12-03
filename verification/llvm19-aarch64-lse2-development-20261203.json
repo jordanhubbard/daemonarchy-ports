@@ -1,0 +1,168 @@
+{
+  "schema": "daemonarchy/llvm19-aarch64-lse2-development@1",
+  "work_item": "PORT-LLVM-001",
+  "scope": "Retained source repair and bounded native development controls; normal package, complete native suite, canonical lifecycle and release acceptance remain open.",
+  "port_revision": 10,
+  "base_candidate": "27915001bb7d684523cc63387cd5dbcd33e1f575",
+  "upstream_issue": "https://github.com/llvm/llvm-project/issues/61770",
+  "original_failure_record": "https://github.com/jordanhubbard/daemonarchy/blob/9dfc554e44e4bc14bb2ec0d2c43a0bf5f6b46a03/verification/llvm19-revision9-native-package-20261202.json",
+  "repair": "FreeBSD AArch64 aligned16 generic and explicit loads select an Armv8.4-a load-only helper only when elf_aux_info successfully reports HWCAP_USCAT. Other sizes, unaligned pointers, failed/absent capabilities and other targets retain the original implementation. No load-only mutex substitution or global CPU requirement.",
+  "inputs": {
+    "Makefile_SHA256": "1b5e2e1156faef56f2e0406c99beceef31971df13b7279fd8f7db59a7f342670",
+    "distinfo_unchanged_SHA256": "a07b870149986db320738778bf7d962a901055152a2fc351dc2bfb3b755fc93b",
+    "port_patch_SHA256": "cb08da4d7d0ae2e1804eecfd52ad91aea71f3cb45987ab73d06dca05497b548a",
+    "original_atomic_c_SHA256": "9fcf5fc6f0cb1da23f004fa9bc3af1cfcb5589f0c8d20e7b6de863591b60eb98",
+    "delivered_patched_atomic_c_SHA256": "df2e03ce5247901d8c4d7854bf1e589e067d0ba9656333ee04f67c3e9ced05bd",
+    "first_private_source_SHA256": "18669d311a0a493b1fef54af154dc2a74cd4ff7c14b911493f75c65d04f8bde9",
+    "source_difference": "Delivered source removes only the development-only comment prefix; rebuilding the actual applied port patch with normal producer-style flags produces the identical consumed DSO.",
+    "consumed_and_rebuilt_DSO_SHA256": "47b8b8a65ed74c51794cc9642301f77f1cf2e4f6f26c1b3d366c675fd3b087ca",
+    "builtins_archive_SHA256": "1c36b9c1128d026e443f6e9682d2bd2991685f045d15df1d0910d5ef25b243d3"
+  },
+  "native_development": {
+    "platform": "FreeBSD16 aarch64 KVM guest; separate physical Pi4 control below",
+    "actual_UID": 65534,
+    "library_producer": "Base clang21 with retained producer compilation/link settings and exact builtins archive; consumers use installed LLVM19.1.7. Unknown bootstrap source-build provenance remains explicit.",
+    "original_atomic_API_test": {
+      "passed": true,
+      "source_SHA256": "d099a463ef4114f1ba2be5ddc03cb90c37d240512dae9719076448e50876ebcb",
+      "original_assertions_unchanged": true,
+      "original_runtime_bound_seconds": 60,
+      "private_library_binding_verified": true
+    },
+    "concurrency": {
+      "passed": true,
+      "generic_and_explicit_loads": 800000,
+      "read_only_cases": 8,
+      "memory_orders": [
+        0,
+        1,
+        2,
+        5
+      ],
+      "writer": "Baseline LLVM19 inline exclusive-store sequence, verified by disassembly",
+      "limit": "Value integrity and selected interoperability only; not a complete memory-model litmus or ABI qualification."
+    },
+    "exports": {
+      "all_original_names_and_types_preserved": true,
+      "count": 59
+    },
+    "capability_fixture": {
+      "separate_coverage_instrumented_copy": true,
+      "interposition_only_in_test_executable": true,
+      "cases": [
+        {
+          "case": "USCAT removed from real mask",
+          "writable_loads": 8000,
+          "specialized_helper_entries": 0
+        },
+        {
+          "case": "auxiliary query returns ENOENT",
+          "writable_loads": 8000,
+          "specialized_helper_entries": 0
+        },
+        {
+          "case": "real USCAT capability",
+          "writable_loads": 8000,
+          "specialized_helper_entries": 8000
+        }
+      ],
+      "compiler_matched_coverage_tools": true
+    },
+    "port_input_controls": {
+      "source_patch_without_fuzz_or_offset": true,
+      "source_inputs_reopened": 103,
+      "recipe_cells": [
+        {
+          "ARCH": "aarch64",
+          "COMPILER_RT": true,
+          "PKGNAME": "llvm19-19.1.7_10"
+        },
+        {
+          "ARCH": "aarch64",
+          "COMPILER_RT": false,
+          "PKGNAME": "llvm19-19.1.7_10"
+        },
+        {
+          "ARCH": "amd64",
+          "COMPILER_RT": true,
+          "PKGNAME": "llvm19-19.1.7_10"
+        },
+        {
+          "ARCH": "amd64",
+          "COMPILER_RT": false,
+          "PKGNAME": "llvm19-19.1.7_10"
+        }
+      ],
+      "amd64_query_is_runtime_acceptance": false,
+      "actual_port_patched_source_rebuild_matches_consumed_DSO": true,
+      "unchanged_positive_tests_not_repeated_for_comment_only_source_refresh": true
+    }
+  },
+  "physical_Pi4": {
+    "CPU": "Cortex-A72 r0p3",
+    "kernel_and_userspace_ABI": 1600032,
+    "actual_UID": 65534,
+    "CPU_affinity": [
+      0
+    ],
+    "HWCAP": "0x883",
+    "USCAT": false,
+    "writable_loads": 8000,
+    "memory_orders": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "runtime_bound_seconds": 10,
+    "console_PIDs_and_names_unchanged": true,
+    "observed_temperature_before_after_C": [
+      51.1,
+      51.1
+    ],
+    "existing_setup_session_preserved": true,
+    "older_CPU_readonly128_repaired": false,
+    "scope": "Older engineering image and CPU0 writable fallback only; no final-media, all-core, native SD, completed desktop or GPU qualification."
+  },
+  "independent_custody": {
+    "physical_reader_hosts": 2,
+    "private_runtime_and_fallback": {
+      "packet_manifest_SHA256": "09805c044065caf4881297d64664906bdaeb7e7d86cc9a3e3b6f0de5416b9330",
+      "packet_members": 7,
+      "native_regular_members": 141
+    },
+    "physical_Pi4": {
+      "packet_manifest_SHA256": "b18fb0f13e6b402ee622519e717dc731e8bab485119868a66a75fc1bd2403217",
+      "packet_members": 12,
+      "native_compile_regular_members": 7,
+      "physical_regular_members": 8
+    },
+    "actual_port_source_controls": {
+      "packet_manifest_SHA256": "0b688001ece8b2f2304af30c27fcf890874f24a6c84e93cdb26f30d624d25092",
+      "packet_members": 4,
+      "native_regular_members": 133
+    },
+    "all_captured_bodies_sizes_modes_and_numeric_owners_reopened": true
+  },
+  "preserved_failures": [
+    "The original installed ARM atomic API crash and core remain failed and retained.",
+    "Initial compile-only invocation uses an invalid outline-atomics flag; no product test runs in that invocation.",
+    "First private DSO omits two exported CPU initialization helpers. The strict comparison fails. Removing one compile flag alone produces an identical DSO; that attempt is retained without an additional qualification claim. Normal producer compiler/link settings and exact builtins archive restore all59 exports.",
+    "First physical launcher stops in its FreeBSD process-list parser before staging/execution. Correcting that fixture format allows the first intended writable test. The initial unknown temperature OID is retained; execution uses the fresh existing guardian state instead."
+  ],
+  "remaining": [
+    "Normal native port configure/build/stage/check-plist/stage-qa/package and independent installed consumers on selected architectures.",
+    "Complete original LLVM native suites and affected dependent qualification, actual ABI/memory-order coverage and canonical Component/SDK/source provenance.",
+    "Pre-LSE2 read-only128 load limitation remains unresolved; writable fallback success does not waive it.",
+    "Complete package closures, final matched feeds/media, per-platform physical acceptance, signing and release publication."
+  ],
+  "active_constructor_inputs_changed": false,
+  "canonical_receipt_created": false,
+  "normal_package_qualified": false,
+  "release_qualified": false,
+  "retained_fixture_SHA256": {
+    "concurrency.c": "e31c8072bd72c03207c835ce4adb7a480a4258e765411261642f180700584c6f",
+    "capability-interposition.c": "a0e9c8d947d13c6803a6a56ba3f687c3ae8286a35b7d679f564e20289d12c9ac",
+    "older-cpu-writable.c": "6081fe901b9fb0f6a874a8d68434a1f255b7e303faf5bd1d6caffcc80c34f556"
+  }
+}

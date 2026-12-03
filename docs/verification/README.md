@@ -46,3 +46,5 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [.NET bootstrap node-reuse control](dotnet-bootstrap-node-reuse-native-20261201.json)
 
 - [Integrated 1.6 native ports and checkout-input comparison](../../verification/integrated-native-ports-inputs-20261202.json)
+
+- [LLVM19 AArch64 LSE2 load repair: native development and physical writable fallback](../../verification/llvm19-aarch64-lse2-development-20261203.json). Normal package and complete native qualification remain open.
