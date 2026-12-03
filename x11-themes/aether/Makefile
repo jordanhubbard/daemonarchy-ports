@@ -1,10 +1,14 @@
 PORTNAME=	aether
 DISTVERSIONPREFIX=	v
 DISTVERSION=	4.30.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11-themes
 MASTER_SITES+=	https://github.com/jordanhubbard/daemonarchy-ports/releases/download/${PORTNAME}-${DISTVERSION}-wasi-npm-cache-r1/:npmcache
-DISTFILES+=	${PORTNAME}-${DISTVERSION}-wasi-npm-cache-r1.tar.gz:npmcache
+DISTFILES+=	${PORTNAME}-${DISTVERSION}-wasi-npm-cache-r1.tar.gz:npmcache \
+		go.mod:gomod
+# Keep the pinned module bytes when the raw-content endpoint is unavailable.
+MASTER_SITES+=	https://api.github.com/repos/${GH_ACCOUNT}/${PORTNAME}/contents/go.mod?ref=${DISTVERSIONFULL}&dummy=/:gomod
+FETCH_ENV+=	HTTP_ACCEPT=application/vnd.github.raw+json
 
 MAINTAINER=	jkh@FreeBSD.org
 COMMENT=	Desktop theming application that extracts colors from wallpapers
@@ -24,7 +28,6 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	omacom
 USE_GNOME=	cairo gdkpixbuf glib20 gtk30 pango
 
-GO_MOD_DIST=	github
 GO_MODULE=	aether
 GO_BUILDFLAGS=	-tags desktop,production,webkit2_41 \
 		-ldflags "-s -X aether/cli.Version=${DISTVERSION}"
