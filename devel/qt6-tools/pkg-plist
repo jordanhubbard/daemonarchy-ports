@@ -1,5 +1,6 @@
 bin/assistant6
 bin/designer6
+bin/kmap2qmap6
 bin/lcheck6
 bin/lconvert6
 bin/linguist6
@@ -431,6 +432,7 @@ lib/cmake/Qt6UiToolsPrivate/Qt6UiToolsPrivateVersionlessAliasTargets.cmake
 lib/cmake/Qt6UiToolsPrivate/Qt6UiToolsPrivateVersionlessTargets.cmake
 %%QT_BINDIR%%/assistant
 %%QT_BINDIR%%/designer
+%%QT_BINDIR%%/kmap2qmap
 %%QT_BINDIR%%/lcheck
 %%QT_BINDIR%%/lconvert
 %%QT_BINDIR%%/linguist
