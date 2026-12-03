@@ -1,5 +1,6 @@
 PORTNAME=	tools
 DISTVERSION=	${QT6_VERSION}
+PORTREVISION=	1
 CATEGORIES=	devel
 PKGNAMEPREFIX=	qt6-
 
@@ -9,10 +10,13 @@ COMMENT=	Qt declarative framework for dynamic user interfaces
 BUILD_DEPENDS=	${PYTHON_PKGNAMEPREFIX}cyclonedx-python-lib>0:textproc/py-cyclonedx-python-lib@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}spdx-tools>=0.8.3:misc/py-spdx-tools@${PY_FLAVOR} \
 		vulkan-headers>=1.4:graphics/vulkan-headers
-LIB_DEPENDS=	libxkbcommon.so:x11/libxkbcommon \
+LIB_DEPENDS=	libinput.so:x11/libinput \
+		libmtdev.so:devel/libmtdev \
+		libudev.so:devel/libudev-devd \
+		libxkbcommon.so:x11/libxkbcommon \
 		libzstd.so:archivers/zstd
 
-USES=		cmake compiler:c++17-lang gl llvm:min=17,lib,noexport \
+USES=		cmake compiler:c++17-lang desktop-file-utils gl llvm:min=17,lib,noexport \
 		python:build qt-dist:6
 USE_GL=		opengl
 USE_LDCONFIG=	${PREFIX}/${QT_LIBDIR_REL}

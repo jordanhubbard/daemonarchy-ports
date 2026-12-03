@@ -1,0 +1,120 @@
+{
+  "schema": "daemonarchy.llvm19-shared-atomic-development/v1",
+  "scope": "Original LLVM19 port change and selected native evidence only. No complete LLVM test-suite, port package, canonical Component, hardware or release acceptance.",
+  "port_revision": 9,
+  "change": "Enable original COMPILER_RT_BUILD_STANDALONE_LIBATOMIC for amd64/aarch64 with COMPILER_RT and include actual target runtime paths in the option-controlled plist.",
+  "port_Makefile_SHA256": "2b989a744803f0df7fbf71355d3f6505c52840bee75a6b0941039002432f28fc",
+  "native_port_metadata": [
+    {
+      "uname": "FreeBSD daemonarchy-native-arm-builder 16.0-CURRENT FreeBSD 16.0-CURRENT #1 e63a89ed5d7a: Mon Nov 30 19:08:12 UTC 2026     root@daemonarchy-release16-arm64-qa:/build/daemonarchy-current-arm64-full-20261130-r2/outputs/full-current-r1/obj/build/daemonarchy-current-arm64-full-20261130-r2/source/arm64.aarch64/sys/GENERIC arm64",
+      "Makefile_SHA256": "2b989a744803f0df7fbf71355d3f6505c52840bee75a6b0941039002432f28fc",
+      "queries": {
+        "default": {
+          "PKGNAME": "llvm19-19.1.7_9",
+          "ARCH": "aarch64",
+          "compiler_rt_enabled": true,
+          "atomic_paths": [
+            "llvm19/lib/clang/19/lib/aarch64-portbld-freebsd16.0/libclang_rt.atomic.so"
+          ]
+        },
+        "no-compiler-rt": {
+          "PKGNAME": "llvm19-19.1.7_9",
+          "ARCH": "aarch64",
+          "compiler_rt_enabled": false,
+          "atomic_paths": [
+            "llvm19/lib/clang/19/lib/aarch64-portbld-freebsd16.0/libclang_rt.atomic.so"
+          ]
+        }
+      }
+    },
+    {
+      "uname": "FreeBSD daemonarchy-current-ports-amd64 16.0-CURRENT FreeBSD 16.0-CURRENT #1 e63a89ed5d7a: Mon Nov 30 19:08:12 UTC 2026     root@msibsd:/home/jkh/.local/state/daemonarchy/native-current-amd64-full-20261130-r2/outputs/obj/home/jkh/.local/state/daemonarchy/native-current-amd64-full-20261130-r2/source/amd64.amd64/sys/GENERIC amd64",
+      "Makefile_SHA256": "2b989a744803f0df7fbf71355d3f6505c52840bee75a6b0941039002432f28fc",
+      "queries": {
+        "default": {
+          "PKGNAME": "llvm19-19.1.7_9",
+          "ARCH": "amd64",
+          "compiler_rt_enabled": true,
+          "atomic_paths": [
+            "llvm19/lib/clang/19/lib/x86_64-portbld-freebsd16.0/libclang_rt.atomic.so",
+            "llvm19/lib/clang/19/lib/i386-portbld-freebsd16.0/libclang_rt.atomic.so"
+          ]
+        },
+        "no-compiler-rt": {
+          "PKGNAME": "llvm19-19.1.7_9",
+          "ARCH": "amd64",
+          "compiler_rt_enabled": false,
+          "atomic_paths": [
+            "llvm19/lib/clang/19/lib/x86_64-portbld-freebsd16.0/libclang_rt.atomic.so",
+            "llvm19/lib/clang/19/lib/i386-portbld-freebsd16.0/libclang_rt.atomic.so"
+          ]
+        }
+      }
+    }
+  ],
+  "amd64_full_compiler_rt_project": {
+    "configure_exit": 0,
+    "selected_atomic_target_exit": 0,
+    "target_selection": "Native x86_64, COMPILER_RT_DEFAULT_TARGET_ONLY=ON. Default-target-discovery producer is a separate pending case.",
+    "original_CMake_source_unchanged": true,
+    "old_full_suite_CMakeCache_unchanged": true,
+    "atomic_library": {
+      "path": "build/lib/x86_64-portbld-freebsd16.0/libclang_rt.atomic.so",
+      "bytes": 38840,
+      "SHA256": "d3c4b8c0cbac4dd3441f1fdf9f29b2838dbf98a59f5ca51ff849139d4cbb90b8"
+    },
+    "original_MSAN_and_LLD_consumers": [
+      {
+        "configuration": "X86_64",
+        "name": "libatomic.c",
+        "original_script_SHA256": "07f2dd0677623474a3c9e3ffb558b0b42c5201f5edb327e14645b34bf7e9fd1c",
+        "original_source_SHA256": "69870ccd5488383843806497e543ba59d5d50a01bb9d66153380160cebdacc37",
+        "all_original_RUN_and_FileCheck_assertions_unchanged": true,
+        "exit": 0
+      },
+      {
+        "configuration": "X86_64",
+        "name": "libatomic_load_exceptions.cpp",
+        "original_script_SHA256": "781ee4082d93b0bf4eda1507d83ff9f7805f9b3f83a5c820276a79e2fa28ed4e",
+        "original_source_SHA256": "d4cb70b1f56842e528e2c884790b1b589cac28e369ad57918db36d0930f3bd9e",
+        "all_original_RUN_and_FileCheck_assertions_unchanged": true,
+        "exit": 0
+      },
+      {
+        "configuration": "lld-X86_64",
+        "name": "libatomic.c",
+        "original_script_SHA256": "89ee05c553b36cae08e138fbe54bb5c66486a70959c221b9e28349a7e96f0da4",
+        "original_source_SHA256": "69870ccd5488383843806497e543ba59d5d50a01bb9d66153380160cebdacc37",
+        "all_original_RUN_and_FileCheck_assertions_unchanged": true,
+        "exit": 0
+      },
+      {
+        "configuration": "lld-X86_64",
+        "name": "libatomic_load_exceptions.cpp",
+        "original_script_SHA256": "41322c206896a904f28712bc17af8bb981ff9e3710df14437aecf2765c24d105",
+        "original_source_SHA256": "d4cb70b1f56842e528e2c884790b1b589cac28e369ad57918db36d0930f3bd9e",
+        "all_original_RUN_and_FileCheck_assertions_unchanged": true,
+        "exit": 0
+      }
+    ],
+    "all_four_original_cases_pass": true,
+    "unprivileged_execution": true
+  },
+  "independent_custody": {
+    "archive_bytes": 245760,
+    "SHA256": "1876766662942d82672f2494882807a6ae9880133e96abf92120e00875b5fecc",
+    "selected_file_count": 27,
+    "all_file_bodies_verified": true
+  },
+  "retained_failures": [
+    "First metadata fixture omitted the original sibling llvm-devel/Makefile.LICENSE; no configure/build/test ran. Corrected second fixture includes it.",
+    "First full compiler-rt fixture lacked /dev/null after the retained root crossed VM allocations; Ninja failed posix_spawn before compilation. New case restores private devfs and succeeds.",
+    "Earlier broad LLVM suites exhausted their original deadlines and remain failed; no broad suite restarted."
+  ],
+  "remaining": [
+    "Default compiler-rt architecture discovery and actual amd64/i386 outputs.",
+    "Native aarch64 producer and applicable original consumers.",
+    "Normal full-port build, stage, check-plist, stage-qa and package, then independent sealed-package consumption.",
+    "Complete original native test/qualification and release dependency closures."
+  ]
+}

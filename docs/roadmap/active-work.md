@@ -1,5 +1,28 @@
 # Native ports development
 
+The [desktop-file-utils intent cache cleanup](../verification/desktop-file-utils-intent-cache-native-20261201.json) repairs the retained CURRENT amd64 bulk deinstall failure without weakening its leftover checks. Both original upstream tests, native packaging, empty/populated-directory consumers and the complete targeted Poudriere build/install/deinstall run pass on the corrected source/kernel. The main release closure and ARM qualification remain open.
+
+The [Qt6 tools packaging correction](../verification/qt6-tools-kmap-packaging-native-20261201.json)
+declares the original keyboard-map converter's three linked libraries, includes
+both tool paths and declares desktop-file-utils use. Native AMD64 stage QA,
+complete plist checking, normal packaging and unprivileged binary/header
+conversion pass using the retained successful C++ build/stage. Normal package
+installation, payload/dependency checks, deletion and SDK restoration pass.
+Original producer and preparation failures remain retained. Fresh full producers
+on both architectures, full upstream and canonical SDK/lifecycle evidence,
+desktop/image acceptance and release closure remain open.
+
+The [.NET bootstrap node-reuse repair](../verification/dotnet-bootstrap-node-reuse-native-20261201.json)
+sets the supported build-only environment control after the original matched-SDK
+source build failed while scanning short-lived processes. Native unprivileged
+controls execute the actual retained bootstrap Microsoft.Build assembly: explicitly
+setting node reuse true remains true without the control and becomes false with
+it. A real MSBuild project configured for four nodes completes all four child
+outputs. Original native make expansion confirms source-build flags, job count
+and bootstrap selection remain unchanged. The failed full build remains failed;
+fresh full producers, package consumers and canonical/release acceptance remain
+open.
+
 The [current-kernel display composition](../../verification/pi4-current-efi-display-composition-20261130.json)
 retains the opt-in EFI software KMS candidate and VirtIO extent repair together
 as revision 9. Fresh controller checks pass all three complete source profiles:
@@ -689,6 +712,21 @@ Historical package and registry observations retain their original identities.
 Current worker filesystem recovery is active, with independent accepted SDK,
 source and prior-work readback required before more package qualification.
 The 252 aggregate skip attribution gap and canonical/release gates remain open.
+
+### [x] PORT-INTEGRATE-001 — Unify selected 1.6 native build inputs and checkout seeds
+
+- **Priority:** P0
+- **Owner:** Original ports release integration
+- **Direction:** Deliver a commit-backed ports snapshot containing the reviewed changes used by the 1.6 native package build, with coherent optional checkout seeds.
+- **Conclusion:** Completed the source-seed deliverable. The [pinned snapshot and closed native evidence](../../verification/integrated-native-ports-inputs-20261202.json) bind the selected build sources to both explicit-ABI checkout packages. ARM and AMD64 consumers install each package in an isolated root, run the production materializer and strict Git checks, verify all 184,770 files and modes, and pass actual UID-65534 reads without changing the host package database. Both physical custody hosts independently reopen the closed artifact bytes, reports and isolated package registries. Full binary feeds, canonical receipts, signed publication, final media and all original release goals remain separately open.
+- **Depends on:** none
+- **Completion prerequisites:** none
+- **Implementation:**
+  - [x] Merge current main and the four reviewed heads into an isolated branch without rewriting published history.
+  - [x] Verify all selected live native port files against the integrated Git tree and prepare exact source checkout inputs.
+- **Evidence:**
+  - [x] Reviewed native overlay files, modes and inventory match the integrated commit; all original assertions and failed evidence remain retained.
+  - [x] Native package and checkout consumers use the same selected source identity; full feeds, canonical receipts and final media remain separately required.
 
 ### Pi4 EFI KMS allocator reopen
 
