@@ -1,0 +1,32 @@
+{
+  "schema": "daemonarchy-configuration-control/v1",
+  "date": "2026-12-05",
+  "product_work": "RPI-001 / daemonarchy#295",
+  "ports_base": "811c5242c7e0f4fd6f944f80cfcbc73347d3b89e",
+  "omarchy_source": "1fae8ac7713369857246d13515e1ee3467b37301",
+  "package_candidate": "omarchy-4.6.0.r1_3",
+  "change": "Read the root-owned fixed EFI DRM redraw policy in both installed Hyprland entry points; preserve existing software-rendering and greeter behavior.",
+  "controls": {
+    "zero_fuzz_patches": 2,
+    "lua_policy_cases_passed": 28,
+    "native_build": "pending",
+    "installed_greeter": "pending",
+    "installed_user_desktop": "pending"
+  },
+  "source_sha256": {
+    "x11-wm/omarchy/Makefile": "bdc0a70faaaf96dd80a4853cb3b76a3010bc6c03c72d61f4302402d88515a372",
+    "x11-wm/omarchy/files/patch-default_sddm_hyprland.lua": "c8f9ca3cfe9b2ae414126a2c1b27670bcdcac0e3b461aac8c9155e78bb8e55d5",
+    "x11-wm/omarchy/files/patch-default_hypr_software-rendering.lua": "27dc8a67787adfd40c104d599365986df4503e87bffb2acaec5b2032ffca6d92",
+    "tests/omarchy-fixed-efi-redraw.py": "96520fac1dde5019c5c7660d865ad3bfe09d445fa902a5f1648565b8d79e79c8"
+  },
+  "peer_survey": {
+    "supported_cli": "failed: project.peer_work_git_timeout",
+    "forge_open_reviews": "inspected; no matching Omarchy/EFI redraw review found"
+  },
+  "acceptance_claimed": false,
+  "constraints": [
+    "Preserve the physical Pi4 desktop session.",
+    "Full redraw is a workaround; GPU acceleration is not established.",
+    "No changes to original upstream archives, dependency constraints or package inventory."
+  ]
+}
