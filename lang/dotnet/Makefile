@@ -1,6 +1,6 @@
 PORTNAME=	dotnet
 DISTVERSION?=	${DOTNETVERSION}.14
-PORTREVISION?=	0
+PORTREVISION?=	1
 CATEGORIES=	lang devel
 MASTER_SITES=	${NO_RELEASE_JSON:Uhttps\://github.com/dotnet/dotnet/releases/download/${GH_TAGNAME}/release.json?dummy=/\:dotnetmanifest} \
 		LOCAL/arrowd/dotnet/:bootstrap \
@@ -42,6 +42,10 @@ SHEBANG_FILES+=	src/diagnostics/src/Tools/dotnet-trace/*.sh
 
 BINARY_ALIAS=	grep=${LOCALBASE}/bin/ggrep
 DOTNET_ENV+=	PYTHON=${PYTHON_CMD}
+
+# The bootstrap runtime can lose a process while MSBuild scans reusable nodes.
+# Disposable source builds do not need nodes retained between invocations.
+DOTNET_ENV+=	MSBUILDDISABLENODEREUSE=1
 
 # devel/libunwind-devel keeps its development files outside of the default
 # paths so that it can be installed alongside devel/libunwind.  CPATH is used

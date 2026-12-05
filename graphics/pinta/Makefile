@@ -1,6 +1,6 @@
 PORTNAME=	pinta
 PORTVERSION=	1.7.1
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	graphics
 MASTER_SITES=	https://github.com/PintaProject/Pinta/releases/download/${PORTVERSION}/
 
@@ -24,5 +24,13 @@ OPTIONS_DEFINE=	NLS
 OPTIONS_SUB=	yes
 
 NLS_CONFIGURE_ENABLE=	nls
+
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == aarch64
+# Match Mono 5.20's existing AArch64 Roslyn /parallel- workaround in consumers.
+# https://github.com/mono/mono/issues/7017
+MAKE_ARGS+=	XBUILD="${LOCALBASE}/bin/xbuild /property:CompilerResponseFile=${FILESDIR}/csc-aarch64.rsp"
+.endif
 
 .include <bsd.port.mk>

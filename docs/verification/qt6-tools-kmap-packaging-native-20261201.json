@@ -1,0 +1,67 @@
+{
+  "schema": "daemonarchy-native-development-observation/v1",
+  "observed_UTC": "2026-12-01T14:57:53.069784+00:00",
+  "scope": "Native AMD64 packaging metadata and installed command acceptance using retained successful original C++ build/stage. Fresh source producer and full upstream suite remain unqualified.",
+  "original_ports_base": "811c5242c7e0f4fd6f944f80cfcbc73347d3b89e",
+  "native": {
+    "OS": "FreeBSD",
+    "CPU": "amd64",
+    "OSVERSION": 1600032,
+    "matched_kernel_SHA256": "be05731c880a3e6beec8acc7dc63a85bfea34822d26b905676775c60fec897eb",
+    "test_UID": 65534,
+    "SDK": "Original 145 installed dependency names/versions replayed from genuine retained packages, plus actual pkg and desktop-file-utils. Historical pre-compilation dependency body hashes unavailable; complete producer provenance not claimed."
+  },
+  "original_failure": {
+    "CXX_build_and_stage": 0,
+    "stage_QA": "Three undeclared linked libraries: libinput.so.10, libmtdev.so.1, libudev.so.0; desktop-file-utils use missing.",
+    "plist": "bin/kmap2qmap6 and lib/qt6/bin/kmap2qmap orphaned; downstream packages skipped."
+  },
+  "change": [
+    "Declare original linked libinput, libmtdev and libudev-devd dependencies.",
+    "Declare desktop-file-utils framework use.",
+    "Package both original kmap2qmap paths.",
+    "Bump PORTREVISION to 1; keep all source tools/options enabled."
+  ],
+  "native_checks": {
+    "old_vs_new_ordered_compiler_CMake_arguments_unchanged": true,
+    "original_sealed_CMakeCache_SHA256": "0398eb8ca3b9ef684d30cf62ef5c8107fc45dac01cc90a51ec5ee320ab4bf23a",
+    "original_ninja_log_SHA256": "15297d5f88bea34d27dc2d7ad8fd200bcf89f02943533f3b2e8b9235b114c850",
+    "stage_QA_exit": 0,
+    "full_plist_check_exit": 0,
+    "normal_package_exit": 0,
+    "compiled_stage_bodies_modes_owners_flags_links_unchanged": true,
+    "generated_metadata_exception": "Normal install-license for revision-specific license directory and install-ldconfig-file plist metadata. No compiled bodies changed.",
+    "package": {
+      "bytes": 6336747,
+      "SHA256": "6114004fcda526c96ad2340f6057660e21da834c6dc70c02e5d87d965a1eee13"
+    },
+    "normal_install_payload_dependency_delete_SDK_restoration": true,
+    "real_unprivileged_binary_and_header_conversion_exit": 0,
+    "binary_conversion": {
+      "magic_hex": "0x514d4150",
+      "version": 1,
+      "mapping_count": 2,
+      "compose_count": 0,
+      "bytes": 40,
+      "SHA256": "7fb27e47dfa0a82c5ca88ce50f234206bef3a24033dfdfe9bddaa2d693aa5b7f"
+    },
+    "header_SHA256": "fa0b1d9e63baf5be861a137157da6470fd109c27572f36436724b68b54c04c6a"
+  },
+  "retained_failed_preparations": [
+    "Compiler flags differed only in raw spacing; semantic ordered tokens verified equal.",
+    "Qt transforms configured flags; complete original configured cache matches sealed archive.",
+    "Manual fixture initially omitted normal install-ldconfig-file metadata append.",
+    "Saved license stage used old revision directory; normal install-license phase regenerated new metadata."
+  ],
+  "source_files": {
+    "devel/qt6-tools/Makefile": "db26758dcfd7c3ce0a35b85d430acf4db2e46829fd8e35764fcdbfd630064f94",
+    "devel/qt6-tools/pkg-plist": "a06b168183d763f222721c04d17b28317470bff33b2ccf6dde44156f1210bf93"
+  },
+  "remaining": [
+    "Fresh complete Poudriere producer at selected review head on both architectures.",
+    "Complete upstream suite and optional SBOM JSON schema validation.",
+    "Current canonical per-unit provenance, SDK/lifecycle, complete desktop/image and release acceptance."
+  ],
+  "canonical_admitted": false,
+  "release_qualified": false
+}
