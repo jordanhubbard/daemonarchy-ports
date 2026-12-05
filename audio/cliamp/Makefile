@@ -23,8 +23,11 @@ RUN_DEPENDS=	${LOCALBASE}/lib/alsa-lib/libasound_module_pcm_oss.so:audio/alsa-pl
 USES=		go:1.26+,modules pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	bjarneo
+# Fetch the pinned module file separately from the GitHub source archive.
+MASTER_SITES=	https://api.github.com/repos/${GH_ACCOUNT}/${PORTNAME}/contents/go.mod?ref=${DISTVERSIONFULL}&dummy=/:gomod
+DISTFILES=	go.mod:gomod
+FETCH_ENV+=	HTTP_ACCEPT=application/vnd.github.raw+json
 
-GO_MOD_DIST=	github
 GO_MODULE=	github.com/bjarneo/cliamp
 GO_LDFLAGS=	-w -X main.version=${DISTVERSIONFULL}
 

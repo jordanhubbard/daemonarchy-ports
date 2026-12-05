@@ -1,0 +1,85 @@
+{
+  "schema": "daemonarchy/mono-addins-aarch64-compiler-development@1",
+  "work_item": "PORT-UNIT-001",
+  "scope": "Scoped original-port repair and native Poudriere package QA, not admitted Component execution, full distribution, installed desktop or release qualification.",
+  "repaired_code_commit": "438becf7de81ae5936da3d7050ac20aab109d585",
+  "original_failure": {
+    "package": "mono-addins-1.3_5",
+    "compiler_exit": 139,
+    "stage": "Mono.Addins.Setup",
+    "original_core_and_work_archive_retained": true
+  },
+  "repair": {
+    "package": "mono-addins-1.3_6",
+    "architecture": "aarch64",
+    "mechanism": "Existing xbuild CompilerResponseFile property supplies /parallel-; original XBUILD_ARGS remain unchanged",
+    "response_file_SHA256": "44346b7372debcf6050df1731013333624fd33723a2843075d27b42717af8905",
+    "other_architecture_compiler_arguments_unchanged": true,
+    "upstream_causal_issue": "https://github.com/mono/mono/issues/7017",
+    "universal_JIT_root_cause_established": false
+  },
+  "controls": {
+    "native_OS_arch": "FreeBSD arm64",
+    "native_UID": 65534,
+    "native_kernel_SHA256": "9db66c02880fac2c02f527cbf27b831df32ef26381097f999de206ccbe375c77",
+    "isolated_compiler_diagnostic_exit": 0,
+    "isolated_response_file_diagnostic_exit": 0,
+    "native_aarch64_and_amd64_make_metadata_exit": 0,
+    "original_assertions_preserved": true,
+    "original_failed_build_not_retried_unchanged": true,
+    "earlier_import_failures_retained": 2
+  },
+  "native_port": {
+    "status": "passed-original-port-package-QA",
+    "elapsed_seconds": 280,
+    "poudriere_flags": [
+      "-t",
+      "-w"
+    ],
+    "base_ports_commit": "74c6c78d8520d29c0264aae04a1b98fe9d13e877",
+    "overlay_commit": "438becf7de81ae5936da3d7050ac20aab109d585",
+    "original_source_base_and_selected_origin_tree_identical": true,
+    "complete39_constructor_still_running": true,
+    "upstream_unit_tests": "disabled by original configure defaults; unchanged",
+    "bootstrap_Mono_package_SHA256": "082543c4d7481a042270bb11fc03b0acbae6403175cd3cb477de872c80fb5162",
+    "bootstrap_source_build_provenance": "not established by these controls",
+    "package_source_notes": "The package records the original811c base Git checkout and dirty-tree state. The complete input comparison binds effective74c source plus the438 overlay; the package note alone is not that composition receipt."
+  },
+  "independent_diagnostics": {
+    "packet_members": 25,
+    "manifest_SHA256": "aac55ccd56e2bdf47457eeb566959db41ce5db2eb13f13601b377f71f9a39ce9",
+    "Git_source_proof_objects": 12,
+    "source_proof_SHA256": "dc8b0fb077e230c5b548714da32833281d5b6bdcc4e386150d538ca36cd006bc"
+  },
+  "independent_package": {
+    "status": "passed-independent-native-package-custody-and-payloads",
+    "UTC": "2026-12-03T16:55:52.451665+00:00",
+    "packet_members": 8,
+    "manifest_SHA256": "943f7304dac874231d2c26f38b74f672a979092fc55930ed504fac88bf1e20ff",
+    "source_commit": "438becf7de81ae5936da3d7050ac20aab109d585",
+    "package_SHA256": "d55fc75797face06a762ac912d5ecd8fb85689080f53d69c93e1674ab5cec2b0",
+    "payload_checksums_and_modes": 76,
+    "symlinks": 5,
+    "Mono_Addins_Setup_DLL_SHA256": "0d864862edaa6bafbdb25b91485d4e8094a1f47006e49d8cd3947d10c2b80854",
+    "normal_Poudriere_QA_passed": true,
+    "archive_numeric_UID_GID": 65534,
+    "archive_declared_owners": "root:wheel",
+    "first_reader_numeric_root_assumption_failed_and_retained": true,
+    "installed_ownership_or_runtime_tested": false,
+    "upstream_unit_tests": "disabled by original default configuration; unchanged",
+    "complete_closure_or_release_qualified": false
+  },
+  "inspector_corrections": {
+    "first_checksum_decoder_assumed_standard_base32": true,
+    "actual_checksum_encoding": "pkg legacy least-significant-bit base32 over BLAKE2b512",
+    "first_numeric_root_ownership_assumption_failed": true,
+    "actual_archive_numeric_UID_GID": 65534,
+    "declared_installation_names": "root:wheel",
+    "all76_payload_checksums_modes_and_names_verified": true,
+    "expected_package_bytes_and_manifest_checksums_unchanged": true,
+    "producer_not_rebuilt_to_fix_inspectors": true,
+    "original_reader_failure_retained": true,
+    "installed_ownership_or_runtime_claimed": false
+  },
+  "release_qualified": false
+}
