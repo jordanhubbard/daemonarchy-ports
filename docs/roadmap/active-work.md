@@ -1,5 +1,13 @@
 # Native ports development
 
+The DRM revision 10 candidate applies the existing dumb-buffer render-node
+patch to amd64 as well as aarch64. The first selected-kernel x86 live image
+aborted its compositor with status 134: the actual 64x64 CREATE_DUMB probe
+succeeded on the primary node and failed with EACCES on the render node.
+The patch body and framebuffer extent assertions are unchanged. A fresh native
+package build, original port tests, real buffer ioctl controls and a new
+packaged-image desktop acceptance run remain required.
+
 The [desktop-file-utils intent cache cleanup](../verification/desktop-file-utils-intent-cache-native-20261201.json) repairs the retained CURRENT amd64 bulk deinstall failure without weakening its leftover checks. Both original upstream tests, native packaging, empty/populated-directory consumers and the complete targeted Poudriere build/install/deinstall run pass on the corrected source/kernel. The main release closure and ARM qualification remain open.
 
 The [Qt6 tools packaging correction](../verification/qt6-tools-kmap-packaging-native-20261201.json)
