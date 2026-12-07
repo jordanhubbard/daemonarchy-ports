@@ -48,6 +48,18 @@
     "zero_fuzz_patch_and_exact_source_readback": true,
     "native_build_or_daemon_qualified": false
   },
+  "revision4_native_followup": {
+    "ports_commit": "35629da1b3ced00c23e3fea441b174c5309df4cd",
+    "normal_native_arm64_port_QA": "passed",
+    "archive_SHA256": "eb11348341f07c85869bca65f1007acf6521e78c0a78aba96244676925836fb5",
+    "installed_daemon_SHA256": "2a345dbcb8e316b1523f64fe0ed2bf3b771625aae15b4a1bf29c18eedbcc7f43",
+    "actual_revoke_and_VT_round_trip_same_daemon": "passed",
+    "independent_export_readback_members": 25,
+    "public_Seat_activation_API": "failed-Unknown-session-id-before-reaching-VT-activation",
+    "logout_login": "not-run-after-first-activation-failure",
+    "followup": "verification/consolekit-seat-session-path-development-20261207.json",
+    "full_daemon_or_release_acceptance": false
+  },
   "remaining": [
     "Normal native revised-port package QA and exact archive/daemon inspection on both architectures",
     "Unchanged actual installed session, VT round trip, revoke/return and logout/login checks against the revised daemon",

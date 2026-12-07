@@ -1,0 +1,56 @@
+{
+  "schema": "daemonarchy/consolekit-native-session-path-development@1",
+  "status": "native-public-Seat-activation-lookup-failure-reproduced-revision5-source-prepared",
+  "origin": "sysutils/consolekit2",
+  "observed_UTC": "2026-12-07T23:27:39.674039+00:00",
+  "native_revision4": {
+    "ports_commit": "35629da1b3ced00c23e3fea441b174c5309df4cd",
+    "archive": {
+      "name": "consolekit2-2.0.0_4.pkg",
+      "bytes": 175433,
+      "SHA256": "eb11348341f07c85869bca65f1007acf6521e78c0a78aba96244676925836fb5"
+    },
+    "daemon": {
+      "bytes": 337440,
+      "SHA256": "2a345dbcb8e316b1523f64fe0ed2bf3b771625aae15b4a1bf29c18eedbcc7f43"
+    },
+    "normal_native_arm64_port_QA_exit": 0,
+    "original_port_log_SHA256": "df65ae3d74e43b2dd0f4adce46cd10362f1f24765bcc9c759d1b7d98e2b2f1c1",
+    "failed_skipped_and_fetched_records_empty": true,
+    "independent_peer": "madmax",
+    "exported_members_independently_read_and_hashed": 25,
+    "installed_local_session_active": true,
+    "ordinary_VT_round_trip_tracked": true,
+    "actual_revoke_and_VT_round_trip_tracked": true,
+    "same_running_daemon_PID_through_passed_phases": true,
+    "second_actual_console_revoke_exit": 0,
+    "first_Seat_ActivateSession_exit": 1,
+    "first_Seat_ActivateSession_error": "Error org.freedesktop.ConsoleKit.Seat.Error.Failed: Unknown session id",
+    "activation_assertion_preserved": true,
+    "logout_login_not_run_after_first_failure": true,
+    "polkit_rule_unchanged": true,
+    "QEMU_exit": 0,
+    "owned_reservation_released": true,
+    "original_installed_disk_identity_unchanged": true
+  },
+  "source_finding": {
+    "declared_public_argument": "org.freedesktop.ConsoleKit.Seat.ActivateSession takes an object path",
+    "registered_session_keys": "Short IDs such as Session1",
+    "failure": "dbus_activate_session looks up the full incoming object path as a short-ID hash key",
+    "internal_caller": "Seat.SwitchTo calls the same helper with a short ID"
+  },
+  "candidate": {
+    "version": "2.0.0_5",
+    "change": "Strip only the exact ConsoleKit object-path prefix before lookup, preserving internal short-ID calls and rejecting unrelated paths.",
+    "zero_fuzz_patch_and_exact_source_readback": true,
+    "sysdeps_revocation_recovery_bytes_unchanged": true,
+    "native_compile_and_activation_acceptance": false
+  },
+  "remaining": [
+    "Revised normal native package QA and independent sealed-product inspection on both architectures",
+    "Original session and VT assertions, unrelated-object-path rejection, canonical Seat activation after revocation, same daemon PID and fresh graphical login",
+    "Original complete desktop/router checks, changed signed feeds and images, physical and full release acceptance",
+    "Original canonical project test receipt and lifecycle gates"
+  ],
+  "release_qualified": false
+}
