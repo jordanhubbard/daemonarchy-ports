@@ -52,12 +52,13 @@ GH_TAGNAME=	3d897781b81579154f993e3bef3738ebb865fd9e
 # The FreeBSD compatibility layer: freebsdize, compat tools, FreeBSD commands.
 # Final upstream uses greetd. Retain only the already-selected SDDM greeter
 # sources for FreeBSD; its native session and authentication policy stay intact.
-GH_TUPLE=	jordanhubbard:omarchy-freebsd:e2db65de35009c08fe6a7b65a4cab5149c1d9375:freebsd \
+GH_TUPLE=	jordanhubbard:omarchy-freebsd:4b1fd0708d2ebaaf136e6fd1fcf6b1b0bcc78b37:freebsd \
 		jordanhubbard:omarchy:1fae8ac7713369857246d13515e1ee3467b37301:sddm
 USE_PERL5=	run
 
 SHEBANG_FILES=	bin/* config/omarchy/hooks/*/* default/systemd/system-sleep/* \
 		install/user/first-run/* install/provisioning/console-font.py \
+		shell/plugins/services/idle/screensaver.py \
 		default/agents/skills/omarchy-make-app/scaffold \
 		shell/plugins/*/*.sh shell/services/*.sh
 SHEBANG_GLOB=	*.sh
@@ -142,6 +143,11 @@ do-install:
 # Retain the upstream originals in WRKSRC, outside the installed package.
 	${RM} -r ${STAGEDIR}${DATADIR}/default/boot \
 		${STAGEDIR}${DATADIR}/default/initcpio
+# Startup-cover uses the splash QML assets; the boot/login executables need
+# Linux initramfs/greetd and are not part of the native FreeBSD session.
+	${RM} -r ${STAGEDIR}${DATADIR}/default/splash
+	${MKDIR} ${STAGEDIR}${DATADIR}/default/splash
+	cd ${WRKSRC}/default/splash && ${COPYTREE_SHARE} ui ${STAGEDIR}${DATADIR}/default/splash "! -name *.orig"
 	${RM} -r ${STAGEDIR}${DATADIR}/applications/icons
 	${INSTALL_DATA} ${WRKSRC}/version ${WRKSRC}/logo.txt ${WRKSRC}/logo.svg \
 		${WRKSRC}/icon.txt ${WRKSRC}/icon.png ${STAGEDIR}${DATADIR}
