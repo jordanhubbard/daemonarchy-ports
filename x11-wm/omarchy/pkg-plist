@@ -2174,6 +2174,7 @@ bin/omarchy-wifi-enterprise
 %%DATADIR%%/freebsd/bin/omarchy-wifi-enterprise
 %%DATADIR%%/freebsd/bin/omarchy-launch-webapp
 %%DATADIR%%/freebsd/bin/omarchy-theme-set-browser-policy
+%%DATADIR%%/freebsd/bin/omarchy-theme-set-splash
 %%DATADIR%%/bin/omarchy-agent-account-add
 %%DATADIR%%/bin/omarchy-agent-account-copy
 %%DATADIR%%/bin/omarchy-agent-account-exec
