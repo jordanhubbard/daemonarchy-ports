@@ -1,5 +1,6 @@
 PORTNAME=	omarchy
 DISTVERSION=	4.6.0
+PORTREVISION=	1
 CATEGORIES=	x11-wm
 
 MAINTAINER=	jkh@FreeBSD.org
@@ -52,7 +53,7 @@ GH_TAGNAME=	3d897781b81579154f993e3bef3738ebb865fd9e
 # The FreeBSD compatibility layer: freebsdize, compat tools, FreeBSD commands.
 # Final upstream uses greetd. Retain only the already-selected SDDM greeter
 # sources for FreeBSD; its native session and authentication policy stay intact.
-GH_TUPLE=	jordanhubbard:omarchy-freebsd:4b1fd0708d2ebaaf136e6fd1fcf6b1b0bcc78b37:freebsd \
+GH_TUPLE=	jordanhubbard:omarchy-freebsd:f4781326b5748ecd8b38d74b9be8c81ec8b7f5d7:freebsd \
 		jordanhubbard:omarchy:1fae8ac7713369857246d13515e1ee3467b37301:sddm
 USE_PERL5=	run
 
