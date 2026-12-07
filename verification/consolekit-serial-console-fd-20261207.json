@@ -1,6 +1,6 @@
 {
   "schema": "daemonarchy/consolekit-native-source-function-development@1",
-  "status": "native-arm64-normal-package-QA-passed-installed-daemon-and-amd64-pending",
+  "status": "native-arm64-normal-package-QA-passed-installed-daemon-revocation-failed",
   "observed_UTC": "2026-12-07T22:32:54.907063+00:00",
   "ports_parent": "cea2336df9ff3b0ecbe04dd7c47cda1d8dc8006e",
   "origin": "sysutils/consolekit2",
@@ -102,6 +102,14 @@
   "polkit_rule_changed": false,
   "guest_normal_shutdown_confirmed": true,
   "original_installed_disk_identity_unchanged": true,
+  "installed_daemon_followup": {
+    "candidate_version": "2.0.0_3",
+    "native_active_local_session": "passed",
+    "native_VT_switch_away_and_return": "passed",
+    "native_ttyv0_revoke_and_VT_return": "failed-session-remains-inactive-on-actual-graphics-VT",
+    "logout_login": "not-run-after-first-lifecycle-failure",
+    "followup": "verification/consolekit-revoked-console-development-20261207.json"
+  },
   "native_arm64_package_QA": {
     "status": "native-consolekit-normal-port-QA-passed-installed-daemon-pending",
     "ports_commit": "0b1d327278a45643614c1461e245f10858e424cc",

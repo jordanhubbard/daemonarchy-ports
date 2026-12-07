@@ -1,0 +1,58 @@
+{
+  "schema": "daemonarchy/consolekit-native-revocation-development@1",
+  "status": "native-revocation-failure-reproduced-revision4-source-prepared-not-qualified",
+  "origin": "sysutils/consolekit2",
+  "observed_UTC": "2026-12-07T23:08:40.687895+00:00",
+  "failed_candidate": {
+    "version": "2.0.0_3",
+    "ports_commit": "0b1d327278a45643614c1461e245f10858e424cc",
+    "package_SHA256": "2e997b67836d35e8125c4772c5a5544759877284b10c28ac3af5bd5bbaa972d8",
+    "installed_daemon_SHA256": "b87586f661a89ca61e53e3b53e623169a6835fec02ab0fd9f33a2fc72012bbd1",
+    "installed_before_graphical_login": true,
+    "actual_local_session_active_on_VT10": true,
+    "normal_switch_to_VT1_sets_session_inactive": true,
+    "normal_return_to_VT10_sets_session_active": true,
+    "actual_revoke": {
+      "path": "/dev/ttyv0",
+      "return": 0,
+      "errno": 0
+    },
+    "after_revocation": {
+      "switch_to_VT1_sets_session_inactive": true,
+      "return_to_actual_VT10_sets_session_active": false,
+      "final_actual_kernel_VT": 10,
+      "final_ConsoleKit_session_active": false,
+      "original_assertion_bound_seconds": 15,
+      "first_failure_preserved": true,
+      "logout_login_not_run_after_failure": true
+    },
+    "polkit_rule_SHA256": "b3a24f41036b492b44975a37a39b51f2f3531eb01d362e631765fda3a54e50c6",
+    "polkit_rule_unchanged": true,
+    "native_QEMU_KVM_enabled_and_present": true,
+    "native_QEMU_exit": 0,
+    "owned_heavy_reservation_released": true,
+    "original_installed_disk_identity_unchanged": true
+  },
+  "harness_corrections": [
+    "Preserved initial pre-assertion refusal: ARM kern.vm_guest reports none under actual KVM. Bind admission to the owned live QEMU query-kvm response, binary and COW backing chain; retain kernel report as observation.",
+    "Preserved corrected-preflight refusal: resolve relative QMP disk names against the actual QEMU cwd. Record raw QMP before validation.",
+    "All original session, VT and policy assertions and function bodies retained; all subsequent guest stdout and stderr captured."
+  ],
+  "candidate": {
+    "version": "2.0.0_4",
+    "change": "On FreeBSD give each VT waiter its own validated descriptor, reopen after revocation errors with 100ms backoff, and acquire a fresh descriptor for activation. Do not replace or close a descriptor another waiter uses.",
+    "borrowed_standard_descriptors_duplicated": true,
+    "new_descriptors_closed_and_close_on_exec": true,
+    "working_primary_console_selection_preserved": true,
+    "runtime_directory_implementation_preserved": true,
+    "zero_fuzz_patch_and_exact_source_readback": true,
+    "native_build_or_daemon_qualified": false
+  },
+  "remaining": [
+    "Normal native revised-port package QA and exact archive/daemon inspection on both architectures",
+    "Unchanged actual installed session, VT round trip, revoke/return and logout/login checks against the revised daemon",
+    "Original complete installed desktop and router acceptance against changed signed feeds and successor images",
+    "Canonical lifecycle, original project test receipt, physical platform and full release acceptance gates"
+  ],
+  "release_qualified": false
+}

@@ -96,3 +96,121 @@
  
          /* attempt to remove the tmpfs */
          ck_remove_tmpfs (uid, dest);
+@@ -529,14 +557,51 @@
+         return TRUE;
+ }
+
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++static int
++ck_get_private_console_fd (void)
++{
++        int fd;
++        int saved_errno;
++
++        fd = ck_get_a_console_fd ();
++        if (fd < 0) {
++                return -1;
++        }
++        /* Standard descriptors returned as a last resort are borrowed. */
++        if (fd < 3) {
++                return fcntl (fd, F_DUPFD_CLOEXEC, 3);
++        }
++        if (fcntl (fd, F_SETFD, FD_CLOEXEC) == -1) {
++                saved_errno = errno;
++                close (fd);
++                errno = saved_errno;
++                return -1;
++        }
++        return fd;
++}
++#endif
++
+ gboolean
+ ck_wait_for_active_console_num (int   console_fd,
+                                 guint num)
+ {
+         gboolean ret;
+         int      res;
++#ifdef VT_WAITACTIVE
++        int      saved_errno;
++#endif
+
+         g_assert (console_fd != -1);
++
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++        /* Each waiter owns its descriptor. Reopening the shared monitor fd
++         * would race other threads still blocked in VT_WAITACTIVE. */
++        console_fd = ck_get_private_console_fd ();
++        if (console_fd == -1) {
++                return FALSE;
++        }
++#endif
+
+  again:
+         ret = FALSE;
+@@ -545,7 +610,9 @@
+ #ifdef VT_WAITACTIVE
+         g_debug ("VT_WAITACTIVE for vt %d", num);
+         res = ioctl (console_fd, VT_WAITACTIVE, num);
++        saved_errno = errno;
+         g_debug ("VT_WAITACTIVE for vt %d returned %d", num, res);
++        errno = saved_errno;
+ #else
+         res = ERROR;
+         errno = ENOTSUP;
+@@ -561,6 +628,19 @@
+                                   num,
+                                   errmsg);
+                        goto again;
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++                } else if (errno == EIO || errno == ENXIO || errno == EBADF) {
++                        /* getty/login can revoke ttyv0 while we are waiting.
++                         * Open a newly validated VT fd; never spin on the
++                         * revoked descriptor or close another waiter's fd. */
++                        close (console_fd);
++                        g_usleep (100000);
++                        console_fd = ck_get_private_console_fd ();
++                        if (console_fd != -1) {
++                                goto again;
++                        }
++                        goto out;
++#endif
+                 } else if (errno == ENOTSUP) {
+                         g_debug ("Console activation not supported on this system");
+                 } else {
+@@ -574,6 +654,11 @@
+         ret = TRUE;
+
+  out:
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++        if (console_fd != -1) {
++                close (console_fd);
++        }
++#endif
+         return ret;
+ }
+
+@@ -585,6 +670,14 @@
+         int      res;
+
+         g_assert (console_fd != -1);
++
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++        /* The monitor's original fd may have been revoked since startup. */
++        console_fd = ck_get_private_console_fd ();
++        if (console_fd == -1) {
++                return FALSE;
++        }
++#endif
+
+         ret = FALSE;
+
+@@ -606,5 +699,8 @@
+                 }
+         }
+
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++        close (console_fd);
++#endif
+         return ret;
+ }
