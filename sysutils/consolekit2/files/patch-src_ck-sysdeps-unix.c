@@ -1,5 +1,43 @@
 --- src/ck-sysdeps-unix.c.orig	2026-04-17 08:41:44 UTC
 +++ src/ck-sysdeps-unix.c
+@@ -239,6 +239,15 @@
+         kb_ok = 1;
+ #endif
+
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++        /* A serial-primary /dev/console can pass CONS_GETVERS without
++         * supporting the VT ioctls used by the monitor. */
++        if (kb_ok) {
++                int active = 0;
++                kb_ok = ioctl (fd, VT_GETACTIVE, &active) == 0 && active > 0;
++        }
++#endif
++
+ #if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined (__DragonFly__)
+         return ((isatty (fd) || g_strcmp0 (fnam, "/dev/consolectl") == 0) && kb_ok);
+ #else
+@@ -354,11 +363,21 @@
+                 goto done;
+         }
+
++#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__)
++        /* Preserve a working /dev/console when available. The video VT is
++         * the fallback when the primary console is serial. */
++        fd = ck_open_a_console ("/dev/ttyv0");
++        if (fd >= 0) {
++                goto done;
++        }
++#endif
++
+         for (fd = 0; fd < 3; fd++) {
+                 if (ck_fd_is_a_console (fd, "")) {
+                         goto done;
+                 }
+         }
++        fd = -1;
+  done:
+         return fd;
+ }
 @@ -390,15 +390,15 @@ static gchar *
  
  /* Call g_free on string when done using it. [transfer: full] */
