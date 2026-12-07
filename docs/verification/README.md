@@ -40,3 +40,9 @@ The active acceptance requirements remain in [the native work queue](../roadmap/
 - [idna-test-dependency-review-20261130.json](idna-test-dependency-review-20261130.json)
 
 - [Jinja2 original async-test dependency review](jinja2-trio-dependency-review-20261130.json)
+
+- [Qt6 tools keyboard-map packaging](qt6-tools-kmap-packaging-native-20261201.json)
+
+- [.NET bootstrap node-reuse control](dotnet-bootstrap-node-reuse-native-20261201.json)
+
+- [Integrated 1.6 native ports and checkout-input comparison](../../verification/integrated-native-ports-inputs-20261202.json)

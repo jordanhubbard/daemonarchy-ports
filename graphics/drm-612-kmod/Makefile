@@ -1,6 +1,6 @@
 PORTNAME=	drm-612-kmod
 DISTVERSION=	${DRM_KMOD_DISTVERSION}
-PORTREVISION=	9
+PORTREVISION=	10
 CATEGORIES=	graphics kld
 
 .include "Makefile.version"
@@ -48,9 +48,11 @@ PLIST_SUB+=	EFIFB=""
 PLIST_SUB+=	EFIFB="@comment "
 .endif
 MAKE_ARGS+=	KMODS="${_ARM_KMODS}"
-# Software-rendered desktops (Mesa kms_swrast) create dumb buffers on the render node:
-EXTRA_PATCHES+=	${FILESDIR}/extra-patch-drm-ioctl-dumb-render
 .endif
+
+# Mesa kms_swrast needs dumb buffers on render nodes on both architectures,
+# including amd64 VirtIO guests without host 3D acceleration.
+EXTRA_PATCHES+=	${FILESDIR}/extra-patch-drm-ioctl-dumb-render
 
 SUB_FILES=	pkg-message
 SUB_LIST=	PORTNAME=${PORTNAME} OPSYS=${OPSYS} OSREL=${OSREL}
