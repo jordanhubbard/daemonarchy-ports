@@ -1,6 +1,6 @@
 --- src/ck-seat.c.orig
 +++ src/ck-seat.c
-@@ -367,7 +367,16 @@ dbus_activate_session (ConsoleKitSeat        *ckseat,
+@@ -367,10 +367,19 @@ dbus_activate_session (ConsoleKitSeat        *ckseat,
          g_debug ("Trying to activate session: %s", ssid);
 
          if (ssid != NULL) {
@@ -19,3 +19,6 @@
 +        /* This handler replies below. The activation callback must not
 +         * send another reply using the completed invocation. */
 +        error = ck_seat_activate_session (seat, session, NULL);
+
+         if (error != NULL) {
+                 throw_error (context, error->code, error->message);
