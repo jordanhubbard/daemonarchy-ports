@@ -1,6 +1,5 @@
 PORTNAME=	omarchy
-DISTVERSION=	4.6.0-rc1
-PORTREVISION=	4
+DISTVERSION=	4.6.0
 CATEGORIES=	x11-wm
 
 MAINTAINER=	jkh@FreeBSD.org
@@ -48,10 +47,13 @@ RUN_DEPENDS=	Hyprland:x11-wm/hyprland \
 USES=		fonts perl5 python:run shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	jordanhubbard
-# Upstream v4.6.0-rc1 plus the reviewed owned integration; never follow tip.
-GH_TAGNAME=	1fae8ac7713369857246d13515e1ee3467b37301
+# Final upstream v4.6.0 plus the reviewed owned integration; never follow tip.
+GH_TAGNAME=	3d897781b81579154f993e3bef3738ebb865fd9e
 # The FreeBSD compatibility layer: freebsdize, compat tools, FreeBSD commands.
-GH_TUPLE=	jordanhubbard:omarchy-freebsd:1923ffefc9fb5328e7d2054a01433e7cb77551eb:freebsd
+# Final upstream uses greetd. Retain only the already-selected SDDM greeter
+# sources for FreeBSD; its native session and authentication policy stay intact.
+GH_TUPLE=	jordanhubbard:omarchy-freebsd:e2db65de35009c08fe6a7b65a4cab5149c1d9375:freebsd \
+		jordanhubbard:omarchy:1fae8ac7713369857246d13515e1ee3467b37301:sddm
 USE_PERL5=	run
 
 SHEBANG_FILES=	bin/* config/omarchy/hooks/*/* default/systemd/system-sleep/* \
@@ -97,6 +99,8 @@ PREFIX_SHARE=	applications bash-completion chromium cups fonts fontconfig fzf \
 # FreeBSD implementations of commands whose Arch versions are built on pacman,
 # /sys, /proc, NetworkManager or Snapper.
 post-extract:
+	${CP} -R ${WRKSRC_sddm}/default/sddm ${WRKSRC}/default/
+	${CP} -R ${WRKSRC_sddm}/etc/sddm.conf.d ${WRKSRC}/etc/
 	${CP} ${WRKSRC_freebsd}/freebsd-bin/* ${WRKSRC}/bin/
 
 # The FreeBSD adaptation of Omarchy's sources lives in one script, which the
