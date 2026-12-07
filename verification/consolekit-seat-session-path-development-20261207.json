@@ -1,6 +1,6 @@
 {
   "schema": "daemonarchy/consolekit-native-session-path-development@1",
-  "status": "native-public-Seat-activation-lookup-failure-reproduced-revision5-source-prepared",
+  "status": "native-public-Seat-activation-lookup-failure-reproduced-revision6-source-prepared",
   "origin": "sysutils/consolekit2",
   "observed_UTC": "2026-12-07T23:27:39.674039+00:00",
   "native_revision4": {
@@ -37,11 +37,13 @@
     "declared_public_argument": "org.freedesktop.ConsoleKit.Seat.ActivateSession takes an object path",
     "registered_session_keys": "Short IDs such as Session1",
     "failure": "dbus_activate_session looks up the full incoming object path as a short-ID hash key",
-    "internal_caller": "Seat.SwitchTo calls the same helper with a short ID"
+    "internal_caller": "Seat.SwitchTo calls the same helper with a short ID",
+    "reply_ownership_source_review": "The Seat handler replies synchronously but passes the invocation to a callback that tries to reply again. Pass NULL as the Manager API already does; this preserves the existing synchronous response and avoids retaining a completed invocation.",
+    "intermediate_revision5": "Lookup-only source commit a80a52d19f716c91fe10fbb94bf24cce205f384f remains frozen in its original native package job; no installed API acceptance is claimed."
   },
   "candidate": {
-    "version": "2.0.0_5",
-    "change": "Strip only the exact ConsoleKit object-path prefix before lookup, preserving internal short-ID calls and rejecting unrelated paths.",
+    "version": "2.0.0_6",
+    "change": "Strip only the exact ConsoleKit object-path prefix before lookup, preserve internal short-ID calls and unrelated-path rejection, and retain only the handler's existing synchronous reply.",
     "zero_fuzz_patch_and_exact_source_readback": true,
     "sysdeps_revocation_recovery_bytes_unchanged": true,
     "native_compile_and_activation_acceptance": false
