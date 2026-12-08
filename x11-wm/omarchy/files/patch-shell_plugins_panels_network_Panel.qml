@@ -134,7 +134,7 @@
 
    ShellIpc {
 @@ -349,7 +405,7 @@
-       refresh(true)
+       refresh(!(wifiDevice && wifiDevice.scannerEnabled))
        selectedIndex = wifiNetworks.length > 0 ? 0 : -1
        wifiActionFocused = false
 -      focusSection = hasCaptivePortal ? "portal" : (wifiNetworks.length > 0 ? "wifi" : "dns")
