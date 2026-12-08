@@ -1,0 +1,94 @@
+{
+  "schema": "daemonarchy/consolekit-native-review-map@1",
+  "status": "native-arm64-development-qualification-passed-other-release-gates-pending",
+  "review_base_commit": "e5f97c6c31715ca791c35f09f4e1c3dc6327e54d",
+  "tested_ports_commit": "be19f4dcd9860f6c405d86d07684f1a5e6eb7dc4",
+  "review_scope": "ConsoleKit only; inherited Omarchy changes remain in the original frozen source branch",
+  "review_port_files_byte_identical_to_tested_source": true,
+  "candidate_version": "2.0.0_6",
+  "native_arm64_package": {
+    "bytes": 175597,
+    "SHA256": "217b2a4b44f59f46c7f450733324ae84da8a51576030ffa28e0a73d6f70ef664",
+    "normal_port_QA_exit": 0,
+    "original_detailed_log_SHA256": "5ecc95ab3861fa69e90c9bc81af6cf8290d28326f21239018aaccb4f002bf84e",
+    "failed_skipped_and_fetched_records_empty": true,
+    "upstream_interactive_programs": "Default port does not enable them; no execution of those programs is claimed."
+  },
+  "independent_peer_readback": {
+    "status": "all-exported-members-read-and-hashed-independently",
+    "host": "madmax",
+    "files": 25,
+    "package_SHA256": "217b2a4b44f59f46c7f450733324ae84da8a51576030ffa28e0a73d6f70ef664",
+    "daemon_member": "/usr/local/sbin/console-kit-daemon",
+    "daemon_bytes": 337584,
+    "daemon_SHA256": "e9bf5b961d805bacb1c4762f562ad8a631b7c3ad2eeb55f8ca4951995689342c",
+    "daemon_ELF_machine": "AArch64",
+    "release_qualified": false
+  },
+  "actual_native_arm64_installed_consumer": {
+    "original_desktop_checks": [
+      "SDDM password login",
+      "Hyprland monitor",
+      "no configuration errors",
+      "desktop panel",
+      "terminal opened by keyboard",
+      "absolute pointer input",
+      "native browser launcher and requested data page",
+      "native package manager UI"
+    ],
+    "original_router": {
+      "status": "installed-current-router-consumer-passed",
+      "omarchy_version": "4.6.0_2",
+      "commands": 329
+    },
+    "phases": {
+      "baseline": {
+        "status": "actual-local-session-active-on-actual-graphics-VT",
+        "same_actual_daemon_process": true
+      },
+      "switch-return": {
+        "status": "actual-VT-switch-away-and-return-tracked",
+        "same_actual_daemon_process": true
+      },
+      "revoke-switch-return": {
+        "status": "actual-revoked-console-and-VT-round-trip-tracked",
+        "same_actual_daemon_process": true
+      },
+      "daemon-activate-after-revoke": {
+        "status": "actual-daemon-activation-after-second-revoke-tracked",
+        "same_actual_daemon_process": true
+      },
+      "after-login": {
+        "status": "new-local-login-active-on-actual-graphics-VT",
+        "same_actual_daemon_process": true
+      }
+    },
+    "unrelated_object_path_rejected": true,
+    "original_session": "Session1",
+    "new_session_after_actual_logout_login": "Session2",
+    "final_session_local_active_and_matches_kernel_VT": true,
+    "polkit_rule_unchanged": true,
+    "polkit_rule_SHA256": "b3a24f41036b492b44975a37a39b51f2f3531eb01d362e631765fda3a54e50c6",
+    "daemon_SHA256": "e9bf5b961d805bacb1c4762f562ad8a631b7c3ad2eeb55f8ca4951995689342c",
+    "GUI_bound_seconds": 7200,
+    "lifecycle_bound_seconds_from_same_VM_start": 600,
+    "QEMU_exit": 0,
+    "owned_reservation_released": true,
+    "original_installed_disk_unchanged": true,
+    "original_callback_source_SHA256": "6fde9673c1b96ae4f6e2563eb253b5dcaa0f588af7cf1dd38b4b93e32ea14af7",
+    "first_failed_manual_login_fixture_retained": true,
+    "original_failed_source_revision3_and_revision4_API_cases_retained": true
+  },
+  "receipt_digests": {
+    "native_package_result": "f64eafcd22f0d7766d31ea71b3ebf1c064d0df0016e73b416af62099b2e80069",
+    "native_installed_result": "a5f3af4baf23fb9df5f42d897e15882156d838cdf7543c46df8bf7923263fbd8"
+  },
+  "remaining": [
+    "Native amd64 package/daemon qualification",
+    "Changed signed feeds and exact candidate images containing the fixes",
+    "Complete original normal/enforced installed matrix and outstanding security/update/recovery gates",
+    "Canonical project test receipt and lifecycle requirements remain explicit"
+  ],
+  "review_HEAD_native_execution": false,
+  "release_qualified": false
+}
