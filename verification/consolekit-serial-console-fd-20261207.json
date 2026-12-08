@@ -1,0 +1,161 @@
+{
+  "schema": "daemonarchy/consolekit-native-source-function-development@1",
+  "status": "native-arm64-normal-package-QA-passed-installed-daemon-revocation-failed",
+  "observed_UTC": "2026-12-07T22:32:54.907063+00:00",
+  "ports_parent": "cea2336df9ff3b0ecbe04dd7c47cda1d8dc8006e",
+  "origin": "sysutils/consolekit2",
+  "candidate_version": "2.0.0_3",
+  "platform": "FreeBSD CURRENT arm64 native KVM",
+  "source_commit": "6cbe1e6a71567c05f7ec119775a60a51a9968f18",
+  "input_distfiles": [
+    {
+      "name": "ConsoleKit2-ConsoleKit2-2.0.0_GH0.tar.gz",
+      "url": "https://codeload.github.com/ConsoleKit2/ConsoleKit2/tar.gz/2.0.0",
+      "SHA256": "f3f4a424f2a4fbb67696b4011caf2fd4c02e5e67c24ef1c86cecb2301bccdba4",
+      "bytes": 261921
+    },
+    {
+      "name": "75867d5ec7187b60e5732843acbe0f67c61421cf.patch",
+      "url": "https://github.com/ConsoleKit2/ConsoleKit2/commit/75867d5ec7187b60e5732843acbe0f67c61421cf.patch",
+      "SHA256": "4f8a0ef98858b60a6e552427623aa50a1ec7f285be528abc63d06a53703cae66",
+      "bytes": 2051
+    }
+  ],
+  "related_upstream_report": "https://lists.freebsd.org/archives/freebsd-desktop/2026-August/008390.html",
+  "native_context": {
+    "primary_console": "ttyu0",
+    "video_console": "ttyv0",
+    "active_VT": 10,
+    "ConsoleKit_local_session_active": false,
+    "installed_polkit_rule_valid": true
+  },
+  "native_function_probes": {
+    "status": "native-original-defect-reproduced-candidate-console-selection-and-no-console-refusal-passed",
+    "results": {
+      "original": {
+        "exit": 1,
+        "stdout": "{\"selected_fd\":3,\"active_ioctl_exit\":-1,\"active_VT\":0,\"errno\":9}\n",
+        "stderr": "",
+        "observed": {
+          "selected_fd": 3,
+          "active_ioctl_exit": -1,
+          "active_VT": 0,
+          "errno": 9
+        }
+      },
+      "candidate": {
+        "exit": 0,
+        "stdout": "{\"selected_fd\":3,\"active_ioctl_exit\":0,\"active_VT\":10,\"errno\":0}\n",
+        "stderr": "",
+        "observed": {
+          "selected_fd": 3,
+          "active_ioctl_exit": 0,
+          "active_VT": 10,
+          "errno": 0
+        }
+      },
+      "original-no-console": {
+        "exit": 1,
+        "stdout": "{\"selected_fd\":3,\"active_ioctl_exit\":-1,\"active_VT\":0,\"errno\":9}\n",
+        "stderr": "",
+        "observed": {
+          "selected_fd": 3,
+          "active_ioctl_exit": -1,
+          "active_VT": 0,
+          "errno": 9
+        }
+      },
+      "candidate-no-console": {
+        "exit": 1,
+        "stdout": "{\"selected_fd\":-1,\"active_ioctl_exit\":-1,\"active_VT\":0,\"errno\":0}\n",
+        "stderr": "",
+        "observed": {
+          "selected_fd": -1,
+          "active_ioctl_exit": -1,
+          "active_VT": 0,
+          "errno": 0
+        }
+      }
+    },
+    "compiler": "FreeBSD clang version 21.1.8 (https://github.com/llvm/llvm-project.git llvmorg-21.1.8-0-g2078da43e25a)\nTarget: aarch64-unknown-freebsd16.0\nThread model: posix\nInstalledDir: /usr/bin\nBuild config: +assertions\n",
+    "native_IO_ctls_mocked": false,
+    "package_or_daemon_qualified": false,
+    "release_qualified": false,
+    "builds": {
+      "original": {
+        "exit": 0,
+        "source_SHA256": "a56162ad3aba8bf757a817604d5f5f48ce4900886f88fd6a60ef0d1659c1d842"
+      },
+      "candidate": {
+        "exit": 0,
+        "source_SHA256": "caf27770d715ba9e54dd35742fcf9bb58aa17ffbd59484cc364703229385c49f"
+      }
+    }
+  },
+  "functions_under_test": [
+    "ck_fd_is_a_console",
+    "ck_open_a_console",
+    "ck_get_a_console_fd"
+  ],
+  "scope": "Actual selected function bodies, compiled against native libc and kernel ioctls; GLib primitive type aliases and strcmp for non-null path literals. Does not replace full native port/package or daemon acceptance.",
+  "original_failed_probe_fixture": "First no-console fixture failed because executable permission bits were lost; original failure retained. Corrected copy2 and per-process exit recording passed.",
+  "polkit_rule_changed": false,
+  "guest_normal_shutdown_confirmed": true,
+  "original_installed_disk_identity_unchanged": true,
+  "installed_daemon_followup": {
+    "candidate_version": "2.0.0_3",
+    "native_active_local_session": "passed",
+    "native_VT_switch_away_and_return": "passed",
+    "native_ttyv0_revoke_and_VT_return": "failed-session-remains-inactive-on-actual-graphics-VT",
+    "logout_login": "not-run-after-first-lifecycle-failure",
+    "followup": "verification/consolekit-revoked-console-development-20261207.json"
+  },
+  "native_arm64_package_QA": {
+    "status": "native-consolekit-normal-port-QA-passed-installed-daemon-pending",
+    "ports_commit": "0b1d327278a45643614c1461e245f10858e424cc",
+    "source_commit": "6cbe1e6a71567c05f7ec119775a60a51a9968f18",
+    "compatibility_commit": "fe1e04ea6721480ee7de2364cf248d19691a0f92",
+    "finished_UTC": "2026-12-07T22:48:27.829728+00:00",
+    "selected_origin": "sysutils/consolekit2",
+    "normal_recursive_plan_exit": 0,
+    "normal_bulk_exit": 0,
+    "bulk_bound_seconds": 7200,
+    "bulk_seconds": 314.96795848299996,
+    "built_record_confirms_source_build": true,
+    "archive": {
+      "name": "consolekit2-2.0.0_3.pkg",
+      "bytes": 175539,
+      "SHA256": "2e997b67836d35e8125c4772c5a5544759877284b10c28ac3af5bd5bbaa972d8",
+      "ABI": "FreeBSD:16:aarch64",
+      "unsigned_private_QA_product": true
+    },
+    "daemon_member": {
+      "name": "/usr/local/sbin/console-kit-daemon",
+      "bytes": 337048,
+      "SHA256": "b87586f661a89ca61e53e3b53e623169a6835fec02ab0fd9f33a2fc72012bbd1"
+    },
+    "independent_peer_readback": {
+      "host": "madmax",
+      "all_exported_members_read_and_hashed": true,
+      "members": 19,
+      "daemon_member_extracted_and_hashed": true
+    },
+    "QEMU_exit": 0,
+    "owned_reservation_released": true,
+    "backing_images_unchanged": true,
+    "upstream_interactive_validation_programs_enabled": false,
+    "upstream_interactive_validation_programs_skip_reason": "The default port does not enable these programs; package QA does not establish their execution.",
+    "detailed_poudriere_logs": "Retained in the closed original native work disk; separate export still required.",
+    "canonical_Component_or_release_acceptance": false
+  },
+  "remaining": [
+    "Detailed original ARM64 Poudriere log export and native normal port QA/package inspection for amd64",
+    "Actual installed daemon identifies active local session and default desktop starts without authorization prompt",
+    "Original installed desktop input/browser/package-manager/router acceptance on successor package/images",
+    "VT switching, ttyv0 revoke and logout/login lifecycle",
+    "Changed-feed signatures/public readback and full release acceptance"
+  ],
+  "native_package_qualified": false,
+  "native_daemon_qualified": false,
+  "release_qualified": false
+}
