@@ -1,0 +1,28 @@
+{
+  "schema": "daemonarchy/port-source-development@1",
+  "release_target": "1.6.0",
+  "port": "x11-wm/omarchy",
+  "previous_ports_revision": "75b9fba3bcaa50f2e1c89594c615662d2a23f4e3",
+  "source": "3d897781b81579154f993e3bef3738ebb865fd9e",
+  "compatibility": "e2db65de35009c08fe6a7b65a4cab5149c1d9375",
+  "upstream": "1b37ae97a9c2f52ed8ad156182f6b6505175d10e",
+  "retained_sddm_source": "1fae8ac7713369857246d13515e1ee3467b37301",
+  "retained_sddm_scope": "Only default/sddm and etc/sddm.conf.d, 12 exact original files, rehydrated before native patches. Final upstream uses a Linux greetd flow; FreeBSD retains its SDDM implementation.",
+  "patch_control": {
+    "all_14_patches_apply_zero_fuzz": true,
+    "scope": "GNU patch on Linux; native original make construction pending",
+    "snapper": "Preserve final upstream limine-only predicate inside the existing FreeBSD bectl guard.",
+    "network": "Refresh one unchanged native focus-policy hunk around final upstream scanner-enabled refresh call."
+  },
+  "plist": {
+    "old_direct_copy_projection_matches_existing_plist": true,
+    "removed": 83,
+    "added": 495,
+    "original_sample_and_ownership_directives_preserved": true,
+    "native_stage_and_plist_QA_pending": true
+  },
+  "distfiles": "Downloaded exact codeload archives; SHA256 and sizes recorded in distinfo. Native makesum/checksum targets remain mandatory.",
+  "native_build_qualified": false,
+  "image_qualified": false,
+  "release_qualified": false
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "daemonarchy/port-source-development@1",
+  "selected_upstream_owned": "3d897781b81579154f993e3bef3738ebb865fd9e",
+  "compatibility": "4b1fd0708d2ebaaf136e6fd1fcf6b1b0bcc78b37",
+  "original_native_failure_ports": "f160ea1811e3a0eca754e97828377b827892c1f3",
+  "original_native_phase": "stage-qa",
+  "original_native_failure": "Eleven Linux boot/login splash programs and the idle Python helper have invalid native interpreters. Original failed build log retained.",
+  "native_greeter": "Existing SDDM sources/policy retained; Linux greetd configuration refused.",
+  "splash_policy": "Keep default/splash/ui, required by startup-cover.qml; exclude 14 Linux boot/login programs/configuration files directly under default/splash.",
+  "python_policy": "Declare idle/screensaver.py in SHEBANG_FILES and select the actual PYTHON_CMD for headers and QML launches.",
+  "focused_native_controls": {
+    "real_interpreter_baseline": 1,
+    "real_interpreter_candidate": 0,
+    "original_shebang_check_baseline": 1,
+    "original_shebang_check_candidate": 0,
+    "startup_cover_Logo_retained": true
+  },
+  "original_all_stage_QA_preserved": true,
+  "native_full_producer_pending": true,
+  "release_qualified": false
+}
