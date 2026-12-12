@@ -7,13 +7,20 @@ MAINTAINER=	jkh@FreeBSD.org
 COMMENT=	Beautiful, modern, and opinionated Hyprland desktop by DHH
 WWW=		https://omarchy.org/
 
-LICENSE=	MIT
-LICENSE_FILE=	${WRKSRC}/LICENSE
+# The Daemonarchy artwork (see the desktop tuple below) is BSD-2-Clause.
+LICENSE=	MIT BSD2CLAUSE
+LICENSE_COMB=	multi
+LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
+LICENSE_FILE_BSD2CLAUSE=	${WRKSRC_desktop}/licenses/BSD-2-Clause.txt
 
 # freebsdize, which adapts the sources, is a bash script run while patching.
 PATCH_DEPENDS=	bash:shells/bash \
 		${PYTHON_CMD}:lang/python${PYTHON_SUFFIX}
-BUILD_DEPENDS=	magick:graphics/ImageMagick7
+# fontTools draws the Daemonarchy mark into the icon font; rsvg-convert
+# renders it for the application icon.
+BUILD_DEPENDS=	magick:graphics/ImageMagick7 \
+		rsvg-convert:graphics/librsvg2-rust \
+		${PYTHON_PKGNAMEPREFIX}fonttools>0:print/py-fonttools@${PY_FLAVOR}
 RUN_DEPENDS=	Hyprland:x11-wm/hyprland \
 		${LOCALBASE}/lib/virtual_oss/voss_bt.so:audio/virtual_oss_bluetooth \
 		${PYTHON_PKGNAMEPREFIX}pygobject>0:devel/py-pygobject@${PY_FLAVOR} \
@@ -53,8 +60,12 @@ GH_TAGNAME=	3d897781b81579154f993e3bef3738ebb865fd9e
 # The FreeBSD compatibility layer: freebsdize, compat tools, FreeBSD commands.
 # Final upstream uses greetd. Retain only the already-selected SDDM greeter
 # sources for FreeBSD; its native session and authentication policy stay intact.
+# Daemonarchy's artwork (mark.svg, about.txt, screensaver.txt), from the same
+# daemonarchy-desktop commit x11-wm/daemonarchy installs, so the logo has one
+# source. Only the art is used; this port must not depend on daemonarchy.
 GH_TUPLE=	jordanhubbard:omarchy-freebsd:fe1e04ea6721480ee7de2364cf248d19691a0f92:freebsd \
-		jordanhubbard:omarchy:1fae8ac7713369857246d13515e1ee3467b37301:sddm
+		jordanhubbard:omarchy:1fae8ac7713369857246d13515e1ee3467b37301:sddm \
+		jordanhubbard:daemonarchy-desktop:4b2525533600f37d2c6249112c3d2d4e22989f36:desktop
 USE_PERL5=	run
 
 SHEBANG_FILES=	bin/* config/omarchy/hooks/*/* default/systemd/system-sleep/* \
@@ -113,8 +124,21 @@ post-patch:
 		-e 's!%%PYTHON_CMD%%!${PYTHON_CMD}!g; s!%%PERL%%!${PERL}!g' \
 		${WRKSRC_freebsd}/freebsdize.in > ${WRKDIR}/freebsdize
 	${LOCALBASE}/bin/bash ${WRKDIR}/freebsdize --in-place ${WRKSRC}
+# Daemonarchy: the messages that name the product say Daemonarchy, in every
+# language (a patch per catalog would be 50 near-identical patches).
+	${PYTHON_CMD} ${FILESDIR}/daemonarchy-branding.py i18n ${WRKSRC}/default/i18n
 
 do-build:
+# Daemonarchy: the logo glyph (U+E900) of the icon font becomes the Daemonarchy
+# mark, so the bar's menu button, the menu, fastfetch and generated theme
+# backgrounds show it; the application icon is rendered from the same SVG.
+	${PYTHON_CMD} ${FILESDIR}/daemonarchy-branding.py glyph ${WRKSRC_desktop}/mark.svg \
+		${WRKSRC}/default/fonts/omarchy/omarchy.ttf
+.for size in 256 300
+	rsvg-convert -a -w ${size} -h ${size} ${WRKSRC_desktop}/mark.svg | \
+		magick png:- -background none -gravity center -extent ${size}x${size} \
+		PNG32:${WRKDIR}/daemonarchy-${size}.png
+.endfor
 	${CC} ${CFLAGS} ${LDFLAGS} -o ${WRKDIR}/pdeathsig ${WRKSRC_freebsd}/pdeathsig.c
 	${CC} ${CFLAGS} ${LDFLAGS} -o ${WRKDIR}/session-reaper ${WRKSRC_freebsd}/session-reaper.c
 	${MKDIR} ${WRKDIR}/compat ${WRKDIR}/misc
@@ -150,8 +174,13 @@ do-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}/default/splash
 	cd ${WRKSRC}/default/splash && ${COPYTREE_SHARE} ui ${STAGEDIR}${DATADIR}/default/splash "! -name *.orig"
 	${RM} -r ${STAGEDIR}${DATADIR}/applications/icons
-	${INSTALL_DATA} ${WRKSRC}/version ${WRKSRC}/logo.txt ${WRKSRC}/logo.svg \
-		${WRKSRC}/icon.txt ${WRKSRC}/icon.png ${STAGEDIR}${DATADIR}
+	${INSTALL_DATA} ${WRKSRC}/version ${WRKSRC}/logo.svg ${STAGEDIR}${DATADIR}
+# Daemonarchy: the text art omarchy-show-logo prints atop presented terminals
+# and the branding "reset" commands restore is Daemonarchy's: its wordmark for
+# logo.txt (screensaver) and its mark for icon.txt (About).
+	${INSTALL_DATA} ${WRKSRC_desktop}/screensaver.txt ${STAGEDIR}${DATADIR}/logo.txt
+	${INSTALL_DATA} ${WRKSRC_desktop}/about.txt ${STAGEDIR}${DATADIR}/icon.txt
+	${INSTALL_DATA} ${WRKDIR}/daemonarchy-300.png ${STAGEDIR}${DATADIR}/icon.png
 
 # FreeBSD support: package map, extra session units, compat tools, GNU links.
 	${MKDIR} ${STAGEDIR}${DATADIR}/freebsd/systemd/user/graphical-session.target.wants
@@ -234,8 +263,10 @@ do-install:
 		   done ;; \
 		esac; \
 	done
-	${INSTALL_DATA} ${WRKSRC}/icon.png ${STAGEDIR}${PREFIX}/share/pixmaps/omarchy.png
-	${INSTALL_DATA} ${WRKSRC}/icon.png ${STAGEDIR}${PREFIX}/share/icons/hicolor/256x256/apps/omarchy.png
+# Daemonarchy: the "omarchy" icon, the dock's and titlebars' fallback for
+# org.omarchy.* windows, is the Daemonarchy mark.
+	${INSTALL_DATA} ${WRKDIR}/daemonarchy-300.png ${STAGEDIR}${PREFIX}/share/pixmaps/omarchy.png
+	${INSTALL_DATA} ${WRKDIR}/daemonarchy-256.png ${STAGEDIR}${PREFIX}/share/icons/hicolor/256x256/apps/omarchy.png
 
 # The tree Arch ships in /etc/skel, copied into a user's home by seed-user on
 # their first Omarchy session.
@@ -246,8 +277,8 @@ do-install:
 		${STAGEDIR}${DATADIR}/skel/.local/state/omarchy/toggles/hypr \
 		${STAGEDIR}${DATADIR}/skel/.local/state/tensaku
 	cd ${WRKSRC}/config && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR}/skel/.config "! -name *.orig"
-	${INSTALL_DATA} ${WRKSRC}/logo.txt ${STAGEDIR}${DATADIR}/skel/.config/omarchy/branding/screensaver.txt
-	${INSTALL_DATA} ${WRKSRC}/icon.txt ${STAGEDIR}${DATADIR}/skel/.config/omarchy/branding/about.txt
+	${INSTALL_DATA} ${WRKSRC_desktop}/screensaver.txt ${STAGEDIR}${DATADIR}/skel/.config/omarchy/branding/screensaver.txt
+	${INSTALL_DATA} ${WRKSRC_desktop}/about.txt ${STAGEDIR}${DATADIR}/skel/.config/omarchy/branding/about.txt
 	${INSTALL_DATA} ${WRKSRC}/applications/*.desktop \
 		${STAGEDIR}${DATADIR}/skel/.local/share/applications
 	${INSTALL_DATA} ${WRKSRC}/default/nautilus-python/extensions/*.py \

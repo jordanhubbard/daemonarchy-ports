@@ -1,7 +1,9 @@
-TIMESTAMP = 1796665357
+TIMESTAMP = 1797055512
 SHA256 (jordanhubbard-omarchy-4.6.0-3d897781b81579154f993e3bef3738ebb865fd9e_GH0.tar.gz) = 4c38a2af9bd15ddba09c494c95c514812a65df774d9c291f2cf479ce317c1232
 SIZE (jordanhubbard-omarchy-4.6.0-3d897781b81579154f993e3bef3738ebb865fd9e_GH0.tar.gz) = 25151042
 SHA256 (jordanhubbard-omarchy-freebsd-fe1e04ea6721480ee7de2364cf248d19691a0f92_GH0.tar.gz) = 53f38033d5233f21bb41361d96c128904e9c805ed4bf2305296d6e150358ceeb
 SIZE (jordanhubbard-omarchy-freebsd-fe1e04ea6721480ee7de2364cf248d19691a0f92_GH0.tar.gz) = 85343
 SHA256 (jordanhubbard-omarchy-1fae8ac7713369857246d13515e1ee3467b37301_GH0.tar.gz) = 0efd9bc32bf33f4fa06d8a62f211da40f6a2dc6dae491092053a96c21ade97cb
 SIZE (jordanhubbard-omarchy-1fae8ac7713369857246d13515e1ee3467b37301_GH0.tar.gz) = 26352464
+SHA256 (jordanhubbard-daemonarchy-desktop-4b2525533600f37d2c6249112c3d2d4e22989f36_GH0.tar.gz) = 4e0ecf84f54443ff2fcc40f4f68aca4642a086bc820bd297e3d8fd4dcb6299b0
+SIZE (jordanhubbard-daemonarchy-desktop-4b2525533600f37d2c6249112c3d2d4e22989f36_GH0.tar.gz) = 384857
