@@ -174,10 +174,12 @@ do-install:
 	${MKDIR} ${STAGEDIR}${DATADIR}/default/splash
 	cd ${WRKSRC}/default/splash && ${COPYTREE_SHARE} ui ${STAGEDIR}${DATADIR}/default/splash "! -name *.orig"
 	${RM} -r ${STAGEDIR}${DATADIR}/applications/icons
-	${INSTALL_DATA} ${WRKSRC}/version ${WRKSRC}/logo.svg ${STAGEDIR}${DATADIR}
+	${INSTALL_DATA} ${WRKSRC}/version ${STAGEDIR}${DATADIR}
 # Daemonarchy: the text art omarchy-show-logo prints atop presented terminals
 # and the branding "reset" commands restore is Daemonarchy's: its wordmark for
-# logo.txt (screensaver) and its mark for icon.txt (About).
+# logo.txt (screensaver) and its mark for icon.txt (About). logo.svg is the
+# mark too, so no Omarchy logo remains in ${DATADIR}.
+	${INSTALL_DATA} ${WRKSRC_desktop}/mark.svg ${STAGEDIR}${DATADIR}/logo.svg
 	${INSTALL_DATA} ${WRKSRC_desktop}/screensaver.txt ${STAGEDIR}${DATADIR}/logo.txt
 	${INSTALL_DATA} ${WRKSRC_desktop}/about.txt ${STAGEDIR}${DATADIR}/icon.txt
 	${INSTALL_DATA} ${WRKDIR}/daemonarchy-300.png ${STAGEDIR}${DATADIR}/icon.png
