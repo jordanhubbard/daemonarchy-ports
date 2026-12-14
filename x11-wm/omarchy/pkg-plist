@@ -3168,6 +3168,7 @@ bin/omarchy-update-pacman
 bin/omarchy-webapp-window-class
 bin/omarchy-windows-key
 %%DATADIR%%/freebsd/patches/patch-bin_omarchy-hw-platform
+%%DATADIR%%/freebsd/patches/patch-bin_omarchy-hw-software-rendering
 %%DATADIR%%/bin/omarchy-agent-instructions
 %%DATADIR%%/bin/omarchy-agent-make
 %%DATADIR%%/bin/omarchy-cmd-editor-mimetypes
