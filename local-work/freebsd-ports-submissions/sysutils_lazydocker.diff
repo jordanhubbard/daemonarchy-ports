@@ -1,0 +1,60 @@
+diff --git a/sysutils/Makefile b/sysutils/Makefile
+index c4e7742273dd..278d22917c1c 100644
+--- a/sysutils/Makefile
++++ b/sysutils/Makefile
+@@ -646,6 +646,7 @@
+     SUBDIR += kustomize
+     SUBDIR += kvmclock-kmod
+     SUBDIR += lava
++    SUBDIR += lazydocker
+     SUBDIR += lazyssh
+     SUBDIR += lbl-cf
+     SUBDIR += lbl-hf
+diff --git a/sysutils/lazydocker/Makefile b/sysutils/lazydocker/Makefile
+new file mode 100644
+index 000000000000..99055c24b7dd
+--- /dev/null
++++ b/sysutils/lazydocker/Makefile
+@@ -0,0 +1,22 @@
++PORTNAME=	lazydocker
++DISTVERSIONPREFIX=	v
++DISTVERSION=	0.25.2
++CATEGORIES=	sysutils
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	Terminal UI for both docker and docker-compose
++WWW=		https://github.com/jesseduffield/lazydocker
++
++LICENSE=	MIT
++LICENSE_FILE=	${WRKSRC}/LICENSE
++
++USES=		go:modules
++USE_GITHUB=	yes
++GH_ACCOUNT=	jesseduffield
++
++GO_BUILDFLAGS=	-ldflags "-s -X main.version=${DISTVERSION} \
++		-X main.buildSource=freebsd-ports"
++
++PLIST_FILES=	bin/${PORTNAME}
++
++.include <bsd.port.mk>
+diff --git a/sysutils/lazydocker/distinfo b/sysutils/lazydocker/distinfo
+new file mode 100644
+index 000000000000..892a5ac240fe
+--- /dev/null
++++ b/sysutils/lazydocker/distinfo
+@@ -0,0 +1,3 @@
++TIMESTAMP = 1790687943
++SHA256 (jesseduffield-lazydocker-v0.25.2_GH0.tar.gz) = 405071220e5be9aa061c65d290e0347143b73ae0a3cc01df164f0105de2b53c4
++SIZE (jesseduffield-lazydocker-v0.25.2_GH0.tar.gz) = 13230483
+diff --git a/sysutils/lazydocker/pkg-descr b/sysutils/lazydocker/pkg-descr
+new file mode 100644
+index 000000000000..d238dceb7a5a
+--- /dev/null
++++ b/sysutils/lazydocker/pkg-descr
+@@ -0,0 +1,5 @@
++lazydocker is a simple terminal user interface for managing Docker and
++docker-compose. It shows containers, images, volumes and services in one
++window, streams their logs and stats, and lets you restart, stop, remove
++or attach to them with single keystrokes instead of remembering long
++docker command lines.

@@ -1,0 +1,151 @@
+diff --git a/editors/Makefile b/editors/Makefile
+index ee3323924e46..1791bae5ab81 100644
+--- a/editors/Makefile
++++ b/editors/Makefile
+@@ -229,6 +229,7 @@
+     SUBDIR += novelwriter
+     SUBDIR += nvi-m17n
+     SUBDIR += nvi2
++    SUBDIR += omarchy-nvim
+     SUBDIR += omegaT
+     SUBDIR += openoffice-4
+     SUBDIR += openoffice-devel
+diff --git a/editors/omarchy-nvim/Makefile b/editors/omarchy-nvim/Makefile
+new file mode 100644
+index 000000000000..1454f2653343
+--- /dev/null
++++ b/editors/omarchy-nvim/Makefile
+@@ -0,0 +1,37 @@
++PORTNAME=	omarchy-nvim
++DISTVERSION=	2026.9.21
++CATEGORIES=	editors
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	LazyVim based Neovim configuration from Omarchy
++WWW=		https://github.com/omacom/omarchy-pkgs
++
++LICENSE=	MIT
++LICENSE_FILE=	${WRKSRC}/LICENSE
++
++RUN_DEPENDS=	git:devel/git \
++		nvim:editors/neovim
++
++USE_GITHUB=	nodefault
++GH_TUPLE=	LazyVim:starter:803bc181d7c0d6d5eeba9274d9be49b287294d99:starter \
++		omacom:omarchy-pkgs:3dbba7e478c7aefc7a8eda39fd79212a9bb17f66:omarchy
++
++NO_ARCH=	yes
++NO_BUILD=	yes
++
++WRKSRC=		${WRKSRC_starter}
++
++_OMARCHY_SRC=	${WRKSRC_omarchy}/pkgbuilds/omarchy-nvim
++
++# Overlay the Omarchy customizations on the LazyVim starter before patching,
++# so that files/patch-* apply to the merged configuration tree.
++post-extract:
++	cd ${_OMARCHY_SRC} && ${COPYTREE_SHARE} "lua plugin" ${WRKSRC}
++	${CP} ${_OMARCHY_SRC}/lazyvim.json ${WRKSRC}
++
++do-install:
++	@${MKDIR} ${STAGEDIR}${DATADIR}/config
++	cd ${WRKSRC} && ${COPYTREE_SHARE} . ${STAGEDIR}${DATADIR}/config \
++		"! -name *.orig"
++
++.include <bsd.port.mk>
+diff --git a/editors/omarchy-nvim/distinfo b/editors/omarchy-nvim/distinfo
+new file mode 100644
+index 000000000000..8f3811db8aba
+--- /dev/null
++++ b/editors/omarchy-nvim/distinfo
+@@ -0,0 +1,5 @@
++TIMESTAMP = 1790690017
++SHA256 (LazyVim-starter-803bc181d7c0d6d5eeba9274d9be49b287294d99_GH0.tar.gz) = b580d0bdb1654342dcf9f24fa1d4584bb91046a06dc1b6c866cbd06719b9dc7a
++SIZE (LazyVim-starter-803bc181d7c0d6d5eeba9274d9be49b287294d99_GH0.tar.gz) = 7579
++SHA256 (omacom-omarchy-pkgs-3dbba7e478c7aefc7a8eda39fd79212a9bb17f66_GH0.tar.gz) = 9d355986da5381a35540a246215b0ebab7e9d013e5c67c16a4f13aa3f3a305f5
++SIZE (omacom-omarchy-pkgs-3dbba7e478c7aefc7a8eda39fd79212a9bb17f66_GH0.tar.gz) = 3552623
+diff --git a/editors/omarchy-nvim/files/patch-lua_config_remote__clipboard.lua b/editors/omarchy-nvim/files/patch-lua_config_remote__clipboard.lua
+new file mode 100644
+index 000000000000..eb01a48da487
+--- /dev/null
++++ b/editors/omarchy-nvim/files/patch-lua_config_remote__clipboard.lua
+@@ -0,0 +1,42 @@
++--- lua/config/remote_clipboard.lua.orig	2026-09-29 13:53:52 UTC
+++++ lua/config/remote_clipboard.lua
++@@ -5,30 +5,25 @@ local M = {}
++ -- text from the host when no readable clipboard exists, use terminal paste.
++ local M = {}
++ 
++-local function proc_lines(pid, file)
++-  local ok, lines = pcall(vim.fn.readfile, "/proc/" .. pid .. "/" .. file)
++-  return ok and lines or {}
+++-- Use Neovim's portable process API instead of reading /proc, which is
+++-- Linux-only (FreeBSD does not mount procfs by default).
+++local function proc_info(pid)
+++  local ok, info = pcall(vim.api.nvim_get_proc, pid)
+++  return ok and info or nil
++ end
++ 
++-local function proc_ppid(pid)
++-  for _, line in ipairs(proc_lines(pid, "status")) do
++-    local ppid = line:match("^PPid:%s+(%d+)")
++-    if ppid then
++-      return tonumber(ppid)
++-    end
++-  end
++-end
++-
++ local function ancestor_process_named(name)
++   local pid = vim.fn.getpid()
++ 
++   for _ = 1, 16 do
++-    local ppid = proc_ppid(pid)
+++    local info = proc_info(pid)
+++    local ppid = info and info.ppid
++     if not ppid or ppid <= 1 then
++       return false
++     end
++ 
++-    local comm = proc_lines(ppid, "comm")[1] or ""
+++    local parent = proc_info(ppid)
+++    local comm = parent and parent.name or ""
++     if comm:find(name, 1, true) then
++       return true
++     end
+diff --git a/editors/omarchy-nvim/pkg-descr b/editors/omarchy-nvim/pkg-descr
+new file mode 100644
+index 000000000000..f67e96881aaa
+--- /dev/null
++++ b/editors/omarchy-nvim/pkg-descr
+@@ -0,0 +1,7 @@
++omarchy-nvim is the Neovim configuration shipped with Omarchy: the LazyVim
++starter configuration plus Omarchy customizations (live theme reloading,
++transparency, a remote-session clipboard provider and a few defaults).
++
++The configuration is installed read-only under share/omarchy-nvim/config
++for users or tooling to copy into ~/.config/nvim. On first start
++lazy.nvim downloads the plugins with git.
+diff --git a/editors/omarchy-nvim/pkg-plist b/editors/omarchy-nvim/pkg-plist
+new file mode 100644
+index 000000000000..6952c0b2c010
+--- /dev/null
++++ b/editors/omarchy-nvim/pkg-plist
+@@ -0,0 +1,18 @@
++%%DATADIR%%/config/.gitignore
++%%DATADIR%%/config/.neoconf.json
++%%DATADIR%%/config/LICENSE
++%%DATADIR%%/config/README.md
++%%DATADIR%%/config/init.lua
++%%DATADIR%%/config/lazyvim.json
++%%DATADIR%%/config/lua/config/autocmds.lua
++%%DATADIR%%/config/lua/config/keymaps.lua
++%%DATADIR%%/config/lua/config/lazy.lua
++%%DATADIR%%/config/lua/config/options.lua
++%%DATADIR%%/config/lua/config/remote_clipboard.lua
++%%DATADIR%%/config/lua/plugins/all-themes.lua
++%%DATADIR%%/config/lua/plugins/disable-news-alert.lua
++%%DATADIR%%/config/lua/plugins/example.lua
++%%DATADIR%%/config/lua/plugins/omarchy-theme-hotreload.lua
++%%DATADIR%%/config/lua/plugins/snacks-animated-scrolling-off.lua
++%%DATADIR%%/config/plugin/after/transparency.lua
++%%DATADIR%%/config/stylua.toml

@@ -1,0 +1,365 @@
+diff --git a/x11/Makefile b/x11/Makefile
+index 8b8ae11744f4..83993c7f3b5f 100644
+--- a/x11/Makefile
++++ b/x11/Makefile
+@@ -329,6 +329,7 @@
+     SUBDIR += nxcomp
+     SUBDIR += openrgb
+     SUBDIR += oscar
++    SUBDIR += owe
+     SUBDIR += p5-Clipboard
+     SUBDIR += p5-X11-GUITest
+     SUBDIR += p5-X11-IdleTime
+diff --git a/x11/owe/Makefile b/x11/owe/Makefile
+new file mode 100644
+index 000000000000..ac54fd966d8c
+--- /dev/null
++++ b/x11/owe/Makefile
+@@ -0,0 +1,51 @@
++PORTNAME=	owe
++DISTVERSIONPREFIX=	v
++DISTVERSION=	0.2.7
++CATEGORIES=	x11 wayland
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	High-performance wallpaper engine for Omarchy (video, GIF, stills)
++WWW=		https://github.com/omacom/owe
++
++LICENSE=	MIT
++
++BUILD_DEPENDS=	wayland-protocols>0:graphics/wayland-protocols \
++		wayland-scanner:graphics/wayland
++LIB_DEPENDS=	libavcodec.so:multimedia/ffmpeg \
++		libbasu.so:devel/basu \
++		libepoxy.so:graphics/libepoxy \
++		libmpv.so:multimedia/mpv \
++		libwayland-client.so:graphics/wayland
++RUN_DEPENDS=	bash:shells/bash \
++		ffmpeg:multimedia/ffmpeg \
++		socat:net/socat
++
++USES=		gl meson pkgconfig python:test shebangfix
++USE_GITHUB=	yes
++GH_ACCOUNT=	omacom
++USE_GL=		egl
++SHEBANG_FILES=	hooks/owe-idle hooks/theme-set.d/10-owe-sync
++
++TEST_TARGET=	test
++
++PLIST_FILES=	${DATADIR_REL}/10-owe-sync \
++		bin/owe \
++		bin/owe-idle \
++		bin/owe-render \
++		bin/owed
++
++PORTEXAMPLES=	config.toml
++
++OPTIONS_DEFINE=	EXAMPLES
++
++post-install:
++	${INSTALL_SCRIPT} ${WRKSRC}/hooks/owe-idle ${STAGEDIR}${PREFIX}/bin
++	${MKDIR} ${STAGEDIR}${DATADIR}
++	${INSTALL_DATA} ${WRKSRC}/hooks/theme-set.d/10-owe-sync \
++		${STAGEDIR}${DATADIR}
++
++post-install-EXAMPLES-on:
++	${MKDIR} ${STAGEDIR}${EXAMPLESDIR}
++	${INSTALL_DATA} ${WRKSRC}/config/config.toml ${STAGEDIR}${EXAMPLESDIR}
++
++.include <bsd.port.mk>
+diff --git a/x11/owe/distinfo b/x11/owe/distinfo
+new file mode 100644
+index 000000000000..7021e472907f
+--- /dev/null
++++ b/x11/owe/distinfo
+@@ -0,0 +1,3 @@
++TIMESTAMP = 1790688818
++SHA256 (omacom-owe-v0.2.7_GH0.tar.gz) = 93c88257111e36537c43a9fb6acc9a6b8fb1f6ba5149444e828d719a02a533cd
++SIZE (omacom-owe-v0.2.7_GH0.tar.gz) = 274058
+diff --git a/x11/owe/files/patch-meson.build b/x11/owe/files/patch-meson.build
+new file mode 100644
+index 000000000000..cec3f7467a5f
+--- /dev/null
++++ b/x11/owe/files/patch-meson.build
+@@ -0,0 +1,21 @@
++--- meson.build.orig	2026-09-22 11:50:27 UTC
+++++ meson.build
++@@ -22,7 +22,17 @@ swscale_dep = dependency('libswscale')
++ avcodec_dep = dependency('libavcodec')
++ avutil_dep = dependency('libavutil')
++ swscale_dep = dependency('libswscale')
++-libsystemd_dep = dependency('libsystemd')
+++libsystemd_dep = dependency('libsystemd', required : false)
+++if libsystemd_dep.found()
+++  add_project_arguments('-DHAVE_LIBSYSTEMD', language : 'c')
+++else
+++  # Systems without systemd (e.g. FreeBSD) get sd-bus from basu; the
+++  # sd-login session lookup falls back to $XDG_SESSION_ID.
+++  libsystemd_dep = dependency('basu')
+++endif
+++if cc.has_function('sd_bus_close_unref', dependencies : libsystemd_dep)
+++  add_project_arguments('-DHAVE_SD_BUS_CLOSE_UNREF', language : 'c')
+++endif
++ threads_dep = dependency('threads')
++ 
++ wayland_scanner = find_program('wayland-scanner')
+diff --git a/x11/owe/files/patch-src_daemon_main.c b/x11/owe/files/patch-src_daemon_main.c
+new file mode 100644
+index 000000000000..0f40bb35a9e7
+--- /dev/null
++++ b/x11/owe/files/patch-src_daemon_main.c
+@@ -0,0 +1,107 @@
++--- src/daemon/main.c.orig	2026-09-29 13:36:53 UTC
+++++ src/daemon/main.c
++@@ -14,6 +14,11 @@
++ #include <sys/stat.h>
++ #include <sys/wait.h>
++ #include <time.h>
+++#ifdef __FreeBSD__
+++#include <sys/types.h>
+++#include <sys/sysctl.h>
+++#include <sys/user.h>
+++#endif
++ #include <unistd.h>
++ 
++ #include "yyjson.h"
++@@ -713,8 +718,64 @@ static void on_sigchld(int sig) {
++     errno = saved_errno;
++ }
++ 
+++static bool blocklist_matches(const char *comm) {
+++    owed_app_t *app = &g_app;
+++    int i;
+++    for (i = 0; i < app->config.blocklist_count; i++) {
+++        if (strcmp(comm, app->config.blocklist[i]) == 0) {
+++            OWE_DEBUG("blocklist match: %s", comm);
+++            return true;
+++        }
+++    }
+++    return false;
+++}
+++
+++#ifdef __FreeBSD__
+++/* FreeBSD has no /proc/<pid>/comm; walk the process table via sysctl. */
++ static bool blocklist_active(void) {
++     owed_app_t *app = &g_app;
+++    int mib[3] = { CTL_KERN, KERN_PROC, KERN_PROC_PROC };
+++    struct kinfo_proc *procs = NULL;
+++    size_t size = 0;
+++    size_t count, i;
+++    bool found = false;
+++    int attempt;
+++
+++    if (app->config.blocklist_count <= 0) {
+++        return false;
+++    }
+++    for (attempt = 0; attempt < 4; attempt++) {
+++        if (sysctl(mib, 3, NULL, &size, NULL, 0) != 0) {
+++            return false;
+++        }
+++        size += size / 8;
+++        free(procs);
+++        procs = malloc(size);
+++        if (!procs) {
+++            return false;
+++        }
+++        if (sysctl(mib, 3, procs, &size, NULL, 0) == 0) {
+++            break;
+++        }
+++        if (errno != ENOMEM) {
+++            free(procs);
+++            return false;
+++        }
+++    }
+++    if (attempt == 4) {
+++        free(procs);
+++        return false;
+++    }
+++    count = size / sizeof(*procs);
+++    for (i = 0; i < count && !found; i++) {
+++        found = blocklist_matches(procs[i].ki_comm);
+++    }
+++    free(procs);
+++    return found;
+++}
+++#else
+++static bool blocklist_active(void) {
+++    owed_app_t *app = &g_app;
++     DIR *dir;
++     struct dirent *ent;
++     bool found = false;
++@@ -730,7 +791,6 @@ static bool blocklist_active(void) {
++         char path[320];
++         char comm[128];
++         FILE *f;
++-        int i;
++ 
++         if (ent->d_name[0] < '0' || ent->d_name[0] > '9') {
++             continue;
++@@ -746,17 +806,12 @@ static bool blocklist_active(void) {
++         }
++         fclose(f);
++         comm[strcspn(comm, "\n")] = '\0';
++-        for (i = 0; i < app->config.blocklist_count; i++) {
++-            if (strcmp(comm, app->config.blocklist[i]) == 0) {
++-                OWE_DEBUG("blocklist match: %s", comm);
++-                found = true;
++-                break;
++-            }
++-        }
+++        found = blocklist_matches(comm);
++     }
++     closedir(dir);
++     return found;
++ }
+++#endif
++ 
++ static bool every_ms(int64_t *last_ms, int interval_ms) {
++     struct timespec now;
+diff --git a/x11/owe/files/patch-src_daemon_power.c b/x11/owe/files/patch-src_daemon_power.c
+new file mode 100644
+index 000000000000..3ba63b6ca529
+--- /dev/null
++++ b/x11/owe/files/patch-src_daemon_power.c
+@@ -0,0 +1,36 @@
++--- src/daemon/power.c.orig	2026-09-22 11:50:27 UTC
+++++ src/daemon/power.c
++@@ -3,8 +3,22 @@
++ #include <time.h>
++ #include <stdlib.h>
++ #include <string.h>
+++#ifdef HAVE_LIBSYSTEMD
++ #include <systemd/sd-bus.h>
++ #include <systemd/sd-login.h>
+++#else
+++/* basu provides the sd-bus API without the rest of libsystemd. */
+++#include <basu/sd-bus.h>
+++#endif
+++
+++#ifndef HAVE_SD_BUS_CLOSE_UNREF
+++/* sd_bus_close_unref() is systemd >= 241 API that basu lacks. */
+++static sd_bus *owe_sd_bus_close_unref(sd_bus *bus) {
+++    if (bus) sd_bus_close(bus);
+++    return sd_bus_unref(bus);
+++}
+++#define sd_bus_close_unref owe_sd_bus_close_unref
+++#endif
++ #include <unistd.h>
++ #include "daemon.h"
++ #include "log.h"
++@@ -87,8 +101,10 @@ static void connect_system(struct owed_power *p) {
++                         "org.freedesktop.login1.Manager", "PrepareForSleep", sleep_signal, p);
++ 
++     char *sid = NULL;
+++#ifdef HAVE_LIBSYSTEMD
++     /* A systemd user service often has no session in its own cgroup. */
++     if (sd_pid_get_session(getpid(), &sid) < 0) sd_uid_get_display(getuid(), &sid);
+++#endif
++     if (!sid && getenv("XDG_SESSION_ID")) sid = strdup(getenv("XDG_SESSION_ID"));
++     sd_bus_message *reply = NULL;
++     if (sid && sd_bus_call_method(p->system, "org.freedesktop.login1", "/org/freedesktop/login1",
+diff --git a/x11/owe/files/patch-src_daemon_supervisor.c b/x11/owe/files/patch-src_daemon_supervisor.c
+new file mode 100644
+index 000000000000..d9b4a3ea9b2d
+--- /dev/null
++++ b/x11/owe/files/patch-src_daemon_supervisor.c
+@@ -0,0 +1,44 @@
++--- src/daemon/supervisor.c.orig	2026-09-29 13:36:54 UTC
+++++ src/daemon/supervisor.c
++@@ -10,6 +10,10 @@
++ #include <string.h>
++ #include <sys/wait.h>
++ #include <unistd.h>
+++#ifdef __FreeBSD__
+++#include <sys/types.h>
+++#include <sys/sysctl.h>
+++#endif
++ 
++ #include "common_ipc.h"
++ #include "log.h"
++@@ -62,6 +66,21 @@ static int render_socket_ready(const char *path) {
++     return 1;
++ }
++ 
+++/* Absolute path of the running executable, like readlink(2) on /proc/self/exe. */
+++static ssize_t self_exe_path(char *buf, size_t len) {
+++#ifdef __FreeBSD__
+++    int mib[4] = { CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1 };
+++    size_t size = len;
+++    if (sysctl(mib, 4, buf, &size, NULL, 0) != 0 || size == 0 || buf[0] == '\0') {
+++        return -1;
+++    }
+++    buf[len - 1] = '\0';
+++    return (ssize_t)strlen(buf);
+++#else
+++    return readlink("/proc/self/exe", buf, len);
+++#endif
+++}
+++
++ static int spawn_render(struct owed_supervisor *s) {
++     char self[PATH_MAX];
++     char dir[PATH_MAX * 2];
++@@ -69,7 +88,7 @@ static int spawn_render(struct owed_supervisor *s) {
++     char *argv[] = { "owe-render", "--socket", s->socket_path, NULL };
++     ssize_t n;
++     char *slash;
++-    n = readlink("/proc/self/exe", self, sizeof(self) - 1);
+++    n = self_exe_path(self, sizeof(self) - 1);
++     if (n > 0) {
++         self[n] = '\0';
++         snprintf(dir, sizeof(dir), "%s", self);
+diff --git a/x11/owe/files/patch-test_ipc__clients.c b/x11/owe/files/patch-test_ipc__clients.c
+new file mode 100644
+index 000000000000..37d2b0bab74d
+--- /dev/null
++++ b/x11/owe/files/patch-test_ipc__clients.c
+@@ -0,0 +1,12 @@
++--- test/ipc_clients.c.orig	2026-09-29 16:05:39 UTC
+++++ test/ipc_clients.c
++@@ -43,6 +43,9 @@ int main(void) {
++     /* Force EAGAIN and partial writes, then drain and verify the complete reply. */
++     int size = 1024;
++     CHECK(setsockopt(c.fd, SOL_SOCKET, SO_SNDBUF, &size, sizeof(size)) == 0);
+++    /* BSD AF_UNIX stream sockets queue data in the receiver's buffer, so the
+++     * sender's SO_SNDBUF alone does not force a partial write there. */
+++    CHECK(setsockopt(pair[1], SOL_SOCKET, SO_RCVBUF, &size, sizeof(size)) == 0);
++     char *line = malloc(OWE_IPC_MAX_LINE - 1);
++     CHECK(line);
++     memset(line, 'a', OWE_IPC_MAX_LINE - 2);
+diff --git a/x11/owe/files/patch-test_power.c b/x11/owe/files/patch-test_power.c
+new file mode 100644
+index 000000000000..bf7d39df602c
+--- /dev/null
++++ b/x11/owe/files/patch-test_power.c
+@@ -0,0 +1,16 @@
++--- test/power.c.orig	2026-09-29 16:02:14 UTC
+++++ test/power.c
++@@ -9,7 +9,13 @@ int sd_bus_process(sd_bus *bus, sd_bus_message **messa
++ int sd_bus_process(sd_bus *bus, sd_bus_message **message) {
++     (void)bus; (void)message; return -ECONNRESET;
++ }
+++#ifdef HAVE_SD_BUS_CLOSE_UNREF
++ sd_bus *sd_bus_close_unref(sd_bus *bus) { (void)bus; closes++; return NULL; }
+++#else
+++/* power.c emulates sd_bus_close_unref() with these two calls. */
+++void sd_bus_close(sd_bus *bus) { (void)bus; closes++; }
+++sd_bus *sd_bus_unref(sd_bus *bus) { (void)bus; return NULL; }
+++#endif
++ void owed_app_on_policy_changed(void) {}
++ 
++ int main(void) {
+diff --git a/x11/owe/pkg-descr b/x11/owe/pkg-descr
+new file mode 100644
+index 000000000000..4c614b32e6c7
+--- /dev/null
++++ b/x11/owe/pkg-descr
+@@ -0,0 +1,9 @@
++owe is the wallpaper engine of the Omarchy desktop. A small daemon
++(owed) follows the Omarchy background symlink and Hyprland state, and
++drives a renderer (owe-render) that draws MP4 or GIF video through
++libmpv, or still images, on wlr-layer-shell background surfaces. It
++pauses playback for fullscreen windows, blocklisted processes, battery
++power and idle, and exports a frame feed for the lock screen.
++
++The owe command-line client controls the daemon; owe-idle is a helper
++for hypridle and 10-owe-sync is an Omarchy theme-set hook.

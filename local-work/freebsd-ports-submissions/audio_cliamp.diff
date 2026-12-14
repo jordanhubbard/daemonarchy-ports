@@ -1,0 +1,124 @@
+diff --git a/audio/Makefile b/audio/Makefile
+index 363ec052b172..947d9794081b 100644
+--- a/audio/Makefile
++++ b/audio/Makefile
+@@ -86,6 +86,7 @@
+     SUBDIR += chordpack
+     SUBDIR += chromaprint
+     SUBDIR += cli-visualizer
++    SUBDIR += cliamp
+     SUBDIR += clunk
+     SUBDIR += cmt
+     SUBDIR += cmus
+diff --git a/audio/cliamp/Makefile b/audio/cliamp/Makefile
+new file mode 100644
+index 000000000000..65671637b03c
+--- /dev/null
++++ b/audio/cliamp/Makefile
+@@ -0,0 +1,53 @@
++PORTNAME=	cliamp
++DISTVERSIONPREFIX=	v
++DISTVERSION=	2.2.0
++CATEGORIES=	audio
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	Retro terminal music player inspired by Winamp 2.x
++WWW=		https://github.com/bjarneo/cliamp
++
++LICENSE=	MIT
++LICENSE_FILE=	${WRKSRC}/LICENSE
++
++LIB_DEPENDS=	libasound.so:audio/alsa-lib \
++		libFLAC.so:audio/flac \
++		libmpg123.so:audio/mpg123 \
++		libogg.so:audio/libogg \
++		libvorbis.so:audio/libvorbis
++RUN_DEPENDS=	${LOCALBASE}/lib/alsa-lib/libasound_module_pcm_oss.so:audio/alsa-plugins \
++		ffmpeg:multimedia/ffmpeg \
++		yt-dlp:www/yt-dlp
++
++USES=		go:1.26+,modules pkgconfig
++USE_GITHUB=	yes
++GH_ACCOUNT=	bjarneo
++
++GO_MOD_DIST=	github
++GO_MODULE=	github.com/bjarneo/cliamp
++GO_BUILDFLAGS=	-ldflags "-s -w -X main.version=${DISTVERSIONFULL}"
++
++PLIST_FILES=	bin/cliamp \
++		share/applications/cliamp.desktop \
++		share/icons/hicolor/512x512/apps/cliamp.png \
++		share/pixmaps/cliamp.png
++
++# The MPRIS D-Bus service and the URL scheme handler registration are
++# portable, but upstream only builds them from *_linux.go files, which Go
++# restricts to GOOS=linux by file name.  Reuse them on FreeBSD.
++post-patch:
++.for f in cmd/protocol mediactl/service
++	${SED} -e '1s|^//go:build linux$$|//go:build freebsd|' \
++		${WRKSRC}/${f}_linux.go > ${WRKSRC}/${f}_freebsd.go
++.endfor
++
++post-install:
++	${MKDIR} ${STAGEDIR}${PREFIX}/share/applications \
++		${STAGEDIR}${PREFIX}/share/icons/hicolor/512x512/apps \
++		${STAGEDIR}${PREFIX}/share/pixmaps
++	${INSTALL_DATA} ${WRKSRC}/cliamp.desktop ${STAGEDIR}${PREFIX}/share/applications
++	${INSTALL_DATA} ${WRKSRC}/Cliamp.png \
++		${STAGEDIR}${PREFIX}/share/icons/hicolor/512x512/apps/cliamp.png
++	${INSTALL_DATA} ${WRKSRC}/Cliamp.png ${STAGEDIR}${PREFIX}/share/pixmaps/cliamp.png
++
++.include <bsd.port.mk>
+diff --git a/audio/cliamp/distinfo b/audio/cliamp/distinfo
+new file mode 100644
+index 000000000000..8c41b71d2718
+--- /dev/null
++++ b/audio/cliamp/distinfo
+@@ -0,0 +1,5 @@
++TIMESTAMP = 1790689372
++SHA256 (go/audio_cliamp/bjarneo-cliamp-v2.2.0_GH0/go.mod) = 59e641860f86d6a7fe23bcc67baa88f02ee8f34b8f185cc9adc7119b3036dbba
++SIZE (go/audio_cliamp/bjarneo-cliamp-v2.2.0_GH0/go.mod) = 3723
++SHA256 (go/audio_cliamp/bjarneo-cliamp-v2.2.0_GH0/bjarneo-cliamp-v2.2.0_GH0.tar.gz) = 54ffbba6983880c915d2c13c83ca1339de2d2a3c5af3bb0a176923faa9afc015
++SIZE (go/audio_cliamp/bjarneo-cliamp-v2.2.0_GH0/bjarneo-cliamp-v2.2.0_GH0.tar.gz) = 1195228
+diff --git a/audio/cliamp/files/patch-cmd_protocol__other.go b/audio/cliamp/files/patch-cmd_protocol__other.go
+new file mode 100644
+index 000000000000..d344d3935751
+--- /dev/null
++++ b/audio/cliamp/files/patch-cmd_protocol__other.go
+@@ -0,0 +1,8 @@
++--- cmd/protocol_other.go.orig	2026-09-29 14:02:09 UTC
+++++ cmd/protocol_other.go
++@@ -1,4 +1,4 @@
++-//go:build !linux
+++//go:build !linux && !freebsd
++ 
++ package cmd
++ 
+diff --git a/audio/cliamp/files/patch-mediactl_service__stub.go b/audio/cliamp/files/patch-mediactl_service__stub.go
+new file mode 100644
+index 000000000000..88da34183b73
+--- /dev/null
++++ b/audio/cliamp/files/patch-mediactl_service__stub.go
+@@ -0,0 +1,8 @@
++--- mediactl/service_stub.go.orig	2026-09-29 14:02:09 UTC
+++++ mediactl/service_stub.go
++@@ -1,4 +1,4 @@
++-//go:build !linux && !windows && (!darwin || !cgo)
+++//go:build !linux && !freebsd && !windows && (!darwin || !cgo)
++ 
++ package mediactl
++ 
+diff --git a/audio/cliamp/pkg-descr b/audio/cliamp/pkg-descr
+new file mode 100644
+index 000000000000..d35f23693cf1
+--- /dev/null
++++ b/audio/cliamp/pkg-descr
+@@ -0,0 +1,8 @@
++cliamp is a retro terminal music player inspired by Winamp 2.x. It plays
++local files, internet radio streams, podcasts and online services
++(YouTube, SoundCloud, Spotify, Navidrome, Jellyfin, Plex and more), and
++offers a spectrum visualizer, a parametric equalizer and a playlist
++manager. It exposes an MPRIS D-Bus interface for desktop media keys.
++
++Audio is played through ALSA, which on FreeBSD is routed to OSS by
++audio/alsa-plugins.

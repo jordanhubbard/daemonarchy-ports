@@ -1,0 +1,156 @@
+diff --git a/graphics/Makefile b/graphics/Makefile
+index 26916ab6b9b8..0349b7ce83a2 100644
+--- a/graphics/Makefile
++++ b/graphics/Makefile
+@@ -661,6 +661,7 @@
+     SUBDIR += ogre3d19
+     SUBDIR += oidn
+     SUBDIR += okular
++    SUBDIR += omasnap
+     SUBDIR += open3d
+     SUBDIR += openboard
+     SUBDIR += opencollada
+diff --git a/graphics/omasnap/Makefile b/graphics/omasnap/Makefile
+new file mode 100644
+index 000000000000..c907ff9340c6
+--- /dev/null
++++ b/graphics/omasnap/Makefile
+@@ -0,0 +1,48 @@
++PORTNAME=	omasnap
++DISTVERSIONPREFIX=	v
++DISTVERSION=	1.21.0
++CATEGORIES=	graphics wayland
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	Native Wayland screenshot and annotation overlay for Hyprland
++WWW=		https://github.com/omacom/omasnap
++
++LICENSE=	ISCL MIT OFL11
++LICENSE_COMB=	multi
++LICENSE_FILE_ISCL=	${WRKSRC}/assets/Lucide-ISC.txt
++LICENSE_FILE_MIT=	${WRKSRC}/LICENSE
++LICENSE_FILE_OFL11=	${WRKSRC}/assets/OFL.txt
++
++BUILD_DEPENDS=	evdev-proto>0:devel/evdev-proto \
++		wayland-protocols>=1.37:graphics/wayland-protocols \
++		wayland-scanner:graphics/wayland
++LIB_DEPENDS=	libwayland-client.so:graphics/wayland
++RUN_DEPENDS=	hyprctl:x11-wm/hyprland \
++		tesseract:graphics/tesseract \
++		wl-copy:x11/wl-clipboard
++
++USES=		cmake:testing compiler:c++23-lang gl kde:6 pkgconfig qt:6
++USE_GITHUB=	yes
++GH_ACCOUNT=	omacom
++USE_GL=		opengl
++USE_KDE=	layer-shell-qt
++USE_QT=		base wayland:run
++
++CMAKE_OFF=	BUILD_TESTING
++CMAKE_TESTING_ON=	BUILD_TESTING
++
++PLIST_FILES=	bin/omasnap \
++		share/applications/omasnap.desktop
++
++PORTDOCS=	Inter-OFL.txt JetBrainsMono-OFL.txt Lucide-ISC.txt \
++		Neucha-OFL.txt README.md
++
++OPTIONS_DEFINE=	DOCS
++
++post-install-DOCS-on:
++	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
++
++post-install-DOCS-off:
++	${RM} -r ${STAGEDIR}${DOCSDIR}
++
++.include <bsd.port.mk>
+diff --git a/graphics/omasnap/distinfo b/graphics/omasnap/distinfo
+new file mode 100644
+index 000000000000..ef708cdc6b5e
+--- /dev/null
++++ b/graphics/omasnap/distinfo
+@@ -0,0 +1,3 @@
++TIMESTAMP = 1790688789
++SHA256 (omacom-omasnap-v1.21.0_GH0.tar.gz) = 2f842edf67631825fa1e102876020040ea3e21341221a428b6aeee5580a9d928
++SIZE (omacom-omasnap-v1.21.0_GH0.tar.gz) = 5959853
+diff --git a/graphics/omasnap/files/patch-CMakeLists.txt b/graphics/omasnap/files/patch-CMakeLists.txt
+new file mode 100644
+index 000000000000..f51a5be934d0
+--- /dev/null
++++ b/graphics/omasnap/files/patch-CMakeLists.txt
+@@ -0,0 +1,36 @@
++--- CMakeLists.txt.orig	2026-09-29 13:36:55 UTC
+++++ CMakeLists.txt
++@@ -9,12 +9,16 @@ find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
++ find_package(LayerShellQt REQUIRED)
++ pkg_check_modules(WaylandClient REQUIRED IMPORTED_TARGET wayland-client)
++ find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
+++pkg_get_variable(WAYLAND_PROTOCOLS_DIR wayland-protocols pkgdatadir)
+++if(NOT WAYLAND_PROTOCOLS_DIR)
+++  message(FATAL_ERROR "wayland-protocols pkgdatadir not found")
+++endif()
++ 
++ set(PROTOCOL_XMLS
++   # ext-image-capture-source references this interface even for output-only use.
++-  /usr/share/wayland-protocols/staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml
++-  /usr/share/wayland-protocols/staging/ext-image-capture-source/ext-image-capture-source-v1.xml
++-  /usr/share/wayland-protocols/staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml
+++  ${WAYLAND_PROTOCOLS_DIR}/staging/ext-foreign-toplevel-list/ext-foreign-toplevel-list-v1.xml
+++  ${WAYLAND_PROTOCOLS_DIR}/staging/ext-image-capture-source/ext-image-capture-source-v1.xml
+++  ${WAYLAND_PROTOCOLS_DIR}/staging/ext-image-copy-capture/ext-image-copy-capture-v1.xml
++   ${CMAKE_CURRENT_SOURCE_DIR}/protocols/wlr-virtual-pointer-unstable-v1.xml
++ )
++ set(PROTOCOL_SOURCES)
++@@ -207,11 +211,11 @@ install(FILES assets/OFL.txt
++   RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
++ )
++ install(FILES assets/OFL.txt
++-  DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/omasnap"
+++  DESTINATION "${CMAKE_INSTALL_DOCDIR}"
++   RENAME Neucha-OFL.txt
++ )
++ install(FILES assets/JetBrainsMono-OFL.txt assets/Inter-OFL.txt assets/Lucide-ISC.txt
++-  DESTINATION "${CMAKE_INSTALL_DATADIR}/licenses/omasnap"
+++  DESTINATION "${CMAKE_INSTALL_DOCDIR}"
++ )
++ install(FILES omasnap.desktop
++   DESTINATION "${CMAKE_INSTALL_DATADIR}/applications"
+diff --git a/graphics/omasnap/files/patch-src_pin.cpp b/graphics/omasnap/files/patch-src_pin.cpp
+new file mode 100644
+index 000000000000..422449f07ba9
+--- /dev/null
++++ b/graphics/omasnap/files/patch-src_pin.cpp
+@@ -0,0 +1,22 @@
++--- src/pin.cpp.orig	2026-09-29 13:36:55 UTC
+++++ src/pin.cpp
++@@ -951,10 +951,19 @@ class PinWindow final : public QWidget { (protected)
++   // devices, the pointer-event and stillness paths still finish the drag.
++   void openButtonWatch() {
++     closeButtonWatch();
+++#if defined(__FreeBSD__)
+++    // No udev by-id symlinks here; watch every evdev node. Only BTN_LEFT
+++    // events are acted on, so non-pointer devices are harmless.
+++    QDir devices(QStringLiteral("/dev/input"));
+++    const QStringList entries =
+++        devices.entryList({QStringLiteral("event*")},
+++                          QDir::System | QDir::Files | QDir::NoDotAndDotDot);
+++#else
++     QDir devices(QStringLiteral("/dev/input/by-id"));
++     const QStringList entries =
++         devices.entryList({QStringLiteral("*-event-mouse")},
++                           QDir::System | QDir::Files | QDir::NoDotAndDotDot);
+++#endif
++     for (const QString &entry : entries) {
++       const int fd =
++           ::open(QFile::encodeName(devices.filePath(entry)).constData(),
+diff --git a/graphics/omasnap/pkg-descr b/graphics/omasnap/pkg-descr
+new file mode 100644
+index 000000000000..378776c9f312
+--- /dev/null
++++ b/graphics/omasnap/pkg-descr
+@@ -0,0 +1,5 @@
++Omasnap is a native Wayland screenshot and annotation overlay built for
++Hyprland and the Omarchy desktop. It captures the screen through the
++ext-image-copy-capture protocol, then lets you crop, draw, highlight,
++blur, add text, OCR a region with Tesseract, pin snapshots on screen and
++copy or save the result.

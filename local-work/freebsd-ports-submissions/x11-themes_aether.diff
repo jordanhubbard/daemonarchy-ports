@@ -1,0 +1,751 @@
+diff --git a/x11-themes/Makefile b/x11-themes/Makefile
+index 7920e8a9692b..f7c9e0b7a5d6 100644
+--- a/x11-themes/Makefile
++++ b/x11-themes/Makefile
+@@ -7,6 +7,7 @@
+     SUBDIR += adwaita-icon-theme-legacy
+     SUBDIR += adwaita-qt5
+     SUBDIR += adwaita-qt6
++    SUBDIR += aether
+     SUBDIR += ant-dracula-theme
+     SUBDIR += arc-gruvbox-theme
+     SUBDIR += audacious-skins
+diff --git a/x11-themes/aether/Makefile b/x11-themes/aether/Makefile
+new file mode 100644
+index 000000000000..56a08931c927
+--- /dev/null
++++ b/x11-themes/aether/Makefile
+@@ -0,0 +1,86 @@
++PORTNAME=	aether
++DISTVERSIONPREFIX=	v
++DISTVERSION=	4.30.0
++CATEGORIES=	x11-themes
++MASTER_SITES+=	https://github.com/jordanhubbard/freebsd-ports/releases/download/${PORTNAME}-${DISTVERSION}-npm-cache/:npmcache
++DISTFILES+=	${PORTNAME}-${DISTVERSION}-npm-cache.tar.gz:npmcache
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	Desktop theming application that extracts colors from wallpapers
++WWW=		https://github.com/omacom/aether
++
++LICENSE=	MIT
++
++BUILD_DEPENDS=	npm:www/npm
++LIB_DEPENDS=	libharfbuzz.so:print/harfbuzz \
++		libjavascriptcoregtk-4.1.so:www/webkit2-gtk@41 \
++		libsoup-3.0.so:devel/libsoup3 \
++		libwebkit2gtk-4.1.so:www/webkit2-gtk@41
++RUN_DEPENDS=	xdg-mime:devel/xdg-utils
++
++USES=		desktop-file-utils gnome go:modules pkgconfig
++USE_GITHUB=	yes
++GH_ACCOUNT=	omacom
++USE_GNOME=	cairo gdkpixbuf glib20 gtk30 pango
++
++GO_MOD_DIST=	github
++GO_MODULE=	aether
++GO_BUILDFLAGS=	-tags desktop,production,webkit2_41 \
++		-ldflags "-s -X aether/cli.Version=${DISTVERSION}"
++
++PLIST_FILES=	bin/aether \
++		share/applications/aether.desktop \
++		share/applications/li.oever.aether.url-handler.desktop \
++		share/icons/hicolor/512x512/apps/aether.png \
++		share/pixmaps/aether.png
++PORTDOCS=	README.md
++
++OPTIONS_DEFINE=	DOCS
++
++# The frontend (Svelte + Vite) is embedded into the binary with go:embed but
++# frontend/dist is not committed upstream.  Build it offline from an npm cache
++# distfile, which has to be regenerated for every update on FreeBSD (it
++# carries the FreeBSD builds of rolldown, lightningcss and tailwind oxide):
++#   fetch https://github.com/omacom/aether/archive/refs/tags/v${DISTVERSION}.tar.gz
++#   cd aether-${DISTVERSION}/frontend && npm ci --cache ${PWD}/npm-cache
++#   tar -czf aether-${DISTVERSION}-npm-cache.tar.gz npm-cache/_cacache
++# The resulting file is published as a release asset named after it (see
++# MASTER_SITES); upload a new one for each DISTVERSION.
++
++# Wails v2 only supports Linux, Darwin and Windows.  The vendored sources are
++# patched to accept freebsd in their build constraints (files/patch-vendor_*),
++# and the GOOS-suffixed Linux files are copied so they are built on FreeBSD.
++WAILS_LINUX_FILES=	internal/frontend/desktop/desktop_linux.go \
++			pkg/assetserver/webview/request_linux.go \
++			pkg/assetserver/webview/responsewriter_linux.go \
++			pkg/runtime/signal_linux.go
++
++post-patch:
++.for f in ${WAILS_LINUX_FILES}
++	${CP} ${WRKSRC}/vendor/github.com/wailsapp/wails/v2/${f} \
++		${WRKSRC}/vendor/github.com/wailsapp/wails/v2/${f:S/_linux/_freebsd/}
++.endfor
++
++pre-build:
++	cd ${WRKSRC}/frontend && ${SETENV} ${MAKE_ENV} HOME=${WRKDIR} \
++		npm ci --offline --cache ${WRKDIR}/npm-cache --ignore-scripts \
++		--no-audit --no-fund --no-update-notifier && \
++		${SETENV} ${MAKE_ENV} HOME=${WRKDIR} npm run build
++
++post-install:
++	${MKDIR} ${STAGEDIR}${PREFIX}/share/applications
++	${INSTALL_DATA} ${WRKSRC}/build/linux/aether.desktop \
++		${WRKSRC}/li.oever.aether.url-handler.desktop \
++		${STAGEDIR}${PREFIX}/share/applications
++	${MKDIR} ${STAGEDIR}${PREFIX}/share/pixmaps \
++		${STAGEDIR}${PREFIX}/share/icons/hicolor/512x512/apps
++	${INSTALL_DATA} ${WRKSRC}/icon.png \
++		${STAGEDIR}${PREFIX}/share/pixmaps/aether.png
++	${INSTALL_DATA} ${WRKSRC}/assets/aether-icon-512.png \
++		${STAGEDIR}${PREFIX}/share/icons/hicolor/512x512/apps/aether.png
++
++post-install-DOCS-on:
++	${MKDIR} ${STAGEDIR}${DOCSDIR}
++	${INSTALL_DATA} ${WRKSRC}/README.md ${STAGEDIR}${DOCSDIR}
++
++.include <bsd.port.mk>
+diff --git a/x11-themes/aether/distinfo b/x11-themes/aether/distinfo
+new file mode 100644
+index 000000000000..a7029b80ac46
+--- /dev/null
++++ b/x11-themes/aether/distinfo
+@@ -0,0 +1,7 @@
++TIMESTAMP = 1790689187
++SHA256 (go/x11-themes_aether/omacom-aether-v4.30.0_GH0/aether-4.30.0-npm-cache.tar.gz) = 1ea2dc52902aaa095d3df9d4d553890a1b5a7ee455aa80b8e6f8fe099b719d44
++SIZE (go/x11-themes_aether/omacom-aether-v4.30.0_GH0/aether-4.30.0-npm-cache.tar.gz) = 30450025
++SHA256 (go/x11-themes_aether/omacom-aether-v4.30.0_GH0/go.mod) = 7f9ec554912719cb66a6d38289c4dbe3863be1b124871c1bb70e489022f64ebf
++SIZE (go/x11-themes_aether/omacom-aether-v4.30.0_GH0/go.mod) = 1485
++SHA256 (go/x11-themes_aether/omacom-aether-v4.30.0_GH0/omacom-aether-v4.30.0_GH0.tar.gz) = f67c8d2c6f27f67a755bc279ece5ddb194f1bb165648280b9a7be86904d36ff5
++SIZE (go/x11-themes_aether/omacom-aether-v4.30.0_GH0/omacom-aether-v4.30.0_GH0.tar.gz) = 9011931
+diff --git a/x11-themes/aether/files/patch-internal_omarchy_native.go b/x11-themes/aether/files/patch-internal_omarchy_native.go
+new file mode 100644
+index 000000000000..e9dd817b4483
+--- /dev/null
++++ b/x11-themes/aether/files/patch-internal_omarchy_native.go
+@@ -0,0 +1,11 @@
++--- internal/omarchy/native.go.orig	2026-09-20 08:33:19 UTC
+++++ internal/omarchy/native.go
++@@ -53,7 +53,7 @@ func IsInstalled() bool {
++ 
++ // IsInstalled reports whether the public Omarchy command is available.
++ func IsInstalled() bool {
++-	return runtime.GOOS == "linux" && platform.CommandExists("omarchy")
+++	return (runtime.GOOS == "linux" || runtime.GOOS == "freebsd") && platform.CommandExists("omarchy")
++ }
++ 
++ // DetectCapabilities returns the native paths and active theme for Omarchy.
+diff --git a/x11-themes/aether/files/patch-internal_platform_protocol.go b/x11-themes/aether/files/patch-internal_platform_protocol.go
+new file mode 100644
+index 000000000000..c8fde51efbf8
+--- /dev/null
++++ b/x11-themes/aether/files/patch-internal_platform_protocol.go
+@@ -0,0 +1,11 @@
++--- internal/platform/protocol.go.orig	2026-09-20 08:33:19 UTC
+++++ internal/platform/protocol.go
++@@ -15,7 +15,7 @@ func EnsureURLHandler(ctx context.Context) error {
++ 
++ // EnsureURLHandler makes Aether the current user's handler for aether:// URLs.
++ func EnsureURLHandler(ctx context.Context) error {
++-	if runtime.GOOS != "linux" {
+++	if runtime.GOOS != "linux" && runtime.GOOS != "freebsd" {
++ 		return nil
++ 	}
++ 	if !CommandExists("xdg-mime") {
+diff --git a/x11-themes/aether/files/patch-internal_theme_legacy__gtk.go b/x11-themes/aether/files/patch-internal_theme_legacy__gtk.go
+new file mode 100644
+index 000000000000..b217a53851c3
+--- /dev/null
++++ b/x11-themes/aether/files/patch-internal_theme_legacy__gtk.go
+@@ -0,0 +1,11 @@
++--- internal/theme/legacy_gtk.go.orig	2026-09-20 08:33:19 UTC
+++++ internal/theme/legacy_gtk.go
++@@ -19,7 +19,7 @@ func RetireLegacyGTKStylesheets() error {
++ // versions without touching unrecognized files or existing backups.
++ func RetireLegacyGTKStylesheets() error {
++ 	var errs []error
++-	if runtime.GOOS == "linux" {
+++	if runtime.GOOS == "linux" || runtime.GOOS == "freebsd" {
++ 		home, err := os.UserHomeDir()
++ 		if err != nil {
++ 			errs = append(errs, err)
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_app_app__default__unix.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_app_app__default__unix.go
+new file mode 100644
+index 000000000000..ba1af1928cca
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_app_app__default__unix.go
+@@ -0,0 +1,8 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/app/app_default_unix.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/app/app_default_unix.go
++@@ -1,4 +1,4 @@
++-//go:build !dev && !production && !bindings && (linux || darwin)
+++//go:build !dev && !production && !bindings && (linux || darwin || freebsd)
++ 
++ package app
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_app_app__preflight__unix.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_app_app__preflight__unix.go
+new file mode 100644
+index 000000000000..eaf4a270ceb0
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_app_app__preflight__unix.go
+@@ -0,0 +1,8 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/app/app_preflight_unix.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/app/app_preflight_unix.go
++@@ -1,4 +1,4 @@
++-//go:build (linux || darwin) && !bindings
+++//go:build (linux || darwin || freebsd) && !bindings
++ 
++ package app
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_desktop__linux.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_desktop__linux.go
+new file mode 100644
+index 000000000000..329ea1e89146
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_desktop__linux.go
+@@ -0,0 +1,10 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/desktop_linux.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/desktop_linux.go
++@@ -1,5 +1,5 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package desktop
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_browser.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_browser.go
+new file mode 100644
+index 000000000000..1e92bdda49bc
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_browser.go
+@@ -0,0 +1,10 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/browser.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/browser.go
++@@ -1,5 +1,5 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_calloc.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_calloc.go
+new file mode 100644
+index 000000000000..5e636b24e50d
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_calloc.go
+@@ -0,0 +1,10 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/calloc.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/calloc.go
++@@ -1,5 +1,5 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_clipboard.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_clipboard.go
+new file mode 100644
+index 000000000000..5db16c1e0fff
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_clipboard.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/clipboard.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/clipboard.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0
+++#cgo linux freebsd pkg-config: gtk+-3.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_dialog.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_dialog.go
+new file mode 100644
+index 000000000000..9824be010025
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_dialog.go
+@@ -0,0 +1,10 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/dialog.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/dialog.go
++@@ -1,5 +1,5 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_frontend.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_frontend.go
+new file mode 100644
+index 000000000000..d36e8f211a3a
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_frontend.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/frontend.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/frontend.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0
+++#cgo linux freebsd pkg-config: gtk+-3.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_gtk.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_gtk.go
+new file mode 100644
+index 000000000000..374ff532a5cd
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_gtk.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/gtk.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/gtk.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0
+++#cgo linux freebsd pkg-config: gtk+-3.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_invoke.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_invoke.go
+new file mode 100644
+index 000000000000..d590ba6d3872
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_invoke.go
+@@ -0,0 +1,58 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/invoke.go.orig	2026-09-29 13:43:24 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/invoke.go
++@@ -1,16 +1,25 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0
+++#cgo linux freebsd pkg-config: gtk+-3.0
++ 
++ #include <stdio.h>
++ #include "gtk/gtk.h"
++ 
++ extern gboolean invokeCallbacks(void *);
++ 
+++#ifdef __FreeBSD__
+++#include <pthread_np.h>
+++static inline int wailsGettid(void) { return pthread_getthreadid_np(); }
+++#else
+++#include <unistd.h>
+++#include <sys/syscall.h>
+++static inline int wailsGettid(void) { return (int)syscall(SYS_gettid); }
+++#endif
+++
++ static inline void triggerInvokesOnMainThread() {
++     g_idle_add((GSourceFunc)invokeCallbacks, NULL);
++ }
++@@ -20,8 +29,6 @@ import (
++ 	"runtime"
++ 	"sync"
++ 	"unsafe"
++-
++-	"golang.org/x/sys/unix"
++ )
++ 
++ var (
++@@ -50,7 +57,7 @@ func tryInvokeOnCurrentGoRoutine(f func()) bool {
++ 	runtime.LockOSThread()
++ 	defer runtime.UnlockOSThread()
++ 
++-	if mainThreadID != unix.Gettid() {
+++	if mainThreadID != int(C.wailsGettid()) {
++ 		return false
++ 	}
++ 	f()
++@@ -64,7 +71,7 @@ func invokeCallbacks(_ unsafe.Pointer) C.gboolean {
++ 
++ 	m.Lock()
++ 	if mainTid == 0 {
++-		mainTid = unix.Gettid()
+++		mainTid = int(C.wailsGettid())
++ 	}
++ 
++ 	q := append([]func(){}, dispatchq...)
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_keys.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_keys.go
+new file mode 100644
+index 000000000000..24c3f8dbe020
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_keys.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/keys.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/keys.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0 
+++#cgo linux freebsd pkg-config: gtk+-3.0 
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_menu.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_menu.go
+new file mode 100644
+index 000000000000..5dc204669d7a
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_menu.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/menu.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/menu.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0
+++#cgo linux freebsd pkg-config: gtk+-3.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_notifications.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_notifications.go
+new file mode 100644
+index 000000000000..8ea669b07f1d
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_notifications.go
+@@ -0,0 +1,10 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/notifications.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/notifications.go
++@@ -1,5 +1,5 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_screen.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_screen.go
+new file mode 100644
+index 000000000000..64bacb2c7fc3
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_screen.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/screen.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/screen.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0 
+++#cgo linux freebsd pkg-config: gtk+-3.0 
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_single__instance.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_single__instance.go
+new file mode 100644
+index 000000000000..6152829cb031
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_single__instance.go
+@@ -0,0 +1,10 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/single_instance.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/single_instance.go
++@@ -1,5 +1,5 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_webkit2.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_webkit2.go
+new file mode 100644
+index 000000000000..69d324205888
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_webkit2.go
+@@ -0,0 +1,8 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/webkit2.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/webkit2.go
++@@ -1,4 +1,4 @@
++-//go:build linux
+++//go:build linux || freebsd
++ 
++ package linux
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.c b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.c
+new file mode 100644
+index 000000000000..6af1316b84fa
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.c
+@@ -0,0 +1,11 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/window.c.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/window.c
++@@ -141,7 +141,7 @@ static int getCurrentMonitorScaleFactor(GtkWindow *win
++ 
++ // window
++ 
++-ulong SetupInvokeSignal(void *contentManager)
+++unsigned long SetupInvokeSignal(void *contentManager)
++ {
++     return g_signal_connect((WebKitUserContentManager *)contentManager, "script-message-received::external", G_CALLBACK(sendMessageToBackend), NULL);
++ }
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.go
+new file mode 100644
+index 000000000000..f3f66f0f0d74
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/window.go.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/window.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package linux
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0
+++#cgo linux freebsd pkg-config: gtk+-3.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.h b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.h
+new file mode 100644
+index 000000000000..2a0545496022
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_internal_frontend_desktop_linux_window.h
+@@ -0,0 +1,11 @@
++--- vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/window.h.orig	2026-09-29 13:40:03 UTC
+++++ vendor/github.com/wailsapp/wails/v2/internal/frontend/desktop/linux/window.h
++@@ -80,7 +80,7 @@ GtkBox *GTKBOX(void *pointer);
++ GtkBox *GTKBOX(void *pointer);
++ 
++ // window
++-ulong SetupInvokeSignal(void *contentManager);
+++unsigned long SetupInvokeSignal(void *contentManager);
++ 
++ void SetWindowIcon(GtkWindow *window, const guchar *buf, gsize len);
++ void SetWindowTransparency(GtkWidget *widget);
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_request__linux.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_request__linux.go
+new file mode 100644
+index 000000000000..d532aebc828c
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_request__linux.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/request_linux.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/request_linux.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package webview
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0 gio-unix-2.0
+++#cgo linux freebsd pkg-config: gtk+-3.0 gio-unix-2.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_responsewriter__linux.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_responsewriter__linux.go
+new file mode 100644
+index 000000000000..4cae15f03d57
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_responsewriter__linux.go
+@@ -0,0 +1,16 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/responsewriter_linux.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/responsewriter_linux.go
++@@ -1,10 +1,10 @@
++-//go:build linux
++-// +build linux
+++//go:build linux || freebsd
+++// +build linux freebsd
++ 
++ package webview
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0 gio-unix-2.0
+++#cgo linux freebsd pkg-config: gtk+-3.0 gio-unix-2.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__36+.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__36+.go
+new file mode 100644
+index 000000000000..9138c8f7c474
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__36+.go
+@@ -0,0 +1,14 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_36+.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_36+.go
++@@ -1,9 +1,9 @@
++-//go:build linux && (webkit2_36 || webkit2_40 || webkit2_41 )
+++//go:build (linux || freebsd) && (webkit2_36 || webkit2_40 || webkit2_41 )
++ 
++ package webview
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0 
+++#cgo linux freebsd pkg-config: gtk+-3.0 
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0 libsoup-2.4
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1 libsoup-3.0
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__36.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__36.go
+new file mode 100644
+index 000000000000..9b9dc89435ba
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__36.go
+@@ -0,0 +1,14 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_36.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_36.go
++@@ -1,9 +1,9 @@
++-//go:build linux && webkit2_36
+++//go:build (linux || freebsd) && webkit2_36
++ 
++ package webview
++ 
++ /*
++-#cgo linux pkg-config: webkit2gtk-4.0
+++#cgo linux freebsd pkg-config: webkit2gtk-4.0
++ 
++ #include "webkit2/webkit2.h"
++ */
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__40+.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__40+.go
+new file mode 100644
+index 000000000000..14a12974d022
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__40+.go
+@@ -0,0 +1,14 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_40+.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_40+.go
++@@ -1,9 +1,9 @@
++-//go:build linux && (webkit2_40 || webkit2_41)
+++//go:build (linux || freebsd) && (webkit2_40 || webkit2_41)
++ 
++ package webview
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0 gio-unix-2.0
+++#cgo linux freebsd pkg-config: gtk+-3.0 gio-unix-2.0
++ #cgo !webkit2_41 pkg-config: webkit2gtk-4.0
++ #cgo webkit2_41 pkg-config: webkit2gtk-4.1
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__40.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__40.go
+new file mode 100644
+index 000000000000..ee2437165eba
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__40.go
+@@ -0,0 +1,8 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_40.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_40.go
++@@ -1,4 +1,4 @@
++-//go:build linux && webkit2_40
+++//go:build (linux || freebsd) && webkit2_40
++ 
++ package webview
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__41.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__41.go
+new file mode 100644
+index 000000000000..84f35da259b6
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__41.go
+@@ -0,0 +1,8 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_41.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_41.go
++@@ -1,4 +1,4 @@
++-//go:build linux && webkit2_41
+++//go:build (linux || freebsd) && webkit2_41
++ 
++ package webview
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__legacy.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__legacy.go
+new file mode 100644
+index 000000000000..bfd8cddd3ec7
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_assetserver_webview_webkit2__legacy.go
+@@ -0,0 +1,14 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_legacy.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/assetserver/webview/webkit2_legacy.go
++@@ -1,9 +1,9 @@
++-//go:build linux && !(webkit2_36 || webkit2_40 || webkit2_41)
+++//go:build (linux || freebsd) && !(webkit2_36 || webkit2_40 || webkit2_41)
++ 
++ package webview
++ 
++ /*
++-#cgo linux pkg-config: gtk+-3.0 webkit2gtk-4.0
+++#cgo linux freebsd pkg-config: gtk+-3.0 webkit2gtk-4.0
++ 
++ #include "gtk/gtk.h"
++ #include "webkit2/webkit2.h"
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_runtime_signal__linux.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_runtime_signal__linux.go
+new file mode 100644
+index 000000000000..dcb20df489d2
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_runtime_signal__linux.go
+@@ -0,0 +1,8 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/runtime/signal_linux.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/runtime/signal_linux.go
++@@ -1,4 +1,4 @@
++-//go:build linux
+++//go:build linux || freebsd
++ 
++ package runtime
++ 
+diff --git a/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_runtime_signal__other.go b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_runtime_signal__other.go
+new file mode 100644
+index 000000000000..89142da5dce5
+--- /dev/null
++++ b/x11-themes/aether/files/patch-vendor_github.com_wailsapp_wails_v2_pkg_runtime_signal__other.go
+@@ -0,0 +1,8 @@
++--- vendor/github.com/wailsapp/wails/v2/pkg/runtime/signal_other.go.orig	2026-09-29 13:40:04 UTC
+++++ vendor/github.com/wailsapp/wails/v2/pkg/runtime/signal_other.go
++@@ -1,4 +1,4 @@
++-//go:build !linux
+++//go:build !linux && !freebsd
++ 
++ package runtime
++ 
+diff --git a/x11-themes/aether/pkg-descr b/x11-themes/aether/pkg-descr
+new file mode 100644
+index 000000000000..1bc2f047ca77
+--- /dev/null
++++ b/x11-themes/aether/pkg-descr
+@@ -0,0 +1,7 @@
++Aether is a visual theming application for the Omarchy desktop, usable
++standalone on other desktops as well.  It extracts a 16-color palette from
++a wallpaper using a median-cut algorithm, offers several extraction modes
++and fine-tuning sliders, includes a wallpaper browser and editor, and
++applies cohesive themes to Hyprland, Waybar, terminals, editors and other
++applications through a template system.  It also offers a command line
++interface and IPC commands for scripting.

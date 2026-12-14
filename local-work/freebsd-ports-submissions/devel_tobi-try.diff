@@ -1,0 +1,72 @@
+diff --git a/devel/Makefile b/devel/Makefile
+index 7cafa326883e..9502735dcc26 100644
+--- a/devel/Makefile
++++ b/devel/Makefile
+@@ -8855,6 +8855,7 @@
+     SUBDIR += tlsh
+     SUBDIR += tlx
+     SUBDIR += tnt
++    SUBDIR += tobi-try
+     SUBDIR += tokei
+     SUBDIR += tokio-console
+     SUBDIR += toml11
+diff --git a/devel/tobi-try/Makefile b/devel/tobi-try/Makefile
+new file mode 100644
+index 000000000000..94a715c6adf9
+--- /dev/null
++++ b/devel/tobi-try/Makefile
+@@ -0,0 +1,34 @@
++PORTNAME=	tobi-try
++DISTVERSIONPREFIX=	v
++DISTVERSION=	1.10.1
++CATEGORIES=	devel
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	Fresh directories for every vibe
++WWW=		https://github.com/tobi/try
++
++LICENSE=	MIT
++LICENSE_FILE=	${WRKSRC}/LICENSE
++
++USES=		ruby:run shebangfix
++USE_GITHUB=	yes
++GH_ACCOUNT=	tobi
++GH_PROJECT=	try
++SHEBANG_FILES=	try.rb
++
++NO_ARCH=	yes
++NO_BUILD=	yes
++
++PLIST_FILES=	bin/try \
++		${DATADIR_REL}/lib/fuzzy.rb \
++		${DATADIR_REL}/lib/tui.rb \
++		${DATADIR_REL}/try.rb
++
++do-install:
++	@${MKDIR} ${STAGEDIR}${DATADIR}/lib
++	${INSTALL_SCRIPT} ${WRKSRC}/try.rb ${STAGEDIR}${DATADIR}
++	${INSTALL_DATA} ${WRKSRC}/lib/fuzzy.rb ${WRKSRC}/lib/tui.rb \
++		${STAGEDIR}${DATADIR}/lib
++	${RLN} ${STAGEDIR}${DATADIR}/try.rb ${STAGEDIR}${PREFIX}/bin/try
++
++.include <bsd.port.mk>
+diff --git a/devel/tobi-try/distinfo b/devel/tobi-try/distinfo
+new file mode 100644
+index 000000000000..bf00c185a799
+--- /dev/null
++++ b/devel/tobi-try/distinfo
+@@ -0,0 +1,3 @@
++TIMESTAMP = 1790688100
++SHA256 (tobi-try-v1.10.1_GH0.tar.gz) = 4520a71a2485e04b09a93514d4818ad24800ea4738b8dceba24e941cbe2fc879
++SIZE (tobi-try-v1.10.1_GH0.tar.gz) = 11194558
+diff --git a/devel/tobi-try/pkg-descr b/devel/tobi-try/pkg-descr
+new file mode 100644
+index 000000000000..8fceda25e7fa
+--- /dev/null
++++ b/devel/tobi-try/pkg-descr
+@@ -0,0 +1,5 @@
++try is a small Ruby tool for managing throwaway experiment directories.
++It creates date-prefixed directories under a single root (~/src/tries by
++default), and offers an interactive fuzzy finder, ranked by name and
++recency, to jump back into them. A shell function installed with
++"try init" lets the selector change the current directory of the shell.

@@ -1,0 +1,79 @@
+diff --git a/multimedia/Makefile b/multimedia/Makefile
+index ceb339803a4b..1bea1e78f608 100644
+--- a/multimedia/Makefile
++++ b/multimedia/Makefile
+@@ -269,6 +269,7 @@
+     SUBDIR += oggvideotools
+     SUBDIR += ogmtools
+     SUBDIR += olive
++    SUBDIR += omacut
+     SUBDIR += openh264
+     SUBDIR += openshot
+     SUBDIR += opentimelineio
+diff --git a/multimedia/omacut/Makefile b/multimedia/omacut/Makefile
+new file mode 100644
+index 000000000000..e8bde7e50881
+--- /dev/null
++++ b/multimedia/omacut/Makefile
+@@ -0,0 +1,42 @@
++PORTNAME=	omacut
++DISTVERSIONPREFIX=	v
++DISTVERSION=	0.4.0
++CATEGORIES=	multimedia
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	Dead-simple video length trimmer built with Qt Quick and FFmpeg
++WWW=		https://github.com/omacom-io/omacut
++
++LICENSE=	MIT
++LICENSE_FILE=	${WRKSRC}/LICENSE
++
++RUN_DEPENDS=	ffmpeg:multimedia/ffmpeg \
++		xdg-desktop-portal>0:deskutils/xdg-desktop-portal
++
++USES=		compiler:c++17-lang desktop-file-utils gl qmake qt:6
++USE_GITHUB=	yes
++GH_ACCOUNT=	omacom-io
++USE_GL=		opengl
++USE_QT=		base declarative multimedia
++
++PLIST_FILES=	bin/omacut \
++		share/applications/omacut.desktop \
++		share/icons/hicolor/scalable/apps/omacut.svg
++
++do-install:
++	${INSTALL_PROGRAM} ${WRKSRC}/omacut ${STAGEDIR}${PREFIX}/bin
++	${INSTALL_DATA} ${WRKSRC}/pkgbuild/omacut.desktop \
++		${STAGEDIR}${DESKTOPDIR}
++	${MKDIR} ${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps
++	${INSTALL_DATA} ${WRKSRC}/pkgbuild/omacut.svg \
++		${STAGEDIR}${PREFIX}/share/icons/hicolor/scalable/apps
++
++do-test:
++	@${MKDIR} ${WRKDIR}/tests
++	cd ${WRKDIR}/tests && \
++		${SETENVI} ${WRK_ENV} ${QMAKE_ENV} ${QMAKE} ${QMAKE_ARGS} \
++			${WRKSRC}/tests/backend_tests.pro && \
++		${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${MAKE_CMD} && \
++		${SETENV} QT_QPA_PLATFORM=offscreen ./backend_tests
++
++.include <bsd.port.mk>
+diff --git a/multimedia/omacut/distinfo b/multimedia/omacut/distinfo
+new file mode 100644
+index 000000000000..486a3f7d039c
+--- /dev/null
++++ b/multimedia/omacut/distinfo
+@@ -0,0 +1,3 @@
++TIMESTAMP = 1790688740
++SHA256 (omacom-io-omacut-v0.4.0_GH0.tar.gz) = 0e1b0665e0304a1ecbdb06b8574e8abf385e1cffa431821032902340c2c5d7df
++SIZE (omacom-io-omacut-v0.4.0_GH0.tar.gz) = 30695
+diff --git a/multimedia/omacut/pkg-descr b/multimedia/omacut/pkg-descr
+new file mode 100644
+index 000000000000..0c1923021194
+--- /dev/null
++++ b/multimedia/omacut/pkg-descr
+@@ -0,0 +1,4 @@
++Omacut is a dead-simple video length trimmer built with Qt Quick. Open a
++video, drag the in and out points on the thumbnail strip, and export the
++trimmed clip. Probing, thumbnails and the actual cut are done by the
++ffmpeg and ffprobe command-line tools. It is part of the Omarchy desktop.

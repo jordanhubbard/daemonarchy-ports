@@ -1,0 +1,92 @@
+diff --git a/x11/Makefile b/x11/Makefile
+index 8b8ae11744f4..e094ed813a0d 100644
+--- a/x11/Makefile
++++ b/x11/Makefile
+@@ -329,6 +329,7 @@
+     SUBDIR += nxcomp
+     SUBDIR += openrgb
+     SUBDIR += oscar
++    SUBDIR += owe-lockfeed
+     SUBDIR += p5-Clipboard
+     SUBDIR += p5-X11-GUITest
+     SUBDIR += p5-X11-IdleTime
+diff --git a/x11/owe-lockfeed/Makefile b/x11/owe-lockfeed/Makefile
+new file mode 100644
+index 000000000000..3108f587fcd0
+--- /dev/null
++++ b/x11/owe-lockfeed/Makefile
+@@ -0,0 +1,28 @@
++PORTNAME=	owe
++DISTVERSIONPREFIX=	v
++DISTVERSION=	0.2.7
++CATEGORIES=	x11 wayland
++PKGNAMESUFFIX=	-lockfeed
++
++MAINTAINER=	ports@FreeBSD.org
++COMMENT=	Lock screen video feed QML module for the owe wallpaper engine
++WWW=		https://github.com/omacom/owe
++
++LICENSE=	MIT
++
++USES=		cmake:testing compiler:c++17-lang gl qt:6
++USE_GITHUB=	yes
++GH_ACCOUNT=	omacom
++USE_GL=		opengl
++USE_QT=		base declarative
++
++CMAKE_ARGS=	-DCMAKE_INSTALL_LIBDIR=lib
++CMAKE_OFF=	BUILD_TESTING
++CMAKE_TESTING_ON=	BUILD_TESTING
++
++WRKSRC_SUBDIR=	qml-plugin
++
++PLIST_FILES=	${QT_QMLDIR_REL}/Owe/LockFeed/libowe_lockfeed.so \
++		${QT_QMLDIR_REL}/Owe/LockFeed/qmldir
++
++.include <bsd.port.mk>
+diff --git a/x11/owe-lockfeed/distinfo b/x11/owe-lockfeed/distinfo
+new file mode 100644
+index 000000000000..f238627682a1
+--- /dev/null
++++ b/x11/owe-lockfeed/distinfo
+@@ -0,0 +1,3 @@
++TIMESTAMP = 1790688824
++SHA256 (omacom-owe-v0.2.7_GH0.tar.gz) = 93c88257111e36537c43a9fb6acc9a6b8fb1f6ba5149444e828d719a02a533cd
++SIZE (omacom-owe-v0.2.7_GH0.tar.gz) = 274058
+diff --git a/x11/owe-lockfeed/files/patch-test_lockfeed.cpp b/x11/owe-lockfeed/files/patch-test_lockfeed.cpp
+new file mode 100644
+index 000000000000..154200204afe
+--- /dev/null
++++ b/x11/owe-lockfeed/files/patch-test_lockfeed.cpp
+@@ -0,0 +1,20 @@
++--- test/lockfeed.cpp.orig	2026-09-29 13:36:18 UTC
+++++ test/lockfeed.cpp
++@@ -57,12 +57,12 @@ int descriptorCount(int fd) {
++     int count = 0;
++     struct stat target;
++     if (fstat(fd, &target) != 0) return -1;
++-    const QDir directory(QStringLiteral("/proc/self/fd"));
++-    for (const QString &entry : directory.entryList(QDir::AllEntries | QDir::NoDotAndDotDot)) {
++-        bool numeric = false;
++-        const int candidate = entry.toInt(&numeric);
+++    // Probe the descriptor table directly rather than listing /proc/self/fd,
+++    // which only exists on Linux.
+++    const int limit = getdtablesize();
+++    for (int candidate = 0; candidate < limit; candidate++) {
++         struct stat st;
++-        if (numeric && fstat(candidate, &st) == 0 && st.st_dev == target.st_dev && st.st_ino == target.st_ino) {
+++        if (fstat(candidate, &st) == 0 && st.st_dev == target.st_dev && st.st_ino == target.st_ino) {
++             count++;
++         }
++     }
+diff --git a/x11/owe-lockfeed/pkg-descr b/x11/owe-lockfeed/pkg-descr
+new file mode 100644
+index 000000000000..9b895061e108
+--- /dev/null
++++ b/x11/owe-lockfeed/pkg-descr
+@@ -0,0 +1,5 @@
++Owe.LockFeed is a QML module that shows the live video frame of the owe
++wallpaper engine on a Qt Quick lock screen. It connects to the owe-render
++feed socket and maps the shared-memory frames it receives into a scene
++graph texture, so the lock screen shows the same moving wallpaper as the
++desktop without decoding the video a second time.
