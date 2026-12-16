@@ -2134,6 +2134,7 @@ share/xdg-terminal-exec/hyprland-xdg-terminals.list
 %%DATADIR%%/freebsd/bin/omarchy-version
 %%DATADIR%%/freebsd/bin/omarchy-version-channel
 %%DATADIR%%/freebsd/bin/omarchy-version-pkgs
+%%DATADIR%%/freebsd/patches/patch-default_hypr_helpers.lua
 %%DATADIR%%/freebsd/patches/patch-default_hypr_software-rendering.lua
 %%DATADIR%%/freebsd/patches/patch-default_sddm_hyprland.lua
 %%DATADIR%%/freebsd/patches/patch-etc_fastfetch_config.jsonc
@@ -2145,6 +2146,14 @@ share/xdg-terminal-exec/hyprland-xdg-terminals.list
 %%DATADIR%%/freebsd/patches/patch-shell_plugins_panels_bluetooth_Panel.qml
 %%DATADIR%%/freebsd/patches/patch-shell_plugins_panels_network_FreeBSDWifi.qml
 %%DATADIR%%/freebsd/patches/patch-shell_plugins_panels_network_Panel.qml
+%%DATADIR%%/freebsd/patches/patch-bin_omarchy-default-agent
+%%DATADIR%%/freebsd/patches/patch-bin_omarchy-launch-floating-terminal-with-presentation
+%%DATADIR%%/freebsd/patches/patch-bin_omarchy-menu-keybindings
+%%DATADIR%%/freebsd/patches/patch-bin_omarchy-setup-backup
+%%DATADIR%%/freebsd/patches/patch-default_splash_ui_Logo.qml
+%%DATADIR%%/freebsd/patches/patch-default_wayland-sessions_omarchy.desktop
+%%DATADIR%%/freebsd/patches/patch-shell_plugins_menu_manifest.json
+%%DATADIR%%/freebsd/patches/patch-shell_plugins_panels_fingerprint_Panel.qml
 libexec/omarchy/freebsdize
 bin/omarchy-dev-sync
 %%DATADIR%%/bin/omarchy-dev-sync
@@ -3160,6 +3169,7 @@ bin/omarchy-update-pacman
 bin/omarchy-webapp-window-class
 bin/omarchy-windows-key
 %%DATADIR%%/freebsd/patches/patch-bin_omarchy-hw-platform
+%%DATADIR%%/freebsd/patches/patch-bin_omarchy-hw-software-rendering
 %%DATADIR%%/bin/omarchy-agent-instructions
 %%DATADIR%%/bin/omarchy-agent-make
 %%DATADIR%%/bin/omarchy-cmd-editor-mimetypes

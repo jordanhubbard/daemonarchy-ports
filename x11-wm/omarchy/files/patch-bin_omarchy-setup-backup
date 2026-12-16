@@ -1,0 +1,37 @@
+--- bin/omarchy-setup-backup.orig
++++ bin/omarchy-setup-backup
+@@ -15,7 +15,8 @@
+ PASSPHRASE_FILE=""
+ FIRST_BACKUP="true"
+ REMOVE="false"
+-RECOVERY_CARD="$HOME/Omarchy Backup Recovery.txt"
++DISTRIBUTION_NAME=${OMARCHY_DISTRIBUTION_NAME:-Daemonarchy}
++RECOVERY_CARD="$HOME/$DISTRIBUTION_NAME Backup Recovery.txt"
+ 
+ require_value() {
+   if [[ -z ${2:-} || $2 == -* ]]; then
+@@ -298,8 +299,8 @@
+ 
+ write_recovery_card() {
+   cat >"$RECOVERY_CARD" <<CARD
+-Omarchy backup recovery card
+-============================
++$DISTRIBUTION_NAME backup recovery card
++${DISTRIBUTION_NAME//?/=}=====================
+ 
+ Destination : $BACKUP_DESTINATION_LABEL
+ Repository  : $REPOSITORY
+@@ -317,11 +318,11 @@
+   restic snapshots
+   restic restore latest --target ~/Restored
+ 
+-On a fresh Omarchy install, run "omarchy setup backup", point it at this
++On a fresh $DISTRIBUTION_NAME install, run "omarchy setup backup", point it at this
+ repository, and it offers to restore your home folder.
+ 
+ Without the passphrase these backups cannot be read. Not by you, not by
+-Omarchy, not by whoever stores the bytes.
++$DISTRIBUTION_NAME, not by whoever stores the bytes.
+ CARD
+ 
+   chmod 600 "$RECOVERY_CARD"

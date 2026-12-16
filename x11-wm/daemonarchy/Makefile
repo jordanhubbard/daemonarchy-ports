@@ -2,7 +2,7 @@ PORTNAME=	daemonarchy
 # Daemonarchy's own release number, not Omarchy's (x11-wm/omarchy) or
 # FreeBSD's. The epoch moves it past the 4.0.4 it used to borrow.
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.6.0
+DISTVERSION=	1.6.1
 PORTEPOCH=	1
 CATEGORIES=	x11-wm
 
@@ -69,7 +69,7 @@ USES=		python:run
 USE_GITHUB=	yes
 GH_ACCOUNT=	jordanhubbard
 GH_PROJECT=	daemonarchy-desktop
-# Pin the reconciled desktop main for the 1.6 release candidate.
+# Pin the reconciled desktop main (unchanged from 1.6.0; 1.6.1 renumbers only).
 # DISTVERSION supplies the installed Daemonarchy version independently of Omarchy.
 GH_TAGNAME=	4b2525533600f37d2c6249112c3d2d4e22989f36
 
