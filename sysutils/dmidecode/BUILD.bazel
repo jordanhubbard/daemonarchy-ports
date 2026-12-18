@@ -1,0 +1,11 @@
+# sysutils/dmidecode 3.7. The programs and their sources are those of the upstream Makefile (PROGRAMS); the
+# port's only source change, patch-Makefile, concerns compilers and install paths, which Bazel does not use.
+exports_files(["dmidecode.BUILD.bazel"])
+
+alias(name = "dmidecode", actual = "@dmidecode_dist//:dmidecode")
+
+alias(name = "biosdecode", actual = "@dmidecode_dist//:biosdecode")
+
+alias(name = "ownership", actual = "@dmidecode_dist//:ownership")
+
+alias(name = "vpddecode", actual = "@dmidecode_dist//:vpddecode")
