@@ -1,0 +1,26 @@
+# Native Bazel rules for ports (daemonarchy BAZEL-001, 1.7). No make, no poudriere.
+module(name = "daemonarchy_ports", version = "1.7.0-dev")
+
+bazel_dep(name = "rules_cc", version = "0.2.14")
+bazel_dep(name = "platforms", version = "1.0.0")
+
+# The FreeBSD C toolchain comes from the src module.
+bazel_dep(name = "daemonarchy_src", version = "1.7.0-dev")
+local_path_override(module_name = "daemonarchy_src", path = "../daemonarchy-src")
+
+# Registered here, in the root module, so it comes before the toolchains of any other module.
+register_toolchains(
+    "@daemonarchy_src//toolchain:freebsd_c_toolchain_x86_64",
+    "@daemonarchy_src//toolchain:freebsd_c_toolchain_aarch64",
+)
+
+# Distfiles are fetched by Bazel and pinned by SHA-256, from the port's distinfo.
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "dmidecode_dist",
+    build_file = "//sysutils/dmidecode:dmidecode.BUILD.bazel",
+    sha256 = "2c3aed12c85a1e6a9410d406d5e417c455466dc1bc7c89278bb32cf7cad91e8a",  # sysutils/dmidecode/distinfo
+    strip_prefix = "dmidecode-3.7",
+    urls = ["https://download.savannah.gnu.org/releases/dmidecode/dmidecode-3.7.tar.xz"],
+)
