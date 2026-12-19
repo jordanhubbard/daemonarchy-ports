@@ -48,7 +48,7 @@ UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do
 
 
 # USES whose effect on the build is not modelled: a port using one is reported, not converted wrongly.
-UNSUPPORTED_USES = {'gnustep', 'kmod', 'apache', 'php', 'java', 'erlang', 'ocaml', 'waf', 'cran', 'ruby', 'imake', 'scons', 'mono', 'pyqt',
+UNSUPPORTED_USES = {'gnustep', 'kmod', 'apache', 'php', 'erlang', 'ocaml', 'waf', 'cran', 'ruby', 'imake', 'scons', 'mono', 'pyqt',
                     'tex', 'mate', 'xfce', 'qt-dist', 'xorg-cat', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
 # More USES whose effect a `recipe` port would silently lose (found by building recipe ports); other systems are unchanged.
 RECIPE_UNSUPPORTED_USES = {'pear', 'horde', 'ada', 'dos2unix', 'fortran', 'vala', 'elfctl', 'electronfix', 'makeself'}
@@ -464,6 +464,13 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
     for u in uses[ARCHES[0]]:
         if u.split(':')[0] in UNSUPPORTED_USES:
             problems.append('USES=%s is not modelled' % u.split(':')[0])
+    for u in uses[ARCHES[0]]:
+        if u.split(':')[0] == 'java':
+            ja = [x for a in u.split(':')[1:] for x in a.split(',')]
+            if (set(ja) & {'ant', 'build', 'extract'}) or 'NO_BUILD' not in p0.vars:
+                problems.append('USES=java with a build (the JDK is not a toolchain port yet)')
+            if any(p0.vars.get(v) for v in ('USE_ANT', 'USE_JAVA')):
+                problems.append('USE_JAVA/USE_ANT is set')
     syst = system_of(p0, uses[ARCHES[0]])
     bsdmake = False
     if has_configure and syst == 'make':
