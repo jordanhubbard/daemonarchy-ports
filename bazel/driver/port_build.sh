@@ -52,7 +52,8 @@ else
         mkdir -p "$WRKDIR/work/$EXTRACT_COPY"
         for f in $(extract_list); do cp "$(abs "$f")" "$WRKDIR/work/$EXTRACT_COPY/"; done
     else
-        for f in $(extract_list); do tar -xf "$(abs "$f")" -C "$WRKDIR/work"; done
+        # bsdtar converts the names of the archive to the locale: UTF-8 names fail in the C locale
+        for f in $(extract_list); do LC_ALL=C.UTF-8 tar -xf "$(abs "$f")" -C "$WRKDIR/work"; done
     fi
 fi
 chmod -R u+w "$WRKDIR/work"
@@ -375,12 +376,46 @@ python_pep517)
     need python3.12 python312
     echo "==> PEP 517 build_wheel"
     WHL="$WRKDIR/dist"; mkdir -p "$WHL"
-    ( cd "$WRKSRC" && PYTHONPATH="$DEPLOCAL/lib/python3.12/site-packages" python3.12 "$(abs "$PYINSTALL")" build "$WHL" )
+    # devel/py-wheel044 installs wheel below setuptools/_vendor (what setuptools itself imports it from)
+    ( cd "$WRKSRC" && PYTHONPATH="$DEPLOCAL/lib/python3.12/site-packages:$DEPLOCAL/lib/python3.12/site-packages/setuptools/_vendor" python3.12 "$(abs "$PYINSTALL")" build "$WHL" )
     mkdir -p "$STAGEDIR$PREFIX/lib/python3.12/site-packages"
     python3.12 "$(abs "$PYINSTALL")" install "$WHL" "$STAGEDIR$PREFIX"
     # byte-compiled files are part of the package (autoplist), as the python framework makes them
     python3.12 -m compileall -q -d "$PREFIX/lib/python3.12/site-packages" -f "$STAGEDIR$PREFIX/lib/python3.12/site-packages"
     python3.12 -O -m compileall -q -d "$PREFIX/lib/python3.12/site-packages" -f "$STAGEDIR$PREFIX/lib/python3.12/site-packages"
+    ;;
+python_distutils)
+    # USES=python with USE_PYTHON=distutils: setup.py config, build and install as Mk/Uses/python.mk runs them
+    need python3.12 python312
+    # Python 3.12 has no distutils; setuptools provides it through a .pth file, which a PYTHONPATH entry does not run
+    # (and a child interpreter, byte_compile's, never sees): a sitecustomize in the path does the same in every process.
+    mkdir -p "$WRKDIR/pyshim"
+    cat >"$WRKDIR/pyshim/sitecustomize.py" <<'PYEOF'
+import os
+if os.environ.get("SETUPTOOLS_USE_DISTUTILS", "local") == "local":
+    try:
+        import _distutils_hack
+        _distutils_hack.add_shim()
+    except ImportError:
+        pass
+PYEOF
+    PYTHONPATH="$WRKDIR/pyshim:$PYTHONPATH"; export PYTHONPATH
+    pysetup() {
+        LDSHARED="$CC -shared" PYTHONDONTWRITEBYTECODE= PYTHONOPTIMIZE= python3.12 -c 'import sys; import setuptools; __file__ = sys.argv[1]; sys.argv[0] = __file__; del sys.argv[1]; exec(compile(open(__file__, "rb").read().replace(b"\r\n", b"\n"), __file__, "exec"))' "${PYSETUP:-setup.py}" "$@"
+    }
+    echo "==> setup.py config"
+    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "pysetup config $CONFIGURE_ARGV" )
+    run_hooks post-configure "${POST_CONFIGURE:-}"
+    run_hooks pre-build "${PRE_BUILD:-}"
+    if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
+    echo "==> setup.py build"
+    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "pysetup build $MAKE_ARGV" )
+    fi
+    run_hooks post-build "${POST_BUILD:-}"
+    if [ -z "${DO_INSTALL:-}" ]; then
+    echo "==> setup.py install"
+    ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && pysetup install --record "$WRKDIR/pkg.list" -c -O1 --prefix="$PREFIX" --single-version-externally-managed --root="$STAGEDIR" )
+    fi
     ;;
 perl_mm)
     need perl

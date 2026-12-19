@@ -210,3 +210,12 @@ security/rotate
 security/rubygem-doorkeeper-rails72
 textproc/hexcode
 www/rubygem-requestjs-rails-rails72
+devel/py-wheel044
+devel/py-setuptools
+archivers/py-zstd
+audio/py-mpd
+archivers/py-bz2file
+astro/py-jplephem
+astro/py-sgp4
+devel/py-recordclass
+textproc/py-langid

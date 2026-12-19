@@ -146,11 +146,23 @@ def system_of(p, uses):
         if 'configure' in up:
             return 'perl_mm'
     if 'python' in names and p.vars.get('USE_PYTHON'):
-        return 'python_pep517' if 'pep517' in p.expand(p.vars.get('USE_PYTHON', '')).split() else None
+        up = p.expand(p.vars.get('USE_PYTHON', '')).split()
+        if 'pep517' in up:
+            return 'python_pep517'
+        if 'distutils' in up:
+            return 'python_distutils'
     if p.vars.get('GNU_CONFIGURE') or 'libtool' in names and p.vars.get('GNU_CONFIGURE'):
         return 'gnu_configure'
     if 'gmake' in names or 'tar' in names or not names or True:
         return 'make'
+
+
+def subdir_of(p, uses):
+    """DIST_SUBDIR with its trailing slash: the directory of the distfiles below DISTDIR (and in distinfo)."""
+    sd = p.expand(p.vars.get('DIST_SUBDIR', ''))
+    if 'gem' in {u.split(':')[0] for u in uses} and not p.vars.get('GEMS_SKIP_SUBDIR'):
+        sd = 'rubygem'
+    return sd + '/' if sd else ''
 
 
 def dists_of(p, distinfo, uses, extra):
@@ -202,7 +214,7 @@ def dists_of(p, distinfo, uses, extra):
         urls = [u + name for g in (grp.split(',') if grp else ['DEFAULT']) for u in pgroups.get(g, [])]
         if not sp:
             urls.append(sites.BACKUP + name)
-        dists.append({'name': name, 'urls': urls, 'kind': 'patch'})
+        dists.append({'name': (subdir_of(p, uses) + name), 'urls': urls, 'kind': 'patch'})
         patches.append(name)
         pargs[name] = opt or '-p0'
     # cargo crates
@@ -236,7 +248,7 @@ def fw_sub(p, syst):
     if re.search(r'\bpython\b', p.vars.get('USES', '')):
         out.update({'PYTHON_VER': '3.12', 'PYTHON_VERSION': 'python3.12', 'PYTHON_SUFFIX': '312', 'PYTHON_PKGNAMEPREFIX': 'py312-',
                     'PYTHON_SITELIBDIR': 'lib/python3.12/site-packages', 'PYTHON_LIBDIR': 'lib/python3.12', 'PYTHON_INCLUDEDIR': 'include/python3.12',
-                    'PYTHON_TAG': 'cpython-312', 'PYTHON_SOABI': 'cpython-312', 'PYTHON_ABIVER': ''})
+                    'PYTHON_TAG': '.cpython-312', 'PYTHON_SOABI': '.cpython-312', 'PYTHON_ABIVER': ''})
     if 'GEMS_BASE_DIR' in fw and syst == 'gem':
         for k in ('GEMS_BASE_DIR', 'GEMS_DIR', 'DOC_DIR', 'CACHE_DIR', 'SPEC_DIR', 'EXT_DIR', 'PLUGINS_DIR', 'GEM_NAME', 'GEM_LIB_DIR',
                   'GEM_DOC_DIR', 'GEM_SPEC', 'GEM_CACHE'):
@@ -384,12 +396,12 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             val = p0.expand(p0.vars[var])
             if val == '${WRKSRC}':
                 continue
-            if syst not in ('make', 'gnu_configure') or not re.match(r'^\$\{WRKSRC\}/[\w.+/-]+$', val):
+            if syst not in ('make', 'gnu_configure', 'python_distutils') or not re.match(r'^\$\{WRKSRC\}/[\w.+/-]+$', val):
                 problems.append('%s=%s' % (var, val))
             else:
                 wsub[attr] = val[len('${WRKSRC}/'):]
     if syst is None:
-        problems.append('build system (go, python without pep517) not supported yet')
+        problems.append('build system (go) not supported yet')
     if syst == 'make' and not overrides.get('native') and not overrides.get('system'):
         bad_uses = sorted(RECIPE_UNSUPPORTED_USES & {u.split(':')[0] for u in uses[ARCHES[0]]})
         syst, why = recipes.make_free_system(p0, 'gmake' in {u.split(':')[0] for u in uses[ARCHES[0]]})
@@ -439,6 +451,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         for flav, port in (('modbuild', 'devel/p5-Module-Build'), ('modbuildtiny', 'devel/p5-Module-Build-Tiny'), ('distbuild', 'devel/p5-Dist-Build')):
             if flav in up and port.split('/')[1][3:] != p0.expand(p0.vars.get('PORTNAME', '')):
                 fdeps.append(port)
+    if syst == 'python_distutils' and p0.expand(p0.vars.get('PORTNAME', '')) != 'setuptools':
+        fdeps.append('devel/py-setuptools')
     fw_cargs, fw_env = [], {}
     if p0.vars.get('USE_GNOME'):
         o, ca, ev, pr = frameworks.gnome(root, p0.expand(p0.vars['USE_GNOME']))
@@ -487,6 +501,15 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             cs = p0.expand(p0.vars.get('CONFIGURE_SCRIPT', ''))
             if cs and cs != 'configure':
                 kw['configure_script'] = cs
+    elif syst == 'python_distutils':
+        for var in ('PYDISTUTILS_INSTALLARGS', 'PYDISTUTILS_INSTALLNOSINGLE', 'PYDISTUTILS_SETUP', 'PYDISTUTILS_CONFIGURE_TARGET',
+                    'PYDISTUTILS_BUILD_TARGET', 'PYDISTUTILS_INSTALL_TARGET', 'PYTHON_DISABLE_BYTECODE'):
+            if p0.vars.get(var) is not None:
+                problems.append('%s is set' % var)
+        kw['configure_args'] = argv('PYDISTUTILS_CONFIGUREARGS')
+        kw['make_args'] = argv('PYDISTUTILS_BUILDARGS')
+        if p0.vars.get('PYSETUP'):
+            kw['pysetup'] = p0.expand(p0.vars['PYSETUP'])
     if syst in ('make', 'gnu_configure', 'perl_mm', 'perl_build', 'gem'):
         kw['make_args'] = argv('MAKE_ARGS')
         bt = p0.expand(p0.vars.get('ALL_TARGET', ''))
@@ -577,7 +600,7 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
     if cp_dest:
         kw['extract_copy'] = cp_dest
     hook_problems = []
-    hooks = {a: translate_recipes(ps[a], hook_problems, syst == 'python_pep517') for a in ARCHES}
+    hooks = {a: translate_recipes(ps[a], hook_problems, syst in ('python_pep517', 'python_distutils')) for a in ARCHES}
     problems += hook_problems
     for why in recipes.unsupported_hooks(syst, {h: any(hooks[a][h] for a in ARCHES) for h in recipes.HOOK_NAMES}):
         problems.append(why)
@@ -601,11 +624,19 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         if any(hooks[a][h] for a in ARCHES):
             kw[h] = per_arch({a: hooks[a][h] for a in ARCHES})
     # package contents
-    plist_sub = pa(lambda p: dict(sorted(dict({'PORTVERSION': p.lookup('PORTVERSION') or '', 'PORTNAME': p.expand(p.vars.get('PORTNAME', '')),
-                                                'OSREL': '16.0', 'DOCSDIR': 'share/doc/' + (kw.get('docsdir_name') or p.expand(p.vars['PORTNAME'])),
-                                                'EXAMPLESDIR': 'share/examples/' + (kw.get('docsdir_name') or p.expand(p.vars['PORTNAME'])),
-                                                'DATADIR': 'share/' + p.expand(p.vars['PORTNAME']), 'ETCDIR': 'etc/' + p.expand(p.vars['PORTNAME']),
-                                                'WWWDIR': 'www/' + p.expand(p.vars['PORTNAME']), **kw.get('dirs', {})}, **({'CMAKE_BUILD_TYPE': 'release'} if syst == 'cmake' else {}), **fw_sub(p, syst), **{k: p.expand(v) for k, v in p.plist_sub.items()}).items())))
+    def plist_subs(p):
+        sub = {'PORTVERSION': p.lookup('PORTVERSION') or '', 'PORTNAME': p.expand(p.vars.get('PORTNAME', '')), 'OSREL': '16.0',
+               'DOCSDIR': 'share/doc/' + (kw.get('docsdir_name') or p.expand(p.vars['PORTNAME'])),
+               'EXAMPLESDIR': 'share/examples/' + (kw.get('docsdir_name') or p.expand(p.vars['PORTNAME'])),
+               'DATADIR': 'share/' + p.expand(p.vars['PORTNAME']), 'ETCDIR': 'etc/' + p.expand(p.vars['PORTNAME']),
+               'WWWDIR': 'www/' + p.expand(p.vars['PORTNAME'])}
+        sub.update(kw.get('dirs', {}))
+        if syst == 'cmake':
+            sub['CMAKE_BUILD_TYPE'] = 'release'
+        sub.update(fw_sub(p, syst))
+        sub.update({k: p.expand(v) for k, v in p.plist_sub.items()})   # the Makefile's own PLIST_SUB wins
+        return dict(sorted(sub.items()))
+    plist_sub = pa(plist_subs)
     plist_files = pa(lambda p: [x[len(p.expand('${PREFIX}')) + 1:] if x.startswith(p.expand('${PREFIX}') + '/') else x for x in split_words(p.expand(p.vars.get('PLIST_FILES', '')))])
     autoplist = not has_plist and not any(ps[a].vars.get('PLIST_FILES') for a in ARCHES)
     ofa = split_words(p0.expand(p0.vars.get('ONLY_FOR_ARCHS', '')))
@@ -651,6 +682,12 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         dirs = [fw['GEM_LIB_DIR'], fw['EXT_DIR'], fw['PLUGINS_DIR']] + ([fw['DOC_DIR']] if 'DOCS' in p0.options else [])
         auto_files.append(fw['GEM_SPEC'])
         args.append(('auto_dirs', dirs))
+    if syst == 'python_distutils' and not autoplist and 'noegginfo' not in p0.expand(p0.vars.get('USE_PYTHON', '')).split():
+        # Mk/Uses/python.mk add-plist-egginfo: the egg-info directory of the distribution is packaged without being listed
+        norm = lambda x: re.sub(r'[^A-Za-z0-9.]+', '_', x)
+        egg = '%s-%s-py3.12.egg-info' % (norm(p0.expand(p0.vars.get('PYDISTUTILS_PKGNAME', '${PORTNAME}'))),
+                                         norm(p0.expand(p0.vars.get('PYDISTUTILS_PKGVERSION', '${PORTVERSION}'))))
+        args.append(('auto_dirs', ['lib/python3.12/site-packages/' + egg]))
     if auto_files:
         args.append(('auto_files', auto_files))
     if syst in ('perl_mm', 'perl_build'):
@@ -720,7 +757,7 @@ def coverage(root):
     skip = {'Mk', 'Tools', 'Templates', 'Keywords', 'skills', 'docs', 'flavors', 'bazel', '_build'}
     ports = []
     for c in sorted(os.listdir(root)):
-        if c in skip or c.startswith('.') or not os.path.isdir(os.path.join(root, c)):
+        if c in skip or c.startswith(('.', 'bazel-')) or not os.path.isdir(os.path.join(root, c)):
             continue
         for p in sorted(os.listdir(os.path.join(root, c))):
             if os.path.isfile(os.path.join(root, c, p, 'Makefile')):

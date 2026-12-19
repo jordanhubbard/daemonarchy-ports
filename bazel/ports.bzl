@@ -99,6 +99,7 @@ def _port_build_impl(ctx):
     s += _var("PERL_VER", ctx.attr.perl_ver)
     s += _var("PERL_SCRIPT", ctx.attr.perl_script)
     s += _var("RUBY_VER", ctx.attr.ruby_ver)
+    s += _var("PYSETUP", ctx.attr.pysetup)
     s += _var("GEM_NAME", ctx.attr.gem_name)
     s += _var("GEM_DOCS", "yes" if ctx.attr.gem_docs else "")
     exports = ["export %s=%s" % (k, _dq_env(v)) for k, v in ctx.attr.env.items()]
@@ -136,7 +137,7 @@ port_build = rule(
     implementation = _port_build_impl,
     attrs = {
         "portname": attr.string(mandatory = True),
-        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "cargo", "recipe", "perl_mm", "perl_build", "gem"]),
+        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "python_distutils", "cargo", "recipe", "perl_mm", "perl_build", "gem"]),
         "src": attr.label(mandatory = True, allow_files = True),
         "patches": attr.label_list(allow_files = True),
         "dist_patches": attr.label_list(allow_files = True),
@@ -157,6 +158,7 @@ port_build = rule(
         "cppflags": attr.string_list(),
         "ldflags": attr.string_list(),
         "env": attr.string_dict(),
+        "pysetup": attr.string(default = "setup.py", doc = "PYSETUP: the setup script of a python_distutils port"),
         "shebang_files": attr.string_list(),
         "shebang_interp": attr.string(default = "python3.12"),
         "cargo_features": attr.string_list(),
