@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:devel_libatomic_ops_src",
     configure_args = ["--enable-shared=yes"],
+    libtool = True,
     make_args = [],
     pathfix = True,
     remove_la = True,

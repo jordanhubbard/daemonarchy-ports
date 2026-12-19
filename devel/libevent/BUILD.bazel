@@ -12,6 +12,7 @@ port(
     patches = glob(["files/patch-*"]),
     configure_args = ["--enable-openssl", "--enable-thread-support"],
     install_target = "install-strip",
+    libtool = True,
     make_args = [],
     pathfix = True,
     remove_la = True,

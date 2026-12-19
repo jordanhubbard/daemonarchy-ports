@@ -260,7 +260,7 @@ def subst_words(val, kind, d, pat, rep, flags):
 
 class Port:
     def __init__(self, path, arch='amd64'):
-        self.path = path.rstrip('/')
+        self.path = os.path.abspath(path).rstrip('/')
         self.root = os.path.dirname(os.path.dirname(self.path))
         self.arch = arch
         self.origin = '/'.join(self.path.split('/')[-2:])
@@ -270,6 +270,8 @@ class Port:
         self.recipes = {}             # target -> [lines]
         self.includes = []
         self.notes = set()
+        self.masterdir = None         # directory of the master port, when this is a slave (MASTERDIR)
+        self._dirs = [self.path]      # directories of the files being read, innermost last
         self.plist_sub = {}
         self.sub_list = {}
         self._expanding = []
@@ -289,7 +291,7 @@ class Port:
             'NOPORTDOCS': None, 'WITH_DEBUG': None, 'DISTVERSIONFULL': self.distversionfull(),
             'PKGNAMEPREFIX': '', 'PKGNAMESUFFIX': '', 'DISTVERSIONPREFIX': '', 'DISTVERSIONSUFFIX': '',
             'SH': '${SH}', 'SED': '${SED}', 'ECHO_CMD': '${ECHO_CMD}',
-            'CURDIR': self.path, '.CURDIR': self.path, 'PORTSDIR': '/usr/ports', 'MASTERDIR': None,
+            'CURDIR': self.path, '.CURDIR': self.path, 'PORTSDIR': '/usr/ports', 'MASTERDIR': self.path,
             'DOCSDIR': '/usr/local/share/doc/' + (self.raw('PORTNAME') or ''),
             'EXAMPLESDIR': '/usr/local/share/examples/' + (self.raw('PORTNAME') or ''),
             'DATADIR': '/usr/local/share/' + (self.raw('PORTNAME') or ''),
@@ -301,6 +303,10 @@ class Port:
             'REINPLACE_CMD': '${REINPLACE_CMD}', 'STRIP_CMD': '${STRIP_CMD}', 'SETENV': '${SETENV}', 'TOUCH': '${TOUCH}',
             'ECHO': '${ECHO}', 'TRUE': '${TRUE}', 'RMDIR': '${RMDIR}', 'CAT': '${CAT}', 'GREP': '${GREP}', 'TR': '${TR}',
             'INSTALL_LIB': '${INSTALL_LIB}', 'TEST_WRKSRC': '${TEST_WRKSRC}',
+            'PKGBASE': (self.expand(self.vars.get('PKGNAMEPREFIX', '')) + self.expand(self.vars.get('PORTNAME', ''))
+                        + self.expand(self.vars.get('PKGNAMESUFFIX', ''))),
+            'PYTHONPREFIX_SITELIBDIR': '/usr/local/lib/python3.12/site-packages', 'PYTHON_LIBDIR': '/usr/local/lib/python3.12',
+            'PYTHON_INCLUDEDIR': '/usr/local/include/python3.12', 'OPENSSLBASE': '/usr', 'OPENSSLINC': '/usr/include', 'OPENSSLLIB': '/usr/lib',
         }
         if name in b:
             return b[name]
@@ -623,7 +629,11 @@ class Port:
     def _read_file(self, path):
         with open(path, errors='replace') as f:
             text = f.read()
-        self._run(list(logical_lines(text)), {'stack': [], 'target': None, 'depth': 0})
+        self._dirs.append(os.path.dirname(os.path.abspath(path)))
+        try:
+            self._run(list(logical_lines(text)), {'stack': [], 'target': None, 'depth': 0})
+        finally:
+            self._dirs.pop()
 
     def _for_loops(self, header, body, st):
         """Run the body of `.for` once per value; the loop variables are substituted textually, as make does."""
@@ -732,13 +742,18 @@ class Port:
                     self.includes.append(arg)
                     m2 = re.match(r'^"(.*)"$', arg)
                     if m2:
-                        p = self.expand(m2.group(1)).replace('${.CURDIR}', self.path).replace('${PORTSDIR}', '/usr/ports')
-                        if '${MASTERDIR}' in p or 'MASTERDIR' in p:
-                            self.unresolved.append('slave port (MASTERDIR)')
-                        elif not p.startswith('/') and os.path.exists(os.path.join(self.path, p)):
-                            self._read_file(os.path.join(self.path, p))
-                        elif os.path.exists(p) and not p.startswith('/usr/ports/Mk'):
-                            self._read_file(p)
+                        p = self.expand(m2.group(1))
+                        if p.startswith('/usr/ports/') and not p.startswith('/usr/ports/Mk'):
+                            p = os.path.join(self.root, p[len('/usr/ports/'):])
+                        if '${' in p:
+                            self.unresolved.append('.include %s' % p[:60])
+                        else:
+                            cands = [p] if p.startswith('/') else [os.path.join(self._dirs[-1], p), os.path.join(self.path, p)]
+                            hit = next((os.path.normpath(c) for c in cands if os.path.isfile(c) and not c.startswith('/usr/ports/Mk')), None)
+                            if hit:
+                                if os.path.basename(hit) == 'Makefile' and os.path.dirname(hit) != self.path:
+                                    self.masterdir = self.masterdir or os.path.dirname(hit)
+                                self._read_file(hit)
                 continue
             if not active():
                 continue

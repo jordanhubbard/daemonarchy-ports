@@ -18,6 +18,7 @@ port(
         "PYTHON_CONFIG": "/usr/local/bin/python3.12-config",
     },
     install_target = "install-strip",
+    libtool = True,
     make_args = [],
     pathfix = True,
     remove_la = True,

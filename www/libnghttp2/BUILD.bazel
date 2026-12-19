@@ -12,6 +12,7 @@ port(
     patches = glob(["files/patch-*"]),
     configure_args = ["--enable-lib-only"],
     install_target = "install-strip",
+    libtool = True,
     make_args = [],
     remove_la = True,
     plist = "pkg-plist",

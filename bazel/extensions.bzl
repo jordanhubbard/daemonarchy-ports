@@ -34,7 +34,7 @@ def _ports_impl(mctx):
         repo = "port_" + key
         port_fetch(
             name = repo,
-            distinfo = Label("//%s:distinfo" % origin),
+            distinfo = Label(e.get("distinfo", "//%s:distinfo" % origin)),
             dists = [json.encode(d) for d in e["dists"]],
             native = e.get("native", False),
             build_file = Label(e["build_file"]) if e.get("build_file") else None,

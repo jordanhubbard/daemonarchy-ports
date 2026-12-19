@@ -12,6 +12,7 @@ port(
     patches = glob(["files/patch-*"]),
     configure_args = ["ac_cv_func_snprintf=snprintf", "--disable-sse"],
     install_target = "install-strip",
+    libtool = True,
     make_args = [],
     post_install = [
         "install -m 555 ${WRKSRC}/bin/xapian-inspect ${STAGEDIR}/usr/local/bin/xapian-inspect",

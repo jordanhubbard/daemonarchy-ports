@@ -191,3 +191,22 @@ lang/fasm
 devel/ocaml-camomile-examples
 textproc/ti-hunspell
 sysutils/vm-bhyve-devel
+# Slave ports (MASTERDIR), ports with a shared Makefile.common, GH_TUPLE, USE_GITLAB, HAS_CONFIGURE, USES=libtool: BAZEL-PORTS-001 batch 2
+devel/boehm-gc-threaded
+devel/gettext-runtime
+devel/libcdb
+devel/liblpm
+devel/libltdl
+devel/py-archspec
+devel/recycle
+devel/rubygem-bullet-rails72
+devel/simde
+math/polyclipper
+net/proxychains-ng
+net/usbredir
+security/diffcode
+security/opendoas
+security/rotate
+security/rubygem-doorkeeper-rails72
+textproc/hexcode
+www/rubygem-requestjs-rails-rails72
