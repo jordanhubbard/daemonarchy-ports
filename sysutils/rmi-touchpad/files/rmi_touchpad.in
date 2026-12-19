@@ -1,0 +1,38 @@
+#!/bin/sh
+
+# PROVIDE: rmi_touchpad
+# REQUIRE: DAEMON
+# BEFORE: LOGIN seatd sddm
+# KEYWORD: shutdown
+#
+# Add the following line to /etc/rc.conf to enable rmi_touchpad:
+#
+# rmi_touchpad_enable="YES"
+#
+# rmi_touchpad_flags (string): Extra flags passed to rmi-touchpad.
+# Default: ""
+
+. /etc/rc.subr
+
+name="rmi_touchpad"
+rcvar="${name}_enable"
+
+load_rc_config "$name"
+
+: ${rmi_touchpad_enable="NO"}
+: ${rmi_touchpad_flags=""}
+
+command="/usr/sbin/daemon"
+procname="%%PREFIX%%/sbin/rmi-touchpad"
+pidfile="/var/run/${name}.pid"
+command_args="-s err -T ${name} -p ${pidfile} ${procname} ${rmi_touchpad_flags}"
+
+start_precmd="rmi_touchpad_precmd"
+
+rmi_touchpad_precmd()
+{
+	# hidraw(4) provides the raw HID transport used to speak RMI4.
+	kldload -nq hidraw 2>/dev/null || true
+}
+
+run_rc_command "$1"
