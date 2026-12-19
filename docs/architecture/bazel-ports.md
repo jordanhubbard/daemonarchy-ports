@@ -373,7 +373,7 @@ Still blocked (first blocker): go and python without pep517 2,434; `USE_QT` 1,30
 `ocaml` 136; `EXTRA_PATCHES` 121. `USE_QT`/`USE_KDE`, cran, java, php, ocaml, imake, xorg-cat and linux are not started: each needs a
 framework table or a toolchain port (R, a JDK, php, ocaml, imake) that the rules can take as a tool.
 
-## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 71.9%)
+## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 72.5%)
 
 Measured with `mk2bazel.py --coverage` on the 35,689 ports of main after #175 (21,488 by this tool; the 21,494 of section 7 was
 measured on a tree with six more directories): each step is one pull request, the counts are cumulative.
@@ -387,6 +387,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | `GO_MODULE` with a checked-in lock list (`Tools/bazel/golock.py`) | 23,885 (66.9%) | +333 |
 | `USES=kde`, `USE_KDE` (KDE Frameworks/Plasma/Gear tables, cmake) | 24,447 (68.5%) | +562 |
 | upstream Makefiles for BSD make (system `make` with `bsdmake`) | 25,655 (71.9%) | +1,208 |
+| `USES=java` ports that only install files; two more Go locks | 25,872 (72.5%) | +217 |
 
 ### `python_distutils`
 
@@ -529,3 +530,20 @@ ports-mgmt/distilator, security/libscrypt, sysutils/aird, sysutils/devstat, sysu
 sysutils/smart, textproc/chkascii, www/asql, x11/lsw, x11/sprop. Of 34 sampled ports the other 12 failed for reasons outside the
 system: a distfile site that is gone (5), a dependency that is neither converted nor installed on the worker (X11, SDL, libucl: 4), and
 single recipes (an empty `INSTALL_TARGET`, a `post-extract` `mv`, a Makefile that ignores `DESTDIR`).
+
+### `USES=java` without a build
+
+A port with `USES=java` (arguments `run` or none) and `NO_BUILD` only installs files (jars, scripts, data: 224 of the 460 java ports are of
+this kind); `Mk/Uses/java.mk` adds the jar directories and the JDK that the port runs on. `mkread.java_defaults` reads what a recipe
+or `SUB_FILES` can use: `JAVASHAREDIR`, `JAVAJARDIR`, `JAVALIBDIR` (and their plist and `SUB_LIST` substitutions), and `JAVA_HOME`,
+`JAVA`, `JAVAC`, `JAR`, `JAVADOC`, `JAVAP`, `JAVA_KEYTOOL` of the JDK the framework would pick: the default of
+`bsd.default-versions.mk` (25) unless `JAVA_VERSION` allows only other versions, with the `RUN_DEPENDS` on `java/openjdk<n>` (not a converted port yet, so
+the host provides it). The port then is a `recipe` port. A port with `USES=java:build`/`ant`/`extract`, or a build
+that is not `NO_BUILD` (117 of the remaining 253), is reported: it needs a JDK as a toolchain port and ant, maven or gradle.
+
+Built and plist matched on amd64 and aarch64: devel/jakarta-annotation-api, devel/jackson-annotations, devel/flexjson, math/jlatexmath,
+textproc/xml-commons, net/apache-commons-net, editors/treeform, textproc/xerces-j, graphics/jalbum, lang/pkl, java/visualvm. Of 13
+sampled, devel/apache-ant (its distfile site is gone) and devel/slf4j (a `DISTFILES` entry with a subdirectory that the driver's
+`DISTDIR` does not reproduce) did not build. The two heavy Go ports security/lego and security/totp-cli were locked
+(`golock.py`); five more failed at generation time for causes in the port (a `go.work` file, a private dependency, a `.mod` that differs from
+distinfo).

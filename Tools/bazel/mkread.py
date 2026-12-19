@@ -188,6 +188,34 @@ def kde_defaults(p):
     return out
 
 
+def java_defaults(p):
+    """Mk/Uses/java.mk for a port that only installs files (USES=java without ant/build/extract): where jars go, and the JDK the
+    framework picks (the default of bsd.default-versions.mk for amd64/aarch64 is 25; JAVA_VERSION of the port restricts it)."""
+    uses = p.vars.get('USES', '')
+    if not re.search(r'(?:^|\s)java(?:[:\s]|$)', uses):
+        return []
+    allv = [8, 11, 17, 21, 25, 26, 27]
+    want = p.expand(p.vars.get('JAVA_VERSION', '')).split()
+    ok = set()
+    for w in want or [str(v) for v in allv]:
+        if w.endswith('+') and w[:-1].isdigit():
+            ok |= {v for v in allv if v >= int(w[:-1])}
+        elif w.isdigit():
+            ok.add(int(w))
+    pick = next((v for v in (25, 25, 21, 17, 11, 8, 27, 26) if v in ok), None)
+    out = ['JAVASHAREDIR?=\t${PREFIX}/share/java', 'JAVAJARDIR?=\t${JAVASHAREDIR}/classes', 'JAVALIBDIR?=\t${LOCALBASE}/share/java/classes',
+           'PLIST_SUB+=\tJAVASHAREDIR="${JAVASHAREDIR:S,^${PREFIX}/,,}" JAVAJARDIR="${JAVAJARDIR:S,^${PREFIX}/,,}"',
+           'SUB_LIST+=\tJAVASHAREDIR="${JAVASHAREDIR}" JAVAJARDIR="${JAVAJARDIR}" JAVALIBDIR="${JAVALIBDIR}"']
+    if pick:
+        out += ['JAVA_PORT=\tjava/openjdk%d' % pick, 'JAVA_HOME=\t${LOCALBASE}/openjdk%d' % pick, 'JAVA_PORT_VERSION=\t%d' % pick,
+                'JAVA_PORT_OS=\tnative', 'JAVA_PORT_VENDOR=\topenjdk']
+        for n, t in (('JAVAC', 'javac'), ('JAR', 'jar'), ('JAVA', 'java'), ('JAVADOC', 'javadoc'), ('JAVAP', 'javap'),
+                     ('JAVA_KEYTOOL', 'keytool')):
+            out.append('%s?=\t${JAVA_HOME}/bin/%s' % (n, t))
+        out.append('RUN_DEPENDS+=\t${JAVA_HOME}/bin/java:${JAVA_PORT}')
+    return out
+
+
 def split_delim(s, d):
     """Split s on the unescaped delimiter d (a backslash escapes d and itself); keep other escapes."""
     parts, cur, i = [], '', 0
@@ -663,7 +691,7 @@ class Port:
         if os.path.exists(crates) and re.search(r'\bcargo\b', self.vars.get('USES', '')):
             self._read_file(crates)
         # USES=kde (Mk/Uses/kde.mk): the defaults a port of a KDE distribution gets when its Makefile did not set them
-        self._run(kde_defaults(self), {'stack': [], 'target': None, 'depth': 0})
+        self._run(kde_defaults(self) + java_defaults(self), {'stack': [], 'target': None, 'depth': 0})
 
     def _eval_if(self, d, rest):
         rest = strip_comment(rest)

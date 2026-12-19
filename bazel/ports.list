@@ -275,3 +275,14 @@ textproc/chkascii
 www/asql
 x11/lsw
 x11/sprop
+devel/jakarta-annotation-api
+devel/jackson-annotations
+devel/flexjson
+math/jlatexmath
+textproc/xml-commons
+net/apache-commons-net
+editors/treeform
+textproc/xerces-j
+graphics/jalbum
+lang/pkl
+java/visualvm
