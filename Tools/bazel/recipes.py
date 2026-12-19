@@ -208,7 +208,7 @@ def make_free_system(p, gmake):
 
 
 # Which hooks the driver can run for which build system (bazel/driver/port_build.sh).
-REPLACES_BUILD = ('make', 'gnu_configure', 'cmake', 'meson', 'recipe', 'python_distutils')   # do-build / do-install replace the default step
+REPLACES_BUILD = ('make', 'gnu_configure', 'cmake', 'meson', 'recipe', 'python_distutils', 'go')   # do-build / do-install replace the default step
 
 
 def unsupported_hooks(system, present):
