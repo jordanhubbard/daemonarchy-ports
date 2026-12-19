@@ -11,6 +11,7 @@ port(
     src = "@ports_hub//:textproc_ripgrep_src",
     deps = ["//devel/pcre2:pkg"],
     cargo_features = ["pcre2"],
+    cargo_install_paths = ["."],
     crates = "@ports_hub//:textproc_ripgrep_crates",
     post_install = [
         "${STRIP_CMD} ${STAGEDIR}/usr/local/bin/rg",

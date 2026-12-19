@@ -1,6 +1,6 @@
 # Native Bazel conversion of the ports tree (BAZEL-PORTS-001)
 
-Status: pilot landed, 15 ports verified on amd64 and aarch64. This page sizes the work, describes the
+Status: pilot landed (15 ports verified on amd64 and aarch64); generator batch 1 landed (section 5). This page sizes the work, describes the
 design, and orders the rollout. It applies to Daemonarchy 1.7, which uses no poudriere, no `pkg` build and no
 `make` to build packages; the ports Makefiles stay as the data from which the Bazel files are generated.
 
@@ -112,26 +112,8 @@ Rules (`bazel/ports.bzl`, `bazel/fetch.bzl`, `bazel/extensions.bzl`):
 - Every port exposes `//<category>/<port>:pkg`. Per-architecture differences (`ONLY_FOR_ARCHS`, `PLIST_SUB`
   such as dmidecode's `X86`) are `select()` on the CPU, produced by reading the Makefile for both architectures.
 
-Build tools are toolchain ports (`bazel/toolchain.bzl`). `port()` gives every port the tools of its build system
-as `tools = [...]`: their package contents are merged into a root of their own, put first on PATH with their
-libraries on LD_LIBRARY_PATH, and kept out of the include and library paths of the port's dependencies. Scripts
-in that root have their `#!/usr/local/bin/...` lines pointed at the same root. A build system listed in
-`HERMETIC` runs with the FreeBSD base PATH only; a tool that is missing is an error naming the port to add.
-Status: `gmake` is a toolchain port (the first gmake builds itself with its own `build.sh`, so no host make is
-needed), and `make`, `gnu_configure` and `stage` builds are hermetic. `cmake`, `meson`, `python_pep517` and
-`cargo` builds still use host tools, reported in the log; the plist checker and the PEP 517 installer run on one
-bootstrap Python (`PLIST_PYTHON`) until `lang/python312` is a Bazel-built port.
-
-Bootstrap strategy for the compilers that need a compiler to build: Go and Rust are built from source by the
-upstream process, starting from the prebuilt stage0 that the ports themselves pin by SHA-256 (`lang/go126/distinfo`
-lists `go1.25.14.freebsd-{amd64,arm64}.tar.gz`; `lang/rust/distinfo` lists the `rustc`, `rust-std` and `cargo`
-bootstrap archives). Building them from C alone is not feasible (Go needs Go, Rust needs Rust and LLVM); the
-bootstrap archive is a pinned `port_fetch` distfile, unpacked in the build action, and the result is the
-toolchain port. Host build tools (cmake, ninja, meson, cargo, python 3.12) remain prerequisites until their ports
-are converted: their conversion is blocked on the reader, see the status below.
-
-Previously: host build tools (gmake, cmake, ninja, meson, cargo, python 3.12) were prerequisites on the PATH of
-the Bazel action. They are themselves ports, so the rollout converts them early and the rules then take
+Host build tools (gmake, cmake, ninja, meson, cargo, python 3.12) are prerequisites on the PATH of the
+Bazel action for now. They are themselves ports, so the rollout converts them early and the rules then take
 them as labels. Nix packaging (`nix_package`) and the `/usr/obj`-style output layout are built on top of
 `port_install` outputs and follow the pattern of the src module.
 
@@ -150,22 +132,6 @@ crates from distinfo). Each one builds from the checksum-verified distfiles and 
 its `pkg-plist` (or, for the autoplist and `PLIST_FILES` ports, the list it declares), on amd64 and on aarch64.
 Not in the pilot: go (no toolchain on the workers yet; the design is a module-cache repository built from
 the `go/` entries of distinfo), perl and ruby gems.
-
-### Toolchain and base closure status (2026-12-19)
-
-Converted and verified on amd64 and aarch64 with the plist matching, using Bazel-built gmake and the FreeBSD base
-only: devel/gmake, devel/xxhash, devel/libatomic_ops, textproc/expat2, www/libnghttp2, devel/py-wheel,
-devel/py-installer (and the pilot ports that need no cmake, meson or cargo).
-
-Static base closure (64 ports found by following BUILD/LIB/RUN dependencies from the base profile; 73 once the
-dependencies implied by `USES` are added): 12 convert today; the others are held by, in order of ports unlocked:
-symbolic `MASTER_SITES` (CPAN, GNOME, SF, GNU/<dir>, GNUPG, KERNEL_ORG, DEBIAN, LOCAL, PYTHON), `PORT_OPTIONS:M..`
-conditions the reader leaves undecided, `.for` loops, `:C` and `:On` modifiers, `EXTRA_PATCHES`, `USE_RC_SUBR`,
-`USE_GNOME`, `do-install`/`do-build` bodies (ninja, samurai, xmlcharent), `${PKGBASE}`, `${RLN}`, GitHub
-distfile names with `GH_TAGNAME` (`_GH0`), and `devel/bazel9` (go and java). Toolchain ports held by the same list:
-cmake-core (`bootstrap` as configure command, a `${_CMAKE_VERSION}` from `Mk/`), python312 (options,
-`.for`, `EXTRA_PATCHES`), perl5 (`.for`, CPAN), rust and go (`:U${ARCH}`, `.for`), meson (`${GCC_DEFAULT}`),
-m4, flex and autoconf (need `print/texinfo`, which needs perl5), bison and libunistring (need `textproc/gsed`).
 
 ## 4. Rollout, in order
 
@@ -188,3 +154,67 @@ m4, flex and autoconf (need `print/texinfo`, which needs perl5), bison and libun
 
 Exit criteria for each step: the generator runs clean over the step's ports, `--check` passes, and a sample
 of at least five percent of the step builds on both architectures with plists matching.
+
+## 5. Generator batch 1: automatic coverage 17% -> 46%
+
+`mk2bazel.py --root <ports tree> --coverage` converts every port in memory (nothing is written) and counts them by
+build system and by first blocker. Measured on the 35,290 ports of the tree that have a Makefile:
+
+| Build system | Before | After |
+| --- | --- | --- |
+| python pep517 | 3,152 | 3,204 |
+| gnu configure | 916 | 1,946 |
+| cmake | 759 | 926 |
+| make (`USES=gmake`) | 675 (of which 413 for BSD make) | 262 |
+| cargo | 393 | 399 |
+| meson | 116 | 445 |
+| perl, `Makefile.PL` (new `perl_mm`) | 0 | 4,951 |
+| perl, `Build.PL` (new `perl_build`) | 0 | 679 |
+| ruby gem (new `gem`) | 0 | 3,514 |
+| **Total** | **6,011 (17%)** | **16,326 (46.3%)** |
+
+What changed:
+
+- **Master sites** (`Tools/bazel/sites.py`): the site lists, `MASTER_SITES_ABBREVS` and `MASTER_SITES_SUBDIRS` are read from
+  `Mk/bsd.sites.mk`; `SITE`, `SITE/subdir`, `SITE:group`, `MASTER_SITE_SUBDIR` and the CPAN author path
+  (`MASTER_SITE_SUBDIR=CPAN:AUTHOR`) follow `bsd.port.mk`. `DIST_SUBDIR` is part of the distinfo name. Only http and https
+  URLs are used (the Bazel downloader speaks nothing else); the FreeBSD distfile cache is the last URL of every distfile.
+- **Reader**: `:C`, `:S` (per word, `&`, anchors, `g`, `1`, `W`), `:[n]`, `:Q`, `:O`, `:On`, `:ts`, `:U`, `:D`, `:L` and `:@var@..@`
+  modifiers; the modifier parser no longer splits on a colon inside `:S|a|b:c|`; recursion is guarded; anything unsupported is
+  recorded as needs-review instead of crashing (586 crashes before, none now). `.for` loops (nested, several variables) are
+  evaluated statically with make's textual substitution of the loop variables. `${WRKSRC}`, `${WRKDIR}`, `${STAGEDIR}` and
+  `${FILESDIR}` stay symbolic: the build driver binds them.
+- **Frameworks**: `USES=perl5` (`USE_PERL5=configure|modbuild|modbuildtiny|distbuild`, packlists, man pages under `site_perl/man`,
+  the Module::Build dependencies), `USES=gem` (`gem unpack`, `gem build`, `gem install` into the stage, the autoplist of `gem.mk`),
+  `USE_RC_SUBR`, `SUB_FILES`, `SUB_LIST`, `USE_GNOME` and `USE_XORG` (component dependencies read from `Mk/Uses/gnome.mk` and
+  `xorg.mk`, `gnomeprefix`, `introspection`), the python and perl `PLIST_SUB` names, `DATADIR`/`ETCDIR`/`WWWDIR` set by the Makefile,
+  `CARGO_INSTALL_PATH`, compressed `PATCHFILES`.
+- **Honesty checks**: a `${VAR}` left in an argument list that the Makefile does not define, a `USES` whose effect on the build
+  is not modelled (`java php apache ocaml imake scons qt kde xorg-cat linux cran ...`), `HAS_CONFIGURE`, patches of vendored
+  crates, and a plain-make port without `USES=gmake` (its Makefile is written for BSD make, and the 1.7 build has no make) make
+  the port "needs review" instead of a wrong conversion. That last rule is why the plain-make count falls.
+- **Driver**: the directories of `Templates/BSD.local.dist` exist in every stage, `python3` and `python` name python 3.12,
+  `${REINPLACE_CMD}` edits in place without a backup, backups made by `post-patch` recipes are not part of the sources, the
+  host's `/usr/local` follows the dependency trees on the include, library and pkg-config paths, `@dir` entries of a plist need
+  not exist in the stage, `.packlist` files of perl modules are part of the package.
+
+First blockers of the 18,964 ports still not converted (a port can have several):
+
+| Blocker | Ports |
+| --- | --- |
+| plain make without `USES=gmake` (BSD make Makefile; needs its `do-*` translated or a native rule) | 4,490 |
+| go, python without pep517 | 2,519 |
+| `USE_QT` / `USE_KDE` | 1,249 / 28 |
+| `MASTERDIR` (slave ports) | 861 |
+| recipe targets not translated (`do-install` 694, `do-test` 261, `post-extract` 252) | about 1,400 |
+| `USES=cran` / `java` / `php` / `ocaml` / `imake` / `xorg-cat` / `linux` | 511 / 447 / 177 (+307 `USE_PHP`) / 127 / 153 / 198 / 115 (+222 `USE_LINUX`) |
+| `USE_GITHUB` with `GH_TUPLE`, `USE_GITLAB` | 339 / 235 |
+| `HAS_CONFIGURE` | 316 |
+| `EXTRA_PATCHES`, shell expressions (`!=`) | 121 / 82 |
+
+Conversion is not the same as a correct build: the generator decides from the Makefile, the build proves it. After each
+change a sample of newly converted ports is built on both architectures and the ports that pass are kept in
+`bazel/ports.list` (perl, ruby gem, gnu configure, cmake, meson, cargo, python and gmake ports, 5 or more of each). Ports of
+the sample that failed show what the framework still does that the rules do not: libtool patches for old `configure`
+scripts (`USES=libtool`), `install -o root`, `@sample` rewriting, build tools that are ports not yet converted
+(`vapigen`, `docbook`, Cython) and are not on the host.

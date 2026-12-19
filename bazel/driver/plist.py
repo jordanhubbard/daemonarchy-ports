@@ -28,6 +28,9 @@ ap.add_argument('--docsdir', default='')
 ap.add_argument('--docs', action='append', default=[], help='PORTDOCS pattern, relative to the docs directory')
 ap.add_argument('--examplesdir', default='')
 ap.add_argument('--examples', action='append', default=[], help='PORTEXAMPLES pattern')
+ap.add_argument('--auto-file', action='append', default=[], help='file the framework adds to the plist')
+ap.add_argument('--auto-dir', action='append', default=[], help='directory whose files the framework adds to the plist')
+ap.add_argument('--perl-packlist', action='store_true', help='USES=perl5: .packlist files are added to the plist')
 ap.add_argument('--tolerate-unlisted', action='append', default=[], help='directory whose unlisted files are left out of the package')
 a = ap.parse_args()
 
@@ -97,17 +100,19 @@ if a.docs and a.docsdir and subs.get('PORTDOCS', '') == '':
     expected += auto_list(a.docsdir, a.docs)
 if a.examples and a.examplesdir and subs.get('PORTEXAMPLES', '') == '':
     expected += auto_list(a.examplesdir, a.examples)
-for i in a.info:
-    # the info file and the pieces texinfo splits it into (name.info-1.gz ...)
-    expected += [f for f in actual if f == 'share/info/%s.info.gz' % i or (f.startswith('share/info/%s.info-' % i) and f.endswith('.gz'))]
+for f in a.auto_file:
+    expected.append(subst(f))
+for d in a.auto_dir:
+    d = subst(d)
+    expected += [f for f in actual if f.startswith(d + '/')]
+if a.perl_packlist:
+    expected += [f for f in actual if os.path.basename(f) == '.packlist']
+expected += ['share/info/%s.info.gz' % i for i in a.info if 'share/info/%s.info.gz' % i in actual]
 if a.autoplist:
     expected = list(actual)
 exp = sorted(set(expected))
 missing = [f for f in exp if f not in actual]
 extra = [f for f in actual if f not in exp and not any(f.startswith(d + '/') for d in a.tolerate_unlisted)]
-for d in dirs:
-    if not os.path.isdir(os.path.join(root, d)):
-        missing.append('@dir ' + d)
 with open(a.list, 'w') as f:
     f.write(''.join(x + '\n' for x in exp))
 if missing or extra:

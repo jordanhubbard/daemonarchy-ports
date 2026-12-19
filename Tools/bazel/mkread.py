@@ -20,11 +20,17 @@ import fnmatch
 import os
 import re
 import sys
+import warnings
+
+warnings.filterwarnings('ignore', category=FutureWarning)
 
 ARCH_NAMES = {'amd64': 'amd64', 'aarch64': 'aarch64'}
 GLOBAL_DEFAULT_OPTIONS = ('DOCS', 'NLS', 'EXAMPLES', 'IPV6')   # Mk/bsd.options.mk
 ASSIGN = re.compile(r'^([A-Za-z_][A-Za-z0-9_.]*(?:\s*\$\{[^}]*\})?[A-Za-z0-9_.]*)\s*([?+:!]?=)\s*(.*)$')
 TARGET = re.compile(r'^([A-Za-z0-9_.%${}-]+(?:\s+[A-Za-z0-9_.%${}-]+)*)\s*:(?!=)\s*(.*)$')
+
+
+RUNTIME_KEEP = ('WRKSRC', 'WRKDIR', 'STAGEDIR', 'FILESDIR', 'TEST_WRKSRC')
 
 
 class Unresolved(Exception):
@@ -80,9 +86,182 @@ def split_top(s, sep=':'):
     return parts
 
 
+
+_CONSTS = {}
+
+
+def _first(path, pattern, default=''):
+    try:
+        with open(path, errors='replace') as f:
+            m = re.search(pattern, f.read(), re.M)
+        return m.group(1).strip() if m else default
+    except OSError:
+        return default
+
+
+def consts(root):
+    """Versions the frameworks pin, read from Mk/bsd.default-versions.mk and the lang/ version files."""
+    if root not in _CONSTS:
+        dv = os.path.join(root, 'Mk', 'bsd.default-versions.mk')
+        perl = _first(dv, r'^PERL5_DEFAULT\?=\s*([0-9.]+)', '5.42')
+        pv = _first(os.path.join(root, 'lang', 'perl' + perl, 'version.mk'), r'^PERL_VERSION=\s*([0-9.]+)', perl + '.0')
+        ruby = _first(dv, r'^RUBY_DEFAULT\?=\s*([0-9.]+)', '3.4')
+        _CONSTS[root] = {'PERL_VER': perl, 'PERL_VERSION': pv, 'RUBY_VER': ruby}
+    return _CONSTS[root]
+
+
+def framework_vars(p):
+    """Variables that Mk/Uses/perl5.mk and gem.mk define for a port, with the values this tree pins."""
+    uses = p.vars.get('USES', '')
+    out = {}
+    c = consts(p.root)
+    if re.search(r'\bperl5\b', uses):
+        pv = c['PERL_VER']
+        out.update({'PERL_VER': pv, 'PERL_VERSION': c['PERL_VERSION'], 'PERL_ARCH': 'mach', 'PERL_PORT': 'perl' + pv,
+                    'SITE_PERL_REL': 'lib/perl5/site_perl', 'SITE_ARCH_REL': 'lib/perl5/site_perl/mach/' + pv,
+                    'SITE_MAN3_REL': 'lib/perl5/site_perl/man/man3', 'SITE_MAN1_REL': 'lib/perl5/site_perl/man/man1',
+                    'SITE_PERL': '/usr/local/lib/perl5/site_perl', 'SITE_ARCH': '/usr/local/lib/perl5/site_perl/mach/' + pv,
+                    'SITE_MAN3': '/usr/local/lib/perl5/site_perl/man/man3', 'SITE_MAN1': '/usr/local/lib/perl5/site_perl/man/man1',
+                    'PERL': '/usr/local/bin/perl', 'PERL5': '/usr/local/bin/perl', 'PERLMANPREFIX': '/usr/local/lib/perl5/site_perl',
+                    'PACKLIST_DIR': '/usr/local/lib/perl5/site_perl/mach/%s/auto' % pv})
+    if re.search(r'\b(gem|ruby)\b', uses):
+        rv = c['RUBY_VER']
+        base = 'lib/ruby/gems/' + rv
+        name = p.expand(p.vars.get('GEM_NAME', '')) or p.lookup('DISTNAME')
+        out.update({'RUBY_VER': rv, 'RUBY': '/usr/local/bin/ruby', 'RUBY_ARCH': 'x86_64-freebsd', 'GEMS_BASE_DIR': base,
+                    'CACHE_DIR': base + '/cache', 'DOC_DIR': base + '/doc', 'EXT_DIR': base + '/extensions',
+                    'GEMS_DIR': base + '/gems', 'PLUGINS_DIR': base + '/plugins', 'SPEC_DIR': base + '/specifications',
+                    'GEM_NAME': name, 'GEM_LIB_DIR': base + '/gems/' + name, 'GEM_DOC_DIR': base + '/doc/' + name,
+                    'GEM_SPEC': base + '/specifications/' + name + '.gemspec', 'GEM_CACHE': base + '/cache/' + name + '.gem',
+                    'GEMSPEC': p.expand(p.vars.get('PORTNAME', '')) + '.gemspec', 'RUBYGEMBIN': '/usr/local/bin/gem'})
+    return out
+
+
+def split_delim(s, d):
+    """Split s on the unescaped delimiter d (a backslash escapes d and itself); keep other escapes."""
+    parts, cur, i = [], '', 0
+    while i < len(s):
+        c = s[i]
+        if c == '\\' and i + 1 < len(s) and s[i + 1] in (d, '\\'):
+            cur += c + s[i + 1] if s[i + 1] == '\\' else s[i + 1]
+            i += 2
+            continue
+        if c == d:
+            parts.append(cur)
+            cur = ''
+        else:
+            cur += c
+        i += 1
+    parts.append(cur)
+    return parts
+
+
+def split_name_mods(inner):
+    """VAR:mod1:mod2 -> (VAR, [mods]); a :S/:C modifier owns the colons inside its delimiters."""
+    depth, i, n = 0, 0, len(inner)
+    while i < n:
+        c = inner[i]
+        if c == '$' and i + 1 < n and inner[i + 1] in '{(':
+            depth += 1
+            i += 2
+            continue
+        if c in '})' and depth:
+            depth -= 1
+        elif c == ':' and not depth:
+            break
+        i += 1
+    name = inner[:i]
+    mods = []
+    i += 1
+    while i <= n and i > 0 and i < n + 1 and name is not None:
+        if i >= n:
+            break
+        j = i
+        if inner[j] in 'SC' and j + 1 < n and not inner[j + 1].isalnum():
+            d = inner[j + 1]
+            k, seen = j + 2, 0
+            while k < n and seen < 2:
+                if inner[k] == '\\' and k + 1 < n:
+                    k += 2
+                    continue
+                if inner[k] == '$' and k + 1 < n and inner[k + 1] in '{(':
+                    dd = 1
+                    k += 2
+                    while k < n and dd:
+                        dd += (inner[k] in '{(') - (inner[k] in '})')
+                        k += 1
+                    continue
+                if inner[k] == d:
+                    seen += 1
+                k += 1
+            while k < n and inner[k] != ':':
+                k += 1
+            j = k
+        else:
+            depth = 0
+            while j < n and not (inner[j] == ':' and not depth):
+                if inner[j] == '$' and j + 1 < n and inner[j + 1] in '{(':
+                    depth += 1
+                    j += 2
+                    continue
+                if inner[j] in '})' and depth:
+                    depth -= 1
+                j += 1
+        mods.append(inner[i:j])
+        i = j + 1
+    return name, mods
+
+
+def subst_words(val, kind, d, pat, rep, flags):
+    anchored_start = pat.startswith('^')
+    anchored_end = pat.endswith('$') and not pat.endswith('\\$')
+    if kind == 'S':
+        core = pat[1 if anchored_start else 0:len(pat) - (1 if anchored_end else 0)]
+        rx = re.compile((r'\A' if anchored_start else '') + re.escape(core) + (r'\Z' if anchored_end else ''))
+        # in :S a bare & in the replacement is the match; \& is a literal ampersand
+    else:
+        try:
+            rx = re.compile(pat.replace('\\<', r'\b').replace('\\>', r'\b'))
+        except re.error as e:
+            raise Unresolved('regex %s (%s)' % (pat, e))
+
+    def repl(m):
+        out, i = '', 0
+        while i < len(rep):
+            c = rep[i]
+            if c == '\\' and i + 1 < len(rep):
+                nx = rep[i + 1]
+                if nx.isdigit() and kind == 'C':
+                    try:
+                        out += m.group(int(nx)) or ''
+                    except (IndexError, re.error):
+                        pass
+                else:
+                    out += nx
+                i += 2
+                continue
+            if c == '&':
+                out += m.group(0)
+            else:
+                out += c
+            i += 1
+        return out
+
+    count = 0 if 'g' in flags else 1
+    words = [val] if 'W' in flags else val.split()
+    res = []
+    for k, w in enumerate(words):
+        if '1' in flags and k > 0:
+            res.append(w)
+            continue
+        res.append(rx.sub(repl, w, count=count))
+    return ' '.join(res)
+
+
 class Port:
     def __init__(self, path, arch='amd64'):
         self.path = path.rstrip('/')
+        self.root = os.path.dirname(os.path.dirname(self.path))
         self.arch = arch
         self.origin = '/'.join(self.path.split('/')[-2:])
         self.unresolved = []
@@ -123,7 +302,10 @@ class Port:
             'ECHO': '${ECHO}', 'TRUE': '${TRUE}', 'RMDIR': '${RMDIR}', 'CAT': '${CAT}', 'GREP': '${GREP}', 'TR': '${TR}',
             'INSTALL_LIB': '${INSTALL_LIB}', 'TEST_WRKSRC': '${TEST_WRKSRC}',
         }
-        return b.get(name, KeyError)
+        if name in b:
+            return b[name]
+        fw = framework_vars(self)
+        return fw.get(name, KeyError)
 
     def raw(self, n):
         return self.vars.get(n)
@@ -137,6 +319,8 @@ class Port:
             return '.tar'
         if re.search(r'\bzip\b', uses):
             return '.zip'
+        if re.search(r'\bgem\b', uses):
+            return '.gem'
         return self.vars.get('EXTRACT_SUFX', '.tar.gz')
 
     def distversionfull(self):
@@ -148,6 +332,8 @@ class Port:
 
     # ---- expansion ------------------------------------------------------------------------------
     def lookup(self, name):
+        if name in RUNTIME_KEEP:
+            return '${%s}' % name       # bound by the build driver, not by the Makefile
         if name in self.vars:
             return self.expand(self.vars[name])
         if name == 'PORTVERSION' and 'DISTVERSION' in self.vars:
@@ -197,61 +383,109 @@ class Port:
         if m:
             a, _, b = m.group(2).partition(':')
             return a if self.is_defined(m.group(1)) else b
-        parts = split_top(inner, ':')
-        name = self.expand(parts[0]) if '$' in parts[0] else parts[0]
-        mods = parts[1:]
-        val = self.lookup(name)
-        if val is None:
-            if name in ('NOPORTDOCS', 'WITH_DEBUG', 'MASTERDIR') or name.startswith('WITH_') or name.startswith('WITHOUT_'):
-                val = ''
-            elif mods and mods[0].startswith(('M', 'N')) and name in self.vars:
-                val = ''
-            else:
-                return whole      # unknown: kept as text; recipes bind it at run time
-        for mod in mods:
-            val = self.apply_mod(val, mod)
-        return val
+        name, mods = split_name_mods(inner)
+        name = self.expand(name) if '$' in name else name
+        if name in self._expanding:
+            return ''
+        self._expanding.append(name)
+        try:
+            val = self.lookup(name)
+            if val is None:
+                if name in ('NOPORTDOCS', 'WITH_DEBUG', 'MASTERDIR') or name.startswith('WITH_') or name.startswith('WITHOUT_'):
+                    val = ''
+                elif mods and mods[0][:1] in 'MNUD' and name in self.vars:
+                    val = ''
+                elif mods and mods[0][:1] in 'UD':
+                    val = ''
+                else:
+                    return whole      # unknown: kept as text; recipes bind it at run time
+            try:
+                for mod in mods:
+                    val = self.apply_mod(val, mod, name)
+            except Unresolved as e:
+                self.unresolved.append('%s (in ${%s})' % (e, inner[:50]))
+                return whole
+            return val
+        finally:
+            self._expanding.pop()
 
-    def apply_mod(self, val, mod):
+    def apply_mod(self, val, mod, name=''):
         if mod == 'tl':
             return val.lower()
         if mod == 'tu':
             return val.upper()
+        if mod == 'Q':
+            return re.sub(r'([^A-Za-z0-9_./,+@:=%-])', r'\\\1', val)
+        if mod == 'O':
+            return ' '.join(sorted(val.split()))
+        if mod == 'On':
+            return ' '.join(sorted(val.split(), key=lambda w: (float(w) if re.match(r'^-?[0-9.]+$', w) else 0, w)))
+        if mod[:2] == 'ts':
+            sep = mod[2:].replace('\\n', '\n').replace('\\t', '\t')
+            return sep.join(val.split())
+        if mod[:1] == '@':
+            ps = mod[1:].split('@')
+            if len(ps) < 2:
+                raise Unresolved('modifier :' + mod)
+            var, body = ps[0], '@'.join(ps[1:-1]) if len(ps) > 2 else ps[1]
+            outw = []
+            had = self.vars.get(var)
+            try:
+                for w in val.split():
+                    self.vars[var] = w
+                    outw.append(self.expand(re.sub(r'\$(%s)(?![\w])' % re.escape(var), '${%s}' % var, body)))
+            finally:
+                if had is None:
+                    self.vars.pop(var, None)
+                else:
+                    self.vars[var] = had
+            return ' '.join(outw)
+        if mod == 'L':
+            return name
+        if mod[:1] == 'U':
+            return val if (val or name in self.vars) else self.expand(mod[1:])
+        if mod[:1] == 'D':
+            return self.expand(mod[1:]) if (val or name in self.vars) else ''
+        if mod[:1] == '[' and mod.endswith(']'):
+            ws = val.split()
+            i = mod[1:-1].strip()
+            if i in ('*', '@'):
+                return ' '.join(ws)
+            if i == '#':
+                return str(len(ws))
+            m = re.match(r'^(-?\d+)(?:\.\.(-?\d+))?$', i)
+            if not m:
+                raise Unresolved('modifier :' + mod)
+            lo = int(m.group(1))
+            hi = int(m.group(2)) if m.group(2) is not None else lo
+            n = len(ws)
+            lo = lo if lo > 0 else n + lo + 1
+            hi = hi if hi > 0 else n + hi + 1
+            return ' '.join(ws[lo - 1:hi]) if lo >= 1 else ''
         if mod[:1] in 'MN' and mod[1:]:
             pat = self.expand(mod[1:])
             words = val.split()
             if mod[0] == 'M':
                 return ' '.join(w for w in words if fnmatch.fnmatchcase(w, pat))
             return ' '.join(w for w in words if not fnmatch.fnmatchcase(w, pat))
-        if mod[:1] == 'S' and len(mod) > 1:
+        if mod[:1] in 'SC' and len(mod) > 1:
             d = mod[1]
-            ps = mod[2:].split(d)
+            ps = split_delim(mod[2:], d)
             if len(ps) < 2:
-                raise Unresolved('bad :S modifier ' + mod)
+                raise Unresolved('bad :%s modifier %s' % (mod[0], mod))
             pat, rep = ps[0], ps[1]
             flags = ps[2] if len(ps) > 2 else ''
-            anchored_start = pat.startswith('^')
-            anchored_end = pat.endswith('$')
-            core = pat[1 if anchored_start else 0:len(pat) - (1 if anchored_end else 0)]
-            res = []
-            for w in val.split() if ' ' in val.strip() and 'W' not in flags else [val]:
-                if anchored_start and anchored_end:
-                    res.append(rep if w == core else w)
-                elif anchored_start:
-                    res.append(rep + w[len(core):] if w.startswith(core) else w)
-                elif anchored_end:
-                    res.append(w[:-len(core)] + rep if core and w.endswith(core) else w)
-                else:
-                    res.append(w.replace(core, rep) if 'g' in flags else w.replace(core, rep, 1))
-            return ' '.join(res)
+            pat = self.expand(pat) if '${' in pat or '$(' in pat else pat
+            rep = self.expand(rep) if '${' in rep or '$(' in rep else rep
+            return subst_words(val, mod[0], d, pat, rep, flags)
         if mod == 'H':
-            return os.path.dirname(val)
+            return ' '.join(os.path.dirname(w) or '.' for w in val.split())
         if mod == 'T':
-            return os.path.basename(val)
+            return ' '.join(os.path.basename(w) for w in val.split())
         if mod == 'R':
-            return os.path.splitext(val)[0]
+            return ' '.join(os.path.splitext(w)[0] for w in val.split())
         if mod == 'E':
-            return os.path.splitext(val)[1].lstrip('.')
+            return ' '.join(os.path.splitext(w)[1].lstrip('.') for w in val.split())
         if mod == 'u':
             seen = []
             for w in val.split():
@@ -389,17 +623,69 @@ class Port:
     def _read_file(self, path):
         with open(path, errors='replace') as f:
             text = f.read()
-        stack = []   # [parent_active, taken, active]
+        self._run(list(logical_lines(text)), {'stack': [], 'target': None, 'depth': 0})
+
+    def _for_loops(self, header, body, st):
+        """Run the body of `.for` once per value; the loop variables are substituted textually, as make does."""
+        m = re.match(r'^((?:\w+\s+)+)in\s+(.*)$', strip_comment(header))
+        if not m or st['depth'] > 4:
+            self.unresolved.append('.for %s' % header[:50])
+            return
+        names = m.group(1).split()
+        try:
+            words = self.expand(m.group(2)).split()
+        except Unresolved as e:
+            self.unresolved.append('.for list (%s)' % e)
+            return
+        if '${' in ' '.join(words):
+            self.unresolved.append('.for over unknown %s' % ' '.join(words)[:40])
+            return
+        if len(words) % len(names):
+            self.unresolved.append('.for with a partial last tuple')
+            return
+        if len(words) // len(names) > 400:
+            self.unresolved.append('.for with more than 400 iterations')
+            return
+        for i in range(0, len(words), len(names)):
+            vals = dict(zip(names, words[i:i + len(names)]))
+            lines = [self._subst_loop(l, vals) for l in body]
+            st['depth'] += 1
+            self._run(lines, st)
+            st['depth'] -= 1
+
+    def _subst_loop(self, line, vals):
+        def one(m):
+            name = m.group(1) or m.group(3)
+            if name not in vals:
+                inner = self._subst_loop(m.group(2), vals) if m.group(2) else ''
+                return '${%s%s}' % (name, inner) if m.group(1) else m.group(0)
+            rest = m.group(2)
+            if not rest:
+                return vals[name]
+            saved = self.vars.get(name)
+            self.vars[name] = vals[name]
+            try:
+                return self.expand('${%s%s}' % (name, rest))
+            finally:
+                if saved is None:
+                    self.vars.pop(name, None)
+                else:
+                    self.vars[name] = saved
+        pat = r'\$\{(\w+)((?::[^{}]*(?:\{[^{}]*\}[^{}]*)*)?)\}|\$\((\w+)()\)'
+        return re.sub(pat, one, line)
+
+    def _run(self, lines, st):
+        stack = st['stack']
         skip_for = 0
-        target = None
 
         def active():
             return all(fr[2] for fr in stack)
 
-        for line in logical_lines(text):
+        it = iter(lines)
+        for line in it:
             if line.startswith('\t'):
-                if target is not None and active() and skip_for == 0:
-                    self.recipes.setdefault(target, []).append(line.strip())
+                if st['target'] is not None and active():
+                    self.recipes.setdefault(st['target'], []).append(line.strip())
                 continue
             s = line.strip()
             if not s or s.startswith('#'):
@@ -428,11 +714,18 @@ class Port:
                 elif d == 'endif':
                     stack.pop()
                 elif d == 'for':
-                    skip_for += 1
-                    self.unresolved.append('.for loop')
-                elif d == 'endfor':
-                    skip_for -= 1
-                elif d in ('include', 'sinclude', '-include') and active() and skip_for == 0:
+                    body, depth = [], 1
+                    for l2 in it:
+                        s2 = l2.strip()
+                        m2 = re.match(r'^\.\s*(for|endfor)\b', s2)
+                        if m2:
+                            depth += 1 if m2.group(1) == 'for' else -1
+                            if depth == 0:
+                                break
+                        body.append(l2)
+                    if active():
+                        self._for_loops(rest, body, st)
+                elif d in ('include', 'sinclude', '-include') and active():
                     arg = strip_comment(rest)
                     self.includes.append(arg)
                     m2 = re.match(r'^"(.*)"$', arg)
@@ -445,14 +738,14 @@ class Port:
                         elif os.path.exists(p) and not p.startswith('/usr/ports/Mk'):
                             self._read_file(p)
                 continue
-            if not active() or skip_for:
+            if not active():
                 continue
             m = ASSIGN.match(s)
             if m:
                 name, op, val = m.groups()
                 name = self.expand(name) if '$' in name else name
                 val = strip_comment(val)
-                target = None
+                st['target'] = None
                 if op == '!=' or '$(shell' in val or '${:!' in val or ':sh}' in val:
                     self.unresolved.append('%s uses a shell expression' % name)
                 if op in ('=', '!='):
@@ -467,7 +760,7 @@ class Port:
             m = TARGET.match(s)
             if m:
                 names = self.expand(m.group(1)).split()
-                target = names[0] if names else None
+                st['target'] = names[0] if names else None
                 for t in names:
                     self.recipes.setdefault(t, [])
                 continue
