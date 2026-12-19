@@ -214,6 +214,29 @@ run_hooks() { # name script
     done <"$WRKDIR/hook.lines"
 }
 
+# GO_MODULE (Mk/Uses/go.mk go-post-extract, before the patches so that they can patch vendor/): the dependency modules
+# pinned in bazel/golock are a file:// module proxy, and tidy and vendor read that and nothing else
+if [ -n "${GOMODULE:-}" ]; then
+    _go=go$(printf %s "${GO_VERSION:-1.27}" | tr -d .)
+    command -v "$_go" >/dev/null 2>&1 || _go=go
+    need "$_go" "go$(printf %s "${GO_VERSION:-1.27}" | tr -d .)"
+    echo "==> vendoring the Go modules"
+    mkdir -p "$WRKDIR/goproxy"
+    for f in ${GOMODFILES:-}; do
+        rel=${f#*/gomod/}
+        mkdir -p "$WRKDIR/goproxy/$(dirname "$rel")"
+        cp "$(abs "$f")" "$WRKDIR/goproxy/$rel"
+        case $rel in
+        *.mod) printf '{"Version":"%s","Time":"2000-01-01T00:00:00Z"}' "$(basename "$rel" .mod)" >"$WRKDIR/goproxy/${rel%.mod}.info" ;;
+        esac
+    done
+    ( cd "$WRKSRC" && GOPATH="$WRKDIR/gopath" GOCACHE="$WRKDIR/gocache" GOTMPDIR="$WRKDIR" GOFLAGS=-modcacherw GOPROXY="file://$WRKDIR/goproxy" \
+        GOSUMDB=off GOTOOLCHAIN=local GO111MODULE=on "$_go" mod tidy -e && \
+      GOPATH="$WRKDIR/gopath" GOCACHE="$WRKDIR/gocache" GOTMPDIR="$WRKDIR" GOFLAGS=-modcacherw GOPROXY="file://$WRKDIR/goproxy" \
+        GOSUMDB=off GOTOOLCHAIN=local GO111MODULE=on \
+        sh -c 'if [ -n "$1" ]; then exec "$0" mod vendor -e; fi' "$_go" "${GOMODFILES:-}" ) || exit 1
+    chmod -R u+w "$WRKDIR/gopath" 2>/dev/null || :
+fi
 run_hooks post-extract "${POST_EXTRACT:-}"
 run_hooks pre-patch "${PRE_PATCH:-}"
 # USES=dos2unix (Mk/Uses/dos2unix.mk, order 200, before the patches): "all", "files F...", "regex R" or "glob G..." of DOS2UNIX

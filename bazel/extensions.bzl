@@ -13,6 +13,7 @@ def _hub_impl(ctx):
         lines.append('alias(name = "%s_src", actual = "@%s//:src")' % (key, repo))
         lines.append('alias(name = "%s_patches", actual = "@%s//:patches")' % (key, repo))
         lines.append('alias(name = "%s_crates", actual = "@%s//:crates")' % (key, repo))
+        lines.append('alias(name = "%s_gomod", actual = "@%s//:gomod")' % (key, repo))
     for alias, actual in ctx.attr.aliases.items():
         lines.append('alias(name = "%s", actual = "%s")' % (alias, actual))
     ctx.file("BUILD.bazel", "\n".join(lines) + "\n")
@@ -38,6 +39,7 @@ def _ports_impl(mctx):
             dists = [json.encode(d) for d in e["dists"]],
             native = e.get("native", False),
             build_file = Label(e["build_file"]) if e.get("build_file") else None,
+            golock = Label(e["golock"]) if e.get("golock") else None,
         )
         repos[key] = repo
         for t in e.get("aliases", []):

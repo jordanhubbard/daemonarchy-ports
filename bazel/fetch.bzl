@@ -48,6 +48,14 @@ def _port_fetch_impl(ctx):
             crates.append(out)
         else:
             patches.append(out)
+    gomod = []
+    if ctx.attr.golock:
+        # Go module dependencies: the files of bazel/golock/<port>.json, each with the SHA-256 pinned there
+        lock = json.decode(ctx.read(ctx.attr.golock))
+        for e in lock["files"]:
+            out = "gomod/" + e["file"]
+            ctx.download(url = [lock["proxy"] + "/" + e["file"]], output = out, sha256 = e["sha256"])
+            gomod.append(out)
     body = []
     if ctx.attr.build_file:
         # Hand-written targets of the port (loads must come first in a BUILD file).
@@ -61,6 +69,7 @@ def _port_fetch_impl(ctx):
         body.append("filegroup(name = \"src\", srcs = %s)" % json.encode(srcs))
     body.append("filegroup(name = \"patches\", srcs = %s)" % json.encode(patches))
     body.append("filegroup(name = \"crates\", srcs = %s)" % json.encode(crates))
+    body.append("filegroup(name = \"gomod\", srcs = %s)" % json.encode(gomod))
     ctx.file("BUILD.bazel", "\n".join(body) + "\n")
 
 port_fetch = repository_rule(
@@ -70,5 +79,6 @@ port_fetch = repository_rule(
         "dists": attr.string_list(doc = "JSON objects: name, urls, kind (src|patch|crate), strip, type"),
         "native": attr.bool(default = False, doc = "Extract at the repository root, for a hand-written BUILD file"),
         "build_file": attr.label(allow_single_file = True),
+        "golock": attr.label(allow_single_file = True, doc = "bazel/golock/<port>.json: the dependency modules of a GO_MODULE port, from the Go module proxy, with their SHA-256"),
     },
 )

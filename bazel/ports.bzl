@@ -125,6 +125,10 @@ def _port_build_impl(ctx):
             fail("%s: no crates" % ctx.label)
         inputs += ctx.files.crates
         s += _var("CRATES", " ".join([f.path for f in ctx.files.crates]))
+    if ctx.attr.gomod:
+        inputs += ctx.files.gomod
+        s += _var("GOMODULE", "yes")
+        s += _var("GOMODFILES", " ".join([f.path for f in ctx.files.gomod]))
     ctx.actions.write(env, s)
     ctx.actions.run(
         executable = "/bin/sh",
@@ -179,6 +183,7 @@ port_build = rule(
         "cargo_features": attr.string_list(),
         "cargo_install_paths": attr.string_list(default = ["."], doc = "CARGO_INSTALL_PATH: the crates to install, relative to the sources"),
         "crates": attr.label(allow_files = True, doc = "the .crate distfiles of a cargo port"),
+        "gomod": attr.label(allow_files = True, doc = "the dependency modules (module proxy files, pinned by bazel/golock) of a GO_MODULE port"),
         "wrksrc_subdir": attr.string(),
         "gnu_args": attr.bool(default = True, doc = "GNU_CONFIGURE: --prefix, --mandir ... are passed to configure; false for HAS_CONFIGURE ports"),
         "configure_script": attr.string(default = "configure"),
