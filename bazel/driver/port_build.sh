@@ -13,7 +13,7 @@ abs() { case $1 in /*) printf '%s\n' "$1" ;; *) printf '%s/%s\n' "$EXECROOT" "$1
 WRKDIR=$(mktemp -d "${TMPDIR:-/tmp}/port.XXXXXX")
 trap 'cd /; rm -rf "${WRKDIR:?}"' EXIT HUP INT TERM
 PREFIX=/usr/local
-LOCALBASE=/usr/local
+LOCALBASE=${PORT_LOCALBASE:-/usr/local}   # the host's Qt, cmake ... prefix (PORT_LOCALBASE, from --action_env, when it is not /usr/local)
 STAGEDIR=$(abs "$STAGE_OUT")
 mkdir -p "$STAGEDIR"
 # The directories the ports framework's mtree creates in every stage.
@@ -193,7 +193,7 @@ CPPFLAGS="-I$DEPLOCAL/include -I$LOCALBASE/include${CPPFLAGS_EXTRA:+ $CPPFLAGS_E
 LDFLAGS="-L$DEPLOCAL/lib -L$LOCALBASE/lib${LDFLAGS_EXTRA:+ $LDFLAGS_EXTRA}"
 PKG_CONFIG_PATH="$DEPLOCAL/libdata/pkgconfig:$DEPLOCAL/lib/pkgconfig:$DEPLOCAL/share/pkgconfig:$LOCALBASE/libdata/pkgconfig:$LOCALBASE/share/pkgconfig"
 PATH="$TOOLLOCAL/bin:$TOOLLOCAL/sbin:$DEPLOCAL/bin:$PATH:/sbin:/usr/sbin"
-LD_LIBRARY_PATH="$TOOLLOCAL/lib:$DEPLOCAL/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+LD_LIBRARY_PATH="$TOOLLOCAL/lib:$DEPLOCAL/lib${PORT_LOCALBASE:+:$PORT_LOCALBASE/lib}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 PYTHONPATH="$DEPLOCAL/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"
 export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS PKG_CONFIG_PATH PATH LD_LIBRARY_PATH PYTHONPATH
 # perl modules of the dependencies
@@ -355,7 +355,7 @@ cmake)
     echo "==> cmake"
     BLD="$WRKDIR/build"
     eval "cmake -S \"$WRKSRC\" -B \"$BLD\" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PREFIX \
-        -DCMAKE_PREFIX_PATH=$DEPLOCAL -DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON -DCMAKE_C_COMPILER=$CC -DCMAKE_CXX_COMPILER=$CXX \
+        -DCMAKE_PREFIX_PATH=\"$DEPLOCAL${PORT_LOCALBASE:+;$PORT_LOCALBASE}\" -DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON -DCMAKE_C_COMPILER=$CC -DCMAKE_CXX_COMPILER=$CXX \
         -DCMAKE_C_FLAGS=\"\$CFLAGS\" -DCMAKE_CXX_FLAGS=\"\$CXXFLAGS\" -DTHREADS_HAVE_PTHREAD_ARG:BOOL=YES -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=YES $CMAKE_ARGV"
     run_hooks post-configure "${POST_CONFIGURE:-}"
     if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else ninja -C "$BLD" -j"$JOBS"; fi
@@ -451,6 +451,44 @@ go)
         echo "==> Installing $src as $dst"
         install -m 555 "$GOBIN_DIR/$src" "$dst"
     done
+    fi
+    ;;
+qmake)
+    # USES=qmake (Mk/Uses/qmake.mk): qmake generates the makefiles, gmake builds; Qt is the one of the host's prefix
+    need gmake
+    QTREL=lib/qt${QT_VERSION:-6}
+    QTARCH="$LOCALBASE/$QTREL"
+    QMAKE_BIN="$QTARCH/bin/qmake"
+    QMAKESPEC="$QTARCH/mkspecs/freebsd-clang"
+    if [ "${QT_VERSION:-6}" = 6 ]; then QTTOOLS="$LOCALBASE/libexec/qt6"; else QTTOOLS="$QTARCH/bin"; fi
+    QMAKE_ENV_EXPORTS=
+    _inst=DESTDIR
+    case " ${QMAKE_FLAGS:-} " in *' no_env '*) ;; *)
+        export QTDIR="$QTARCH" QMAKE="$QMAKE_BIN" MOC="$QTTOOLS/moc" RCC="$QTTOOLS/rcc" UIC="$QTTOOLS/uic" QMAKESPEC
+        _inst=INSTALL_ROOT ;;
+    esac
+    case " ${QMAKE_FLAGS:-} " in
+    *' outsource '*) QBLD="$WRKDIR/.build"; QSRC="$WRKSRC" ;;
+    *) QBLD="$WRKSRC/${CONFIGURE_SUBDIR:-.}"; QSRC= ;;
+    esac
+    case " ${QMAKE_FLAGS:-} " in *' norecursive '*) _rec= ;; *) _rec=-recursive ;; esac
+    echo "==> qmake"
+    mkdir -p "$QBLD"
+    ( cd "$QBLD" && eval "\"$QMAKE_BIN\" -spec \"$QMAKESPEC\" QMAKE_CC=\"$CC\" QMAKE_CXX=\"$CXX\" QMAKE_LINK_C=\"$CC\" QMAKE_LINK_C_SHLIB=\"$CC\" \
+        QMAKE_LINK=\"$CXX\" QMAKE_LINK_SHLIB=\"$CXX\" QMAKE_CFLAGS=\"\$CPPFLAGS \$CFLAGS\" QMAKE_CXXFLAGS=\"\$CPPFLAGS \$CXXFLAGS\" QMAKE_LFLAGS=\"\$LDFLAGS\" \
+        QMAKE_LIBS=\"\" QMAKE_CFLAGS_DEBUG=\"\" QMAKE_CFLAGS_RELEASE=\"\" QMAKE_CXXFLAGS_DEBUG=\"\" QMAKE_CXXFLAGS_RELEASE=\"\" \
+        PREFIX=\"$PREFIX\" CONFIG+=release CONFIG-=\"debug separate_debug_info\" $_rec $QMAKE_ARGS $QSRC \
+        ${QMAKE_CONFIGURE_ARGS:+-- $QMAKE_CONFIGURE_ARGS}" )
+    run_hooks post-configure "${POST_CONFIGURE:-}"
+    run_hooks pre-build "${PRE_BUILD:-}"
+    if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
+    echo "==> gmake ${BUILD_TARGET:-all}"
+    ( cd "$QBLD/${BUILD_SUBDIR:-.}" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
+    fi
+    run_hooks post-build "${POST_BUILD:-}"
+    if [ -z "${DO_INSTALL:-}" ]; then
+    echo "==> gmake ${INSTALL_TARGET:-install}"
+    ( cd "$QBLD/${INSTALL_SUBDIR:-.}" && eval "gmake $MAKE_ARGV $_inst=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
     fi
     ;;
 perl_mm)

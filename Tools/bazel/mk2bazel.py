@@ -40,7 +40,7 @@ RUNTIME_VARS = {'STAGEDIR', 'WRKDIR', 'WRKSRC', 'FILESDIR', 'PREFIX', 'LOCALBASE
                 'LN', 'RM', 'MV', 'CP', 'FIND', 'CHMOD', 'REINPLACE_CMD', 'STRIP_CMD', 'SETENV', 'TOUCH', 'ECHO', 'ECHO_CMD',
                 'TRUE', 'RMDIR', 'CAT', 'GREP', 'TR', 'SH', 'SED', 'GMAKE', 'TEST_WRKSRC'}
 # Variables that name hooks or behaviour we do not translate: their presence needs review.
-UNSUPPORTED_VARS = ('USE_RUBY', 'USE_QT', 'USE_KDE', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
+UNSUPPORTED_VARS = ('USE_RUBY', 'USE_KDE', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
                     'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'USE_PHP', 'CARGO_CARGOLOCK',
                     'PATCH_WRKSRC')
 UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do-install', 'pre-extract', 'post-extract', 'pre-patch',
@@ -49,7 +49,7 @@ UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do
 
 # USES whose effect on the build is not modelled: a port using one is reported, not converted wrongly.
 UNSUPPORTED_USES = {'gnustep', 'kmod', 'apache', 'php', 'java', 'erlang', 'ocaml', 'waf', 'cran', 'ruby', 'imake', 'scons', 'mono', 'pyqt',
-                    'tex', 'mate', 'xfce', 'qt', 'qt-dist', 'kde', 'xorg-cat', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
+                    'tex', 'mate', 'xfce', 'qt-dist', 'kde', 'xorg-cat', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
 # More USES whose effect a `recipe` port would silently lose (found by building recipe ports); other systems are unchanged.
 RECIPE_UNSUPPORTED_USES = {'pear', 'horde', 'ada', 'dos2unix', 'fortran', 'vala', 'elfctl', 'electronfix', 'makeself'}
 
@@ -137,6 +137,9 @@ def system_of(p, uses):
         return 'meson'
     if 'cmake' in names:
         return 'cmake'
+    if 'qmake' in names and not p.vars.get('HAS_CONFIGURE') and not p.vars.get('GNU_CONFIGURE') \
+            and 'no_configure' not in qt_args(p.expand(p.vars.get('USES', '')).split(), 'qmake'):
+        return 'qmake'
     if 'gem' in names:
         return 'gem'
     if 'perl5' in names and not p.vars.get('GNU_CONFIGURE'):
@@ -155,6 +158,24 @@ def system_of(p, uses):
         return 'gnu_configure'
     if 'gmake' in names or 'tar' in names or not names or True:
         return 'make'
+
+
+def qt_args(uses, name):
+    """The arguments of USES=<name>:a,b."""
+    out = []
+    for u in uses:
+        if u.split(':')[0] == name:
+            out += [x for a in u.split(':')[1:] for x in a.split(',')]
+    return out
+
+
+def qt_version(uses):
+    """'5' or '6' from USES=qt:6, qmake:6 or qt-dist:6; None when no Qt framework is used."""
+    for n in ('qt', 'qmake', 'qt-dist'):
+        for x in qt_args(uses, n):
+            if x in ('5', '6'):
+                return x
+    return None
 
 
 def go_args(uses):
@@ -250,6 +271,10 @@ def fw_sub(p, syst):
     """PLIST_SUB values the perl5 and gem frameworks add."""
     fw = mkread.framework_vars(p)
     out = {}
+    qv = qt_version(p.expand(p.vars.get('USES', '')).split())
+    if qv:
+        for k, v in frameworks.qt_dirs(qv).items():
+            out['QT_%sDIR' % k] = v
     if 'PERL_VER' in fw:
         out.update({'PERL_VERSION': fw['PERL_VERSION'], 'PERL_VER': fw['PERL_VER'], 'PERL5_MAN1': fw['SITE_MAN1_REL'],
                     'PERL5_MAN3': fw['SITE_MAN3_REL'], 'SITE_PERL': fw['SITE_PERL_REL'], 'SITE_ARCH': fw['SITE_ARCH_REL']})
@@ -404,7 +429,7 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             val = p0.expand(p0.vars[var])
             if val == '${WRKSRC}':
                 continue
-            if syst not in ('make', 'gnu_configure', 'python_distutils') or not re.match(r'^\$\{WRKSRC\}/[\w.+/-]+$', val):
+            if syst not in ('make', 'gnu_configure', 'python_distutils', 'qmake') or not re.match(r'^\$\{WRKSRC\}/[\w.+/-]+$', val):
                 problems.append('%s=%s' % (var, val))
             else:
                 wsub[attr] = val[len('${WRKSRC}/'):]
@@ -476,6 +501,16 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         fw_cargs += ca
         fw_env.update(ev)
         problems += pr
+    qtv = qt_version(uses[ARCHES[0]])
+    if qtv:
+        qu = p0.expand(p0.vars.get('USE_QT', ''))
+        if syst == 'qmake' and qtv == '5':
+            qu += ' qmake:build'
+        o, pr = frameworks.qt(root, qtv, qu)
+        fdeps += o
+        problems += pr
+        fw_env['QT_SELECT'] = 'qt' + qtv
+        fw_env['QMAKEMODULES'] = '${WRKSRC}/mkspecs/modules:/usr/local/lib/qt%s/mkspecs/modules' % qtv
     if p0.vars.get('USE_XORG'):
         o, ca, pr = frameworks.xorg(root, p0.expand(p0.vars['USE_XORG']), bool(p0.vars.get('GNU_CONFIGURE')))
         fdeps += o
@@ -540,7 +575,17 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         kw['make_args'] = argv('PYDISTUTILS_BUILDARGS')
         if p0.vars.get('PYSETUP'):
             kw['pysetup'] = p0.expand(p0.vars['PYSETUP'])
-    if syst in ('make', 'gnu_configure', 'perl_mm', 'perl_build', 'gem'):
+    elif syst == 'qmake':
+        qa = qt_args(uses[ARCHES[0]], 'qmake')
+        kw['qt_version'] = qtv
+        kw['qmake_flags'] = [x for x in qa if x in ('norecursive', 'outsource', 'no_env')]
+        kw['qmake_args'] = argv('QMAKE_ARGS')
+        if p0.vars.get('QMAKE_CONFIGURE_ARGS'):
+            kw['qmake_configure_args'] = argv('QMAKE_CONFIGURE_ARGS')
+        for var in ('QMAKE_ENV', 'QMAKE_SOURCE_PATH', 'QMAKE_VERBOSE', 'WITH_DEBUG'):
+            if p0.vars.get(var):
+                problems.append('%s is set' % var)
+    if syst in ('make', 'gnu_configure', 'perl_mm', 'perl_build', 'gem', 'qmake'):
         kw['make_args'] = argv('MAKE_ARGS')
         bt = p0.expand(p0.vars.get('ALL_TARGET', ''))
         if bt:
@@ -565,6 +610,9 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
     for var, attr in (('CFLAGS', 'cflags'), ('CXXFLAGS', 'cxxflags'), ('LDFLAGS', 'ldflags'), ('CPPFLAGS', 'cppflags')):
         if any(p.vars.get(var) for p in ps.values()):
             kw[attr] = argv(var)
+    if qtv:
+        # Mk/Uses/qt.mk: Qt's generated version scripts name a symbol only the main library defines; lld >= 17 would fail
+        kw['ldflags'] = pa(lambda p: split_words(p.expand(p.vars.get('LDFLAGS', ''))) + ['-Wl,--undefined-version'])
     env = {}
     for var in ('MAKE_ENV', 'CONFIGURE_ENV') + (('GO_ENV',) if syst == 'go' else ()):
         env.update(kv_env(p0.expand(p0.vars.get(var, ''))))
@@ -667,6 +715,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         sub.update(kw.get('dirs', {}))
         if syst == 'cmake':
             sub['CMAKE_BUILD_TYPE'] = 'release'
+        if syst == 'qmake':
+            sub['DEBUG'] = '@comment '
         sub.update(fw_sub(p, syst))
         sub.update({k: p.expand(v) for k, v in p.plist_sub.items()})   # the Makefile's own PLIST_SUB wins
         return dict(sorted(sub.items()))

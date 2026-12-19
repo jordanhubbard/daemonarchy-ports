@@ -132,3 +132,80 @@ def xorg(root, use, gnu_configure):
         origins += d.get('LIB_PC', []) + d.get('BUILD', []) + (d.get('BUILD', []) if mode == 'both' else [])
     cargs = ['--x-libraries=/usr/local/lib', '--x-includes=/usr/local/include'] if gnu_configure else []
     return origins, cargs, problems
+
+
+# --- Qt (Mk/Uses/qt.mk) -----------------------------------------------------------------------------------------------
+
+def qt_dirs(ver):
+    """QT_<NAME>DIR_REL of Mk/Uses/qt.mk for Qt 5 or 6: directory relative to the prefix."""
+    rel = 'qt' + ver
+    d = {'LIB': 'lib/' + rel, 'INC': 'include/' + rel, 'LIBEXEC': 'libexec/' + rel, 'DATA': 'share/' + rel,
+         'DOC': 'share/doc/' + rel, 'EXAMPLE': 'share/examples/' + rel}
+    d['ARCH'] = d['LIB']
+    d['BIN'] = d['ARCH'] + '/bin'
+    d['PLUGIN'] = d['ARCH'] + '/plugins'
+    d['IMPORT'] = d['ARCH'] + '/imports'
+    d['QML'] = d['ARCH'] + '/qml'
+    d['SBOM'] = d['ARCH'] + '/sbom'
+    d['L10N'] = d['DATA'] + '/translations'
+    d['TEST'] = d['DATA'] + '/tests'
+    d['MKSPEC'] = d['ARCH'] + '/mkspecs'
+    d['TOOL'] = d['LIBEXEC'] if ver == '6' else d['BIN']
+    return d
+
+
+def _qt_table(root):
+    key = (root, 'qt-table')
+    if key in _CACHE:
+        return _CACHE[key]
+    path = os.path.join(root, 'Mk', 'Uses', 'qt.mk')
+    ports, lists = {}, {}
+    if os.path.exists(path):
+        with open(path, errors='replace') as f:
+            lines = [mkread.strip_comment(l.strip()) for l in mkread.logical_lines(f.read())]
+        loop = None
+        for s in lines:
+            m = re.match(r'^\.\s*for\s+db\s+in\s+(.*)$', s)
+            if m:
+                loop = m.group(1).split()
+                continue
+            if re.match(r'^\.\s*endfor', s):
+                loop = None
+                continue
+            m = re.match(r'^(_USE_QT(?:_COMMON|5_ONLY|6_ONLY))\s*=\s*(.*)$', s)
+            if m:
+                lists[m.group(1)] = m.group(2).split()
+                continue
+            m = re.match(r'^(qt-[\w+.${}-]+)_PORT\s*=\s*(\S+)', s)
+            if m:
+                for db in (loop or [None]):
+                    name, val = m.group(1), m.group(2)
+                    if db is not None:
+                        name, val = name.replace('${db}', db), val.replace('${db}', db)
+                    ports[name[3:]] = val
+    _CACHE[key] = (ports, lists)
+    return _CACHE[key]
+
+
+def qt(root, ver, use):
+    """USE_QT words -> (dep origins, problems) for Qt version `ver` ('5' or '6')."""
+    ports, lists = _qt_table(root)
+    valid = set(lists.get('_USE_QT_COMMON', [])) | set(lists.get('_USE_QT%s_ONLY' % ver, []))
+    origins, problems = [], []
+    for w in use.split():
+        c, _, typ = w.partition(':')
+        if c not in valid:
+            problems.append('USE_QT component %s is not in qt.mk for Qt %s' % (c, ver))
+            continue
+        if typ == 'test':
+            continue
+        v = ports.get(c)
+        if v is None:
+            problems.append('USE_QT component %s has no port in qt.mk' % c)
+            continue
+        o = v.replace('${_QT_RELNAME}', 'qt' + ver).split('@')[0]
+        if re.match(r'^[\w.+-]+/[\w.+-]+$', o) and o not in origins:
+            origins.append(o)
+        elif not re.match(r'^[\w.+-]+/[\w.+-]+$', o):
+            problems.append('USE_QT component %s port %s' % (c, v))
+    return origins, problems
