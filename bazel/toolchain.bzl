@@ -19,6 +19,7 @@ TOOLCHAIN = {
     "meson": [],
     "python_pep517": [],
     "python_distutils": [],
+    "go": [],
     "cargo": [],
 }
 

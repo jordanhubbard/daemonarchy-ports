@@ -3,4 +3,5 @@ exports_files([
     "driver/port_build.sh",
     "driver/plist.py",
     "driver/pyinstall.py",
+    "driver/gomodtxt.py",
 ])

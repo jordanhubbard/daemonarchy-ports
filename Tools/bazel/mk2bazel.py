@@ -41,7 +41,7 @@ RUNTIME_VARS = {'STAGEDIR', 'WRKDIR', 'WRKSRC', 'FILESDIR', 'PREFIX', 'LOCALBASE
                 'TRUE', 'RMDIR', 'CAT', 'GREP', 'TR', 'SH', 'SED', 'GMAKE', 'TEST_WRKSRC'}
 # Variables that name hooks or behaviour we do not translate: their presence needs review.
 UNSUPPORTED_VARS = ('USE_RUBY', 'USE_QT', 'USE_KDE', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
-                    'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'USE_PHP', 'CARGO_CARGOLOCK', 'GO_PKGNAME',
+                    'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'USE_PHP', 'CARGO_CARGOLOCK',
                     'PATCH_WRKSRC')
 UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do-install', 'pre-extract', 'post-extract', 'pre-patch',
                        'post-stage', 'pre-stage')
@@ -132,7 +132,7 @@ def system_of(p, uses):
     if 'cargo' in names:
         return 'cargo'
     if 'go' in names:
-        return None
+        return 'go'
     if 'meson' in names:
         return 'meson'
     if 'cmake' in names:
@@ -155,6 +155,14 @@ def system_of(p, uses):
         return 'gnu_configure'
     if 'gmake' in names or 'tar' in names or not names or True:
         return 'make'
+
+
+def go_args(uses):
+    """The arguments of USES=go:<a>,<b> (modules, 1.27+, ...)."""
+    for u in uses:
+        if u.split(':')[0] == 'go':
+            return [x for a in u.split(':')[1:] for x in a.split(',')]
+    return []
 
 
 def subdir_of(p, uses):
@@ -400,8 +408,16 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
                 problems.append('%s=%s' % (var, val))
             else:
                 wsub[attr] = val[len('${WRKSRC}/'):]
+    if syst == 'go':
+        if p0.vars.get('GO_MODULE'):
+            problems.append('GO_MODULE: the dependency modules are fetched from the Go module proxy, distinfo lists none')
+        if 'modules' not in go_args(uses[ARCHES[0]]):
+            problems.append('USES=go in GOPATH mode is not modelled')
+        for var in ('GO_WRKSRC', 'GO_MODULES', 'GO_PKGNAME'):
+            if p0.vars.get(var):
+                problems.append('%s is set' % var)
     if syst is None:
-        problems.append('build system (go) not supported yet')
+        problems.append('build system not supported yet')
     if syst == 'make' and not overrides.get('native') and not overrides.get('system'):
         bad_uses = sorted(RECIPE_UNSUPPORTED_USES & {u.split(':')[0] for u in uses[ARCHES[0]]})
         syst, why = recipes.make_free_system(p0, 'gmake' in {u.split(':')[0] for u in uses[ARCHES[0]]})
@@ -501,6 +517,20 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             cs = p0.expand(p0.vars.get('CONFIGURE_SCRIPT', ''))
             if cs and cs != 'configure':
                 kw['configure_script'] = cs
+    elif syst == 'go':
+        gver = [x for x in go_args(uses[ARCHES[0]]) if re.match(r'^\d\.\d\d$', x)]
+        kw['go_version'] = gver[0] if gver else '1.27'
+        kw['go_target'] = split_words(p0.expand(p0.vars.get('GO_TARGET', ''))) or [p0.expand(p0.vars['PORTNAME'])]
+        tail = ['-buildmode=exe', '-v', '-trimpath']
+        gb = {}
+        for a in ARCHES:
+            fl = split_words(ps[a].expand(ps[a].vars.get('GO_BUILDFLAGS', '')))
+            res = list(fl) + tail
+            if not any(x.startswith('-ldflags') for x in fl):
+                res += ['-ldflags', '-s ' + ps[a].expand(ps[a].vars.get('GO_LDFLAGS', ''))]
+            res += ['-buildvcs=false', '-mod=vendor']
+            gb[a] = res
+        kw['go_buildflags'] = per_arch(gb)
     elif syst == 'python_distutils':
         for var in ('PYDISTUTILS_INSTALLARGS', 'PYDISTUTILS_INSTALLNOSINGLE', 'PYDISTUTILS_SETUP', 'PYDISTUTILS_CONFIGURE_TARGET',
                     'PYDISTUTILS_BUILD_TARGET', 'PYDISTUTILS_INSTALL_TARGET', 'PYTHON_DISABLE_BYTECODE'):
@@ -536,8 +566,12 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         if any(p.vars.get(var) for p in ps.values()):
             kw[attr] = argv(var)
     env = {}
-    for var in ('MAKE_ENV', 'CONFIGURE_ENV'):
+    for var in ('MAKE_ENV', 'CONFIGURE_ENV') + (('GO_ENV',) if syst == 'go' else ()):
         env.update(kv_env(p0.expand(p0.vars.get(var, ''))))
+    if syst == 'go':
+        for var in ('CGO_ENABLED', 'CGO_CFLAGS', 'CGO_LDFLAGS'):
+            if p0.vars.get(var):
+                env[var] = p0.expand(p0.vars[var])
     env.update(fw_env)
     if env:
         kw['env'] = env

@@ -219,3 +219,10 @@ astro/py-jplephem
 astro/py-sgp4
 devel/py-recordclass
 textproc/py-langid
+devel/yaegi
+devel/golint
+www/websocketd
+audio/murmur-cli
+benchmarks/vegeta
+dns/rdap
+shells/antibody

@@ -417,6 +417,42 @@ PYEOF
     ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && pysetup install --record "$WRKDIR/pkg.list" -c -O1 --prefix="$PREFIX" --single-version-externally-managed --root="$STAGEDIR" )
     fi
     ;;
+go)
+    # USES=go:modules without GO_MODULE: the dependencies are vendored (GH_TUPLE into vendor/), nothing is fetched
+    _go=go$(printf %s "${GO_VERSION:-1.27}" | tr -d .)
+    command -v "$_go" >/dev/null 2>&1 || _go=go
+    need "$_go" "go$(printf %s "${GO_VERSION:-1.27}" | tr -d .)"
+    GOBIN_DIR="$WRKDIR/bin"; mkdir -p "$GOBIN_DIR"
+    export GOPATH="$WRKDIR/gopath" GOBIN="$GOBIN_DIR" GOCACHE="$WRKDIR/gocache" GOTMPDIR="$WRKDIR" GOFLAGS=-modcacherw \
+        GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GO111MODULE=on GOMAXPROCS="$JOBS"
+    export CGO_ENABLED="${CGO_ENABLED:-1}" CGO_CFLAGS="${CGO_CFLAGS:+$CGO_CFLAGS }-I$DEPLOCAL/include -I$LOCALBASE/include" \
+        CGO_LDFLAGS="${CGO_LDFLAGS:+$CGO_LDFLAGS }-L$DEPLOCAL/lib -L$LOCALBASE/lib"
+    # vendor/modules.txt of a tree whose dependencies were extracted into vendor/ (nothing happens when it has one)
+    python3.12 "$(abs "$GOMODTXT")" "$WRKSRC"
+    run_hooks post-configure "${POST_CONFIGURE:-}"
+    run_hooks pre-build "${PRE_BUILD:-}"
+    if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
+    for t in $GO_TARGET; do
+        out=$(basename "$(printf '%s\n' "$t" | sed -Ee 's/^[^:]*:([^:]+).*$/\1/' -e "s/^\.\$/$PORTNAME/")")
+        pkg=$(printf '%s\n' "$t" | sed -Ee 's/^([^:]*).*$/\1/' -e "s/^$PORTNAME\$/./")
+        echo "==> Building $out from $pkg"
+        ( cd "$WRKSRC" && eval "$_go build $GO_BUILDFLAGS -o \"$GOBIN_DIR/$out\" \"\$pkg\"" )
+    done
+    fi
+    run_hooks post-build "${POST_BUILD:-}"
+    if [ -z "${DO_INSTALL:-}" ]; then
+    for t in $GO_TARGET; do
+        dst=$(printf '%s\n' "$t" | sed -Ee 's/^[^:]*:([^:]+).*$/\1/' -e "s/^\.\$/$PORTNAME/")
+        src=$(basename "$dst")
+        case $dst in
+        /*) dst="$STAGEDIR$dst"; mkdir -p "$(dirname "$dst")" ;;
+        *) dst="$STAGEDIR$PREFIX/bin/$src" ;;
+        esac
+        echo "==> Installing $src as $dst"
+        install -m 555 "$GOBIN_DIR/$src" "$dst"
+    done
+    fi
+    ;;
 perl_mm)
     need perl
     echo "==> perl $PERL_SCRIPT"

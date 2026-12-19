@@ -45,6 +45,7 @@ def _port_build_impl(ctx):
     s += _var("SRC_DISTS", " ".join([f.path for f in ctx.files.src]) if not marks else "")
     s += _var("STAGE_OUT", stage.path)
     s += _var("PYINSTALL", ctx.file._pyinstall.path)
+    s += _var("GOMODTXT", ctx.file._gomodtxt.path)
     s += _var("PATCHES", " ".join([p.path for p in patches]))
     s += _var("DIST_PATCHES", " ".join(dist_patches))
     s += _var("FILES", " ".join([f.path for f in ctx.files.files]))
@@ -100,13 +101,16 @@ def _port_build_impl(ctx):
     s += _var("PERL_SCRIPT", ctx.attr.perl_script)
     s += _var("RUBY_VER", ctx.attr.ruby_ver)
     s += _var("PYSETUP", ctx.attr.pysetup)
+    s += _var("GO_VERSION", ctx.attr.go_version)
+    s += _var("GO_TARGET", " ".join(ctx.attr.go_target))
+    s += _var("GO_BUILDFLAGS", _qlist(ctx.attr.go_buildflags))
     s += _var("GEM_NAME", ctx.attr.gem_name)
     s += _var("GEM_DOCS", "yes" if ctx.attr.gem_docs else "")
     exports = ["export %s=%s" % (k, _dq_env(v)) for k, v in ctx.attr.env.items()]
     s += _var("ENV_EXPORTS", "\n".join(exports) if exports else ":")
     for hook in ["post_extract", "pre_patch", "post_patch", "pre_configure", "do_configure", "post_configure", "pre_build", "do_build", "post_build", "pre_install", "do_install", "post_install", "post_install_options", "post_stage"]:
         s += _var(hook.upper(), "\n".join(getattr(ctx.attr, hook)))
-    inputs = ctx.files.src + patches + ctx.files.dist_patches + ctx.files.files + [ctx.file._driver, ctx.file._pyinstall]
+    inputs = ctx.files.src + patches + ctx.files.dist_patches + ctx.files.files + [ctx.file._driver, ctx.file._pyinstall, ctx.file._gomodtxt]
     for k in ctx.attr.native_inputs:
         inputs.append(k.files.to_list()[0])
     for f, var in ctx.attr.native_inputs.items():
@@ -137,7 +141,7 @@ port_build = rule(
     implementation = _port_build_impl,
     attrs = {
         "portname": attr.string(mandatory = True),
-        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "python_distutils", "cargo", "recipe", "perl_mm", "perl_build", "gem"]),
+        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "python_distutils", "go", "cargo", "recipe", "perl_mm", "perl_build", "gem"]),
         "src": attr.label(mandatory = True, allow_files = True),
         "patches": attr.label_list(allow_files = True),
         "dist_patches": attr.label_list(allow_files = True),
@@ -158,6 +162,9 @@ port_build = rule(
         "cppflags": attr.string_list(),
         "ldflags": attr.string_list(),
         "env": attr.string_dict(),
+        "go_version": attr.string(default = "1.27", doc = "USES=go: the Go version (go126, go127 ...)"),
+        "go_target": attr.string_list(doc = "GO_TARGET: package[:install name] of each program"),
+        "go_buildflags": attr.string_list(doc = "GO_BUILDFLAGS with the flags Mk/Uses/go.mk adds"),
         "pysetup": attr.string(default = "setup.py", doc = "PYSETUP: the setup script of a python_distutils port"),
         "shebang_files": attr.string_list(),
         "shebang_interp": attr.string(default = "python3.12"),
@@ -215,6 +222,7 @@ port_build = rule(
         "post_install_options": attr.string_list(),
         "_driver": attr.label(default = "//bazel:driver/port_build.sh", allow_single_file = True),
         "_pyinstall": attr.label(default = "//bazel:driver/pyinstall.py", allow_single_file = True),
+        "_gomodtxt": attr.label(default = "//bazel:driver/gomodtxt.py", allow_single_file = True),
     },
 )
 

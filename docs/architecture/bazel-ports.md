@@ -382,6 +382,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | --- | --- | --- |
 | main after #175 | 21,488 (60.2%) | |
 | `USE_PYTHON=distutils` (system `python_distutils`) | 23,070 (64.6%) | +1,582 |
+| `USES=go:modules` with vendored dependencies (system `go`) | 23,167 (64.9%) | +97 |
 
 ### `python_distutils`
 
@@ -406,3 +407,31 @@ subdirectory; `PYTHON_TAG` and `PYTHON_SOABI` of the plist substitutions carry t
 Built on amd64 and aarch64, plist matched: devel/py-setuptools (with devel/py-wheel044), archivers/py-zstd (C extension, links
 libzstd), devel/py-recordclass (C extensions, pkg-plist with `%%PYTHON_TAG%%`), audio/py-mpd, archivers/py-bz2file, astro/py-jplephem,
 astro/py-sgp4 (the last two list the egg-info), textproc/py-langid.
+
+### `go`
+
+`USES=go:modules` without `GO_MODULE`: the dependencies are `GH_TUPLE` entries that the framework extracts into `vendor/<module>`
+(the port's distfiles are all in distinfo, so the build needs no network). The driver runs
+`go build -mod=vendor -buildmode=exe -v -trimpath -ldflags '-s ...' -buildvcs=false -o $WRKDIR/bin/<name> <package>` for each
+`GO_TARGET` (`package[:install name]`, default the port name) with `GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOFLAGS=-modcacherw`
+and a private `GOPATH`/`GOCACHE`, and installs the binaries, as `Mk/Uses/go.mk` does (`GO_BUILDFLAGS`, `GO_LDFLAGS`, `GO_ENV`,
+`CGO_ENABLED`, `CGO_CFLAGS`, `CGO_LDFLAGS` of the Makefile are honoured; `go126` or `go127` is chosen by the `USES` argument).
+The `go` command is a host tool until `lang/go127` is converted (the driver says so in the log, as for cmake and meson).
+
+`go.mk` leaves `vendor/modules.txt` to the upstream tree, and `go build -mod=vendor` refuses a vendor directory that does not
+match `go.mod` ("explicitly required in go.mod, but not marked as explicit in vendor/modules.txt"). `bazel/driver/gomodtxt.py`
+writes it as `go mod vendor` would, from the requirements and replacements of `go.mod`, the `go` line of each vendored
+module's own `go.mod` and the directories that hold Go files (a nested module is excluded from its parent), and does nothing when
+the tree has one. No module cache and no network.
+
+Not converted, and why (first blocker of the 887 ports that use `USES=go`): 549 set `GO_MODULE` (the module and its dependencies
+come from the Go module proxy at build time; distinfo lists only the main module, so the source of the dependencies is not
+verified by distinfo: a go-module lock list like `CARGO_CRATES` would have to be generated first); 94 build in GOPATH mode
+(`GH_SUBDIR` trees under `src/`, not modelled); 29 set `GO_PKGNAME`; 9 have no default archive; 7 use `GO_BUILDFLAGS` with a
+shell expression; the rest are single cases (`GO_WRKSRC`, `GO_WRKDIR_BIN`, `GO_CMD` in a recipe).
+
+Built on amd64 and aarch64, plist matched: devel/yaegi, devel/golint, www/websocketd, audio/murmur-cli, dns/rdap,
+benchmarks/vegeta (36 vendored modules, `-tags=netgo`, static) and shells/antibody (8 modules). The Go toolchain on the workers
+is the FreeBSD `go127` package unpacked into the home directory and put on the action PATH (`--action_env=PATH=...`); no
+host state was changed.
+
