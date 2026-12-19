@@ -16,6 +16,10 @@ port(
         "-DENABLE_POSIX_API:BOOL=ON",
         "-DBUILD_TEST:BOOL=OFF",
     ],
+    dirs = {
+        "DOCSDIR": "share/doc/onig",
+        "EXAMPLESDIR": "share/examples/onig",
+    },
     docsdir_name = "onig",
     pathfix = True,
     plist = "pkg-plist",

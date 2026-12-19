@@ -9,12 +9,17 @@ port(
     portname = "lz4",
     system = "make",
     src = "@ports_hub//:archivers_liblz4_src",
+    patches = glob(["files/patch-*"]),
     cflags = ["-DLZ4IO_MULTITHREAD", "-pthread"],
     env = {
         "TARGET_ARCH": "",
     },
     ldflags = ["-pthread"],
-    make_args = ["PREFIX=/usr/local", "INSTALL_PROGRAM=${INSTALL_PROGRAM}"],
+    make_args = [
+        "PREFIX=/usr/local",
+        "INSTALL_PROGRAM=${INSTALL_PROGRAM}",
+        "MANDIR=/usr/local/share/man",
+    ],
     plist = "pkg-plist",
     plist_sub = {
         "DATADIR": "share/lz4",
@@ -25,7 +30,7 @@ port(
         "PORTDOCS": "@comment ",
         "PORTEXAMPLES": "@comment ",
         "PORTNAME": "lz4",
-        "PORTVERSION": "1.11.1",
+        "PORTVERSION": "1.10.0",
         "WWWDIR": "www/lz4",
     },
     tolerate_unlisted = ["share/doc/lz4", "share/examples/lz4"],

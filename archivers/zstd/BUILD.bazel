@@ -13,7 +13,6 @@ port(
     dist_patches = ["@ports_hub//:archivers_zstd_patches"],
     dist_patch_args = {
         "6af3842118ea5325480b403213b2a9fbed3d3d74.diff": "-p1",
-        "0c9d297531a9f15a717ff24604afc0843b3b1427.diff": "-p1",
     },
     deps = ["//archivers/liblz4:pkg"],
     build_target = "default",

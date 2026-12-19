@@ -5,8 +5,6 @@ port_install verify the stage against the port's pkg-plist and produce the packa
 port()       the macro a generated per-port BUILD.bazel calls: port_build + port_install
 """
 
-load(":toolchain.bzl", "BASE_ENV", "PLIST_PYTHON", "hermetic", "toolchain_for")
-
 PortInfo = provider(doc = "The package contents of a port.", fields = {"root": "tree artifact with usr/local/...", "plist": "file listing the package"})
 
 def _q(s):
@@ -15,6 +13,10 @@ def _q(s):
 def _dq(s):
     # Double quotes: $VAR and ${VAR} of the build driver (PREFIX, INSTALL_DATA ...) expand when the line is eval'd.
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("`", "\\`") + '"'
+
+def _dq_env(s):
+    # Like _dq, but $(...) stays literal: it is make syntax in the value (PCDIR=$(PREFIX)/...), not a command substitution.
+    return _dq(s).replace("$(", "\\$(")
 
 def _qlist(items):
     return " ".join([_dq(i) for i in items])
@@ -29,7 +31,6 @@ def _port_build_impl(ctx):
     if len(marks) > 1:
         fail("%s: src must contain at most one .port_root marker" % ctx.label)
     dep_roots = [d[PortInfo].root for d in ctx.attr.deps]
-    tool_roots = [d[PortInfo].root for d in ctx.attr.tools]
     patches = ctx.files.patches
     dist_patches = []
     for f in ctx.files.dist_patches:
@@ -45,8 +46,6 @@ def _port_build_impl(ctx):
     s += _var("DIST_PATCHES", " ".join(dist_patches))
     s += _var("FILES", " ".join([f.path for f in ctx.files.files]))
     s += _var("DEP_TREES", " ".join([d.path for d in dep_roots]))
-    s += _var("TOOL_TREES", " ".join([d.path for d in tool_roots]))
-    s += _var("HOST_TOOLS", "yes" if ctx.attr.host_tools else "")
     s += _var("CONFIGURE_ARGS", _qlist(ctx.attr.configure_args))
     s += _var("MAKE_ARGS", _qlist(ctx.attr.make_args))
     s += _var("CMAKE_ARGS", _qlist(ctx.attr.cmake_args))
@@ -59,16 +58,26 @@ def _port_build_impl(ctx):
     s += _var("CPPFLAGS_EXTRA", " ".join(ctx.attr.cppflags))
     s += _var("SHEBANG_FILES", " ".join(ctx.attr.shebang_files))
     s += _var("SHEBANG_INTERP", ctx.attr.shebang_interp)
-    s += _var("CARGO_FEATURES", ",".join(ctx.attr.cargo_features))
+    s += _var("CARGO_FEATURES", ",".join([f for f in ctx.attr.cargo_features if not f.startswith("-")]))
+    s += _var("CARGO_PATHS", " ".join(ctx.attr.cargo_install_paths))
+    s += _var("CARGO_FLAGS", " ".join([f for f in ctx.attr.cargo_features if f.startswith("-")]))
     s += _var("WRKSRC_SUBDIR", ctx.attr.wrksrc_subdir)
     s += _var("DOCSDIR_NAME", ctx.attr.docsdir_name)
     s += _var("DATADIR_NAME", ctx.attr.datadir_name)
+    s += _var("DIRS", "\n".join(["%s=%s" % (k, v) for k, v in ctx.attr.dirs.items()]))
     s += _var("SUB_FILES", " ".join(ctx.attr.sub_files))
     s += _var("SUB_SED", "\n".join(["s|%%" + k + "%%|" + v + "|g" for k, v in ctx.attr.sub_list.items()]))
     s += _var("PATHFIX", "yes" if ctx.attr.pathfix else "")
     s += _var("INFO", " ".join(ctx.attr.info))
     s += _var("REMOVE_LA", "yes" if ctx.attr.remove_la else "")
-    exports = ["export %s=%s" % (k, _dq(v)) for k, v in ctx.attr.env.items()]
+    s += _var("RC_SUBR", " ".join(ctx.attr.rc_subr))
+    s += _var("PERL_FLAVOR", ctx.attr.perl_flavor)
+    s += _var("PERL_VER", ctx.attr.perl_ver)
+    s += _var("PERL_SCRIPT", ctx.attr.perl_script)
+    s += _var("RUBY_VER", ctx.attr.ruby_ver)
+    s += _var("GEM_NAME", ctx.attr.gem_name)
+    s += _var("GEM_DOCS", "yes" if ctx.attr.gem_docs else "")
+    exports = ["export %s=%s" % (k, _dq_env(v)) for k, v in ctx.attr.env.items()]
     s += _var("ENV_EXPORTS", "\n".join(exports) if exports else ":")
     for hook in ["post_patch", "pre_configure", "post_configure", "pre_build", "post_build", "pre_install", "post_install", "post_install_options"]:
         s += _var(hook.upper(), "\n".join(getattr(ctx.attr, hook)))
@@ -87,14 +96,11 @@ def _port_build_impl(ctx):
     ctx.actions.run(
         executable = "/bin/sh",
         arguments = [ctx.file._driver.path, env.path],
-        inputs = depset(inputs + dep_roots + tool_roots + [env]),
+        inputs = depset(inputs + dep_roots + [env]),
         outputs = [stage],
         mnemonic = "PortBuild",
         progress_message = "Building port %s" % ctx.attr.portname,
-        # A build system whose tools are all toolchain ports runs with the FreeBSD base PATH only; the others still
-        # see the PATH of --action_env (the prefix the host's /usr/local/bin is on).
-        use_default_shell_env = not ctx.attr.host_tools_off,
-        env = BASE_ENV if ctx.attr.host_tools_off else {},
+        use_default_shell_env = True,
         execution_requirements = {"requires-network": "0"},
     )
     return [DefaultInfo(files = depset([stage]))]
@@ -103,16 +109,13 @@ port_build = rule(
     implementation = _port_build_impl,
     attrs = {
         "portname": attr.string(mandatory = True),
-        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "cargo"]),
+        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "cargo", "perl_mm", "perl_build", "gem"]),
         "src": attr.label(mandatory = True, allow_files = True),
         "patches": attr.label_list(allow_files = True),
         "dist_patches": attr.label_list(allow_files = True),
         "dist_patch_args": attr.string_dict(),
         "files": attr.label_list(allow_files = True),
         "deps": attr.label_list(providers = [PortInfo]),
-        "tools": attr.label_list(providers = [PortInfo], doc = "ports whose programs run during the build (the toolchain); they are put on PATH, never mixed into the include and library paths"),
-        "host_tools_off": attr.bool(default = False, doc = "the action sees the FreeBSD base PATH only (all tools are toolchain ports)"),
-        "host_tools": attr.bool(default = False, doc = "transition only: allow a build tool that is not among the tools to come from the host PATH"),
         "configure_args": attr.string_list(),
         "make_args": attr.string_list(),
         "cmake_args": attr.string_list(),
@@ -127,13 +130,22 @@ port_build = rule(
         "shebang_files": attr.string_list(),
         "shebang_interp": attr.string(default = "python3.12"),
         "cargo_features": attr.string_list(),
+        "cargo_install_paths": attr.string_list(default = ["."], doc = "CARGO_INSTALL_PATH: the crates to install, relative to the sources"),
         "crates": attr.label(allow_files = True, doc = "the .crate distfiles of a cargo port"),
         "wrksrc_subdir": attr.string(),
         "docsdir_name": attr.string(),
         "datadir_name": attr.string(),
+        "dirs": attr.string_dict(doc = "DATADIR, ETCDIR, WWWDIR ... when the Makefile sets them, relative to the prefix"),
         "sub_files": attr.string_list(),
         "sub_list": attr.string_dict(),
         "remove_la": attr.bool(default = False),
+        "rc_subr": attr.string_list(doc = "USE_RC_SUBR: rc.d scripts made from files/<name>.in"),
+        "perl_flavor": attr.string(doc = "makemaker, modbuild, modbuildtiny or distbuild (USE_PERL5)"),
+        "perl_ver": attr.string(default = "5.42"),
+        "perl_script": attr.string(),
+        "ruby_ver": attr.string(default = "3.4"),
+        "gem_name": attr.string(),
+        "gem_docs": attr.bool(default = False),
         "pathfix": attr.bool(default = False, doc = "kept for readability: fixup-lib-pkgconfig always runs"),
         "info": attr.string_list(doc = "INFO"),
         "native_inputs": attr.label_keyed_string_dict(allow_files = True),
@@ -175,11 +187,17 @@ def _port_install_impl(ctx):
         args += ["--info", i]
     for d in ctx.attr.tolerate_unlisted:
         args += ["--tolerate-unlisted", d]
+    for d in ctx.attr.auto_files:
+        args += ["--auto-file", d]
+    for d in ctx.attr.auto_dirs:
+        args += ["--auto-dir", d]
+    if ctx.attr.perl_packlist:
+        args.append("--perl-packlist")
     for k, v in ctx.attr.plist_sub.items():
         args += ["--sub", "%s=%s" % (k, v)]
     ctx.actions.run(
         executable = "/bin/sh",
-        arguments = ["-c", 'exec %s "$@"' % PLIST_PYTHON, "plist", ctx.file._plist_py.path] + args,
+        arguments = ["-c", 'exec python3.12 "$@"', "plist", ctx.file._plist_py.path] + args,
         inputs = inputs,
         outputs = [out, lst],
         mnemonic = "PortPlist",
@@ -201,20 +219,16 @@ port_install = rule(
         "docs": attr.string_list(doc = "PORTDOCS"),
         "examplesdir": attr.string(),
         "examples": attr.string_list(doc = "PORTEXAMPLES"),
+        "auto_files": attr.string_list(doc = "files the framework adds to the plist (gem specification)"),
+        "auto_dirs": attr.string_list(doc = "directories whose files the framework adds to the plist (gem files)"),
+        "perl_packlist": attr.bool(default = False, doc = "USES=perl5: .packlist files are added to the plist"),
         "tolerate_unlisted": attr.string_list(doc = "directories whose files absent from the plist are not packaged"),
         "_plist_py": attr.label(default = "//bazel:driver/plist.py", allow_single_file = True),
     },
 )
 
-def port(name, portname, system, src, plist = None, plist_files = [], plist_sub = {}, autoplist = False, info = [], docsdir = "", docs = [], examplesdir = "", examples = [], tolerate_unlisted = [], deps = [], patches = [], files = [], target_compatible_with = [], tools = None, **kwargs):
-    """One port: `:<name>_stage` is the DESTDIR tree and `:<name>` the checked package contents.
-
-    `tools` are the ports whose programs the build runs; by default the toolchain of the build system
-    (//bazel/toolchain:BUILD.bazel, TOOLCHAIN in toolchain.bzl). A port that is itself one of the tools
-    must not list itself: the toolchain list in toolchain.bzl names such ports and they are skipped.
-    """
-    if tools == None:
-        tools = [t for t in toolchain_for(system) if t != "//" + native.package_name() + ":" + name]
+def port(name, portname, system, src, plist = None, plist_files = [], plist_sub = {}, autoplist = False, auto_files = [], auto_dirs = [], perl_packlist = False, info = [], docsdir = "", docs = [], examplesdir = "", examples = [], tolerate_unlisted = [], deps = [], patches = [], files = [], target_compatible_with = [], **kwargs):
+    """One port: `:<name>_stage` is the DESTDIR tree and `:<name>` the checked package contents."""
     port_build(
         name = name + "_stage",
         portname = portname,
@@ -224,9 +238,6 @@ def port(name, portname, system, src, plist = None, plist_files = [], plist_sub 
         files = files,
         info = info,
         deps = deps,
-        tools = tools,
-        host_tools = not hermetic(system),
-        host_tools_off = hermetic(system),
         target_compatible_with = target_compatible_with,
         **kwargs
     )
@@ -237,6 +248,9 @@ def port(name, portname, system, src, plist = None, plist_files = [], plist_sub 
         plist_files = plist_files,
         plist_sub = plist_sub,
         autoplist = autoplist,
+        auto_files = auto_files,
+        auto_dirs = auto_dirs,
+        perl_packlist = perl_packlist,
         info = info,
         docsdir = docsdir,
         docs = docs,
