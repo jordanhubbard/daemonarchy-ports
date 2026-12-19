@@ -383,6 +383,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | main after #175 | 21,488 (60.2%) | |
 | `USE_PYTHON=distutils` (system `python_distutils`) | 23,070 (64.6%) | +1,582 |
 | `USES=go:modules` with vendored dependencies (system `go`) | 23,167 (64.9%) | +97 |
+| `USES=qt`/`qmake`, `USE_QT` (system `qmake`, Qt tables) | 23,552 (66.0%) | +385 |
 
 ### `python_distutils`
 
@@ -434,4 +435,30 @@ Built on amd64 and aarch64, plist matched: devel/yaegi, devel/golint, www/websoc
 benchmarks/vegeta (36 vendored modules, `-tags=netgo`, static) and shells/antibody (8 modules). The Go toolchain on the workers
 is the FreeBSD `go127` package unpacked into the home directory and put on the action PATH (`--action_env=PATH=...`); no
 host state was changed.
+
+### Qt: `USES=qt:5|6`, `USE_QT`, `USES=qmake`
+
+- **Tables**: `Tools/bazel/frameworks.py` reads `Mk/Uses/qt.mk` (`qt-<component>_PORT` lines, the `_USE_QT_COMMON`/`_USE_QT5_ONLY`/`_USE_QT6_ONLY`
+  lists, the sql driver loops) and turns the `USE_QT` words into dependency ports (`:build` and `:run` suffixes are honoured, `:test`
+  is not built). An unknown component is reported. The Qt ports themselves (`USES=qt-dist`, 109) are not converted: Qt comes from
+  the host's `/usr/local` until they are, as the other unconverted dependencies do.
+- **What the framework adds**: `QT_SELECT=qtN`, `QMAKEMODULES`, `LDFLAGS += -Wl,--undefined-version`, and the plist substitutions
+  `QT_BINDIR`, `QT_INCDIR`, `QT_LIBDIR`, `QT_ARCHDIR`, `QT_PLUGINDIR`, `QT_LIBEXECDIR`, `QT_IMPORTDIR`, `QT_QMLDIR`, `QT_SBOMDIR`,
+  `QT_DATADIR`, `QT_DOCDIR`, `QT_L10NDIR`, `QT_EXAMPLEDIR`, `QT_TESTDIR`, `QT_MKSPECDIR`, `QT_TOOLDIR` (not the cmake and etc ones, as
+  `qt.mk` does). `QT_*DIR`, `MOC`, `RCC`, `UIC`, `QMAKE`, `LRELEASE`, `LUPDATE`, `LCONVERT` and `QMAKESPEC` are known to recipes.
+  Ports that only add `USE_QT` to a cmake or meson build are ordinary cmake or meson ports with these dependencies.
+- **`qmake` system**: `qmake` is run as `qmake.mk` runs it (`-spec freebsd-clang`, `QMAKE_CC` ... `PREFIX`, `CONFIG+=release`,
+  `-recursive` unless `norecursive`, `outsource` builds in `$WRKDIR/.build`, `QMAKE_ARGS` and `QMAKE_CONFIGURE_ARGS` of the port), then gmake
+  builds and installs with `INSTALL_ROOT` (`DESTDIRNAME`). Qt 5 ports get `qmake:build` as `qmake.mk` adds it. `CPPFLAGS` (the
+  dependency prefixes) go to `QMAKE_CFLAGS`/`QMAKE_CXXFLAGS`, because qmake knows only the include path of its own spec.
+  `QMAKE_ENV`, `QMAKE_SOURCE_PATH`, `QMAKE_VERBOSE` and `WITH_DEBUG` are reported. The plist substitution `DEBUG` is `@comment `.
+- **`PORT_LOCALBASE`**: the driver reads the prefix of the host's installed Qt, cmake and libraries from `PORT_LOCALBASE`
+  (`--action_env=PORT_LOCALBASE=...`, default `/usr/local`; `PREFIX` and the plist are not affected). This is how the aarch64 VM, which
+  has no Qt and where the user has no root, was verified: the FreeBSD qt6-base, cmake and ninja packages and their dependencies
+  were unpacked in the home directory (Qt 6's qmake and cmake files are relocatable).
+
+Verified: amd64 (qmake) games/iqpuzzle, archivers/arqiver, audio/qaudiosonar, sysutils/qtpass, cad/veroroute, x11-toolkits/qt6pas; (cmake with Qt) games/peg-e, games/simsu, games/gottet, devel/kdsingleapplication, graphics/kcolorpicker, www/kdsoap. aarch64: qmake graphics/phototonic and cad/veroroute and cmake graphics/kcolorpicker, x11-toolkits/qhotkey plist-matched. On aarch64, ports that install into Qt's own tree (kdsingleapplication, kdsoap, qt6pas) mismatch only because the relocated home-directory Qt reports different install dirs; games/quackle fails in do-install (a non-Qt install recipe, not yet examined).
+
+Not converted: `USE_KDE` and `USES=kde` (649, and more among the ports that also use Qt: a KDE framework table is the next step), `qt-dist`
+(109), `pyqt` (27), `QMAKE_SOURCE_PATH` (15), `lxqt` master sites (17), `USES=tex`. Qt 5 ports are generated but not built: the workers have no Qt 5.
 

@@ -102,6 +102,10 @@ def _port_build_impl(ctx):
     s += _var("RUBY_VER", ctx.attr.ruby_ver)
     s += _var("PYSETUP", ctx.attr.pysetup)
     s += _var("GO_VERSION", ctx.attr.go_version)
+    s += _var("QT_VERSION", ctx.attr.qt_version)
+    s += _var("QMAKE_FLAGS", " ".join(ctx.attr.qmake_flags))
+    s += _var("QMAKE_ARGS", _qlist(ctx.attr.qmake_args))
+    s += _var("QMAKE_CONFIGURE_ARGS", _qlist(ctx.attr.qmake_configure_args))
     s += _var("GO_TARGET", " ".join(ctx.attr.go_target))
     s += _var("GO_BUILDFLAGS", _qlist(ctx.attr.go_buildflags))
     s += _var("GEM_NAME", ctx.attr.gem_name)
@@ -141,7 +145,7 @@ port_build = rule(
     implementation = _port_build_impl,
     attrs = {
         "portname": attr.string(mandatory = True),
-        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "python_distutils", "go", "cargo", "recipe", "perl_mm", "perl_build", "gem"]),
+        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "python_distutils", "go", "qmake", "cargo", "recipe", "perl_mm", "perl_build", "gem"]),
         "src": attr.label(mandatory = True, allow_files = True),
         "patches": attr.label_list(allow_files = True),
         "dist_patches": attr.label_list(allow_files = True),
@@ -165,6 +169,10 @@ port_build = rule(
         "go_version": attr.string(default = "1.27", doc = "USES=go: the Go version (go126, go127 ...)"),
         "go_target": attr.string_list(doc = "GO_TARGET: package[:install name] of each program"),
         "go_buildflags": attr.string_list(doc = "GO_BUILDFLAGS with the flags Mk/Uses/go.mk adds"),
+        "qt_version": attr.string(default = "6", doc = "USES=qt|qmake|qt-dist: the Qt major version (5 or 6)"),
+        "qmake_flags": attr.string_list(doc = "USES=qmake arguments: norecursive, outsource, no_env"),
+        "qmake_args": attr.string_list(doc = "QMAKE_ARGS the port adds to the default qmake arguments"),
+        "qmake_configure_args": attr.string_list(doc = "QMAKE_CONFIGURE_ARGS: passed to qmake after everything else"),
         "pysetup": attr.string(default = "setup.py", doc = "PYSETUP: the setup script of a python_distutils port"),
         "shebang_files": attr.string_list(),
         "shebang_interp": attr.string(default = "python3.12"),

@@ -20,6 +20,7 @@ TOOLCHAIN = {
     "python_pep517": [],
     "python_distutils": [],
     "go": [],
+    "qmake": ["//devel/gmake:pkg"],
     "cargo": [],
 }
 

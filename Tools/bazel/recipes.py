@@ -208,7 +208,7 @@ def make_free_system(p, gmake):
 
 
 # Which hooks the driver can run for which build system (bazel/driver/port_build.sh).
-REPLACES_BUILD = ('make', 'gnu_configure', 'cmake', 'meson', 'recipe', 'python_distutils', 'go')   # do-build / do-install replace the default step
+REPLACES_BUILD = ('make', 'gnu_configure', 'cmake', 'meson', 'recipe', 'python_distutils', 'go', 'qmake')   # do-build / do-install replace the default step
 
 
 def unsupported_hooks(system, present):
@@ -246,6 +246,19 @@ def seed(p):
         p.vars.update({'NO_BUILD': 'yes', 'NO_INSTALL': 'yes', 'NO_ARCH': 'yes'})
     for n in ('DATADIR', 'DOCSDIR', 'EXAMPLESDIR', 'WWWDIR', 'ETCDIR'):
         p.vars.setdefault(n + '_REL', '${%s:S,^${PREFIX}/,,}' % n)
+    qa = [x for n in ('qt', 'qmake', 'qt-dist') for u in p.expand(p.vars.get('USES', '')).split() if u.split(':')[0] == n
+          for a in u.split(':')[1:] for x in a.split(',')]
+    qv = [x for x in qa if x in ('5', '6')]
+    if qv:
+        import frameworks
+        for k, v in frameworks.qt_dirs(qv[0]).items():
+            p.vars.setdefault('QT_%sDIR_REL' % k, v)
+            p.vars.setdefault('QT_%sDIR' % k, '${PREFIX}/' + v)
+        for tool, sub in (('LCONVERT', 'BIN/lconvert'), ('LRELEASE', 'BIN/lrelease'), ('LUPDATE', 'BIN/lupdate'), ('QMAKE', 'BIN/qmake'),
+                          ('MOC', 'TOOL/moc'), ('RCC', 'TOOL/rcc'), ('UIC', 'TOOL/uic')):
+            d, _, n = sub.partition('/')
+            p.vars.setdefault(tool, '${QT_%sDIR}/%s' % (d, n))
+        p.vars.setdefault('QMAKESPEC', '${QT_MKSPECDIR}/freebsd-clang')
     if 'fonts' in uses:
         p.vars.setdefault('FONTNAME', '${PORTNAME}')
         p.vars.setdefault('FONTSDIR', '${PREFIX}/share/fonts/${FONTNAME}')

@@ -226,3 +226,17 @@ audio/murmur-cli
 benchmarks/vegeta
 dns/rdap
 shells/antibody
+games/iqpuzzle
+archivers/arqiver
+audio/qaudiosonar
+sysutils/qtpass
+games/peg-e
+games/simsu
+games/gottet
+cad/veroroute
+x11-toolkits/qt6pas
+devel/kdsingleapplication
+graphics/kcolorpicker
+www/kdsoap
+graphics/phototonic
+x11-toolkits/qhotkey
