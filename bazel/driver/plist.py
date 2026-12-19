@@ -97,7 +97,9 @@ if a.docs and a.docsdir and subs.get('PORTDOCS', '') == '':
     expected += auto_list(a.docsdir, a.docs)
 if a.examples and a.examplesdir and subs.get('PORTEXAMPLES', '') == '':
     expected += auto_list(a.examplesdir, a.examples)
-expected += ['share/info/%s.info.gz' % i for i in a.info if 'share/info/%s.info.gz' % i in actual]
+for i in a.info:
+    # the info file and the pieces texinfo splits it into (name.info-1.gz ...)
+    expected += [f for f in actual if f == 'share/info/%s.info.gz' % i or (f.startswith('share/info/%s.info-' % i) and f.endswith('.gz'))]
 if a.autoplist:
     expected = list(actual)
 exp = sorted(set(expected))

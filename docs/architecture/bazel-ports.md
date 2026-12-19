@@ -112,8 +112,26 @@ Rules (`bazel/ports.bzl`, `bazel/fetch.bzl`, `bazel/extensions.bzl`):
 - Every port exposes `//<category>/<port>:pkg`. Per-architecture differences (`ONLY_FOR_ARCHS`, `PLIST_SUB`
   such as dmidecode's `X86`) are `select()` on the CPU, produced by reading the Makefile for both architectures.
 
-Host build tools (gmake, cmake, ninja, meson, cargo, python 3.12) are prerequisites on the PATH of the
-Bazel action for now. They are themselves ports, so the rollout converts them early and the rules then take
+Build tools are toolchain ports (`bazel/toolchain.bzl`). `port()` gives every port the tools of its build system
+as `tools = [...]`: their package contents are merged into a root of their own, put first on PATH with their
+libraries on LD_LIBRARY_PATH, and kept out of the include and library paths of the port's dependencies. Scripts
+in that root have their `#!/usr/local/bin/...` lines pointed at the same root. A build system listed in
+`HERMETIC` runs with the FreeBSD base PATH only; a tool that is missing is an error naming the port to add.
+Status: `gmake` is a toolchain port (the first gmake builds itself with its own `build.sh`, so no host make is
+needed), and `make`, `gnu_configure` and `stage` builds are hermetic. `cmake`, `meson`, `python_pep517` and
+`cargo` builds still use host tools, reported in the log; the plist checker and the PEP 517 installer run on one
+bootstrap Python (`PLIST_PYTHON`) until `lang/python312` is a Bazel-built port.
+
+Bootstrap strategy for the compilers that need a compiler to build: Go and Rust are built from source by the
+upstream process, starting from the prebuilt stage0 that the ports themselves pin by SHA-256 (`lang/go126/distinfo`
+lists `go1.25.14.freebsd-{amd64,arm64}.tar.gz`; `lang/rust/distinfo` lists the `rustc`, `rust-std` and `cargo`
+bootstrap archives). Building them from C alone is not feasible (Go needs Go, Rust needs Rust and LLVM); the
+bootstrap archive is a pinned `port_fetch` distfile, unpacked in the build action, and the result is the
+toolchain port. Host build tools (cmake, ninja, meson, cargo, python 3.12) remain prerequisites until their ports
+are converted: their conversion is blocked on the reader, see the status below.
+
+Previously: host build tools (gmake, cmake, ninja, meson, cargo, python 3.12) were prerequisites on the PATH of
+the Bazel action. They are themselves ports, so the rollout converts them early and the rules then take
 them as labels. Nix packaging (`nix_package`) and the `/usr/obj`-style output layout are built on top of
 `port_install` outputs and follow the pattern of the src module.
 
@@ -132,6 +150,22 @@ crates from distinfo). Each one builds from the checksum-verified distfiles and 
 its `pkg-plist` (or, for the autoplist and `PLIST_FILES` ports, the list it declares), on amd64 and on aarch64.
 Not in the pilot: go (no toolchain on the workers yet; the design is a module-cache repository built from
 the `go/` entries of distinfo), perl and ruby gems.
+
+### Toolchain and base closure status (2026-12-19)
+
+Converted and verified on amd64 and aarch64 with the plist matching, using Bazel-built gmake and the FreeBSD base
+only: devel/gmake, devel/xxhash, devel/libatomic_ops, textproc/expat2, www/libnghttp2, devel/py-wheel,
+devel/py-installer (and the pilot ports that need no cmake, meson or cargo).
+
+Static base closure (64 ports found by following BUILD/LIB/RUN dependencies from the base profile; 73 once the
+dependencies implied by `USES` are added): 12 convert today; the others are held by, in order of ports unlocked:
+symbolic `MASTER_SITES` (CPAN, GNOME, SF, GNU/<dir>, GNUPG, KERNEL_ORG, DEBIAN, LOCAL, PYTHON), `PORT_OPTIONS:M..`
+conditions the reader leaves undecided, `.for` loops, `:C` and `:On` modifiers, `EXTRA_PATCHES`, `USE_RC_SUBR`,
+`USE_GNOME`, `do-install`/`do-build` bodies (ninja, samurai, xmlcharent), `${PKGBASE}`, `${RLN}`, GitHub
+distfile names with `GH_TAGNAME` (`_GH0`), and `devel/bazel9` (go and java). Toolchain ports held by the same list:
+cmake-core (`bootstrap` as configure command, a `${_CMAKE_VERSION}` from `Mk/`), python312 (options,
+`.for`, `EXTRA_PATCHES`), perl5 (`.for`, CPAN), rust and go (`:U${ARCH}`, `.for`), meson (`${GCC_DEFAULT}`),
+m4, flex and autoconf (need `print/texinfo`, which needs perl5), bison and libunistring (need `textproc/gsed`).
 
 ## 4. Rollout, in order
 

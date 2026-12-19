@@ -54,12 +54,30 @@ mkdir -p "$DEPROOT$PREFIX"
 for d in ${DEP_TREES:-}; do cp -RLp "$(abs "$d")/." "$DEPROOT/"; done
 DEPLOCAL="$DEPROOT$PREFIX"
 
+# Tools: the toolchain ports (gmake, cmake, ninja, meson, python, cargo ...) are merged into a root of their own and
+# put on PATH, with their libraries on LD_LIBRARY_PATH. Scripts in them name /usr/local/bin/<interpreter> in their
+# #! line; the copies in this root are rewritten to name the interpreter in the same root.
+TOOLROOT="$WRKDIR/toolroot"
+TOOLLOCAL="$TOOLROOT$PREFIX"
+mkdir -p "$TOOLLOCAL"
+for d in ${TOOL_TREES:-}; do cp -RLp "$(abs "$d")/." "$TOOLROOT/"; done
+chmod -R u+w "$TOOLROOT"
+if [ -n "${TOOL_TREES:-}" ]; then
+    for f in "$TOOLLOCAL"/bin/* "$TOOLLOCAL"/sbin/*; do
+        [ -f "$f" ] && [ ! -L "$f" ] || continue
+        case $(head -c 2 "$f") in
+        '#!') sed -i .bak -E "1s,^#![[:space:]]*$PREFIX/,#!$TOOLLOCAL/," "$f"; rm -f "$f.bak" ;;
+        esac
+    done
+fi
+
 # Tool definitions that recipes of the port expect (bsd.port.mk names, defined here as plain commands).
 SH=/bin/sh; SED=sed; LN=ln; RM=rm; MV=mv; CP=cp; ECHO=echo; ECHO_CMD=echo; TRUE=true; FIND=find; CHMOD=chmod; TOUCH=touch
 MKDIR="mkdir -p"; RMDIR="rmdir"; STRIP_CMD=strip; GMAKE=gmake; CAT=cat; TR=tr; GREP=grep
 INSTALL_PROGRAM="install -m 555"; INSTALL_SCRIPT="install -m 555"; INSTALL_DATA="install -m 0644"; INSTALL_MAN="install -m 0644"
 INSTALL_LIB="install -m 0644"
 SETENV=env
+AWK=awk; MAKEINFO=makeinfo; PERL=perl; PYTHON_CMD=python3.12; GREP_CMD=grep; SORT=sort; BASENAME=basename; DIRNAME=dirname
 REINPLACE_CMD="sed -i .bak"
 DOCSDIR="$PREFIX/share/doc/${DOCSDIR_NAME:-$PORTNAME}"
 EXAMPLESDIR="$PREFIX/share/examples/${DOCSDIR_NAME:-$PORTNAME}"
@@ -73,7 +91,32 @@ _cpt() { find "$1" -type f ! -name '*.bak' | cpio -dumpl "$2" >/dev/null 2>&1; }
 export PREFIX LOCALBASE STAGEDIR WRKDIR WRKSRC FILESDIR DOCSDIR EXAMPLESDIR DATADIR ETCDIR
 
 JOBS=${PORT_JOBS:-4}
-need() { command -v "$1" >/dev/null 2>&1 || { echo "port_build: host tool '$1' is not installed (package: ${2:-$1})" >&2; exit 2; }; }
+# need TOOL [PORT]: the tool must come from a toolchain port. With host_tools set (transition) the host PATH may
+# provide it; otherwise a missing tool is an error that names the toolchain port to add.
+need() {
+    p=$(command -v "$1" 2>/dev/null) || p=
+    case $p in
+    "$TOOLROOT"/*) return 0 ;;
+    esac
+    if [ -n "$p" ] && [ -n "${HOST_TOOLS:-}" ]; then
+        echo "port_build: note: host tool '$1' ($p) is used; not yet a toolchain port" >&2
+        return 0
+    fi
+    # GNU make builds itself without make (its build.sh), so the first gmake needs no host tool: it is built in
+    # a copy of the source tree and only used for the real build of the same tree.
+    if [ "$1" = gmake ] && [ -x "$WRKSRC/build.sh" ]; then
+        echo "==> bootstrapping gmake with build.sh"
+        mkdir -p "$WRKDIR/boot/bin" "$WRKDIR/bootsrc"
+        cp -Rp "$WRKSRC/." "$WRKDIR/bootsrc/"
+        ( cd "$WRKDIR/bootsrc" && CONFIG_SHELL=/bin/sh ./configure --disable-nls --without-guile >/dev/null && ./build.sh >/dev/null ) || exit 2
+        cp "$WRKDIR/bootsrc/make" "$WRKDIR/boot/bin/gmake"
+        rm -rf "$WRKDIR/bootsrc"
+        PATH="$WRKDIR/boot/bin:$PATH"; export PATH
+        return 0
+    fi
+    echo "port_build: tool '$1' is not provided by a toolchain port (add ${2:-$1} to TOOLCHAIN in bazel/toolchain.bzl)" >&2
+    exit 2
+}
 
 # Compiler environment as the ports framework sets it, with dependency prefixes first.
 CC=${CC:-cc}; CXX=${CXX:-c++}
@@ -82,8 +125,10 @@ CXXFLAGS="$CFLAGS${CXXFLAGS_EXTRA:+ $CXXFLAGS_EXTRA}"
 CPPFLAGS="-I$DEPLOCAL/include${CPPFLAGS_EXTRA:+ $CPPFLAGS_EXTRA}"
 LDFLAGS="-L$DEPLOCAL/lib${LDFLAGS_EXTRA:+ $LDFLAGS_EXTRA}"
 PKG_CONFIG_PATH="$DEPLOCAL/libdata/pkgconfig:$DEPLOCAL/lib/pkgconfig:$DEPLOCAL/share/pkgconfig"
-PATH="$DEPLOCAL/bin:$PATH:/sbin:/usr/sbin"
-export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS PKG_CONFIG_PATH PATH
+PATH="$TOOLLOCAL/bin:$TOOLLOCAL/sbin:$DEPLOCAL/bin:$PATH:/sbin:/usr/sbin"
+LD_LIBRARY_PATH="$TOOLLOCAL/lib:$DEPLOCAL/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+PYTHONPATH="$DEPLOCAL/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"
+export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS PKG_CONFIG_PATH PATH LD_LIBRARY_PATH PYTHONPATH
 # MAKE_ENV / CONFIGURE_ENV style variables
 eval "${ENV_EXPORTS:-:}"
 
