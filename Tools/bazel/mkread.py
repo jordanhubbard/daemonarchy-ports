@@ -212,7 +212,14 @@ def java_defaults(p):
         for n, t in (('JAVAC', 'javac'), ('JAR', 'jar'), ('JAVA', 'java'), ('JAVADOC', 'javadoc'), ('JAVAP', 'javap'),
                      ('JAVA_KEYTOOL', 'keytool')):
             out.append('%s?=\t${JAVA_HOME}/bin/%s' % (n, t))
-        out.append('RUN_DEPENDS+=\t${JAVA_HOME}/bin/java:${JAVA_PORT}')
+        out.append('RUN_DEPENDS+=\t${LOCALBASE}/openjdk%d/bin/java:${JAVA_PORT}' % pick)
+    # USES=java:ant: the default do-build runs ant (the JDK and ant are host tools of the build driver)
+    ja = [x for u in uses.split() if u.split(':')[0] == 'java' for a in u.split(':')[1:] for x in a.split(',')]
+    if 'ant' in ja:
+        out += ['DESTDIRNAME=\t-Dfreebsd.ports.destdir', 'ANT=\tant', 'ALL_TARGET?=']
+        if 'do-build' not in p.recipes:
+            out += ['do-build:', '\t@cd ${BUILD_WRKSRC} && ant ' + ' '.join(
+                x for x in (p.expand(p.vars.get('MAKE_ARGS', '')), p.expand(p.vars.get('ALL_TARGET', ''))) if x.strip())]
     return out
 
 

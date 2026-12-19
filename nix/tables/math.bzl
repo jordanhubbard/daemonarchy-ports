@@ -2,6 +2,7 @@
 ROWS = [
     "math/hexowl|1.5.1_20||",
     "math/jlatexmath|1.0.7_3||x",
+    "math/jtransforms|2.4_3||",
     "math/lp_solve|5.5.2.5_1||x",
     "math/lrcalc|2.1||x",
     "math/polyclipper|1.2.6||x",

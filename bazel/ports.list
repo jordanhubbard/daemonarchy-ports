@@ -286,3 +286,16 @@ textproc/xerces-j
 graphics/jalbum
 lang/pkl
 java/visualvm
+java/jcalendar
+devel/statcvs
+math/jtransforms
+java/jgraphx
+textproc/fop
+sysutils/gotop
+security/mkcert
+devel/woodpecker-plugin-git
+sysutils/goreman
+sysutils/helm-docs
+www/oauth2-proxy
+net/toxiproxy-server
+security/enc

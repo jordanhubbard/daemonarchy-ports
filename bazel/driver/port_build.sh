@@ -98,6 +98,21 @@ mkdir -p "$DEPROOT$PREFIX"
 for d in ${DEP_TREES:-}; do cp -RLp "$(abs "$d")/." "$DEPROOT/"; done
 DEPLOCAL="$DEPROOT$PREFIX"
 
+# Java: the JDK (and ant, for USES=java:ant) are host tools of the build for now.  JAVA_HOME is the newest JDK of the
+# host that the framework accepts (the Makefile's ${JAVA_HOME} is this variable); ANT_HOME follows the ant on PATH.
+if [ -z "${JAVA_HOME:-}" ]; then
+    for _v in 25 21 17 11 8; do
+        for _b in "$LOCALBASE" /usr/local; do
+            if [ -x "$_b/openjdk$_v/bin/javac" ]; then JAVA_HOME="$_b/openjdk$_v"; break 2; fi
+        done
+    done
+fi
+if [ -n "${JAVA_HOME:-}" ]; then export JAVA_HOME; PATH="$JAVA_HOME/bin:$PATH"; JAVACMD="$JAVA_HOME/bin/java"; export JAVACMD; fi
+_ant=$(command -v ant 2>/dev/null) || _ant=
+if [ -n "$_ant" ] && [ -z "${ANT_HOME:-}" ] && [ -d "$(dirname "$_ant")/../share/java/apache-ant" ]; then
+    ANT_HOME=$(cd "$(dirname "$_ant")/../share/java/apache-ant" && pwd); export ANT_HOME
+fi
+
 # Tools: the toolchain ports (gmake, cmake, ninja, meson, python, cargo ...) are merged into a root of their own and
 # put on PATH, with their libraries on LD_LIBRARY_PATH. Scripts in them name /usr/local/bin/<interpreter> in their
 # #! line; the copies in this root are rewritten to name the interpreter in the same root.
@@ -472,6 +487,7 @@ go)
     command -v "$_go" >/dev/null 2>&1 || _go=go
     need "$_go" "go$(printf %s "${GO_VERSION:-1.27}" | tr -d .)"
     GOBIN_DIR="$WRKDIR/bin"; mkdir -p "$GOBIN_DIR"
+    GO_WRKDIR_BIN="$GOBIN_DIR"
     export GOPATH="$WRKDIR/gopath" GOBIN="$GOBIN_DIR" GOCACHE="$WRKDIR/gocache" GOTMPDIR="$WRKDIR" GOFLAGS=-modcacherw \
         GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GO111MODULE=on GOMAXPROCS="$JOBS"
     export CGO_ENABLED="${CGO_ENABLED:-1}" CGO_CFLAGS="${CGO_CFLAGS:+$CGO_CFLAGS }-I$DEPLOCAL/include -I$LOCALBASE/include" \
@@ -489,7 +505,7 @@ go)
     done
     fi
     run_hooks post-build "${POST_BUILD:-}"
-    if [ -z "${DO_INSTALL:-}" ]; then
+    if [ -z "${DO_INSTALL:-}" ] || [ -n "${GO_DEFAULT_INSTALL:-}" ]; then
     for t in $GO_TARGET; do
         dst=$(printf '%s\n' "$t" | sed -Ee 's/^[^:]*:([^:]+).*$/\1/' -e "s/^\.\$/$PORTNAME/")
         src=$(basename "$dst")

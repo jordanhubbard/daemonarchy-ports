@@ -219,6 +219,14 @@ def dists_of(p, distinfo, uses, extra):
     if fg is not None:
         fd, top, moves, fp = fg
         problems += fp
+        fsub = ex('DIST_SUBDIR')
+        if not fsub and v.get('GO_MODULE') and v.get('GO_MOD_DIST') and fd:
+            # Mk/Uses/go.mk: DIST_SUBDIR=go/<category>_<port>/<DISTNAME>, the name of the forge archive without its suffix
+            stem = re.sub(r'\.(tar\.\w+|tgz|zip)$', '', fd[0]['name'])
+            fsub = 'go/%s/%s' % (re.sub(r'[/]', '_', os.path.relpath(p.path, os.path.dirname(os.path.dirname(os.path.abspath(p.path))))), stem)
+        if fsub:
+            for d in fd:
+                d['name'] = fsub + '/' + d['name']
         dists += fd
         extra['wrksrc_top'] = top
         extra['moves'] = moves
@@ -281,15 +289,26 @@ def go_module_dists(root, origin, p, distinfo, dists, dp):
     module proxy and the dependency modules by `go mod download` at fetch time. Those are pinned in bazel/golock/<port>.json
     (Tools/bazel/golock.py). -> (dict of the lock or None, dists, problems)"""
     vs = p.vars
-    for var in ('GO_MOD_DIST', 'USE_GITHUB', 'GH_TUPLE', 'USE_GITLAB', 'GL_TUPLE', 'DISTFILES', 'MASTER_SITES', 'WRKSRC_SUBDIR', 'EXTRACT_ONLY', 'NO_EXTRACT'):
+    key = origin.replace('/', '_').replace('-', '_').replace('.', '_').replace('+', '_')
+    lock = os.path.join(root, 'bazel', 'golock', key + '.json')
+    if vs.get('GO_MOD_DIST'):
+        # the module's source is a forge tarball (USE_GITHUB/USE_GITLAB) that the port's own distfiles already name; go.mod is in it
+        if not (vs.get('USE_GITHUB') or vs.get('USE_GITLAB')) or any(vs.get(v) for v in ('GH_TUPLE', 'GL_TUPLE', 'DISTFILES', 'EXTRACT_ONLY', 'NO_EXTRACT')):
+            return None, dists, dp + ['GO_MOD_DIST together with %s is not modelled' % ('DISTFILES/GH_TUPLE' if vs.get('USE_GITHUB') or vs.get('USE_GITLAB') else 'a source that is not a forge tarball')]
+        if not os.path.exists(lock):
+            return None, dists, dp + ['GO_MODULE: no lock list of the dependency modules (generate bazel/golock/%s.json with Tools/bazel/golock.py)' % key]
+        lk = json.load(open(lock))
+        have = {d['name'] for d in dists}
+        if lk.get('source') != 'forge' or lk.get('dist') not in have:
+            return None, dists, dp + ['bazel/golock/%s.json is not for the distfile %s of the port' % (key, sorted(have)[:1])]
+        return {'label': '//bazel/golock:%s.json' % key, 'module': None, 'version': None, 'key': key}, dists, dp
+    for var in ('USE_GITHUB', 'GH_TUPLE', 'USE_GITLAB', 'GL_TUPLE', 'DISTFILES', 'MASTER_SITES', 'WRKSRC_SUBDIR', 'EXTRACT_ONLY', 'NO_EXTRACT'):
         if vs.get(var):
             return None, dists, dp + ['GO_MODULE together with %s is not modelled' % var]
     name, _, ver = p.expand(vs['GO_MODULE']).partition('@')
     ver = ver or p.lookup('DISTVERSIONFULL')
     if not name or not ver:
         return None, dists, dp + ['GO_MODULE without a version']
-    key = origin.replace('/', '_').replace('-', '_').replace('.', '_').replace('+', '_')
-    lock = os.path.join(root, 'bazel', 'golock', key + '.json')
     if not os.path.exists(lock):
         return None, dists, dp + ['GO_MODULE: no lock list of the dependency modules (generate bazel/golock/%s.json with Tools/bazel/golock.py)' % key]
     lk = json.load(open(lock))
@@ -467,8 +486,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
     for u in uses[ARCHES[0]]:
         if u.split(':')[0] == 'java':
             ja = [x for a in u.split(':')[1:] for x in a.split(',')]
-            if (set(ja) & {'ant', 'build', 'extract'}) or 'NO_BUILD' not in p0.vars:
-                problems.append('USES=java with a build (the JDK is not a toolchain port yet)')
+            if 'extract' in ja:
+                problems.append('USES=java:extract (the JDK runs during extraction)')
             if any(p0.vars.get(v) for v in ('USE_ANT', 'USE_JAVA')):
                 problems.append('USE_JAVA/USE_ANT is set')
     syst = system_of(p0, uses[ARCHES[0]])
@@ -628,7 +647,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         gver = [x for x in go_args(uses[ARCHES[0]]) if re.match(r'^\d\.\d\d$', x)]
         kw['go_version'] = gver[0] if gver else '1.27'
         if gomod:
-            kw['wrksrc'] = '%s@%s' % (gomod['module'], gomod['version'])
+            if gomod['module']:
+                kw['wrksrc'] = '%s@%s' % (gomod['module'], gomod['version'])
             kw['gomod'] = '@ports_hub//:%s_gomod' % gomod['key']
         kw['go_target'] = split_words(p0.expand(p0.vars.get('GO_TARGET', ''))) or [p0.expand(p0.vars['PORTNAME'])]
         tail = ['-buildmode=exe', '-v', '-trimpath']
@@ -697,6 +717,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         for var in ('CGO_ENABLED', 'CGO_CFLAGS', 'CGO_LDFLAGS'):
             if p0.vars.get(var):
                 env[var] = p0.expand(p0.vars[var])
+    if syst == 'go' and 'do-install' not in p0.recipes and any(re.match(r'^do-install-.+-(on|off)$', t) and p0.recipes[t] for t in p0.recipes):
+        env['GO_DEFAULT_INSTALL'] = 'yes'   # only do-install-<OPTION>-on recipes: they come after the framework's install of the binaries
     env.update(fw_env)
     if env:
         kw['env'] = env
@@ -749,7 +771,7 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         kw['no_wrksubdir'] = True
     if 'EXTRACT_ONLY' in p0.vars or 'NO_EXTRACT' in p0.vars:
         kw['extract_only'] = ([] if 'NO_EXTRACT' in p0.vars else split_words(p0.expand(p0.vars['EXTRACT_ONLY']))) or ['-']
-    if gomod:
+    if gomod and gomod['version']:
         kw['extract_only'] = [gomod['version'] + '.zip']
     if syst == 'recipe' and recipes.wrksrc_explicit(p0) is not None:
         kw['wrksrc'] = recipes.wrksrc_explicit(p0)

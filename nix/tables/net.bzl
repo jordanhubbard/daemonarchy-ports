@@ -8,5 +8,6 @@ ROWS = [
     "net/rubygem-octopress-deploy|1.3.0|textproc/rubygem-colorator|x",
     "net/sflowtool|6.10||x",
     "net/tcprtt|g20191022_1||x",
+    "net/toxiproxy-server|2.12.0_20||",
     "net/usbredir|0.13.0||x",
 ]

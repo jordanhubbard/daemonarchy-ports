@@ -71,7 +71,7 @@ EMPTY_ENV = ('MAKE_ENV', 'CONFIGURE_ENV', 'SCRIPTS_ENV', 'WRK_ENV', 'TEST_ENV')
 # Names the driver binds when the line runs.
 RUNTIME = {'STAGEDIR', 'WRKDIR', 'WRKSRC', 'FILESDIR', 'DOCSDIR', 'EXAMPLESDIR', 'DATADIR', 'ETCDIR', 'WWWDIR',
            'CC', 'CXX', 'CFLAGS', 'CXXFLAGS', 'CPPFLAGS', 'LDFLAGS', 'COPYTREE_SHARE', 'COPYTREE_BIN', 'TEST_WRKSRC',
-           'DESTDIR', 'DISTDIR'}
+           'DESTDIR', 'DISTDIR', 'GO_WRKDIR_BIN'}
 # Work directories that default to WRKSRC unless the Makefile sets them.
 WRKSRC_LIKE = ('BUILD_WRKSRC', 'INSTALL_WRKSRC', 'PATCH_WRKSRC', 'CONFIGURE_WRKSRC', 'EXTRACT_WRKDIR')
 # Commands of make itself: running one needs make in the build.
@@ -108,6 +108,11 @@ def translate_line(p, raw, problems):
     ln = ln.replace('$$', SENT)
     # Compiler variables are the driver's (the framework's flags plus the port's own additions), never the Makefile's alone.
     ln = re.sub(r'\$[{(](CFLAGS|CXXFLAGS|CPPFLAGS|LDFLAGS|CC|CXX)[})]', lambda m: '\x02%s\x03' % m.group(1), ln)
+    # The JDK's tools run from the JDK the driver found (JAVA_HOME of the host); installed files still name the framework's pick.
+    ln = re.sub(r'\$[{(]JAVA_HOME[})]/bin/', '\x02JAVA_HOME\x03/bin/', ln)
+    ln = re.sub(r'\$[{(](JAVA|JAVAC|JAR|JAVADOC|JAVAP|JAVA_KEYTOOL)[})]',
+                lambda m: '\x02JAVA_HOME\x03/bin/' + {'JAVA': 'java', 'JAVAC': 'javac', 'JAR': 'jar', 'JAVADOC': 'javadoc', 'JAVAP': 'javap',
+                                                      'JAVA_KEYTOOL': 'keytool'}[m.group(1)], ln)
     if AUTOMATIC.search(ln):
         problems.append('recipe uses a make automatic variable')
         return None

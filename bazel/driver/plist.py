@@ -134,5 +134,6 @@ for rel in exp:
     else:
         shutil.copy2(src, dst)
 for d in dirs:
-    os.makedirs(os.path.join(a.out, a.prefix, d), exist_ok=True)
+    # an absolute @dir (/var/log/x) belongs to the root of the image, a relative one to the prefix
+    os.makedirs(os.path.join(a.out, d.lstrip('/')) if d.startswith('/') else os.path.join(a.out, a.prefix, d), exist_ok=True)
 print('plist ok: %d files' % len(exp))

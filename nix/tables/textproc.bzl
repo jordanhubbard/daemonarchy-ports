@@ -5,6 +5,7 @@ ROWS = [
     "textproc/docbook-xsd|1.0b1||x",
     "textproc/el-hyphen|2005.10.17_1||x",
     "textproc/expat2|2.11.0_1||x",
+    "textproc/fop|2.8_4||",
     "textproc/gnugrep|3.12_1|devel/pcre2|x",
     "textproc/hexcode|1.0||x",
     "textproc/is-hyphen|2004.04.15_1||x",

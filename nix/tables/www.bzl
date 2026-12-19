@@ -18,6 +18,7 @@ ROWS = [
     "www/nginx-module-slowfs-cache|1.12||x",
     "www/nginx-module-subs-filter|0.6.5||x",
     "www/nginx-module-xss|0.07||x",
+    "www/oauth2-proxy|7.15.5_3||",
     "www/rubygem-erubi|1.13.1||x",
     "www/rubygem-requestjs-rails-rails72|0.0.14||x",
     "www/tinyproxy|1.11.3_1||x",
