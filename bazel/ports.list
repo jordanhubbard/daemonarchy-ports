@@ -248,3 +248,8 @@ sysutils/duf
 devel/esbuild
 devel/capslock
 security/gosec
+archivers/kf6-karchive
+textproc/kf6-kcodecs
+devel/kf6-kitemmodels
+x11-toolkits/kf6-kwidgetsaddons
+devel/kf6-threadweaver

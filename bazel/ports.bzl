@@ -103,6 +103,7 @@ def _port_build_impl(ctx):
     s += _var("PYSETUP", ctx.attr.pysetup)
     s += _var("GO_VERSION", ctx.attr.go_version)
     s += _var("QT_VERSION", ctx.attr.qt_version)
+    s += _var("KDE_VERSION", ctx.attr.kde_version)
     s += _var("QMAKE_FLAGS", " ".join(ctx.attr.qmake_flags))
     s += _var("QMAKE_ARGS", _qlist(ctx.attr.qmake_args))
     s += _var("QMAKE_CONFIGURE_ARGS", _qlist(ctx.attr.qmake_configure_args))
@@ -173,6 +174,7 @@ port_build = rule(
         "go_version": attr.string(default = "1.27", doc = "USES=go: the Go version (go126, go127 ...)"),
         "go_target": attr.string_list(doc = "GO_TARGET: package[:install name] of each program"),
         "go_buildflags": attr.string_list(doc = "GO_BUILDFLAGS with the flags Mk/Uses/go.mk adds"),
+        "kde_version": attr.string(doc = "USES=kde: the KDE Frameworks major version (5 or 6); the dependency trees are then on CMAKE_MODULE_PATH, as kde.mk does"),
         "qt_version": attr.string(default = "6", doc = "USES=qt|qmake|qt-dist: the Qt major version (5 or 6)"),
         "qmake_flags": attr.string_list(doc = "USES=qmake arguments: norecursive, outsource, no_env"),
         "qmake_args": attr.string_list(doc = "QMAKE_ARGS the port adds to the default qmake arguments"),

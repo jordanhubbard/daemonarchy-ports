@@ -373,7 +373,7 @@ Still blocked (first blocker): go and python without pep517 2,434; `USE_QT` 1,30
 `ocaml` 136; `EXTRA_PATCHES` 121. `USE_QT`/`USE_KDE`, cran, java, php, ocaml, imake, xorg-cat and linux are not started: each needs a
 framework table or a toolchain port (R, a JDK, php, ocaml, imake) that the rules can take as a tool.
 
-## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 66.9%)
+## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 68.5%)
 
 Measured with `mk2bazel.py --coverage` on the 35,689 ports of main after #175 (21,488 by this tool; the 21,494 of section 7 was
 measured on a tree with six more directories): each step is one pull request, the counts are cumulative.
@@ -385,6 +385,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | `USES=go:modules` with vendored dependencies (system `go`) | 23,167 (64.9%) | +97 |
 | `USES=qt`/`qmake`, `USE_QT` (system `qmake`, Qt tables) | 23,552 (66.0%) | +385 |
 | `GO_MODULE` with a checked-in lock list (`Tools/bazel/golock.py`) | 23,885 (66.9%) | +333 |
+| `USES=kde`, `USE_KDE` (KDE Frameworks/Plasma/Gear tables, cmake) | 24,447 (68.5%) | +562 |
 
 ### `python_distutils`
 
@@ -486,3 +487,26 @@ Verified: amd64 (qmake) games/iqpuzzle, archivers/arqiver, audio/qaudiosonar, sy
 Not converted: `USE_KDE` and `USES=kde` (649, and more among the ports that also use Qt: a KDE framework table is the next step), `qt-dist`
 (109), `pyqt` (27), `QMAKE_SOURCE_PATH` (15), `lxqt` master sites (17), `USES=tex`. Qt 5 ports are generated but not built: the workers have no Qt 5.
 
+
+### KDE: `USES=kde:5|6`, `USE_KDE`
+
+- **Tables**: `frameworks.kde` reads the `kde-<component>_PORT[56]` lines of `Mk/Uses/kde.mk` and turns `USE_KDE` words into dependency
+  ports (`${_KDE_VERSION}`, `${KDE_PLASMA_DEFAULT}` and `${_PLASMA_VER}` are resolved to the Frameworks version of the port and
+  Plasma 6; `:test` is not built; an unknown component is reported). Components that do not depend on the version (`ecm`,
+  `breeze-icons`) are those of KDE 6.
+- **What the framework adds**: `mkread.kde_defaults` gives a KDE port what `kde.mk` defines: the `KDE_*_VERSION`/`BRANCH`
+  variables, and for the categories `kde-frameworks`, `kde-plasma` and `kde-applications` the `PORTVERSION`, `PKGNAMEPREFIX`,
+  `MASTER_SITES` (`KDE/...`) and `DIST_SUBDIR` defaults, and for a Gear port with a `DOCS` option `DOCSDIR`, `PORTDOCS` and
+  `doctools:build`. cmake gets `-DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=true -DQT_MAJOR_VERSION=<n>` and `-DBUILD_TESTING:BOOL=false`
+  (unless `TEST_TARGET`); the driver adds the dependency trees and `PORT_LOCALBASE` to `CMAKE_MODULE_PATH` (`kde_version`). The plist
+  substitutions `KDE_PREFIX`, `KDE_FRAMEWORKS_VERSION`, `KDE_PLASMA_VERSION`, `KDE_APPLICATIONS_VERSION` (and the PIM/short
+  versions for Gear ports) are known.
+- **Not converted**: `KDE_INVENT` (a GitLab source), Qt 5 KDE ports (no Qt 5 on the workers), the components named by a loop over
+  `${_USE_..._ALL}` (the plasma metaports), and what the other generators do not model.
+
+Built on amd64 (msibsd, FreeBSD packages of Qt 6 and ECM in `/usr/local`) with the plist matched: archivers/kf6-karchive,
+textproc/kf6-kcodecs (gperf), devel/kf6-kitemmodels, x11-toolkits/kf6-kwidgetsaddons, devel/kf6-threadweaver. On aarch64 (yowza VM,
+Qt 6, qt6-tools, ECM, gperf and cmake unpacked from the FreeBSD packages in the home directory, `PORT_LOCALBASE`): karchive,
+kcodecs and threadweaver match; kitemmodels and kwidgetsaddons list files that go below Qt's own tree (`lib/qt6/qml`,
+`lib/qt6/plugins/designer`) and miss there only because of that relocated, partial Qt. ECM on the VM is the 6.31 package; its
+`ECMConfigVersion.cmake` was set to 6.32 because the ports ask for 6.32 and nothing of 6.32 is used.
