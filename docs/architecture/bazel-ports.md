@@ -547,3 +547,35 @@ sampled, devel/apache-ant (its distfile site is gone) and devel/slf4j (a `DISTFI
 `DISTDIR` does not reproduce) did not build. The two heavy Go ports security/lego and security/totp-cli were locked
 (`golock.py`); five more failed at generation time for causes in the port (a `go.work` file, a private dependency, a `.mod` that differs from
 distinfo).
+
+## 9. Nix packages of the ports (BAZEL-PORTS-NIX)
+
+Every converted port has a Nix package, made from the checked package contents of `port_install` the way the src module makes one
+per component (`nix_install`, `nix/install.bzl` there). The pieces are all in `nix/` and generated or written without make:
+
+- **`nix_port`** (`nix/nix_port.bzl`, `//nix:<category>_<port>`): takes the port's `:pkg` (the `usr/local` tree and the plist-matched file
+  list, so exactly what the plist check accepted is packaged) and writes `files.tar` (sorted, owner and time fixed), `install.list`
+  (`f <store mode> <real mode> <path>` and `s <path> <target>`), `plist`, `default.nix`, `builder.sh`, `needs.txt` (DT_NEEDED of every
+  ELF file), `provides.txt` (DT_SONAME) and `rdeps.txt`. One Python process per port (`nix/nixport.py`) reads the ELF dynamic section
+  itself, so a port with 20,000 files costs seconds. The package has the layout of the installed port under `$out/usr/local`; the real
+  mode, the plist and the origin are in `$out/nix-support`. The store cannot hold setuid or group/other-writable files, so the store
+  mode is 0555 for ELF files and `#!` scripts and 0444 for everything else (Bazel shows every output as 0555, so the staged modes
+  are not available to the rule: a port that installs a setuid program records 0555 until `port_install` passes modes on).
+- **Closure**: `nix_ports_index` (`//nix:ports`, `//nix:ports_verified`) writes `ports.nix`, an attribute set of all packages, each given
+  its run-time dependencies: the ports of `RUN_DEPENDS` and `LIB_DEPENDS` (and the interpreter of `USES=python|perl5`) that are converted,
+  and the package that provides each soname the ELF files need. `ports.unresolved` lists the sonames nobody provides (a library of
+  the host's `/usr/local`, until its port is converted) and `ports.report` the counts; a dependency cycle is broken at its closing edge
+  and reported. Builds run as root with the sandbox off, as the src Nix does (`nix/install-ports.sh`, whose header also describes the
+  rootless setup used on the aarch64 VM).
+- **Generator** (`Tools/bazel/nixports.py`): reads `bazel/ports.list` and each port's Makefile with `mkread.py` (both CPUs) and writes
+  `nix/tables/<category>.bzl` (one line per port, `origin|version|dependency origins|verified`, about 50 bytes a port: 24,000 ports are
+  a 1.2 MB table in 35 to 60 files, not a file per port) and `nix/tables.bzl`. `--check` fails when a table is out of date,
+  `--scale N` measures the tables for every Nth port of the whole tree without writing, `nix/check-nix.sh` checks that every listed
+  port has a row. `nix/verified.txt` (`origin cpu...`) names the ports built to a Nix package on the workers of a CPU;
+  `//nix:ports_verified` selects on the CPU. Adding ports to `bazel/ports.list`, running `mk2bazel.py` and then `nixports.py` is all
+  a new port needs.
+
+Verified: all 266 packages of the amd64 set that build were built with Nix as root and each holds exactly the files of its plist
+(`nix/install-ports.sh`: 266 packages laid out); 13 on aarch64 (the ports of the pilot), rootless, each equal to its
+plist. Not built: go ports (no Go toolchain on the workers) and the ports of `ports.list` that need Qt 5, so they have a row but no
+verified flag.
