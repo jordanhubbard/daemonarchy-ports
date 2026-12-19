@@ -15,3 +15,10 @@ textproc/jq
 textproc/libyaml
 textproc/ripgrep
 textproc/tinyxml2
+devel/gmake
+devel/py-wheel
+devel/py-installer
+www/libnghttp2
+textproc/expat2
+devel/xxhash
+devel/libatomic_ops
