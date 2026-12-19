@@ -5,6 +5,8 @@ port_install verify the stage against the port's pkg-plist and produce the packa
 port()       the macro a generated per-port BUILD.bazel calls: port_build + port_install
 """
 
+load(":toolchain.bzl", "BASE_ENV", "PLIST_PYTHON", "hermetic", "toolchain_for")
+
 PortInfo = provider(doc = "The package contents of a port.", fields = {"root": "tree artifact with usr/local/...", "plist": "file listing the package"})
 
 def _q(s):
@@ -31,6 +33,7 @@ def _port_build_impl(ctx):
     if len(marks) > 1:
         fail("%s: src must contain at most one .port_root marker" % ctx.label)
     dep_roots = [d[PortInfo].root for d in ctx.attr.deps]
+    tool_roots = [d[PortInfo].root for d in ctx.attr.tools]
     patches = ctx.files.patches
     dist_patches = []
     for f in ctx.files.dist_patches:
@@ -46,6 +49,8 @@ def _port_build_impl(ctx):
     s += _var("DIST_PATCHES", " ".join(dist_patches))
     s += _var("FILES", " ".join([f.path for f in ctx.files.files]))
     s += _var("DEP_TREES", " ".join([d.path for d in dep_roots]))
+    s += _var("TOOL_TREES", " ".join([d.path for d in tool_roots]))
+    s += _var("HOST_TOOLS", "yes" if ctx.attr.host_tools else "")
     s += _var("CONFIGURE_ARGS", _qlist(ctx.attr.configure_args))
     s += _var("MAKE_ARGS", _qlist(ctx.attr.make_args))
     s += _var("CMAKE_ARGS", _qlist(ctx.attr.cmake_args))
@@ -96,11 +101,14 @@ def _port_build_impl(ctx):
     ctx.actions.run(
         executable = "/bin/sh",
         arguments = [ctx.file._driver.path, env.path],
-        inputs = depset(inputs + dep_roots + [env]),
+        inputs = depset(inputs + dep_roots + tool_roots + [env]),
         outputs = [stage],
         mnemonic = "PortBuild",
         progress_message = "Building port %s" % ctx.attr.portname,
-        use_default_shell_env = True,
+        # A build system whose tools are all toolchain ports runs with the FreeBSD base PATH only; the others still
+        # see the PATH of --action_env (the prefix the host's /usr/local/bin is on).
+        use_default_shell_env = not ctx.attr.host_tools_off,
+        env = BASE_ENV if ctx.attr.host_tools_off else {},
         execution_requirements = {"requires-network": "0"},
     )
     return [DefaultInfo(files = depset([stage]))]
@@ -116,6 +124,9 @@ port_build = rule(
         "dist_patch_args": attr.string_dict(),
         "files": attr.label_list(allow_files = True),
         "deps": attr.label_list(providers = [PortInfo]),
+        "tools": attr.label_list(providers = [PortInfo], doc = "ports whose programs run during the build (the toolchain); they are put on PATH, never mixed into the include and library paths"),
+        "host_tools_off": attr.bool(default = False, doc = "the action sees the FreeBSD base PATH only (all tools are toolchain ports)"),
+        "host_tools": attr.bool(default = False, doc = "transition only: allow a build tool that is not among the tools to come from the host PATH"),
         "configure_args": attr.string_list(),
         "make_args": attr.string_list(),
         "cmake_args": attr.string_list(),
@@ -197,7 +208,7 @@ def _port_install_impl(ctx):
         args += ["--sub", "%s=%s" % (k, v)]
     ctx.actions.run(
         executable = "/bin/sh",
-        arguments = ["-c", 'exec python3.12 "$@"', "plist", ctx.file._plist_py.path] + args,
+        arguments = ["-c", 'exec %s "$@"' % PLIST_PYTHON, "plist", ctx.file._plist_py.path] + args,
         inputs = inputs,
         outputs = [out, lst],
         mnemonic = "PortPlist",
@@ -227,8 +238,15 @@ port_install = rule(
     },
 )
 
-def port(name, portname, system, src, plist = None, plist_files = [], plist_sub = {}, autoplist = False, auto_files = [], auto_dirs = [], perl_packlist = False, info = [], docsdir = "", docs = [], examplesdir = "", examples = [], tolerate_unlisted = [], deps = [], patches = [], files = [], target_compatible_with = [], **kwargs):
-    """One port: `:<name>_stage` is the DESTDIR tree and `:<name>` the checked package contents."""
+def port(name, portname, system, src, plist = None, plist_files = [], plist_sub = {}, autoplist = False, auto_files = [], auto_dirs = [], perl_packlist = False, info = [], docsdir = "", docs = [], examplesdir = "", examples = [], tolerate_unlisted = [], deps = [], patches = [], files = [], target_compatible_with = [], tools = None, **kwargs):
+    """One port: `:<name>_stage` is the DESTDIR tree and `:<name>` the checked package contents.
+
+    `tools` are the ports whose programs the build runs; by default the toolchain of the build system
+    (//bazel/toolchain:BUILD.bazel, TOOLCHAIN in toolchain.bzl). A port that is itself one of the tools
+    must not list itself: the toolchain list in toolchain.bzl names such ports and they are skipped.
+    """
+    if tools == None:
+        tools = [t for t in toolchain_for(system) if t != "//" + native.package_name() + ":" + name]
     port_build(
         name = name + "_stage",
         portname = portname,
@@ -238,6 +256,9 @@ def port(name, portname, system, src, plist = None, plist_files = [], plist_sub 
         files = files,
         info = info,
         deps = deps,
+        tools = tools,
+        host_tools = not hermetic(system),
+        host_tools_off = hermetic(system),
         target_compatible_with = target_compatible_with,
         **kwargs
     )

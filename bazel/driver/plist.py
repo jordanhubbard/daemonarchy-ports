@@ -107,7 +107,9 @@ for d in a.auto_dir:
     expected += [f for f in actual if f.startswith(d + '/')]
 if a.perl_packlist:
     expected += [f for f in actual if os.path.basename(f) == '.packlist']
-expected += ['share/info/%s.info.gz' % i for i in a.info if 'share/info/%s.info.gz' % i in actual]
+for i in a.info:
+    # the info file and the pieces texinfo splits it into (name.info-1.gz ...)
+    expected += [f for f in actual if f == 'share/info/%s.info.gz' % i or (f.startswith('share/info/%s.info-' % i) and f.endswith('.gz'))]
 if a.autoplist:
     expected = list(actual)
 exp = sorted(set(expected))
