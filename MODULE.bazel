@@ -14,13 +14,7 @@ register_toolchains(
     "@daemonarchy_src//toolchain:freebsd_c_toolchain_aarch64",
 )
 
-# Distfiles are fetched by Bazel and pinned by SHA-256, from the port's distinfo.
-http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
-
-http_archive(
-    name = "dmidecode_dist",
-    build_file = "//sysutils/dmidecode:dmidecode.BUILD.bazel",
-    sha256 = "2c3aed12c85a1e6a9410d406d5e417c455466dc1bc7c89278bb32cf7cad91e8a",  # sysutils/dmidecode/distinfo
-    strip_prefix = "dmidecode-3.7",
-    urls = ["https://download.savannah.gnu.org/releases/dmidecode/dmidecode-3.7.tar.xz"],
-)
+# Distfiles are fetched by the ports extension, one repository per converted port, and verified against the
+# SHA-256 of the port's own distinfo (bazel/fetch.bzl). The list of converted ports is bazel/ports.list.
+ports = use_extension("//bazel:extensions.bzl", "ports")
+use_repo(ports, "ports_hub")
