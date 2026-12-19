@@ -41,14 +41,14 @@ RUNTIME_VARS = {'STAGEDIR', 'WRKDIR', 'WRKSRC', 'FILESDIR', 'PREFIX', 'LOCALBASE
                 'TRUE', 'RMDIR', 'CAT', 'GREP', 'TR', 'SH', 'SED', 'GMAKE', 'TEST_WRKSRC'}
 # Variables that name hooks or behaviour we do not translate: their presence needs review.
 UNSUPPORTED_VARS = ('USE_RUBY', 'KDE_INVENT', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
-                    'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'USE_PHP', 'CARGO_CARGOLOCK',
+                    'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'CARGO_CARGOLOCK',
                     'PATCH_WRKSRC')
 UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do-install', 'pre-extract', 'post-extract', 'pre-patch',
                        'post-stage', 'pre-stage')
 
 
 # USES whose effect on the build is not modelled: a port using one is reported, not converted wrongly.
-UNSUPPORTED_USES = {'gnustep', 'kmod', 'apache', 'php', 'erlang', 'ocaml', 'waf', 'cran', 'ruby', 'imake', 'scons', 'mono', 'pyqt',
+UNSUPPORTED_USES = {'gnustep', 'kmod', 'apache', 'erlang', 'ocaml', 'waf', 'cran', 'ruby', 'imake', 'scons', 'mono', 'pyqt',
                     'tex', 'mate', 'xfce', 'qt-dist', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
 # More USES whose effect a `recipe` port would silently lose (found by building recipe ports); other systems are unchanged.
 RECIPE_UNSUPPORTED_USES = {'pear', 'horde', 'ada', 'dos2unix', 'fortran', 'vala', 'elfctl', 'electronfix', 'makeself'}
@@ -490,6 +490,11 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
                 problems.append('USES=java:extract (the JDK runs during extraction)')
             if any(p0.vars.get(v) for v in ('USE_ANT', 'USE_JAVA')):
                 problems.append('USE_JAVA/USE_ANT is set')
+    for u in uses[ARCHES[0]]:
+        if u.split(':')[0] == 'php':
+            pa_ = {x for a in u.split(':')[1:] for x in a.split(',')}
+            for bad in sorted(pa_ & {'ext', 'zend', 'phpize', 'pecl', 'mod'}):
+                problems.append('USES=php:%s is not modelled (needs PHP, its phpize or Apache as a host tool)' % bad)
     syst = system_of(p0, uses[ARCHES[0]])
     bsdmake = False
     if has_configure and syst == 'make':

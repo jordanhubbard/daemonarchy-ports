@@ -305,3 +305,10 @@ x11/xcb-proto
 x11/libXdmcp
 x11/xhost
 x11/xcalc
+databases/adodb5
+mail/phpmailer7
+net/nusoap
+devel/php-laminas-stdlib
+graphics/phplot
+net-mgmt/icinga-php-library
+mail/roundcube-larry

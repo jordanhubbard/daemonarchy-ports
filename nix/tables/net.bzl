@@ -4,6 +4,7 @@ ROWS = [
     "net/gemserv|0.6.6_33||",
     "net/graphpath|1.2||x",
     "net/mbtget|1.5.0||x",
+    "net/nusoap|0.9.5_1||",
     "net/proxychains-ng|4.18||x",
     "net/rubygem-octopress-deploy|1.3.0|textproc/rubygem-colorator|x",
     "net/sflowtool|6.10||x",
