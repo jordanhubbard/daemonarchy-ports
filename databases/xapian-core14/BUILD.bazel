@@ -14,7 +14,7 @@ port(
     install_target = "install-strip",
     make_args = [],
     post_install = [
-        "${INSTALL_PROGRAM} ${WRKSRC}/bin/xapian-inspect ${STAGEDIR}/usr/local/bin/xapian-inspect",
+        "install -m 555 ${WRKSRC}/bin/xapian-inspect ${STAGEDIR}/usr/local/bin/xapian-inspect",
     ],
     remove_la = True,
     plist = "pkg-plist",

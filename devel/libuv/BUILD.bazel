@@ -19,7 +19,7 @@ port(
     make_args = [],
     pathfix = True,
     pre_configure = [
-        "${ECHO_CMD} \"m4_define([UV_EXTRA_AUTOMAKE_FLAGS], [ serial-tests])\" \t\t> ${WRKSRC}/m4/libuv-extra-automake-flags.m4",
+        "echo \"m4_define([UV_EXTRA_AUTOMAKE_FLAGS], [ serial-tests])\" \t\t> ${WRKSRC}/m4/libuv-extra-automake-flags.m4",
     ],
     remove_la = True,
     plist = "pkg-plist",

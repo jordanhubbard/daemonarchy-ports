@@ -16,7 +16,7 @@ port(
     perl_script = "Makefile.PL",
     perl_ver = "5.42",
     post_install = [
-        "${STRIP_CMD} ${STAGEDIR}/usr/local/lib/perl5/site_perl/mach/5.42/auto/B/Hooks/OP/PPAddr/PPAddr.so",
+        "strip ${STAGEDIR}/usr/local/lib/perl5/site_perl/mach/5.42/auto/B/Hooks/OP/PPAddr/PPAddr.so",
     ],
     shebang_interp = "perl",
     plist = "pkg-plist",

@@ -11,7 +11,7 @@ port(
     src = "@ports_hub//:devel_xxhash_src",
     make_args = [],
     post_install = [
-        "${STRIP_CMD} ${STAGEDIR}/usr/local/bin/xxhsum ${STAGEDIR}/usr/local/lib/libxxhash.so",
+        "strip ${STAGEDIR}/usr/local/bin/xxhsum ${STAGEDIR}/usr/local/lib/libxxhash.so",
     ],
     plist = "pkg-plist",
     plist_sub = {

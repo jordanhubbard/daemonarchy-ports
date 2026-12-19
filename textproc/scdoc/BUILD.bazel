@@ -13,11 +13,9 @@ port(
         "PCDIR": "$(PREFIX)/libdata/pkgconfig",
     },
     make_args = [],
-    post_install = [
-        "${STRIP_CMD} ${STAGEDIR}/usr/local/bin/scdoc",
-    ],
+    post_install = ["strip ${STAGEDIR}/usr/local/bin/scdoc"],
     post_patch = [
-        "${REINPLACE_CMD} '/-static/d' ${WRKSRC}/Makefile",
+        "sed -i '' '/-static/d' ${WRKSRC}/Makefile",
     ],
     plist_files = [
         "bin/scdoc",

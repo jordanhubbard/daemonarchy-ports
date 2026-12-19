@@ -16,8 +16,8 @@ port(
     },
     make_args = [],
     post_patch = [
-        "${REINPLACE_CMD} -e \t\t's|%%PREFIX%%|/usr/local|' ${WRKSRC}/vcr.1",
-        "${REINPLACE_CMD} -e \t\t's|%%PREFIX%%|/usr/local|' ${WRKSRC}/vcr.sh",
+        "sed -i '' -e \t\t's|%%PREFIX%%|/usr/local|' ${WRKSRC}/vcr.1",
+        "sed -i '' -e \t\t's|%%PREFIX%%|/usr/local|' ${WRKSRC}/vcr.sh",
     ],
     plist_files = [
         "bin/bigfile",

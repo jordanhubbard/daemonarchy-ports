@@ -218,3 +218,110 @@ change a sample of newly converted ports is built on both architectures and the 
 the sample that failed show what the framework still does that the rules do not: libtool patches for old `configure`
 scripts (`USES=libtool`), `install -o root`, `@sample` rewriting, build tools that are ports not yet converted
 (`vapigen`, `docbook`, Cython) and are not on the host.
+
+## 6. Recipe ports: plain BSD-make ports and custom `do-*` recipes (BAZEL-PORTS-005)
+
+Section 5 left 4,559 ports at "plain make without `USES=gmake`": the framework's default build and install steps run the upstream
+`Makefile` with BSD make, and 1.7 has no make. This section is the make-free path for them, and for ports with a custom
+`do-build`, `do-install`, `post-extract` or `pre-patch`. The translator is `Tools/bazel/recipes.py`; the driver side is
+`bazel/driver/port_build.sh`. Nothing runs make, `make -V`, gmake or bmake, and there is no hidden fallback to one.
+
+### The model of `bsd.port.mk`, read by hand
+
+A port is taken through the phases below. A port changes a phase by defining targets with the names in the table; the option
+targets `<pre|do|post>-<phase>-<OPT>-<on|off>` (Mk/bsd.options.mk, `_OPTIONS_TARGETS`) run right after the base target, sorted by
+name, only for options the port defines and only when the option is on (`-on`) or off (`-off`). Source: `_EXTRACT_SEQ`,
+`_PATCH_SEQ`, `_CONFIGURE_SEQ`, `_BUILD_SEQ`, `_STAGE_SEQ` in Mk/bsd.port.mk.
+
+| Phase | Targets in order | Driver hook | Default when the port defines none |
+| --- | --- | --- | --- |
+| extract | `pre-extract`, `do-extract`, `post-extract` | `post_extract` (`pre-extract` and `do-extract` are reported) | unpack every distfile (`EXTRACT_ONLY`, `EXTRACT_CMD`) |
+| patch | `pre-patch`, `do-patch`, `post-patch` | `pre_patch`, `post_patch` (`do-patch` is reported) | `files/patch-*` with `-p0`, then `PATCHFILES` |
+| configure | `pre-configure`, `do-configure`, `post-configure` | `pre_configure`, `do_configure` (system `recipe` only), `post_configure` | the build system's own configure |
+| build | `pre-build`, `do-build`, `post-build` | `pre_build`, `do_build`, `post_build` | the build system's own build: the upstream Makefile (make) |
+| install and stage | `pre-install`, `do-install`, `post-install`, `post-stage` | `pre_install`, `do_install`, `post_install`, `post_stage` | the build system's own install: `make install` |
+| test, package | `pre/do/post-test`, `-package` | not run | the build never runs tests |
+
+A recipe line is one shell invocation in make. The translation of one line (`recipes.translate_line`): the leading `@`, `-` and `+`
+are dropped (`-` becomes `|| true`); `$$` is a literal `$` for the shell and is protected while the reader expands the make
+variables; variables the Makefile defines are expanded statically (`.if`, `.for` unrolled, `:S`/`:C`/`:M` modifiers, options); the
+framework's tool variables become the command they stand for, so the BUILD file shows the real commands:
+
+| Variable | Command | Variable | Command |
+| --- | --- | --- | --- |
+| `${INSTALL_PROGRAM}`, `${INSTALL_SCRIPT}` | `install -m 555` | `${INSTALL_DATA}`, `${INSTALL_MAN}` | `install -m 0644` |
+| `${MKDIR}` | `mkdir -p` | `${RM}`, `${CP}`, `${MV}`, `${LN}`, `${CHMOD}` | `rm`, `cp`, `mv`, `ln`, `chmod` |
+| `${FIND}`, `${SED}`, `${GREP}`, `${XARGS}`, `${TR}`, `${CAT}`, `${PAX}` | the tool of that name | `${SETENV}`, `${SETENVI}` | `env` |
+| `${REINPLACE_CMD}` | `sed -i ''` | `${ECHO_CMD}`, `${ECHO_MSG}`, `${TRUE}`, `${DO_NADA}` | `echo`, `true` |
+| `${PYTHON_CMD}`, `${PERL}` | `python3.12`, `perl` | `${LOCALBASE}`, `${PREFIX}` | `/usr/local` |
+
+Left for the driver, because the value exists only when the action runs: `${STAGEDIR}`, `${WRKDIR}`, `${WRKSRC}`, `${FILESDIR}`,
+`${DISTDIR}`, `${DATADIR}` (and the other `*DIR`), `${CC}`, `${CXX}`, `${CFLAGS}`, `${CXXFLAGS}`, `${CPPFLAGS}`, `${LDFLAGS}`,
+`${COPYTREE_SHARE}` (copy with cpio, directories 755, files 644, as `Mk/bsd.port.mk`). The compiler variables are never expanded from
+the Makefile alone: the driver's value is the framework's flags plus the port's own `CFLAGS+=`. `${WRKDIR}` is the directory that
+holds the unpacked sources and the `SUB_FILES`, as in `bsd.port.mk`. `${MAKE_ENV}`, `${CONFIGURE_ENV}` and the like are what the
+Makefile sets (empty if nothing). Relative references to `${.CURDIR}` cannot be translated.
+
+The system `recipe` (`port_build system = "recipe"`) is chosen when the port's own recipes cover every step the default would run:
+`NO_BUILD` or a `do-build`, and `NO_INSTALL` or a `do-install`. Then only the recipes run, in the order of the table. A `gmake` port
+whose install is custom keeps its `make` (or `gnu_configure`, `cmake`, `meson`) system; its `do-build`/`do-install` replace the
+default step of that system, and `pre-extract`, `do-configure` (outside `recipe`) and `do-*` of the other systems are reported.
+`bazel/recipes/<category>_<port>.<target>` holds a hand translation of an upstream Makefile target for the few ports that matter
+(the toolchain's samurai: its seven-line Makefile is a `cc` loop); it is read like the lines of a Makefile and used only when the
+port defines no such target. Also modelled for `recipe` ports: `EXTRACT_ONLY`/`NO_EXTRACT`, `NO_WRKSUBDIR`, an explicit `WRKSRC`,
+`EXTRACT_CMD=${CP}` (the distfile is installed as it is), `DISTDIR`/`DIST_SUBDIR` (recipes that install a distfile), `USES=fonts`
+(`FONTSDIR`, `FONTNAME`), `USES=metaport` (no distfile, empty package), `SHEBANG_FILES` globs, `.orig` backups of `patch`.
+
+### Limits, stated plainly
+
+- A port whose build or install is the upstream `Makefile` run by the default targets is reported, not converted: there is no static
+  way to read an upstream Makefile at generation time (it is inside the distfile) and no make to run it. The reports are exact:
+  "no do-build recipe", "no do-install recipe", or both. These are 817 + 775 + 118 ports of the tree (about 1,700); the one route
+  left for them is a hand translation in `bazel/recipes/` of the upstream Makefile's `cc` steps, per port (samurai is the first), or a
+  native rule.
+- A recipe that runs make (`${MAKE}`, `${MAKE_CMD}`, `gmake`, `make` at command position) is reported. So are unknown variables
+  (`${EMACS_SITE_LISPDIR}`, `${LUA_*}`, `${WISH}`, `${RLN}` ...), make automatic variables, `.CURDIR`, a custom `EXTRACT_CMD`
+  other than copy, `unzip -L`, `do-extract`/`do-patch`, `pre-extract`, and recipes that append to the generated plist
+  (`${TMPPLIST}`) of a port that has a `pkg-plist` (for a port without one the plist is the whole stage and those lines are dropped).
+- `USES=pear`, `horde`, `ada`, `dos2unix`, `fortran`, `vala`, `elfctl`, `electronfix` and `makeself` change the sources or the install
+  in ways the recipes do not show; a `recipe` port that uses one is reported.
+- A conversion is a claim about the Makefile; the build is the proof. See the verification below.
+
+### Coverage and verification
+
+`mk2bazel.py --coverage` on the 35,689 ports of main: converted 16,570 (46.4%) before, 19,551 (54.8%) after; the new system `recipe`
+converts 1,533 ports, and 1,524 of the 4,559 ports that were "plain make without `USES=gmake`" (33%). The rest of the gain is
+`gmake`/`configure`/`cmake`/`meson` ports with a custom `do-install` or `do-build` (about 1,450 across systems).
+
+Built from the checksum-verified distfiles on amd64 (FreeBSD 16.0-CURRENT, `--jobs=8`) and aarch64 (FreeBSD VM), each with its
+plist checked by `port_install` (listed equals staged):
+
+| Shape | Ports |
+| --- | --- |
+| plain C and C++ built by the port's own `do-build` or an overlay | devel/samurai (overlay of its Makefile), devel/ninja (`configure.py --bootstrap`), mail/mbox2mdir, korean/hmconv, multimedia/yamdi, net/graphpath, audio/yell (amd64 only: `ONLY_FOR_ARCHS`) |
+| library, shared and header-only | math/lp_solve (`liblpsolve55.so`, 33 files), devel/utf8cpp, devel/xtl |
+| scripts only | www/ddgr (python), games/cowsay (perl), print/dvips2ascii |
+| data only | x11-fonts/noto-sans, tamzen, noto-sans-math, c64bdf, gohufont (`USES=fonts`), textproc/docbook-xsd, www/nginx-module-memc, sysutils/michaelo-periodic |
+| documentation only | games/exhaust-doc, lang/libstdc++_stldoc_4.2.2 (7,159 files) |
+| metaport (no distfile) | ports-mgmt/port-index-uniquifier |
+
+Batch 1 is these 24 ports. As a measure of the rate beyond hand-picked ports, 100 random converted `recipe` ports were built: 66 built at
+the first try, 15 could not be fetched (the upstream site is gone or the distfile mirror's certificate does not verify: not a
+conversion problem), 19 failed; the failures were fixed in the generator or the driver (a `$i` loop variable, `WRKDIR` layout,
+`NO_WRKSUBDIR`, `EXTRACT_ONLY`, `EXTRACT_CMD=${CP}`, plist-relative `PLIST_FILES`, shebang globs, `unzip -L`, unmodelled `USES`)
+or turned into an explicit report. After that, of 114 candidates 13 do not fetch, 2 fail for reasons outside the model
+(deskutils/calendar-data: the port's pkg-plist does not match what its recipe stages; security/blst: its assembly build does not
+link), and 99 build with their plist matching on amd64; all 94 of those that are not `ONLY_FOR_ARCHS`-limited build on aarch64.
+Batch 2 adds the 75 that were not in batch 1. Ports of the existing list were rebuilt after the driver and generator changes (90
+of 92 build; net/gemserv and editors/yudit fail with and without this change: the first because plist.py creates `@dir /usr/local/...`
+below the output, the second because its pkg-plist yields no entries).
+
+### What remains of the 4,559
+
+About 1,710 ports are reported because their build or install is the default `make` of the upstream Makefile; several hundred because their
+recipes use variables of frameworks not modelled (`${EMACS_*}`, `${LUA_*}`, `${PYTHONPREFIX_*}`, tcl/tk tools) or `do-extract`; about
+350 use `USES=pear`/`horde` (they need the PHP toolchain and the pear installer); the rest sit behind blockers of section 5 (GitHub
+tuples, `MASTERDIR`, `USES=fortran`, `vala`, `dos2unix`). Next steps: model `dos2unix`, `fortran`, `vala` and the `lua`/`emacs`/`tcl`
+variable sets (each a small table); a per-port overlay for the most used upstream Makefiles; a cc-pattern reader that turns a
+Makefile's `.c.o` rule into the loop of `devel_samurai.do-build` after the distfile is unpacked (a Bazel repository rule, not a
+generator step).

@@ -30,7 +30,7 @@ def _ports_impl(mctx):
     repos = {}
     aliases = {}
     for origin, e in index.items():
-        key = origin.replace("/", "_").replace("-", "_").replace(".", "_")
+        key = origin.replace("/", "_").replace("-", "_").replace(".", "_").replace("+", "_")
         repo = "port_" + key
         port_fetch(
             name = repo,

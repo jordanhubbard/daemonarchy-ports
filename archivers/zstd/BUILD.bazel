@@ -13,6 +13,7 @@ port(
     dist_patches = ["@ports_hub//:archivers_zstd_patches"],
     dist_patch_args = {
         "6af3842118ea5325480b403213b2a9fbed3d3d74.diff": "-p1",
+        "0c9d297531a9f15a717ff24604afc0843b3b1427.diff": "-p1",
     },
     deps = ["//archivers/liblz4:pkg"],
     build_target = "default",
@@ -26,12 +27,12 @@ port(
     },
     make_args = ["HAVE_LZ4=1"],
     post_install = [
-        "${MKDIR} ${STAGEDIR}/usr/local/lib/cmake/zstd",
-        "${INSTALL_DATA} ${FILESDIR}/zstdConfig.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdConfig.cmake",
-        "${INSTALL_DATA} ${WRKDIR}/zstdConfigVersion.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdConfigVersion.cmake",
-        "${INSTALL_DATA} ${WRKDIR}/zstdTargets-BUILD_TYPE.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdTargets-release.cmake",
-        "${INSTALL_DATA} ${FILESDIR}/zstdTargets.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdTargets.cmake",
-        "${LN} -s zstd.1.gz ${STAGEDIR}/usr/local/share/man/man1/zstdmt.1.gz",
+        "mkdir -p ${STAGEDIR}/usr/local/lib/cmake/zstd",
+        "install -m 0644 ${FILESDIR}/zstdConfig.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdConfig.cmake",
+        "install -m 0644 ${WRKDIR}/zstdConfigVersion.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdConfigVersion.cmake",
+        "install -m 0644 ${WRKDIR}/zstdTargets-BUILD_TYPE.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdTargets-release.cmake",
+        "install -m 0644 ${FILESDIR}/zstdTargets.cmake ${STAGEDIR}/usr/local/lib/cmake/zstd/zstdTargets.cmake",
+        "ln -s zstd.1.gz ${STAGEDIR}/usr/local/share/man/man1/zstdmt.1.gz",
     ],
     sub_files = ["zstdConfigVersion.cmake", "zstdTargets-BUILD_TYPE.cmake"],
     sub_list = {

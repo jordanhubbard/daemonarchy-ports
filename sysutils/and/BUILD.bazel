@@ -13,7 +13,7 @@ port(
     build_target = "default",
     make_args = [],
     post_patch = [
-        "${REINPLACE_CMD} \"s,P_KTHREAD,P_KPROC,g\" \t\t${WRKSRC}/Makefile ${WRKSRC}/and-OpenBSD.c",
+        "sed -i '' \"s,P_KTHREAD,P_KPROC,g\" \t\t${WRKSRC}/Makefile ${WRKSRC}/and-OpenBSD.c",
     ],
     plist = "pkg-plist",
     plist_sub = {

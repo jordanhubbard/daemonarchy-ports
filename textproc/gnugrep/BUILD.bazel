@@ -21,9 +21,9 @@ port(
     info = ["grep"],
     make_args = [],
     post_patch = [
-        "${REINPLACE_CMD} 's:@grep@:/usr/local/bin/&:' ${WRKSRC}/src/egrep.sh",
-        "${REINPLACE_CMD} 's|mkinstalldirs = .*|mkinstalldirs = ${MKDIR}|g' \t\t${WRKSRC}/po/Makefile.in.in",
-        "${REINPLACE_CMD} 's,do nr mH .* groff extension register,nr mH 0,' \t\t${WRKSRC}/doc/grep.in.1",
+        "sed -i '' 's:@grep@:/usr/local/bin/&:' ${WRKSRC}/src/egrep.sh",
+        "sed -i '' 's|mkinstalldirs = .*|mkinstalldirs = mkdir -p|g' \t\t${WRKSRC}/po/Makefile.in.in",
+        "sed -i '' 's,do nr mH .* groff extension register,nr mH 0,' \t\t${WRKSRC}/doc/grep.in.1",
     ],
     plist = "pkg-plist",
     plist_sub = {

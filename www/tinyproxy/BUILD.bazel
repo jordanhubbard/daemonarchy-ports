@@ -23,13 +23,13 @@ port(
     ],
     make_args = [],
     post_install = [
-        "${MV} ${STAGEDIR}/usr/local/etc/tinyproxy.conf ${STAGEDIR}/usr/local/etc/tinyproxy.conf.sample",
-        "${INSTALL_MAN} ${WRKSRC}/docs/man5/tinyproxy.conf.5 ${STAGEDIR}/usr/local/share/man/man5/",
-        "${INSTALL_MAN} ${WRKSRC}/docs/man8/tinyproxy.8 ${STAGEDIR}/usr/local/share/man/man8/",
+        "mv ${STAGEDIR}/usr/local/etc/tinyproxy.conf ${STAGEDIR}/usr/local/etc/tinyproxy.conf.sample",
+        "install -m 0644 ${WRKSRC}/docs/man5/tinyproxy.conf.5 ${STAGEDIR}/usr/local/share/man/man5/",
+        "install -m 0644 ${WRKSRC}/docs/man8/tinyproxy.8 ${STAGEDIR}/usr/local/share/man/man8/",
     ],
     post_patch = [
-        "${REINPLACE_CMD} -e 's|tinyproxy/tinyproxy|tinyproxy|g; s|/etc/tinyproxy|/usr/local&|' \t\t${WRKSRC}/docs/man5/tinyproxy.conf.5 \t\t${WRKSRC}/docs/man8/tinyproxy.8 \t\t${WRKSRC}/etc/tinyproxy.conf.in",
-        "${REINPLACE_CMD} -e '/\\/usr\\/share\\/tinyproxy/d; s|^#\\(LogFile \\)|\\1|; s|^#\\(PidFile \\)|\\1|' ${WRKSRC}/etc/tinyproxy.conf.in",
+        "sed -i '' -e 's|tinyproxy/tinyproxy|tinyproxy|g; s|/etc/tinyproxy|/usr/local&|' \t\t${WRKSRC}/docs/man5/tinyproxy.conf.5 \t\t${WRKSRC}/docs/man8/tinyproxy.8 \t\t${WRKSRC}/etc/tinyproxy.conf.in",
+        "sed -i '' -e '/\\/usr\\/share\\/tinyproxy/d; s|^#\\(LogFile \\)|\\1|; s|^#\\(PidFile \\)|\\1|' ${WRKSRC}/etc/tinyproxy.conf.in",
     ],
     rc_subr = ["tinyproxy"],
     sub_files = ["tinyproxy"],

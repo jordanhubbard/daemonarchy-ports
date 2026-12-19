@@ -16,7 +16,7 @@ port(
     make_args = [],
     pathfix = True,
     post_patch = [
-        "${REINPLACE_CMD} -e 's| -Wno-psabi||g' \t\t${WRKSRC}/testsuite/lib/libffi.exp",
+        "sed -i '' -e 's| -Wno-psabi||g' \t\t${WRKSRC}/testsuite/lib/libffi.exp",
     ],
     remove_la = True,
     plist = "pkg-plist",
@@ -29,7 +29,7 @@ port(
         "PORTDOCS": "@comment ",
         "PORTEXAMPLES": "@comment ",
         "PORTNAME": "libffi",
-        "PORTVERSION": "3.8.0",
+        "PORTVERSION": "3.8.2",
         "WWWDIR": "www/libffi",
     },
     tolerate_unlisted = ["share/doc/libffi", "share/examples/libffi"],

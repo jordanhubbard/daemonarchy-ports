@@ -28,7 +28,7 @@ port(
         "(cd ${WRKSRC}/docs && ${COPYTREE_SHARE} \"CHANGES FTL.TXT formats.txt raster.txt reference\" ${STAGEDIR}/usr/local/share/doc/freetype2)",
     ],
     post_patch = [
-        "${SED} -i '.names.bak' \t\t-e 's|.*\\(#define PCF_CONFIG_OPTION_LONG_FAMILY_NAMES\\).*|\\1|' \t\t${WRKSRC}/include/freetype/config/ftoption.h",
+        "sed -i '.names.bak' \t\t-e 's|.*\\(#define PCF_CONFIG_OPTION_LONG_FAMILY_NAMES\\).*|\\1|' \t\t${WRKSRC}/include/freetype/config/ftoption.h",
     ],
     sub_files = ["pkg-message"],
     sub_list = {

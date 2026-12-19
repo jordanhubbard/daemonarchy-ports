@@ -13,7 +13,7 @@ port(
     configure_args = ["--x-libraries=/usr/local/lib", "--x-includes=/usr/local/include"],
     make_args = [],
     post_install = [
-        "${INSTALL_DATA} ${WRKSRC}/icons/SS_Yudit_XPM.xpm \t\t${STAGEDIR}/usr/local/share/pixmaps/yudit.xpm",
+        "install -m 0644 ${WRKSRC}/icons/SS_Yudit_XPM.xpm \t\t${STAGEDIR}/usr/local/share/pixmaps/yudit.xpm",
     ],
     plist = "pkg-plist",
     plist_sub = {
