@@ -372,3 +372,37 @@ Still blocked (first blocker): go and python without pep517 2,434; `USE_QT` 1,30
 `USES=cran` 519; `java` 455; `USE_PHP` 311; `USE_LINUX` 221; `xorg-cat` 198; `php` 179; `imake` 154; `HAS_CONFIGURE` with a BSD-make Makefile 146;
 `ocaml` 136; `EXTRA_PATCHES` 121. `USE_QT`/`USE_KDE`, cran, java, php, ocaml, imake, xorg-cat and linux are not started: each needs a
 framework table or a toolchain port (R, a JDK, php, ocaml, imake) that the rules can take as a tool.
+
+## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 66.0%)
+
+Measured with `mk2bazel.py --coverage` on the 35,689 ports of main after #175 (21,488 by this tool; the 21,494 of section 7 was
+measured on a tree with six more directories): each step is one pull request, the counts are cumulative.
+
+| Step | Converted | Gain |
+| --- | --- | --- |
+| main after #175 | 21,488 (60.2%) | |
+| `USE_PYTHON=distutils` (system `python_distutils`) | 23,070 (64.6%) | +1,582 |
+
+### `python_distutils`
+
+`USES=python` with `USE_PYTHON=distutils` runs what `Mk/Uses/python.mk` runs: `setup.py config`, `setup.py build`
+(`PYDISTUTILS_CONFIGUREARGS`, `PYDISTUTILS_BUILDARGS`) and `setup.py install -c -O1 --prefix=$PREFIX
+--single-version-externally-managed --root=$STAGEDIR` through setuptools, the way the framework's `PYDISTUTILS_SETUP` does
+(`PYSETUP` names another script). The port depends on `//devel/py-setuptools:pkg` (converted here: setuptools 63.1.0 is a pep517
+port whose build needs the wheel that `devel/py-wheel044` installs under `setuptools/_vendor`, so that directory is on the
+PYTHONPATH of a pep517 build). Python 3.12 has no `distutils`; setuptools supplies it through a `.pth` file that a PYTHONPATH
+entry does not run, and `byte_compile` starts a child interpreter that would not see it either, so the driver puts a
+`sitecustomize.py` that adds setuptools' shim into the PYTHONPATH of the action. A port that sets `PYDISTUTILS_INSTALLARGS`,
+`PYDISTUTILS_INSTALLNOSINGLE`, `PYDISTUTILS_SETUP`, a `PYDISTUTILS_*_TARGET` or `PYTHON_DISABLE_BYTECODE` is reported (a `?=`
+default of `python.mk` that the port already defined is lost in `make`, which this does not model). A port without `autoplist`
+also packages its `*.egg-info` directory without listing it (`add-plist-egginfo`, `auto_dirs`).
+
+Fixes found while building these ports: `PATCHFILES` of a port with `DIST_SUBDIR` were looked up in distinfo without the
+subdirectory; `PYTHON_TAG` and `PYTHON_SOABI` of the plist substitutions carry the leading dot of `python.mk`
+(`_dataobject%%PYTHON_TAG%%.so`); a Makefile `PLIST_SUB` that repeats a framework name no longer crashes the reader;
+`bsdtar` is run in a UTF-8 locale (an archive with UTF-8 names failed in the C locale of the action); `--coverage` skips the
+`bazel-*` output symlinks of a tree where Bazel ran.
+
+Built on amd64 and aarch64, plist matched: devel/py-setuptools (with devel/py-wheel044), archivers/py-zstd (C extension, links
+libzstd), devel/py-recordclass (C extensions, pkg-plist with `%%PYTHON_TAG%%`), audio/py-mpd, archivers/py-bz2file, astro/py-jplephem,
+astro/py-sgp4 (the last two list the egg-info), textproc/py-langid.

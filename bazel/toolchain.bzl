@@ -18,6 +18,7 @@ TOOLCHAIN = {
     "cmake": [],
     "meson": [],
     "python_pep517": [],
+    "python_distutils": [],
     "cargo": [],
 }
 
