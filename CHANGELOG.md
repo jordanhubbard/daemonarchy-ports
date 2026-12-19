@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Native Bazel for ports (BAZEL-PORTS-001): a restricted static Makefile reader
+  and generator (`Tools/bazel/`), rules that fetch distfiles verified against the
+  port's `distinfo`, patch, build (make, GNU configure, cmake, meson, python,
+  cargo) and stage, and check the installed file list against `pkg-plist`. Fifteen
+  pilot ports, dmidecode included, build on amd64 and aarch64.
+
 - Fetch cliamp's checksum-pinned module file through GitHub's contents API,
   separately from its source archive. Apply the AArch64 xbuild compiler
   workaround to Pinta as well; its full package qualification remains pending.

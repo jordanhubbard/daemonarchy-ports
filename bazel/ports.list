@@ -1,0 +1,17 @@
+# Ports converted to native Bazel (BAZEL-PORTS-001). One origin per line; key=value options follow.
+# Tools/bazel/mk2bazel.py writes <origin>/BUILD.bazel and bazel/ports_index.json from this list.
+archivers/liblz4
+archivers/zstd
+devel/inih
+devel/libevent
+devel/libffi
+devel/oniguruma
+devel/pcre2
+devel/py-flit-core
+devel/py-packaging
+devel/tllist
+sysutils/dmidecode native=dmidecode.BUILD.bazel aliases=dmidecode,biosdecode,ownership,vpddecode
+textproc/jq
+textproc/libyaml
+textproc/ripgrep
+textproc/tinyxml2
