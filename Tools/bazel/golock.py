@@ -94,7 +94,71 @@ def run(cmd, env, cwd):
     return r
 
 
+def lock_forge(root, origin, go, p):
+    """GO_MOD_DIST: the module's source is the port's forge tarball (USE_GITHUB/USE_GITLAB); go.mod is inside it."""
+    import mk2bazel
+    distinfo = mkread.parse_distinfo(os.path.join(root, origin, 'distinfo'))
+    uses = mk2bazel.split_words(p.expand(p.vars.get('USES', '')))
+    dists, _, _, probs = mk2bazel.dists_of(p, distinfo, uses, {})
+    src = [d for d in dists if d.get('kind', 'src') == 'src']
+    if len(src) != 1 or not src[0]['urls']:
+        raise SystemExit('%s: no single source archive (%s)' % (origin, '; '.join(probs)[:80]))
+    d = src[0]
+    tmp = tempfile.mkdtemp(prefix='golock.')
+    try:
+        arc = os.path.join(tmp, 'dist', os.path.basename(d['name']))
+        for u in d['urls']:
+            try:
+                fetch(u, arc)
+                break
+            except Exception:
+                continue
+        else:
+            raise SystemExit('%s: cannot fetch %s' % (origin, d['name']))
+        if sha256(arc) != distinfo[d['name']]['sha256']:
+            raise SystemExit('%s: %s differs from distinfo' % (origin, d['name']))
+        work = os.path.join(tmp, 'work')
+        os.makedirs(work)
+        base = dict(os.environ, GOPATH=os.path.join(tmp, 'gopath'), GOFLAGS='-modcacherw', GO111MODULE='on', GOTOOLCHAIN='local',
+                    GOCACHE=os.path.join(tmp, 'gocache'))
+        run(['tar', '-xf', arc, '-C', work], base, tmp)
+        tops = os.listdir(work)
+        wrksrc = os.path.join(work, tops[0]) if len(tops) == 1 else work
+        sub = p.expand(p.vars.get('WRKSRC_SUBDIR', ''))
+        if sub:
+            wrksrc = os.path.join(wrksrc, sub)
+        if not os.path.exists(os.path.join(wrksrc, 'go.mod')):
+            raise SystemExit('%s: no go.mod in the source' % origin)
+        cache = os.path.join(tmp, 'gopath', 'pkg', 'mod', 'cache', 'download')
+        run([go, 'mod', 'download', 'all'], dict(base, GOPROXY=PROXY), wrksrc)
+        files = []
+        for f in sorted(glob.glob(os.path.join(cache, '**', '@v', '*'), recursive=True)):
+            if f.endswith(('.mod', '.zip')):
+                files.append({'file': os.path.relpath(f, cache), 'sha256': sha256(f)})
+        proxy = os.path.join(tmp, 'proxy')
+        for e in files:
+            dst = os.path.join(proxy, e['file'])
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy(os.path.join(cache, e['file']), dst)
+        write_infos(proxy)
+        env = dict(base, GOPATH=os.path.join(tmp, 'gopath2'), GOPROXY='file://' + proxy, GOSUMDB='off')
+        run([go, 'mod', 'tidy', '-e'], env, wrksrc)
+        if files:
+            run([go, 'mod', 'vendor', '-e'], env, wrksrc)
+        out = os.path.join(root, 'bazel', 'golock', key_of(origin) + '.json')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, 'w') as f:
+            json.dump({'source': 'forge', 'dist': d['name'], 'proxy': PROXY, 'files': files}, f, indent=0, sort_keys=True)
+            f.write('\n')
+        return len(files)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def lock_one(root, origin, go):
+    p = mkread.evaluate(origin, 'amd64')
+    if p.vars.get('GO_MOD_DIST'):
+        return lock_forge(root, origin, go, p)
     name, ver, want = main_module(root, origin)
     esc = escape(name)
     tmp = tempfile.mkdtemp(prefix='golock.')

@@ -388,6 +388,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | `USES=kde`, `USE_KDE` (KDE Frameworks/Plasma/Gear tables, cmake) | 24,447 (68.5%) | +562 |
 | upstream Makefiles for BSD make (system `make` with `bsdmake`) | 25,655 (71.9%) | +1,208 |
 | `USES=java` ports that only install files; two more Go locks | 25,872 (72.5%) | +217 |
+| `USES=java:ant` (ant on the host), `GO_MOD_DIST` forge sources with locks, absolute `@dir` | 26,070 (73.0%) | +198 |
 
 ### `python_distutils`
 
@@ -442,14 +443,24 @@ each file from the lock's proxy URL and verifies the digest, so a build fetches 
 `port_build.sh` makes the files a `file://` module proxy in the work directory, synthesises the `.info` files the protocol wants and
 runs `go mod tidy -e` and `go mod vendor -e` before the patches (`go-post-extract` runs before the patch phase, and ports patch
 `vendor/`); the build then runs as for any vendored port (`-mod=vendor`, `GOPROXY=off`). A port without a lock is reported with the
-command that generates it; a port that sets `GO_MOD_DIST`, `USE_GITHUB`/`USE_GITLAB`, `DISTFILES` or `WRKSRC_SUBDIR` next to
-`GO_MODULE` (the module source comes from a forge tarball) is not converted yet. A lock changes only when the port's module version
+command that generates it; a port that sets `DISTFILES` or `WRKSRC_SUBDIR` next to
+`GO_MODULE` is not converted yet. A port whose module source is a forge tarball (`GO_MOD_DIST` with `USE_GITHUB`/`USE_GITLAB`, the main
+module is the tarball itself) has a lock of `"source": "forge"`: `golock.py` downloads the tarball (the URLs `mk2bazel.dists_of` yields),
+verifies it against distinfo, unpacks it, finds `go.mod` in `WRKSRC` (plus `WRKSRC_SUBDIR`) and records the dependency modules as for the proxy
+style; the tarball is the port's source as for any `USE_GITHUB` port, so the port keeps its `distinfo` name (`go/<category>_<port>/<archive stem>/`, as `go.mk`
+names the `DIST_SUBDIR`). A go port that has only `do-install-<OPTION>-on` recipes still gets the framework's install of the binaries first
+(`GO_DEFAULT_INSTALL`); `${GO_WRKDIR_BIN}` is the directory the driver builds into. A lock changes only when the port's module version
 does (the generator refuses a stale one).
 
-Not converted, and why (first blocker of the 887 ports that use `USES=go`): the `GO_MODULE` ports that take their source from a
-forge (`GO_MOD_DIST`, `USE_GITHUB`: about 140) and those with a recipe or flag the generator does not model; 94 build in GOPATH mode
+Not converted, and why (first blocker of the 887 ports that use `USES=go`): the `GO_MODULE` forge ports that fail at lock generation
+(`go.work`, a private dependency, a version taken from the distinfo) and those with a recipe or flag the generator does not model; 94 build in GOPATH mode
 (`GH_SUBDIR` trees under `src/`, not modelled); 29 set `GO_PKGNAME`; 9 have no default archive; 7 use `GO_BUILDFLAGS` with a
 shell expression; the rest are single cases (`GO_WRKSRC`, `GO_WRKDIR_BIN`, `GO_CMD` in a recipe).
+
+GO_MODULE forge ports (39 locks checked in, 22 of 42 candidates convert; the rest are blocked by the port: `go.work`, a private dependency,
+`${date}` in a tag, shell expressions in flags), built on amd64 and aarch64 with the plist matched: sysutils/gotop, security/mkcert,
+devel/woodpecker-plugin-git, sysutils/goreman, sysutils/helm-docs, www/oauth2-proxy (absolute `@dir` entries are made under the image root,
+not the prefix), net/toxiproxy-server, security/enc.
 
 GO_MODULE ports, built on amd64 (msibsd) and aarch64 (yowza VM) with the plist matched: math/hexowl (no dependencies), audio/unflac,
 audio/sag (cgo), sysutils/duf, devel/esbuild, devel/capslock, security/gosec; archivers/nfpm also on amd64 (its `go.mod` needs go
@@ -538,8 +549,20 @@ this kind); `Mk/Uses/java.mk` adds the jar directories and the JDK that the port
 or `SUB_FILES` can use: `JAVASHAREDIR`, `JAVAJARDIR`, `JAVALIBDIR` (and their plist and `SUB_LIST` substitutions), and `JAVA_HOME`,
 `JAVA`, `JAVAC`, `JAR`, `JAVADOC`, `JAVAP`, `JAVA_KEYTOOL` of the JDK the framework would pick: the default of
 `bsd.default-versions.mk` (25) unless `JAVA_VERSION` allows only other versions, with the `RUN_DEPENDS` on `java/openjdk<n>` (not a converted port yet, so
-the host provides it). The port then is a `recipe` port. A port with `USES=java:build`/`ant`/`extract`, or a build
-that is not `NO_BUILD` (117 of the remaining 253), is reported: it needs a JDK as a toolchain port and ant, maven or gradle.
+the host provides it). The port then is a `recipe` port.
+
+`USES=java:ant` gets the default `do-build` of `Mk/Uses/java.mk` (`cd ${BUILD_WRKSRC} && ant ${MAKE_ARGS} ${ALL_TARGET}`, with `DESTDIR` and
+`ANT` defined) as a recipe, so the port is a `recipe` port like the others (its `do-install` copies the jars). Neither the JDK nor ant is a
+toolchain port yet: they are host tools. The driver sets `JAVA_HOME` to the newest `/usr/local/openjdk<n>` of the host and `ANT_HOME` from the
+`ant` on `PATH` (`share/java/apache-ant` next to it); `JAVA_HOME` inside the generated recipes keeps the path of the framework's pick
+(`/usr/local/openjdk25`), which is what installed files must name. There is no network access: ant (and the Ivy or Maven downloads of
+some build files) can only use what the distfiles contain, so a port that fetches jars during the build fails (jiic needs jars of
+devel/sabre in `JAVALIBDIR`; the `javac` of JDK 25 rejects the sources of other old ports). `USES=java:extract` is still reported (the
+JDK runs while the sources are extracted); maven and gradle are not modelled. `USES=java` without `NO_BUILD` and without ant takes the
+ports' own recipes or the make path.
+Built and plist matched with ant 1.10.17 (the FreeBSD package, unpacked in a home directory) on amd64 and aarch64: math/jtransforms, java/jcalendar,
+java/jgraphx, devel/statcvs, textproc/fop. Not built: java/jakarta-oro, java/apache-commons-collections, lang/bsh (a distfile site or checksum
+changed), devel/jiic (needs a dependency's jars), net/jgroups (the install step failed).
 
 Built and plist matched on amd64 and aarch64: devel/jakarta-annotation-api, devel/jackson-annotations, devel/flexjson, math/jlatexmath,
 textproc/xml-commons, net/apache-commons-net, editors/treeform, textproc/xerces-j, graphics/jalbum, lang/pkl, java/visualvm. Of 13
