@@ -240,3 +240,11 @@ graphics/kcolorpicker
 www/kdsoap
 graphics/phototonic
 x11-toolkits/qhotkey
+math/hexowl
+archivers/nfpm
+audio/unflac
+audio/sag
+sysutils/duf
+devel/esbuild
+devel/capslock
+security/gosec

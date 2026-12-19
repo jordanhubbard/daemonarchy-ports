@@ -373,7 +373,7 @@ Still blocked (first blocker): go and python without pep517 2,434; `USE_QT` 1,30
 `ocaml` 136; `EXTRA_PATCHES` 121. `USE_QT`/`USE_KDE`, cran, java, php, ocaml, imake, xorg-cat and linux are not started: each needs a
 framework table or a toolchain port (R, a JDK, php, ocaml, imake) that the rules can take as a tool.
 
-## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 66.0%)
+## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 66.9%)
 
 Measured with `mk2bazel.py --coverage` on the 35,689 ports of main after #175 (21,488 by this tool; the 21,494 of section 7 was
 measured on a tree with six more directories): each step is one pull request, the counts are cumulative.
@@ -384,6 +384,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | `USE_PYTHON=distutils` (system `python_distutils`) | 23,070 (64.6%) | +1,582 |
 | `USES=go:modules` with vendored dependencies (system `go`) | 23,167 (64.9%) | +97 |
 | `USES=qt`/`qmake`, `USE_QT` (system `qmake`, Qt tables) | 23,552 (66.0%) | +385 |
+| `GO_MODULE` with a checked-in lock list (`Tools/bazel/golock.py`) | 23,885 (66.9%) | +333 |
 
 ### `python_distutils`
 
@@ -425,11 +426,34 @@ writes it as `go mod vendor` would, from the requirements and replacements of `g
 module's own `go.mod` and the directories that hold Go files (a nested module is excluded from its parent), and does nothing when
 the tree has one. No module cache and no network.
 
-Not converted, and why (first blocker of the 887 ports that use `USES=go`): 549 set `GO_MODULE` (the module and its dependencies
-come from the Go module proxy at build time; distinfo lists only the main module, so the source of the dependencies is not
-verified by distinfo: a go-module lock list like `CARGO_CRATES` would have to be generated first); 94 build in GOPATH mode
+### `go` with `GO_MODULE`: a lock list instead of the module proxy
+
+A `GO_MODULE` port fetches `<version>.mod` and `<version>.zip` of its own module from the Go module proxy (both are in distinfo) and
+`go.mk` then runs `go mod download all`, `go mod tidy -e` and `go mod vendor -e`: the dependency modules are not in distinfo. As
+`CARGO_CRATES` does for cargo, a lock list pins them. `Tools/bazel/golock.py ORIGIN...` is the one place that reaches the proxy: it
+fetches the main module (checked against distinfo), runs `go mod download all` with the checksum database on (every module is
+verified by sum.golang.org), records every `.mod` and `.zip` left in the module cache with its SHA-256 in
+`bazel/golock/<category>_<port>.json`, and replays the build (tidy and vendor from a `file://` proxy made only of the locked files)
+before it writes the file. The generator turns a lock into a `gomod` filegroup of the port's repository: `bazel/fetch.bzl` downloads
+each file from the lock's proxy URL and verifies the digest, so a build fetches only files named and digested in the checked-in lock.
+`port_build.sh` makes the files a `file://` module proxy in the work directory, synthesises the `.info` files the protocol wants and
+runs `go mod tidy -e` and `go mod vendor -e` before the patches (`go-post-extract` runs before the patch phase, and ports patch
+`vendor/`); the build then runs as for any vendored port (`-mod=vendor`, `GOPROXY=off`). A port without a lock is reported with the
+command that generates it; a port that sets `GO_MOD_DIST`, `USE_GITHUB`/`USE_GITLAB`, `DISTFILES` or `WRKSRC_SUBDIR` next to
+`GO_MODULE` (the module source comes from a forge tarball) is not converted yet. A lock changes only when the port's module version
+does (the generator refuses a stale one).
+
+Not converted, and why (first blocker of the 887 ports that use `USES=go`): the `GO_MODULE` ports that take their source from a
+forge (`GO_MOD_DIST`, `USE_GITHUB`: about 140) and those with a recipe or flag the generator does not model; 94 build in GOPATH mode
 (`GH_SUBDIR` trees under `src/`, not modelled); 29 set `GO_PKGNAME`; 9 have no default archive; 7 use `GO_BUILDFLAGS` with a
 shell expression; the rest are single cases (`GO_WRKSRC`, `GO_WRKDIR_BIN`, `GO_CMD` in a recipe).
+
+GO_MODULE ports, built on amd64 (msibsd) and aarch64 (yowza VM) with the plist matched: math/hexowl (no dependencies), audio/unflac,
+audio/sag (cgo), sysutils/duf, devel/esbuild, devel/capslock, security/gosec; archivers/nfpm also on amd64 (its `go.mod` needs go
+1.27.4 and the aarch64 package available to the VM is 1.27.3). 333 locks are checked in, one per convertible port (the 85 locks of
+ports that stay blocked for another reason were not kept); `golock.py` replays each lock offline before it writes it. A cgo port on
+arm64 needs `ld.bfd` (go refuses lld there, issue 35197): the worker has it from the FreeBSD binutils package unpacked in the home
+directory. sysutils/direnv (a `do-install` recipe that runs bash) is not converted.
 
 Built on amd64 and aarch64, plist matched: devel/yaegi, devel/golint, www/websocketd, audio/murmur-cli, dns/rdap,
 benchmarks/vegeta (36 vendored modules, `-tags=netgo`, static) and shells/antibody (8 modules). The Go toolchain on the workers

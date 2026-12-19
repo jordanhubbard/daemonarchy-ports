@@ -262,6 +262,36 @@ def dists_of(p, distinfo, uses, extra):
     return dists, patches, pargs, problems
 
 
+GO_PROXY = 'https://proxy.golang.org'
+
+
+def go_module_dists(root, origin, p, distinfo, dists, dp):
+    """USES=go:modules with GO_MODULE: Mk/Uses/go.mk takes <version>.mod and <version>.zip (both in distinfo) from the Go
+    module proxy and the dependency modules by `go mod download` at fetch time. Those are pinned in bazel/golock/<port>.json
+    (Tools/bazel/golock.py). -> (dict of the lock or None, dists, problems)"""
+    vs = p.vars
+    for var in ('GO_MOD_DIST', 'USE_GITHUB', 'GH_TUPLE', 'USE_GITLAB', 'GL_TUPLE', 'DISTFILES', 'MASTER_SITES', 'WRKSRC_SUBDIR', 'EXTRACT_ONLY', 'NO_EXTRACT'):
+        if vs.get(var):
+            return None, dists, dp + ['GO_MODULE together with %s is not modelled' % var]
+    name, _, ver = p.expand(vs['GO_MODULE']).partition('@')
+    ver = ver or p.lookup('DISTVERSIONFULL')
+    if not name or not ver:
+        return None, dists, dp + ['GO_MODULE without a version']
+    key = origin.replace('/', '_').replace('-', '_').replace('.', '_').replace('+', '_')
+    lock = os.path.join(root, 'bazel', 'golock', key + '.json')
+    if not os.path.exists(lock):
+        return None, dists, dp + ['GO_MODULE: no lock list of the dependency modules (generate bazel/golock/%s.json with Tools/bazel/golock.py)' % key]
+    lk = json.load(open(lock))
+    if lk.get('module') != name or lk.get('version') != ver:
+        return None, dists, dp + ['bazel/golock/%s.json is for %s@%s, the port has %s@%s' % (key, lk.get('module'), lk.get('version'), name, ver)]
+    esc = re.sub(r'[A-Z]', lambda m: '!' + m.group(0).lower(), name)
+    sub = 'go/%s/%s/' % (origin.replace('/', '_'), p.lookup('DISTNAME'))
+    nd = [{'name': sub + ver + ext, 'urls': ['%s/%s/@v/%s%s' % (GO_PROXY, esc, ver, ext)], 'type': 'zip' if ext == '.zip' else ''} for ext in ('.mod', '.zip')]
+    old = {d['name'] for d in dists}
+    dp = [x for x in dp if x.partition(' ')[0] not in old] + ['%s is not in distinfo' % d['name'] for d in nd if d['name'] not in distinfo]
+    return {'label': '//bazel/golock:%s.json' % key, 'module': name, 'version': ver, 'key': key}, nd, dp
+
+
 def translate_recipes(p, problems, system_py=False):
     """Hook scripts from the recipe lines of the port, per arch-evaluated Port (Tools/bazel/recipes.py)."""
     return recipes.translate(p, problems, system_py)
@@ -434,8 +464,6 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             else:
                 wsub[attr] = val[len('${WRKSRC}/'):]
     if syst == 'go':
-        if p0.vars.get('GO_MODULE'):
-            problems.append('GO_MODULE: the dependency modules are fetched from the Go module proxy, distinfo lists none')
         if 'modules' not in go_args(uses[ARCHES[0]]):
             problems.append('USES=go in GOPATH mode is not modelled')
         for var in ('GO_WRKSRC', 'GO_MODULES', 'GO_PKGNAME'):
@@ -452,6 +480,9 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             problems.append(why)
     extra = {}
     dists, patchfiles, pargs, dp = dists_of(p0, distinfo, uses[ARCHES[0]], extra)
+    gomod = None
+    if syst == 'go' and p0.vars.get('GO_MODULE'):
+        gomod, dists, dp = go_module_dists(root, origin, p0, distinfo, dists, dp)
     problems += dp
     if problems:
         return None, None, problems
@@ -555,6 +586,9 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
     elif syst == 'go':
         gver = [x for x in go_args(uses[ARCHES[0]]) if re.match(r'^\d\.\d\d$', x)]
         kw['go_version'] = gver[0] if gver else '1.27'
+        if gomod:
+            kw['wrksrc'] = '%s@%s' % (gomod['module'], gomod['version'])
+            kw['gomod'] = '@ports_hub//:%s_gomod' % gomod['key']
         kw['go_target'] = split_words(p0.expand(p0.vars.get('GO_TARGET', ''))) or [p0.expand(p0.vars['PORTNAME'])]
         tail = ['-buildmode=exe', '-v', '-trimpath']
         gb = {}
@@ -672,6 +706,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         kw['no_wrksubdir'] = True
     if 'EXTRACT_ONLY' in p0.vars or 'NO_EXTRACT' in p0.vars:
         kw['extract_only'] = ([] if 'NO_EXTRACT' in p0.vars else split_words(p0.expand(p0.vars['EXTRACT_ONLY']))) or ['-']
+    if gomod:
+        kw['extract_only'] = [gomod['version'] + '.zip']
     if syst == 'recipe' and recipes.wrksrc_explicit(p0) is not None:
         kw['wrksrc'] = recipes.wrksrc_explicit(p0)
     if syst == 'recipe':
@@ -799,6 +835,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         if distinfo_label != 'distinfo':
             entry['distinfo'] = distinfo_label
         entry['refs'] = sorted(loc.refs)
+        if gomod:
+            entry['golock'] = gomod['label']
     if overrides.get('native'):
         # hand-written cc rules need the sources at the repository root
         dists[0]['strip'] = p0.lookup('DISTNAME')
