@@ -373,7 +373,7 @@ Still blocked (first blocker): go and python without pep517 2,434; `USE_QT` 1,30
 `ocaml` 136; `EXTRA_PATCHES` 121. `USE_QT`/`USE_KDE`, cran, java, php, ocaml, imake, xorg-cat and linux are not started: each needs a
 framework table or a toolchain port (R, a JDK, php, ocaml, imake) that the rules can take as a tool.
 
-## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 68.5%)
+## 8. Generator batch 3: python without pep517, go, Qt (coverage 60.2% -> 71.9%)
 
 Measured with `mk2bazel.py --coverage` on the 35,689 ports of main after #175 (21,488 by this tool; the 21,494 of section 7 was
 measured on a tree with six more directories): each step is one pull request, the counts are cumulative.
@@ -386,6 +386,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | `USES=qt`/`qmake`, `USE_QT` (system `qmake`, Qt tables) | 23,552 (66.0%) | +385 |
 | `GO_MODULE` with a checked-in lock list (`Tools/bazel/golock.py`) | 23,885 (66.9%) | +333 |
 | `USES=kde`, `USE_KDE` (KDE Frameworks/Plasma/Gear tables, cmake) | 24,447 (68.5%) | +562 |
+| upstream Makefiles for BSD make (system `make` with `bsdmake`) | 25,655 (71.9%) | +1,208 |
 
 ### `python_distutils`
 
@@ -510,3 +511,21 @@ Qt 6, qt6-tools, ECM, gperf and cmake unpacked from the FreeBSD packages in the 
 kcodecs and threadweaver match; kitemmodels and kwidgetsaddons list files that go below Qt's own tree (`lib/qt6/qml`,
 `lib/qt6/plugins/designer`) and miss there only because of that relocated, partial Qt. ECM on the VM is the 6.31 package; its
 `ECMConfigVersion.cmake` was set to 6.32 because the ports ask for 6.32 and nothing of 6.32 is used.
+
+### Upstream Makefiles for BSD make
+
+A port without `USES=gmake` whose Makefile is for BSD make, and that has no `do-build` or `do-install` of its own (the 1,161 + 802 + 118
+ports earlier reported as "the default build target runs the upstream Makefile with BSD make", and the 147 with `HAS_CONFIGURE`), is the
+`make` system with `bsdmake = True`. The driver runs the base system's `/usr/bin/make` on it, as `bsd.port.mk` does: `make -j<n> <ALL_TARGET>`
+and `make DESTDIR=<stage> <INSTALL_TARGET>` with the framework's `MAKE_ENV` (`PREFIX`, `LOCALBASE`, `CC`, `CFLAGS`, `LDFLAGS`, `NO_LINT`,
+`MK_DEBUG_FILES=no`, `MK_AUTO_OBJ=no`). It is a base-system tool, as `cc` is, and not a port of the toolchain; ports that use GNU make
+still get the converted `gmake`. The ports framework installs as root and a build action is not root, so `install` is a small wrapper
+that drops the `-o` and `-g` a Makefile names (the stage is packaged with the owner the plist gives). `make` itself is not run by
+`mk2bazel.py` or on the generated files; it is the build the port's own Makefile asks for.
+
+Built and plist matched on amd64 (msibsd) and aarch64 (yowza VM): accessibility/sct, archivers/packddir, converters/bmfdec,
+converters/unix2dos, databases/dbview, deskutils/clipnotify, devel/envsubst, devel/replay, devel/safe-iop, net/tcprtt,
+ports-mgmt/distilator, security/libscrypt, sysutils/aird, sysutils/devstat, sysutils/jtransfer, sysutils/pidof, sysutils/setsid,
+sysutils/smart, textproc/chkascii, www/asql, x11/lsw, x11/sprop. Of 34 sampled ports the other 12 failed for reasons outside the
+system: a distfile site that is gone (5), a dependency that is neither converted nor installed on the worker (X11, SDL, libucl: 4), and
+single recipes (an empty `INSTALL_TARGET`, a `post-extract` `mv`, a Makefile that ignores `DESTDIR`).

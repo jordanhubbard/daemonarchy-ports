@@ -125,6 +125,25 @@ AWK=awk; MAKEINFO=makeinfo; PERL=perl; PYTHON_CMD=python3.12; GREP_CMD=grep; SOR
 mkdir -p "$WRKDIR/shim"
 printf '#!/bin/sh\nexec sed -i "" "$@"\n' >"$WRKDIR/shim/reinplace"; chmod +x "$WRKDIR/shim/reinplace"
 REINPLACE_CMD=reinplace
+if [ -n "${BSDMAKE:-}" ]; then
+    # the ports framework installs as root; here nobody is: install without the owner and group a Makefile names
+    cat >"$WRKDIR/shim/install" <<'EOS'
+#!/bin/sh
+real=/usr/bin/install
+n=$#
+while [ "$n" -gt 0 ]; do
+    a=$1; shift; n=$((n - 1))
+    case $a in
+    -o|-g) shift; n=$((n - 1)) ;;
+    -o?*|-g?*) ;;
+    -[A-Za-z]*[og]) set -- "$@" "$a"; ;;
+    *) set -- "$@" "$a" ;;
+    esac
+done
+exec "$real" "$@"
+EOS
+    chmod +x "$WRKDIR/shim/install"
+fi
 DOCSDIR="$PREFIX/share/doc/${DOCSDIR_NAME:-$PORTNAME}"
 EXAMPLESDIR="$PREFIX/share/examples/${DOCSDIR_NAME:-$PORTNAME}"
 DATADIR="$PREFIX/share/${DATADIR_NAME:-$PORTNAME}"
@@ -150,6 +169,13 @@ _cpt() {
 export PREFIX LOCALBASE STAGEDIR WRKDIR WRKSRC DISTDIR FILESDIR DOCSDIR EXAMPLESDIR DATADIR ETCDIR
 
 JOBS=${PORT_JOBS:-4}
+# the make that builds an upstream Makefile: gmake (a toolchain port) for USES=gmake; the base system's make (BSD make) for a
+# Makefile written for it, run as the ports framework runs it (MAKE_ENV of bsd.port.mk)
+MAKE_BIN=gmake
+if [ -n "${BSDMAKE:-}" ]; then
+    MAKE_BIN=/usr/bin/make
+    export NO_LINT=YES MK_DEBUG_FILES=no MK_KERNEL_SYMBOLS=no MK_AUTO_OBJ=no NOPROFILE=1 SHELL=/bin/sh
+fi
 # need TOOL [PORT]: the tool must come from a toolchain port. With host_tools set (transition) the host PATH may
 # provide it; otherwise a missing tool is an error that names the toolchain port to add.
 need() {
@@ -342,20 +368,20 @@ recipe)
     run_hooks post-build "${POST_BUILD:-}"
     ;;
 make)
-    need gmake
+    [ -n "${BSDMAKE:-}" ] || need gmake
     run_hooks pre-build "${PRE_BUILD:-}"
     if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
-    echo "==> gmake ${BUILD_TARGET:-all}"
-    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
+    echo "==> $MAKE_BIN ${BUILD_TARGET:-all}"
+    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "$MAKE_BIN -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
     fi
     run_hooks post-build "${POST_BUILD:-}"
     if [ -z "${DO_INSTALL:-}" ]; then
-    echo "==> gmake ${INSTALL_TARGET:-install}"
-    ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
+    echo "==> $MAKE_BIN ${INSTALL_TARGET:-install}"
+    ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && eval "$MAKE_BIN $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
     fi
     ;;
 gnu_configure)
-    need gmake
+    [ -n "${BSDMAKE:-}" ] || need gmake
     echo "==> configure"
     _gnu=
     [ -z "${GNU_ARGS:-}" ] || _gnu="--prefix=$PREFIX --mandir=$PREFIX/share/man --infodir=$PREFIX/share/info --build=$(uname -p | sed s/amd64/x86_64/)-portbld-freebsd16.0"
@@ -364,13 +390,13 @@ gnu_configure)
     run_hooks post-configure "${POST_CONFIGURE:-}"
     run_hooks pre-build "${PRE_BUILD:-}"
     if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
-    echo "==> gmake ${BUILD_TARGET:-all}"
-    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
+    echo "==> $MAKE_BIN ${BUILD_TARGET:-all}"
+    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "$MAKE_BIN -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
     fi
     run_hooks post-build "${POST_BUILD:-}"
     if [ -z "${DO_INSTALL:-}" ]; then
-    echo "==> gmake ${INSTALL_TARGET:-install}"
-    ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
+    echo "==> $MAKE_BIN ${INSTALL_TARGET:-install}"
+    ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && eval "$MAKE_BIN $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
     fi
     ;;
 cmake)
