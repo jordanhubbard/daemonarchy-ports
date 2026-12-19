@@ -1,3 +1,5 @@
+needs review: devel/libinotify: EXTRA_PATCHES is set
+converted ports:      304  with a Nix package:      304  rows in all:      304
 # Native Bazel conversion of the ports tree (BAZEL-PORTS-001)
 
 Status: pilot landed (15 ports verified on amd64 and aarch64); generator batch 1 landed (section 5). This page sizes the work, describes the
@@ -389,6 +391,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | upstream Makefiles for BSD make (system `make` with `bsdmake`) | 25,655 (71.9%) | +1,208 |
 | `USES=java` ports that only install files; two more Go locks | 25,872 (72.5%) | +217 |
 | `USES=java:ant` (ant on the host), `GO_MOD_DIST` forge sources with locks, absolute `@dir` | 26,070 (73.0%) | +198 |
+| `USES=xorg-cat` (Mk/Uses/xorg-cat.mk) | 26,264 (73.6%) | +194 |
 
 ### `python_distutils`
 
@@ -570,6 +573,22 @@ sampled, devel/apache-ant (its distfile site is gone) and devel/slf4j (a `DISTFI
 `DISTDIR` does not reproduce) did not build. The two heavy Go ports security/lego and security/totp-cli were locked
 (`golock.py`); five more failed at generation time for causes in the port (a `go.work` file, a private dependency, a `.mod` that differs from
 distinfo).
+
+### `USES=xorg-cat`
+
+`xorg-cat:<category>[,meson|autotools]` (`Mk/Uses/xorg-cat.mk`: app, data, doc, driver, font, lib, proto, test, util) is a table of
+defaults, read by `mkread.xorg_cat_defaults` after the port's own Makefile: `DIST_SUBDIR=xorg/<category>`, `EXTRACT_SUFX?=.tar.xz`,
+`MASTER_SITES?=XORG/individual/<category>` (or the `GL_*` of `gitlab.freedesktop.org/xorg` with `USE_GITLAB`), `GNU_CONFIGURE=yes` or
+`USES=meson`, `USES+=pkgconfig`, `USE_XORG+=xorg-macros` (the `xorg.mk` table of `frameworks.py` then gives the dependencies), and per
+category `NO_ARCH` (data, doc, proto), `CFLAGS+=-Werror=uninitialized`, `USES+=pathfix libtool`, `USE_LDCONFIG` and
+`--enable-malloc0returnsnull` (lib), `libtool`, `install-strip` and `DRIVER_MAN_DIR` (driver, autotools). The ports are then ordinary
+`gnu_configure` or `meson` ports. Not converted of the 197: font ports without `NOFONT` (`USES=fonts` is not modelled), and single cases
+(a `${ksh_CMD}`, `${MAKE_CMD}`, a `CONFIGURE_ARGS` condition). The driver moves `share/pkgconfig` to `libdata/pkgconfig` only for
+`USES=pathfix` ports (it used to do so for every port; x11/xcb-proto, a `NO_ARCH` port, keeps it).
+
+Built and plist matched: amd64 (msibsd, X libraries of the host) devel/xorg-macros, x11/xcb-proto, x11/libXau, x11/libXdmcp, x11/xhost,
+x11/xcalc; aarch64 (yowza VM, `xorgproto` and `xorg-macros` FreeBSD packages unpacked in a home directory as the host dependencies) the
+first four. xhost and xcalc need libX11, libXt, libXaw ... which the VM does not have.
 
 ## 9. Nix packages of the ports (BAZEL-PORTS-NIX)
 

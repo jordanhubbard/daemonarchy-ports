@@ -299,3 +299,9 @@ sysutils/helm-docs
 www/oauth2-proxy
 net/toxiproxy-server
 security/enc
+devel/xorg-macros
+x11/libXau
+x11/xcb-proto
+x11/libXdmcp
+x11/xhost
+x11/xcalc

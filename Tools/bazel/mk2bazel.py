@@ -49,7 +49,7 @@ UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do
 
 # USES whose effect on the build is not modelled: a port using one is reported, not converted wrongly.
 UNSUPPORTED_USES = {'gnustep', 'kmod', 'apache', 'php', 'erlang', 'ocaml', 'waf', 'cran', 'ruby', 'imake', 'scons', 'mono', 'pyqt',
-                    'tex', 'mate', 'xfce', 'qt-dist', 'xorg-cat', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
+                    'tex', 'mate', 'xfce', 'qt-dist', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
 # More USES whose effect a `recipe` port would silently lose (found by building recipe ports); other systems are unchanged.
 RECIPE_UNSUPPORTED_USES = {'pear', 'horde', 'ada', 'dos2unix', 'fortran', 'vala', 'elfctl', 'electronfix', 'makeself'}
 
