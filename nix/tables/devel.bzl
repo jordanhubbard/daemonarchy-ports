@@ -47,6 +47,7 @@ ROWS = [
     "devel/p5-Module-Build-Tiny|0.053|devel/p5-CPAN-Requirements-Dynamic,devel/p5-ExtUtils-Config,devel/p5-ExtUtils-Helpers,devel/p5-ExtUtils-InstallPaths|x",
     "devel/p5-Parse-PerlConfig|0.05_3||x",
     "devel/pcre2|10.49_1||xa",
+    "devel/php-laminas-stdlib|3.22.0||",
     "devel/priv_wrapper|1.0.1||x",
     "devel/py-archspec|0.2.7||x",
     "devel/py-flit-core|3.12.0||xa",

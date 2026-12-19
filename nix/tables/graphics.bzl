@@ -3,6 +3,7 @@ ROWS = [
     "graphics/jalbum|10.10.7_2||x",
     "graphics/kcolorpicker|0.3.1||x",
     "graphics/phototonic|3.3.0||x",
+    "graphics/phplot|6.2.0_2|print/freetype2|",
     "graphics/png|1.6.59_2||x",
     "graphics/wallust|3.5.2_7||x",
 ]

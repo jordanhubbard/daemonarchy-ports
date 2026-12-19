@@ -3,5 +3,7 @@ ROWS = [
     "mail/imaptools|1.135_1||x",
     "mail/mbox2imap|1.0_2||x",
     "mail/mbox2mdir|1.4||x",
+    "mail/phpmailer7|7.2.0_1||",
     "mail/postfix-logwatch|1.40.07||x",
+    "mail/roundcube-larry|1.6.1-3||",
 ]

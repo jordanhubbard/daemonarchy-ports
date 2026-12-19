@@ -264,6 +264,36 @@ def xorg_cat_defaults(p):
     return out
 
 
+PHP_EXT_DEPENDS = {'bcmath': 'math/php85-bcmath', 'bitset': 'math/pecl-bitset@php85', 'bz2': 'archivers/php85-bz2', 'calendar': 'misc/php85-calendar', 'ctype': 'textproc/php85-ctype', 'curl': 'ftp/php85-curl', 'dba': 'databases/php85-dba', 'dom': 'textproc/php85-dom', 'enchant': 'textproc/php85-enchant', 'exif': 'graphics/php85-exif', 'ffi': 'devel/php85-ffi', 'fileinfo': 'sysutils/php85-fileinfo', 'filter': 'security/php85-filter', 'ftp': 'ftp/php85-ftp', 'gd': 'graphics/php85-gd', 'gettext': 'devel/php85-gettext', 'gmp': 'math/php85-gmp', 'iconv': 'converters/php85-iconv', 'igbinary': 'converters/pecl-igbinary@php85', 'imagick': 'graphics/pecl-imagick@php85', 'imap': 'mail/pecl-imap@php85', 'intl': 'devel/php85-intl', 'ldap': 'net/php85-ldap', 'mbstring': 'converters/php85-mbstring', 'mcrypt': 'security/php-mcrypt@php85', 'memcache': 'databases/pecl-memcache@php85', 'memcached': 'databases/pecl-memcached@php85', 'mysqli': 'databases/php85-mysqli', 'odbc': 'databases/php85-odbc', 'opcache': 'www/php85-opcache', 'pcntl': 'devel/php85-pcntl', 'pdo': 'databases/php85-pdo', 'pdo_dblib': 'databases/php85-pdo_dblib', 'pdo_firebird': 'databases/php85-pdo_firebird', 'pdo_mysql': 'databases/php85-pdo_mysql', 'pdo_odbc': 'databases/php85-pdo_odbc', 'pdo_pgsql': 'databases/php85-pdo_pgsql', 'pdo_sqlite': 'databases/php85-pdo_sqlite', 'pgsql': 'databases/php85-pgsql', 'phar': 'archivers/php85-phar', 'posix': 'sysutils/php85-posix', 'pspell': 'textproc/php-pspell@php85', 'radius': 'net/pecl-radius@php85', 'readline': 'devel/php85-readline', 'redis': 'databases/php-redis@php85', 'session': 'www/php85-session', 'shmop': 'devel/php85-shmop', 'simplexml': 'textproc/php85-simplexml', 'snmp': 'net-mgmt/php85-snmp', 'soap': 'net/php85-soap', 'sockets': 'net/php85-sockets', 'sodium': 'security/php85-sodium', 'sqlite3': 'databases/php85-sqlite3', 'sysvmsg': 'devel/php85-sysvmsg', 'sysvsem': 'devel/php85-sysvsem', 'sysvshm': 'devel/php85-sysvshm', 'tidy': 'www/php85-tidy', 'tokenizer': 'devel/php85-tokenizer', 'xml': 'textproc/php85-xml', 'xmlreader': 'textproc/php85-xmlreader', 'xmlrpc': 'net/php-xmlrpc@php85', 'xmlwriter': 'textproc/php85-xmlwriter', 'xsl': 'textproc/php85-xsl', 'zephir_parser': 'textproc/pecl-zephir_parser@php85', 'zip': 'archivers/php85-zip', 'zlib': 'archivers/php85-zlib'}
+
+
+def php_defaults(p):
+    """Lines for _run: Mk/Uses/php.mk for a port without an extension build: the flavor and version the framework starts with (the
+    default of bsd.default-versions.mk, 8.5), the package name prefixes, the extension directory, the `RUN_DEPENDS` on PHP and on the
+    extensions of USE_PHP.  The phpize, extension and web (Apache) variants are not modelled (mk2bazel reports them)."""
+    uses = p.vars.get('USES', '')
+    if not re.search(r'(?:^|\s)php(?:[:\s]|$)', uses):
+        return []
+    args = [x for u in uses.split() if u.split(':')[0] == 'php' for a in u.split(':')[1:] for x in a.split(',')]
+    out = ['PHP_VER=\t85', 'PHP_FLAVOR=\tphp85', 'FLAVOR?=\tphp85', 'PHP_PKGNAMEPREFIX=\tphp85-', 'PHP_PKGNAMESUFFIX=\t-php85',
+           'PECL_PKGNAMEPREFIX=\tphp85-pecl-', 'PHP_EXT_DIR=\t20250925', 'PHP_EXT_INC=\thash json opcache openssl pcre random spl',
+           'PHP_SAPI?=', 'PHPBASE?=\t${LOCALBASE}', 'PHP_PORT?=\tlang/php85', 'MOD_PHP_PORT?=\twww/mod_php85',
+           'PLIST_SUB+=\tPHP_EXT_DIR=20250925', 'SUB_LIST+=\tPHP_EXT_DIR=20250925']
+    if 'build' in args:
+        out.append('BUILD_DEPENDS+=\t${PHPBASE}/include/php/main/php.h:${PHP_PORT}')
+    out.append('RUN_DEPENDS+=\t${PHPBASE}/include/php/main/php.h:${PHP_PORT}')
+    ext_inc = 'hash json opcache openssl pcre random spl'.split()
+    for ext in p.expand(p.vars.get('USE_PHP', '')).split():
+        name, _, mode = ext.partition(':')
+        if name.lower() == 'yes' or name in ext_inc or name not in PHP_EXT_DEPENDS:
+            continue
+        dep = '${PHPBASE}/lib/php/${PHP_EXT_DIR}/%s.so:%s' % (name, PHP_EXT_DEPENDS[name])
+        if 'build' in args or mode == 'build':
+            out.append('BUILD_DEPENDS+=\t' + dep)
+        out.append('RUN_DEPENDS+=\t' + dep)
+    return out
+
+
 def split_delim(s, d):
     """Split s on the unescaped delimiter d (a backslash escapes d and itself); keep other escapes."""
     parts, cur, i = [], '', 0
@@ -739,7 +769,7 @@ class Port:
         if os.path.exists(crates) and re.search(r'\bcargo\b', self.vars.get('USES', '')):
             self._read_file(crates)
         # USES=kde (Mk/Uses/kde.mk): the defaults a port of a KDE distribution gets when its Makefile did not set them
-        self._run(kde_defaults(self) + java_defaults(self) + xorg_cat_defaults(self), {'stack': [], 'target': None, 'depth': 0})
+        self._run(kde_defaults(self) + java_defaults(self) + xorg_cat_defaults(self) + php_defaults(self), {'stack': [], 'target': None, 'depth': 0})
 
     def _eval_if(self, d, rest):
         rest = strip_comment(rest)

@@ -392,6 +392,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | `USES=java` ports that only install files; two more Go locks | 25,872 (72.5%) | +217 |
 | `USES=java:ant` (ant on the host), `GO_MOD_DIST` forge sources with locks, absolute `@dir` | 26,070 (73.0%) | +198 |
 | `USES=xorg-cat` (Mk/Uses/xorg-cat.mk) | 26,264 (73.6%) | +194 |
+| `USES=php` without an extension build (system `recipe`, `USE_PHP` dependencies) | 26,392 (73.9%) | +128 |
 
 ### `python_distutils`
 
@@ -589,6 +590,20 @@ category `NO_ARCH` (data, doc, proto), `CFLAGS+=-Werror=uninitialized`, `USES+=p
 Built and plist matched: amd64 (msibsd, X libraries of the host) devel/xorg-macros, x11/xcb-proto, x11/libXau, x11/libXdmcp, x11/xhost,
 x11/xcalc; aarch64 (yowza VM, `xorgproto` and `xorg-macros` FreeBSD packages unpacked in a home directory as the host dependencies) the
 first four. xhost and xcalc need libX11, libXt, libXaw ... which the VM does not have.
+
+### `USES=php` without an extension build
+
+`mkread.php_defaults` is `Mk/Uses/php.mk` for a port that only installs PHP files (a library, a web application: 232 of the 433
+ports with `USES=php` are `NO_BUILD`): the flavor and version the framework starts with (`php85`, the default of
+`bsd.default-versions.mk`), `PHP_PKGNAMEPREFIX`/`PHP_PKGNAMESUFFIX`/`PECL_PKGNAMEPREFIX`, `PHP_EXT_DIR`, the `PLIST_SUB`/`SUB_LIST` of
+`PHP_EXT_DIR`, and the `RUN_DEPENDS` on `lang/php85` and on the extension ports of `USE_PHP` (the `<ext>_DEPENDS` table of `php.mk`;
+extensions that are built in, `PHP_EXT_INC`, add nothing). PHP is a host dependency, as it is for other languages' runtimes. `php:web`
+adds no Apache dependency when PHP is not installed in the build environment, so it is read as plain `php`. Reported and not converted:
+`php:ext`, `zend`, `phpize`, `pecl` (they need PHP and `phpize` to compile an extension) and `mod` (Apache). Of the 232 `NO_BUILD` ports 119
+convert; the rest are blocked by `do-extract`, `${WWWOWN}`/`${WWWGRP}`, option conditions or `dos2unix`.
+
+Built and plist matched on amd64 and aarch64: databases/adodb5, mail/phpmailer7, net/nusoap, devel/php-laminas-stdlib, graphics/phplot,
+net-mgmt/icinga-php-library, mail/roundcube-larry.
 
 ## 9. Nix packages of the ports (BAZEL-PORTS-NIX)
 
