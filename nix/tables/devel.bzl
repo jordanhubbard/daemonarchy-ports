@@ -75,6 +75,7 @@ ROWS = [
     "devel/tnt|1.2.6||x",
     "devel/utf8cpp|4.2.1||x",
     "devel/woodpecker-plugin-git|2.12.1||",
+    "devel/xorg-macros|1.20.2||",
     "devel/xtl|1.4.2||x",
     "devel/xxhash|0.8.4||x",
     "devel/yaegi|0.16.3||",

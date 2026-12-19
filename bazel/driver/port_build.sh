@@ -651,9 +651,9 @@ for s in ${SUB_FILES:-}; do
         cp "$FILESDIR/$s" "$WRKDIR/work/$s"
     fi
 done
-# USES=pathfix: pkg-config files live in libdata/pkgconfig on FreeBSD.
+# fixup-lib-pkgconfig: lib/pkgconfig moves to libdata/pkgconfig; USES=pathfix also patched the sources to install share/pkgconfig there.
 if true; then
-    for pcd in "$STAGEDIR$PREFIX/lib/pkgconfig" "$STAGEDIR$PREFIX/share/pkgconfig"; do
+    for pcd in "$STAGEDIR$PREFIX/lib/pkgconfig" ${PATHFIX:+"$STAGEDIR$PREFIX/share/pkgconfig"}; do
         [ -d "$pcd" ] || continue
         mkdir -p "$STAGEDIR$PREFIX/libdata/pkgconfig"
         for f in "$pcd"/*; do mv "$f" "$STAGEDIR$PREFIX/libdata/pkgconfig/"; done

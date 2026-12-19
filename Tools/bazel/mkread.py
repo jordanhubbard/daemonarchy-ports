@@ -223,6 +223,47 @@ def java_defaults(p):
     return out
 
 
+def xorg_cat_defaults(p):
+    """Lines for _run: Mk/Uses/xorg-cat.mk for USES=xorg-cat:<category>[,meson|autotools] (the dist directory, the site, the
+    build system, the libraries a category needs).  The font category without NOFONT (USES=fonts) is left to the caller."""
+    m = re.search(r'(?:^|\s)xorg-cat(?::(\S+))?(?:\s|$)', p.vars.get('USES', ''))
+    if not m:
+        return []
+    args = (m.group(1) or '').split(',')
+    cats = [a for a in args if a in ('app', 'data', 'doc', 'driver', 'font', 'lib', 'proto', 'test', 'util')]
+    sysm = [a for a in args if a in ('autotools', 'meson')]
+    if len(cats) != 1 or len(args) != len(cats) + len(sysm) or len(sysm) > 1:
+        return []
+    cat = cats[0]
+    meson = sysm == ['meson']
+    out = ['DIST_SUBDIR=\txorg/' + cat]
+    if not re.search(r'(?:^|\s)tar(?:[:\s]|$)', p.vars.get('USES', '')):
+        out.append('EXTRACT_SUFX?=\t.tar.xz')
+    out.append('USES+=\tmeson' if meson else 'GNU_CONFIGURE=\tyes')
+    if p.vars.get('USE_GITLAB'):
+        out += ['GL_SITE?=\thttps://gitlab.freedesktop.org/xorg', 'GL_ACCOUNT?=\t' + cat, 'GL_PROJECT?=\t${PORTNAME:tl}']
+        if not meson:
+            out.append('USES+=\tautoreconf')
+    else:
+        out.append('MASTER_SITES?=\tXORG/individual/' + cat)
+    out.append('USES+=\tpkgconfig')
+    if p.vars.get('PORTNAME') != 'xorg-macros':
+        out.append('USE_XORG+=\txorg-macros')
+    if cat in ('data', 'doc', 'proto'):
+        out.append('NO_ARCH=\tyes')
+    if cat == 'driver':
+        out += ['USE_XORG+=\txi xorg-server xorgproto', 'CFLAGS+=\t-Werror=uninitialized']
+        if not meson:
+            out += ["CONFIGURE_ENV+=\tDRIVER_MAN_SUFFIX=4x DRIVER_MAN_DIR=${PREFIX}/share/man/man4", 'USES+=\tlibtool', 'INSTALL_TARGET=\tinstall-strip']
+    elif cat == 'lib':
+        out += ['CFLAGS+=\t-Werror=uninitialized', 'USES+=\tpathfix', 'USE_LDCONFIG=\tyes']
+        if not meson:
+            out += ['USES+=\tlibtool', 'CONFIGURE_ARGS+=\t--enable-malloc0returnsnull']
+    if p.vars.get('USE_XORG') or any(x.startswith('USE_XORG+=') for x in out):
+        out.append('USES+=\txorg')
+    return out
+
+
 def split_delim(s, d):
     """Split s on the unescaped delimiter d (a backslash escapes d and itself); keep other escapes."""
     parts, cur, i = [], '', 0
@@ -698,7 +739,7 @@ class Port:
         if os.path.exists(crates) and re.search(r'\bcargo\b', self.vars.get('USES', '')):
             self._read_file(crates)
         # USES=kde (Mk/Uses/kde.mk): the defaults a port of a KDE distribution gets when its Makefile did not set them
-        self._run(kde_defaults(self) + java_defaults(self), {'stack': [], 'target': None, 'depth': 0})
+        self._run(kde_defaults(self) + java_defaults(self) + xorg_cat_defaults(self), {'stack': [], 'target': None, 'depth': 0})
 
     def _eval_if(self, d, rest):
         rest = strip_comment(rest)
