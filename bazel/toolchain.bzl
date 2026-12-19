@@ -24,9 +24,9 @@ TOOLCHAIN = {
 def toolchain_for(system):
     return TOOLCHAIN.get(system, [])
 
-# Build systems whose tools are all toolchain ports. The others still take the missing tools (cmake, ninja,
+# Build systems whose tools are all toolchain ports (none yet: perl, python3.12 and m4 are still host tools).
 # meson, python, cargo) from the host PATH of the action; the driver says so in the log when it does.
-HERMETIC = ["stage", "make", "gnu_configure"]
+HERMETIC = []
 
 def hermetic(system):
     return system in HERMETIC

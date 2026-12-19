@@ -87,3 +87,8 @@ devel/libjitterentropy
 multimedia/bitstream
 sysutils/and
 security/tthsum
+devel/gmake
+devel/py-installer
+www/libnghttp2
+devel/xxhash
+devel/libatomic_ops
