@@ -67,6 +67,10 @@ def _port_build_impl(ctx):
     s += _var("CARGO_PATHS", " ".join(ctx.attr.cargo_install_paths))
     s += _var("CARGO_FLAGS", " ".join([f for f in ctx.attr.cargo_features if f.startswith("-")]))
     s += _var("WRKSRC_SUBDIR", ctx.attr.wrksrc_subdir)
+    s += _var("GNU_ARGS", "yes" if ctx.attr.gnu_args else "")
+    s += _var("CONFIGURE_SCRIPT", ctx.attr.configure_script)
+    s += _var("WRKSRC_TOP", ctx.attr.wrksrc_top)
+    s += _var("SRC_MOVES", " ".join(ctx.attr.src_moves))
     s += _var("DOCSDIR_NAME", ctx.attr.docsdir_name)
     s += _var("DATADIR_NAME", ctx.attr.datadir_name)
     s += _var("DIRS", "\n".join(["%s=%s" % (k, v) for k, v in ctx.attr.dirs.items()]))
@@ -82,6 +86,14 @@ def _port_build_impl(ctx):
     s += _var("EXTRACT_COPY", ctx.attr.extract_copy)
     s += _var("INFO", " ".join(ctx.attr.info))
     s += _var("REMOVE_LA", "yes" if ctx.attr.remove_la else "")
+    s += _var("BUILD_SUBDIR", ctx.attr.build_subdir)
+    s += _var("CONFIGURE_SUBDIR", ctx.attr.configure_subdir)
+    s += _var("INSTALL_SUBDIR", ctx.attr.install_subdir)
+    s += _var("DOS2UNIX", " ".join(ctx.attr.dos2unix))
+    s += _var("AUTORECONF", ctx.attr.autoreconf)
+    s += _var("AUTORECONF_ARGS", " ".join(ctx.attr.autoreconf_args))
+    s += _var("LIBTOOL", "yes" if ctx.attr.libtool else "")
+    s += _var("KEEPLA", "yes" if ctx.attr.keepla else "")
     s += _var("RC_SUBR", " ".join(ctx.attr.rc_subr))
     s += _var("PERL_FLAVOR", ctx.attr.perl_flavor)
     s += _var("PERL_VER", ctx.attr.perl_ver)
@@ -151,12 +163,24 @@ port_build = rule(
         "cargo_install_paths": attr.string_list(default = ["."], doc = "CARGO_INSTALL_PATH: the crates to install, relative to the sources"),
         "crates": attr.label(allow_files = True, doc = "the .crate distfiles of a cargo port"),
         "wrksrc_subdir": attr.string(),
+        "gnu_args": attr.bool(default = True, doc = "GNU_CONFIGURE: --prefix, --mandir ... are passed to configure; false for HAS_CONFIGURE ports"),
+        "configure_script": attr.string(default = "configure"),
+        "wrksrc_top": attr.string(doc = "directory the default archive unpacks to, when several archives are extracted (GH_TUPLE, GL_TUPLE)"),
+        "src_moves": attr.string_list(doc = "TOP:SUBDIR, an archive's unpacked directory moved to WRKSRC/SUBDIR (empty SUBDIR: left where it is)"),
         "docsdir_name": attr.string(),
         "datadir_name": attr.string(),
         "dirs": attr.string_dict(doc = "DATADIR, ETCDIR, WWWDIR ... when the Makefile sets them, relative to the prefix"),
         "sub_files": attr.string_list(),
         "sub_list": attr.string_dict(),
         "remove_la": attr.bool(default = False),
+        "build_subdir": attr.string(doc = "BUILD_WRKSRC relative to WRKSRC (make, gnu_configure)"),
+        "configure_subdir": attr.string(doc = "CONFIGURE_WRKSRC relative to WRKSRC (gnu_configure)"),
+        "install_subdir": attr.string(doc = "INSTALL_WRKSRC relative to WRKSRC (make, gnu_configure)"),
+        "dos2unix": attr.string_list(doc = "USES=dos2unix: all | files F... | regex R | glob G..."),
+        "autoreconf": attr.string(doc = "USES=autoreconf: the autoconf version (2.73, or 2.69) configure is regenerated with"),
+        "autoreconf_args": attr.string_list(doc = "AUTORECONF_ARGS"),
+        "libtool": attr.bool(default = False, doc = "USES=libtool: configure, ltconfig and ltmain.sh are patched for FreeBSD shared libraries before configure"),
+        "keepla": attr.bool(default = False, doc = "USES=libtool:keepla: .la files stay, without dependency_libs"),
         "rc_subr": attr.string_list(doc = "USE_RC_SUBR: rc.d scripts made from files/<name>.in"),
         "perl_flavor": attr.string(doc = "makemaker, modbuild, modbuildtiny or distbuild (USE_PERL5)"),
         "perl_ver": attr.string(default = "5.42"),
@@ -257,15 +281,18 @@ port_install = rule(
     },
 )
 
-def port(name, portname, system, src, plist = None, plist_files = [], plist_sub = {}, autoplist = False, auto_files = [], auto_dirs = [], perl_packlist = False, info = [], docsdir = "", docs = [], examplesdir = "", examples = [], tolerate_unlisted = [], deps = [], patches = [], files = [], target_compatible_with = [], tools = None, **kwargs):
+def port(name, portname, system, src, plist = None, plist_files = [], plist_sub = {}, autoplist = False, auto_files = [], auto_dirs = [], perl_packlist = False, info = [], docsdir = "", docs = [], examplesdir = "", examples = [], tolerate_unlisted = [], deps = [], patches = [], files = [], target_compatible_with = [], tools = None, extra_tools = [], **kwargs):
     """One port: `:<name>_stage` is the DESTDIR tree and `:<name>` the checked package contents.
 
     `tools` are the ports whose programs the build runs; by default the toolchain of the build system
     (//bazel/toolchain:BUILD.bazel, TOOLCHAIN in toolchain.bzl). A port that is itself one of the tools
     must not list itself: the toolchain list in toolchain.bzl names such ports and they are skipped.
+    `extra_tools` are added to either: the tools the USES of the port imply (pkgconfig, autoreconf, makeinfo ...), written by
+    Tools/bazel/mk2bazel.py for the ones that are converted.
     """
     if tools == None:
         tools = [t for t in toolchain_for(system) if t != "//" + native.package_name() + ":" + name]
+    tools = tools + [t for t in extra_tools if t not in tools and t != "//" + native.package_name() + ":" + name]
     port_build(
         name = name + "_stage",
         portname = portname,

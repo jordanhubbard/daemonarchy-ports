@@ -11,6 +11,7 @@ port(
     src = "@ports_hub//:math_lrcalc_src",
     configure_args = [],
     install_target = "install-strip",
+    libtool = True,
     make_args = [],
     remove_la = True,
     plist = "pkg-plist",

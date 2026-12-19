@@ -16,6 +16,7 @@ port(
     },
     configure_args = ["--disable-maintainer-mode"],
     install_target = "install-strip",
+    libtool = True,
     make_args = [],
     pathfix = True,
     pre_configure = [

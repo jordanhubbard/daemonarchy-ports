@@ -325,3 +325,50 @@ tuples, `MASTERDIR`, `USES=fortran`, `vala`, `dos2unix`). Next steps: model `dos
 variable sets (each a small table); a per-port overlay for the most used upstream Makefiles; a cc-pattern reader that turns a
 Makefile's `.c.o` rule into the loop of `devel_samurai.do-build` after the distfile is unpacked (a Bazel repository rule, not a
 generator step).
+
+## 7. Generator batch 2: automatic coverage 46.4% -> 51.3%
+
+Measured on the same 35,689 ports (`mk2bazel.py --coverage`; "before" is main after #174):
+
+| Build system | Before | After |
+| --- | --- | --- |
+| perl, `Makefile.PL` | 4,995 | 5,019 |
+| python pep517 | 3,610 | 3,728 |
+| ruby gem | 3,573 | 3,582 |
+| gnu configure | 2,415 | 2,959 |
+| recipe (plain BSD-make ports) | 1,533 | 1,847 |
+| cmake | 1,238 | 1,747 |
+| make (`USES=gmake`) | 594 | 851 |
+| perl, `Build.PL` | 685 | 686 |
+| meson | 489 | 616 |
+| cargo | 419 | 459 |
+| **Total** | **19,551 (54.8%)** | **21,494 (60.2%)** |
+
+What changed:
+
+- **Slave ports (`MASTERDIR`)**: the reader follows `.include "${MASTERDIR}/Makefile"` (and every relative `.include`, which is
+  looked up in the including file's directory first, and `${PORTSDIR}` which is the tree itself). `PATCHDIR`, `FILESDIR`,
+  `DISTINFO_FILE`, `PKGDIR` and `PLIST` default to the master's, as in `bsd.port.mk`. A file that lives in another port's directory
+  is a label of that package (`//cat/master:files/patch-x`, `plist = "//cat/master:pkg-plist"`, and a `distinfo` entry in
+  `ports_index.json` that `bazel/extensions.bzl` hands to the fetch rule). The generator writes an `exports_files(glob(...))`
+  line in every package that a converted port takes files from, a stub `BUILD.bazel` when that port is not converted itself.
+- **`GH_TUPLE`, `GL_TUPLE`, `USE_GITLAB`**: `Tools/bazel/sites.py` models the group loops of `bsd.sites.mk` (default group,
+  `:group[,group]`, `/subdir`, the `_GH0`/`_GL0` distfile names, tags that are 40-hex commits, `v` prefix and `+` in the unpacked
+  directory name). The driver unpacks every archive, takes the default archive as WRKSRC (`wrksrc_top`) and moves the others to
+  their subdirectory (`src_moves`), shallowest first.
+- **Framework behaviour the rules now carry**: `USES=libtool` patches `configure`, `ltconfig` and `ltmain.sh` before configure
+  (`patch-libtool` of `Mk/Uses/libtool.mk`; `libtool:keepla` keeps the `.la` files), `USES=autoreconf` regenerates `configure`
+  (`autoreconf -f -i`, tools from the PATH until autoconf, automake and libtool are tool ports), `USES=dos2unix`, `WRKSRC_SUBDIR`,
+  `BUILD_WRKSRC`/`CONFIGURE_WRKSRC`/`INSTALL_WRKSRC` below `${WRKSRC}` (make and gnu configure), `HAS_CONFIGURE` ports that run
+  their own `./configure` without the GNU arguments (`gnu_args = False`, `configure_script`), recipe targets `*-test` are ignored
+  (tests are not part of the package build).
+- **Tools implied by USES**: `extra_tools` of `port()` lists the tool ports (pkgconf, autoconf, automake, libtool, texinfo, bison,
+  gettext-tools, ninja, cmake-core, meson, m4, python, perl) whose port is converted; the generator emits it as soon as they are.
+- **Honesty checks added**: `BUILD_WRKSRC`, `CONFIGURE_WRKSRC` and `INSTALL_WRKSRC` outside make and gnu configure, `PATCH_WRKSRC`,
+  `AUTORECONF_WRKSRC`, `DOS2UNIX_WRKSRC`, a `PLIST` or `DISTINFO_FILE` outside the port directories, and `HAS_CONFIGURE` ports whose
+  Makefile is for BSD make are reported instead of converted. These ports were silently converted wrongly before.
+
+Still blocked (first blocker): go and python without pep517 2,434; `USE_QT` 1,301; BSD-make upstream builds 1,957 (recipe system);
+`USES=cran` 519; `java` 455; `USE_PHP` 311; `USE_LINUX` 221; `xorg-cat` 198; `php` 179; `imake` 154; `HAS_CONFIGURE` with a BSD-make Makefile 146;
+`ocaml` 136; `EXTRA_PATCHES` 121. `USE_QT`/`USE_KDE`, cran, java, php, ocaml, imake, xorg-cat and linux are not started: each needs a
+framework table or a toolchain port (R, a JDK, php, ocaml, imake) that the rules can take as a tool.

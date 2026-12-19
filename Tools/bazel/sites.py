@@ -215,3 +215,125 @@ def _cpan(p, subdir_var):
         t = t.replace('%SUBDIRPLUS%/', re.sub(r'-.*', '', p.expand(p.vars.get('PORTNAME', ''))) + '/')
         out.append(t)
     return out
+
+
+# ---- GitHub and GitLab archives (USE_GITHUB, USE_GITLAB; GH_TUPLE, GL_TUPLE) ---------------------------------
+def _forge_groups(p, prefix, names, defaults, tuples):
+    """The variables of bsd.sites.mk's group loop: -> ({var: {group: value}}, [groups in order of appearance])
+
+    Every word of GH_ACCOUNT (or ..._PROJECT, ...) may end in `:group[,group]`; a word without a group sets the DEFAULT
+    group. GH_TUPLE and GL_TUPLE add words to these variables first."""
+    words = {}
+    for n in names:
+        words[n] = p.expand(p.vars.get(prefix + n, '')).split() if p.vars.get(prefix + n) else []
+    for acct, proj, tag, grp, sub, site in tuples:
+        g = ':' + grp if grp else ''
+        for n, v in (('ACCOUNT', acct), ('PROJECT', proj), ('TAGNAME', tag)):
+            if n in words:
+                words[n].append(v + g)
+        if 'SITE' in words and site is not None:
+            words['SITE'].append(site + g)
+        if sub and 'SUBDIR' in words:
+            words['SUBDIR'].append(sub.lstrip('/') + g)
+    vals = {n: {'DEFAULT': defaults.get(n, '')} for n in names}
+    order = ['DEFAULT']
+    for n in names:
+        for w in words[n]:
+            m = re.search(r':([^/:]+)$', w)
+            if m:
+                v = w[:m.start()]
+                for g in m.group(1).split(','):
+                    if g not in order:
+                        order.append(g)
+                    vals[n][g] = v
+            else:
+                vals[n]['DEFAULT'] = w
+    return vals, order
+
+
+def _gh_extract(tag):
+    t = tag.replace('/', '-')
+    t = re.sub(r'^[vV]([0-9])', r'\1', t).replace('+', '-')
+    return re.sub(r'--+', '-', t)
+
+
+def forge(p):
+    """-> (dists, wrksrc_top, moves, problems) for USE_GITHUB / USE_GITLAB, or None when the port uses neither.
+
+    wrksrc_top is the directory the default archive unpacks to; moves are (top, subdir) of the archives that the framework
+    moves below WRKSRC (GH_SUBDIR, group/subdir of a tuple), shallowest first."""
+    ex = lambda k: p.expand(p.vars.get(k, ''))
+    gh, gl = ex('USE_GITHUB'), ex('USE_GITLAB')
+    if not gh and not gl:
+        return None
+    if gh and gl:
+        return [], '', [], ['USE_GITHUB and USE_GITLAB']
+    dvf = p.expand(p.distversionfull())
+    port = ex('PORTNAME')
+    dists, moves, problems = [], [], []
+    top = ''
+    if gh:
+        tup = []
+        for t in ex('GH_TUPLE').split():
+            m = re.match(r'^([^:]*):([^:]*):([^:]*)((?::[^:/]*)?)((?:/.*)?)$', t)
+            if not m:
+                problems.append('GH_TUPLE %s' % t[:40])
+                continue
+            tup.append((m.group(1), m.group(2), m.group(3), m.group(4)[1:], m.group(5), None))
+        vals, order = _forge_groups(p, 'GH_', ('ACCOUNT', 'PROJECT', 'TAGNAME', 'SUBDIR'),
+                                    {'ACCOUNT': port, 'PROJECT': port, 'TAGNAME': dvf, 'SUBDIR': ''}, tup)
+        for g in order:
+            if g == 'DEFAULT' and 'nodefault' in gh.split():
+                continue
+            d = {n: vals[n].get(g, vals[n]['DEFAULT']) for n in vals}
+            tsan = d['TAGNAME'].replace('/', '-')
+            if g == 'DEFAULT':
+                name = '%s-%s-%s' % (d['ACCOUNT'], d['PROJECT'], tsan) if d['TAGNAME'] == dvf else '%s-%s-%s-%s' % (d['ACCOUNT'], d['PROJECT'], dvf, tsan)
+            else:
+                name = '%s-%s-%s' % (d['ACCOUNT'], d['PROJECT'], tsan)
+            url = 'https://codeload.github.com/%s/%s/tar.gz/%s' % (d['ACCOUNT'], d['PROJECT'], d['TAGNAME'])
+            dists.append({'name': name + '_GH0.tar.gz', 'urls': [url], 'type': 'tar.gz'})
+            t = '%s-%s' % (d['PROJECT'], _gh_extract(d['TAGNAME']))
+            if g == 'DEFAULT':
+                top = t
+                if d['SUBDIR']:
+                    problems.append('GH_SUBDIR of the default archive')
+            elif d['SUBDIR']:
+                moves.append((t, d['SUBDIR']))
+            else:
+                moves.append((t, ''))
+    else:
+        tup = []
+        for t in ex('GL_TUPLE').split():
+            m = re.match(r'^((?:[^:]*://[^:/]*(?::[0-9]{1,5})?(?:/[^:]*[^/])?:)?)([^:]*):([^:]*):([^:]*)((?::[^:/]*)?)((?:/.*)?)$', t)
+            if not m:
+                problems.append('GL_TUPLE %s' % t[:40])
+                continue
+            tup.append((m.group(2), m.group(3), m.group(4), m.group(5)[1:], m.group(6), m.group(1).rstrip(':') or None))
+        defaults = {'SITE': 'https://gitlab.com', 'ACCOUNT': port, 'PROJECT': port, 'TAGNAME': dvf, 'SUBDIR': ''}
+        if not p.vars.get('GL_TAGNAME') and p.vars.get('GL_COMMIT'):
+            p.vars['GL_TAGNAME'] = p.vars['GL_COMMIT']
+        vals, order = _forge_groups(p, 'GL_', ('SITE', 'ACCOUNT', 'PROJECT', 'TAGNAME', 'SUBDIR'), defaults, tup)
+        for g in order:
+            if g == 'DEFAULT' and 'nodefault' in gl.split():
+                continue
+            d = {n: vals[n].get(g, vals[n]['DEFAULT']) for n in vals}
+            site, acct, proj, tag = d['SITE'] or defaults['SITE'], d['ACCOUNT'], d['PROJECT'], d['TAGNAME']
+            if re.match(r'^[a-f0-9]{40}$', tag):
+                name = '%s-%s-%s_GL0.tar.gz' % (acct, proj, tag)
+                url = '%s/%s/%s/-/archive/%s/%s-%s.tar.gz' % (site, acct, proj, tag, proj, tag)
+                typ = 'tar.gz'
+            else:
+                name = '%s-%s.tar.bz2' % (proj, tag)
+                url = '%s/%s/%s/-/archive/%s/%s' % (site, acct, proj, tag, name)
+                typ = 'tar.bz2'
+            dists.append({'name': name, 'urls': [url], 'type': typ})
+            t = '%s-%s' % (proj, tag)
+            if g == 'DEFAULT':
+                top = t
+                if d['SUBDIR']:
+                    problems.append('GL_SUBDIR of the default archive')
+            else:
+                moves.append((t, d['SUBDIR']))
+    moves.sort(key=lambda m: (m[1].count('/'), m[1]))
+    return dists, top, moves, problems

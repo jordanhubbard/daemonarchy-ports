@@ -63,6 +63,7 @@ TOOLS = {
     'MANPREFIX': '/usr/local', 'MAN1PREFIX': '/usr/local', 'MAN3PREFIX': '/usr/local', 'MAN5PREFIX': '/usr/local',
     'MAN8PREFIX': '/usr/local', 'LINUXBASE': '/compat/linux', 'MAN1': '', 'MAN3': '', 'MAN8': '',
     'NOP': 'true', 'SETENVI': 'env', 'PAX': 'pax', 'AR': 'ar', 'NM': 'nm', 'RANLIB': 'ranlib', 'LD': 'ld', 'CPP': 'cpp',
+    'RLN': 'install -l rs', 'MAKEINFO': 'makeinfo',
     'OBJCOPY': 'objcopy', 'STRIP': 'strip', 'LDCONFIG': 'true', 'CCACHE_BIN': '',
 }
 # Environment lists the framework fills; a port that does not set one has nothing in it for the build.

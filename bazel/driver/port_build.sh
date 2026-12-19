@@ -62,6 +62,18 @@ if [ "$n" = 1 ] && [ -d "$WRKDIR/work/$(ls -A "$WRKDIR/work")" ] && [ -z "${NO_S
 else
     WRKSRC="$WRKDIR/work"
 fi
+if [ -n "${WRKSRC_TOP:-}" ]; then
+    # several archives (GH_TUPLE, GL_TUPLE): the default one is WRKSRC, the others move below it (post-extract-gh-<group>)
+    WRKSRC="$WRKDIR/work/$WRKSRC_TOP"
+    for _m in ${SRC_MOVES:-}; do
+        _top=${_m%%:*}; _sub=${_m#*:}
+        [ -n "$_sub" ] || continue
+        rmdir "$WRKSRC/$_sub" 2>/dev/null || :
+        mkdir -p "$(dirname "$WRKSRC/$_sub")"
+        mv "$WRKDIR/work/$_top" "$WRKSRC/$_sub"
+        ln -s "$(basename "$WRKSRC")/$_sub" "$WRKDIR/work/$_top"
+    done
+fi
 [ -z "${WRKSRC_SUBDIR:-}" ] || WRKSRC="$WRKSRC/$WRKSRC_SUBDIR"
 # system recipe: the directory named DISTNAME is WRKSRC when the archive has it (other top-level entries may be beside it)
 if [ -n "${DISTNAME_DIR:-}" ] && [ -d "$WRKDIR/work/$DISTNAME_DIR" ]; then WRKSRC="$WRKDIR/work/$DISTNAME_DIR"; fi
@@ -203,6 +215,19 @@ run_hooks() { # name script
 
 run_hooks post-extract "${POST_EXTRACT:-}"
 run_hooks pre-patch "${PRE_PATCH:-}"
+# USES=dos2unix (Mk/Uses/dos2unix.mk, order 200, before the patches): "all", "files F...", "regex R" or "glob G..." of DOS2UNIX
+if [ -n "${DOS2UNIX:-}" ]; then
+    echo "==> dos2unix"
+    _cr=$(printf '\r')
+    set -- $DOS2UNIX
+    _mode=$1; shift
+    case $_mode in
+    all) find "$WRKSRC" -type f -print0 | xargs -0 sed -i '' -e "s/$_cr\$//" ;;
+    files) ( cd "$WRKSRC" && echo "$@" | xargs sed -i '' -e "s/$_cr\$//" ) ;;
+    regex) find -E "$WRKSRC" -type f -iregex "$1" -print0 | xargs -0 sed -i '' -e "s/$_cr\$//" ;;
+    glob) for _g in "$@"; do find "$WRKSRC" -type f -name "$_g" -print0 | xargs -0 sed -i '' -e "s/$_cr\$//"; done ;;
+    esac
+fi
 # Patches: port files/patch-* (-p0, relative to WRKSRC) then PATCHFILES with their own strip option.
 find "$WRKDIR/work" -type f -name '*.orig' 2>/dev/null | sort >"$WRKDIR/orig.before"
 for p in ${PATCHES:-}; do
@@ -234,6 +259,46 @@ run_hooks post-patch "${POST_PATCH:-}"
 find "$WRKSRC" -type f \( -name '*.bak' -o -name '*.orig' \) 2>/dev/null | sort | comm -13 "$WRKDIR/bak.before" - | while IFS= read -r _b; do rm -f "$_b"; done
 run_hooks pre-configure "${PRE_CONFIGURE:-}"
 
+# USES=autoreconf: Mk/Uses/autoreconf.mk (order 470, before patch-libtool): regenerate configure.
+if [ -n "${AUTORECONF:-}" ]; then
+    echo "==> autoreconf"
+    need autoreconf
+    for _f in AUTHORS ChangeLog INSTALL NEWS README; do [ -e "$WRKSRC/$_f" ] || touch "$WRKSRC/$_f"; done
+    ( cd "$WRKSRC" && DEFAULT_AUTOCONF="$AUTORECONF" autoreconf -f -i ${AUTORECONF_ARGS:-} ) || exit 1
+fi
+
+# USES=libtool: what Mk/Uses/libtool.mk does before configure (patch-libtool, order 480): configure and ltconfig learn
+# FreeBSD's ELF shared libraries, ltmain.sh the version style. Without it old libtool builds static libraries only.
+if [ -n "${LIBTOOL:-}" ]; then
+    echo "==> patch-libtool"
+    cat >"$WRKDIR/libtool-configure.sed" <<'LTEOF'
+/dragonfly\*/!s/^ *freebsd\*[ )]/dragonfly* | &/
+/gcc_dir=\\`/s/gcc /$CC /
+/gcc_ver=\\`/s/gcc /$CC /
+/link_all_deplibs[0-9A-Z_]*=/s/=unknown/=no/
+/archive_expsym_cmds[0-9A-Z_]*=.$CC.*-retain-/ { s/-retain-symbols-file/-version-script/; s/$export_symbols/$lib-ver/; s/$CC/echo "{ global:" > $lib-ver~ sed -e "s|$|;|" < $export_symbols >> $lib-ver~ echo "local: *; };" >> $lib-ver~&/; }
+/objformat=/s/echo aout/echo elf/
+/STRIP -V/s/"GNU strip"/"strip"/
+/freebsd-elf\*)/,/;;/ { /deplibs_check_method=/s/=.*/=pass_all/; /library_names_spec=.*\.so/ s/=.*/='$libname$release.so$versuffix $libname$release.so$major $libname.so' soname_spec='$libname$release.so$major'/; /library_names_spec=.*shared_ext/ s/=.*/='$libname$release$shared_ext$versuffix $libname$release$shared_ext$major $libname$shared_ext' soname_spec='$libname$release$shared_ext$major'/; }
+LTEOF
+    cat >"$WRKDIR/libtool-ltmain.sed" <<'LTEOF'
+/case $version_type in/,+2 s/darwin|linux|/darwin|freebsd-elf|linux|/
+/freebsd-elf)/,+2 { /major=/s/=.*/=.$(($current - $age))/; /versuffix=/s/=.*/="$major.$age.$revision"/; }
+/if.*linkmode.*prog.*mode.*!= relink/s/if.*;/if :;/
+/if.*prog.*linkmode.*relink !=.*mode/s/if.*;/if :;/
+/if.*linkmode.*prog.*mode.* = relink/s/||.*;/;/
+/if.*prog.*linkmode.*relink = .*mode/s/||.*;/;/
+s/|-p|-pg|/|-B*|-fstack-protector*|-fuse-ld=*|-p|-pg|/
+LTEOF
+    find "$WRKDIR" \( -name configure -o -name ltconfig \) -type f | while IFS= read -r _i; do
+        sed -i .libtool.bak -f "$WRKDIR/libtool-configure.sed" "$_i" && touch -mr "$_i.libtool.bak" "$_i"
+        rm -f "$_i.libtool.bak"
+    done
+    find "$WRKDIR" -type f -name ltmain.sh | while IFS= read -r _i; do
+        sed -i '' -f "$WRKDIR/libtool-ltmain.sed" "$_i"
+    done
+fi
+
 CONFIGURE_ARGV=${CONFIGURE_ARGS:-}
 MAKE_ARGV=${MAKE_ARGS:-}
 CMAKE_ARGV=${CMAKE_ARGS:-}
@@ -257,29 +322,31 @@ make)
     run_hooks pre-build "${PRE_BUILD:-}"
     if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
     echo "==> gmake ${BUILD_TARGET:-all}"
-    ( cd "$WRKSRC" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
+    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
     fi
     run_hooks post-build "${POST_BUILD:-}"
     if [ -z "${DO_INSTALL:-}" ]; then
     echo "==> gmake ${INSTALL_TARGET:-install}"
-    ( cd "$WRKSRC" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
+    ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
     fi
     ;;
 gnu_configure)
     need gmake
     echo "==> configure"
-    ( cd "$WRKSRC" && CONFIG_SHELL=/bin/sh eval "./configure --prefix=$PREFIX --mandir=$PREFIX/share/man --infodir=$PREFIX/share/info --build=$(uname -p | sed s/amd64/x86_64/)-portbld-freebsd16.0 $CONFIGURE_ARGV" ) \
-        || { tail -50 "$WRKSRC/config.log" >&2 || true; exit 1; }
+    _gnu=
+    [ -z "${GNU_ARGS:-}" ] || _gnu="--prefix=$PREFIX --mandir=$PREFIX/share/man --infodir=$PREFIX/share/info --build=$(uname -p | sed s/amd64/x86_64/)-portbld-freebsd16.0"
+    ( cd "$WRKSRC/${CONFIGURE_SUBDIR:-.}" && CONFIG_SHELL=/bin/sh eval "./${CONFIGURE_SCRIPT:-configure} $_gnu $CONFIGURE_ARGV" ) \
+        || { tail -50 "$WRKSRC/${CONFIGURE_SUBDIR:-.}/config.log" >&2 || true; exit 1; }
     run_hooks post-configure "${POST_CONFIGURE:-}"
     run_hooks pre-build "${PRE_BUILD:-}"
     if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
     echo "==> gmake ${BUILD_TARGET:-all}"
-    ( cd "$WRKSRC" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
+    ( cd "$WRKSRC/${BUILD_SUBDIR:-.}" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
     fi
     run_hooks post-build "${POST_BUILD:-}"
     if [ -z "${DO_INSTALL:-}" ]; then
     echo "==> gmake ${INSTALL_TARGET:-install}"
-    ( cd "$WRKSRC" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
+    ( cd "$WRKSRC/${INSTALL_SUBDIR:-.}" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
     fi
     ;;
 cmake)
@@ -455,4 +522,6 @@ for i in ${INFO:-}; do
     for f in "$STAGEDIR$PREFIX/share/info/$i.info"*; do [ -f "$f" ] && case $f in *.gz) ;; *) gzip -n -f "$f";; esac; done
 done
 [ -z "${REMOVE_LA:-}" ] || find "$STAGEDIR" -name '*.la' -delete
+# USES=libtool:keepla keeps the .la files but not their dependency_libs
+[ -z "${KEEPLA:-}" ] || find "$STAGEDIR" -type f -name '*.la' -exec sed -i '' -e "/dependency_libs=/s/=.*/=''/" {} +
 true

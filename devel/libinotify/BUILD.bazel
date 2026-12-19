@@ -12,6 +12,7 @@ port(
     files = glob(["files/*"], exclude = ["files/patch-*"]),
     configure_args = ["--enable-skip-subfiles=fusefs,smbfs"],
     install_target = "install-strip",
+    libtool = True,
     make_args = [],
     remove_la = True,
     plist = "pkg-plist",

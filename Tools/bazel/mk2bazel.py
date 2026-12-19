@@ -41,7 +41,8 @@ RUNTIME_VARS = {'STAGEDIR', 'WRKDIR', 'WRKSRC', 'FILESDIR', 'PREFIX', 'LOCALBASE
                 'TRUE', 'RMDIR', 'CAT', 'GREP', 'TR', 'SH', 'SED', 'GMAKE', 'TEST_WRKSRC'}
 # Variables that name hooks or behaviour we do not translate: their presence needs review.
 UNSUPPORTED_VARS = ('USE_RUBY', 'USE_QT', 'USE_KDE', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
-                    'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'USE_PHP', 'MASTERDIR', 'CARGO_CARGOLOCK', 'GO_PKGNAME')
+                    'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'USE_PHP', 'CARGO_CARGOLOCK', 'GO_PKGNAME',
+                    'PATCH_WRKSRC')
 UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do-install', 'pre-extract', 'post-extract', 'pre-patch',
                        'post-stage', 'pre-stage')
 
@@ -152,7 +153,7 @@ def system_of(p, uses):
         return 'make'
 
 
-def dists_of(p, distinfo, uses):
+def dists_of(p, distinfo, uses, extra):
     """(dists, dist_patches, patch_args, problems)"""
     v = p.vars
     if 'metaport' in {u.split(':')[0] for u in uses}:
@@ -162,15 +163,15 @@ def dists_of(p, distinfo, uses):
     problems, dists, patches, pargs = [], [], [], {}
     sufx = p.extract_sufx()
     typ = {'.tar.zst': 'tar.zst', '.tar.xz': 'tar.xz', '.tar.bz2': 'tar.bz2', '.tar.gz': 'tar.gz', '.tgz': 'tar.gz', '.zip': 'zip', '.tar': 'tar', '.tar.lz': 'tar.lz'}.get(sufx, '')
-    if ex('USE_GITHUB') in ('yes', 'nodefault'):
-        if v.get('GH_TUPLE') or v.get('GH_SUBDIR') or ex('USE_GITHUB') == 'nodefault':
-            problems.append('USE_GITHUB with GH_TUPLE/GH_SUBDIR')
-        acct, proj, tag = ex('GH_ACCOUNT'), p.lookup('GH_PROJECT'), p.lookup('GH_TAGNAME')
-        name = '%s-%s-%s_GH0%s' % (acct, proj, tag, sufx)
-        url = 'https://codeload.github.com/%s/%s/%s/%s' % (acct, proj, 'tar.gz' if sufx == '.tar.gz' else 'tar.gz', tag)
-        dists.append({'name': name, 'urls': [url], 'type': 'tar.gz'})
-    elif v.get('USE_GITLAB'):
-        problems.append('USE_GITLAB not converted yet')
+    fg = sites.forge(p)
+    if fg is not None:
+        fd, top, moves, fp = fg
+        problems += fp
+        dists += fd
+        extra['wrksrc_top'] = top
+        extra['moves'] = moves
+        if not top and not fp:
+            problems.append('USE_GITHUB/USE_GITLAB without a default archive')
     else:
         groups, sp = sites.resolve(p)
         problems += sp
@@ -245,6 +246,34 @@ def fw_sub(p, syst):
     return out
 
 
+# USES (and USES arguments) whose framework adds a build tool: the port that provides it. A tool port is used only once it is
+# converted (then it is a label; otherwise the tool still comes from the host, as before).
+USES_TOOLS = {
+    'pkgconfig': ['devel/pkgconf'],
+    'autoreconf': ['devel/autoconf', 'devel/automake', 'devel/libtool'],
+    'libtool:build': ['devel/libtool'],
+    'makeinfo': ['print/texinfo'],
+    'bison': ['devel/bison'],
+    'gettext-tools': ['devel/gettext-tools'],
+    'ninja': ['devel/ninja'],
+    'cmake': ['devel/cmake-core'],
+    'meson': ['devel/meson'],
+    'm4': ['devel/m4'],
+    'python': ['lang/python312'],
+    'perl5': ['lang/perl5.42'],
+}
+
+
+def uses_tools(uses, converted):
+    out = []
+    for u in uses:
+        for key in (u, u.split(':')[0]):
+            for o in USES_TOOLS.get(key, []):
+                if o in converted and label_of(o) not in out:
+                    out.append(label_of(o))
+    return out
+
+
 def label_of(origin):
     cat, name = origin.split('/')
     return '//%s/%s:pkg' % (cat, name)
@@ -260,14 +289,57 @@ def dep_origins(p):
     return out
 
 
-def convert(root, origin, converted, overrides):
+def convert(root, origin, converted, overrides, exported=frozenset()):
     try:
-        return _convert(root, origin, converted, overrides)
+        return _convert(root, origin, converted, overrides, exported)
     except (mkread.Unresolved, ValueError, KeyError, IndexError, RecursionError) as e:
         return None, None, ['reader: %s %s' % (type(e).__name__, str(e)[:80])]
 
 
-def _convert(root, origin, converted, overrides):
+class Locator:
+    """Where the files of a port are: its own directory, or the one of the master (MASTERDIR) of a slave port.
+
+    A file of another port's directory is named by a label of that package; the package exports it
+    (`exported`, written by the generator for every port that a converted slave refers to)."""
+
+    def __init__(self, root, origin, p):
+        self.root, self.origin = os.path.abspath(root), origin
+        self.pdir = os.path.join(root, origin)
+        md = p.masterdir or self.pdir
+        self.master = os.path.relpath(md, root) if p.masterdir else None
+
+        def get(var, default):
+            v = p.vars.get(var)
+            if not v:
+                return default
+            x = os.path.normpath(p.expand(v))
+            return os.path.join(self.root, x[len('/usr/ports/'):]) if x.startswith('/usr/ports/') else x
+        pkgdir = get('PKGDIR', md)
+        self.paths = {'distinfo': get('DISTINFO_FILE', os.path.join(md, 'distinfo')),
+                      'patchdir': get('PATCHDIR', os.path.join(md, 'files')),
+                      'filesdir': get('FILESDIR', os.path.join(md, 'files')),
+                      'plist': get('PLIST', os.path.join(pkgdir, 'pkg-plist'))}
+        self.refs = set()
+
+    def label(self, path):
+        """A file of the tree as a label relative to this package, or None when it is outside any port directory."""
+        rel = os.path.relpath(path, self.root).split(os.sep)
+        if len(rel) < 3 or rel[0].startswith('.'):
+            return None
+        o = '/'.join(rel[:2])
+        if o == self.origin:
+            return '/'.join(rel[2:])
+        self.refs.add(o)
+        return '//%s:%s' % (o, '/'.join(rel[2:]))
+
+    def listing(self, d, want):
+        """The files of directory d that want() accepts, as labels (own directory: a glob is used instead)."""
+        if not os.path.isdir(d):
+            return []
+        return [self.label(os.path.join(d, f)) for f in sorted(os.listdir(d)) if want(f) and os.path.isfile(os.path.join(d, f))]
+
+
+def _convert(root, origin, converted, overrides, exported=frozenset()):
     """-> (build_text, index_entry, problems)"""
     pdir = os.path.join(root, origin)
     ps = {a: mkread.evaluate(pdir, a) for a in ARCHES}
@@ -286,16 +358,36 @@ def _convert(root, origin, converted, overrides):
         w = p0.expand(p0.vars['WRKSRC'])
         if not re.match(r'^\$\{WRKDIR\}/[\w.+-]+$', w):
             problems.append('WRKSRC=%s' % w)
-    distinfo = mkread.parse_distinfo(os.path.join(pdir, 'distinfo'))
+    loc = Locator(root, origin, p0)
+    distinfo = mkread.parse_distinfo(loc.paths['distinfo'])
+    distinfo_label = loc.label(loc.paths['distinfo'])
+    if distinfo_label is None:
+        return None, None, ['DISTINFO_FILE is outside the port directories']
+    if p0.masterdir and not os.path.isdir(p0.masterdir):
+        problems.append('MASTERDIR is not a port directory')
     uses = {a: split_words(p.expand(p.vars.get('USES', ''))) for a, p in ps.items()}
-    if p0.vars.get('HAS_CONFIGURE') and not p0.vars.get('GNU_CONFIGURE') and not (set(u.split(':')[0] for u in uses[ARCHES[0]]) & {'cmake', 'meson', 'perl5', 'gem', 'python'}):
-        problems.append('HAS_CONFIGURE (a configure script that is not GNU configure)')
+    has_configure = bool(p0.vars.get('HAS_CONFIGURE') and not p0.vars.get('GNU_CONFIGURE')
+                         and not (set(u.split(':')[0] for u in uses[ARCHES[0]]) & {'cmake', 'meson', 'perl5', 'gem', 'python', 'go', 'cargo'}))
     for u in uses[ARCHES[0]]:
         if u.split(':')[0] in UNSUPPORTED_USES:
             problems.append('USES=%s is not modelled' % u.split(':')[0])
     syst = system_of(p0, uses[ARCHES[0]])
+    if has_configure and syst == 'make':
+        syst = 'gnu_configure'   # run ./configure with the arguments of the Makefile only (no --prefix ...)
+        if 'gmake' not in {u.split(':')[0] for u in uses[ARCHES[0]]}:
+            problems.append('HAS_CONFIGURE port whose Makefile is for BSD make (no USES=gmake)')
     if overrides.get('system'):
         syst = overrides['system']
+    wsub = {}
+    for var, attr in (('BUILD_WRKSRC', 'build_subdir'), ('CONFIGURE_WRKSRC', 'configure_subdir'), ('INSTALL_WRKSRC', 'install_subdir')):
+        if p0.vars.get(var):
+            val = p0.expand(p0.vars[var])
+            if val == '${WRKSRC}':
+                continue
+            if syst not in ('make', 'gnu_configure') or not re.match(r'^\$\{WRKSRC\}/[\w.+/-]+$', val):
+                problems.append('%s=%s' % (var, val))
+            else:
+                wsub[attr] = val[len('${WRKSRC}/'):]
     if syst is None:
         problems.append('build system (go, python without pep517) not supported yet')
     if syst == 'make' and not overrides.get('native') and not overrides.get('system'):
@@ -305,16 +397,29 @@ def _convert(root, origin, converted, overrides):
             problems.append('USES=%s is not modelled' % bad_uses[0])
         if why:
             problems.append(why)
-    dists, patchfiles, pargs, dp = dists_of(p0, distinfo, uses[ARCHES[0]])
+    extra = {}
+    dists, patchfiles, pargs, dp = dists_of(p0, distinfo, uses[ARCHES[0]], extra)
     problems += dp
     if problems:
         return None, None, problems
     key = origin.replace('/', '_').replace('-', '_').replace('.', '_').replace('+', '_')
     name = origin.split('/')[1]
-    files_dir = os.path.join(pdir, 'files')
-    has_patches = os.path.isdir(files_dir) and any(f.startswith('patch-') for f in os.listdir(files_dir))
-    has_files = os.path.isdir(files_dir) and any(not f.startswith('patch-') for f in os.listdir(files_dir))
-    has_plist = os.path.exists(os.path.join(pdir, 'pkg-plist'))
+    def sources(d, want):
+        """-> (is_local_glob, labels) of the files of d that want() accepts"""
+        if os.path.abspath(d) == os.path.join(os.path.abspath(pdir), 'files'):
+            return True, [f for f in (os.listdir(d) if os.path.isdir(d) else []) if want(f)]
+        return False, loc.listing(d, want)
+    local_patches, patch_labels = sources(loc.paths['patchdir'], lambda f: f.startswith('patch-'))
+    local_files, file_labels = sources(loc.paths['filesdir'], lambda f: not f.startswith('patch-'))
+    has_patches, has_files = bool(patch_labels), bool(file_labels)
+    files_dir = loc.paths['patchdir']
+    plist_label = loc.label(loc.paths['plist']) if os.path.exists(loc.paths['plist']) else None
+    has_plist = plist_label is not None
+    if os.path.exists(loc.paths['plist']) and plist_label is None:
+        problems.append('PLIST is outside the port directories')
+        return None, None, problems
+    if None in patch_labels + file_labels:
+        return None, None, ['PATCHDIR/FILESDIR is outside the port directories']
 
     def pa(fn):
         return per_arch({a: fn(ps[a]) for a in ARCHES})
@@ -323,6 +428,9 @@ def _convert(root, origin, converted, overrides):
         return pa(lambda p: split_words(p.expand(p.vars.get(var, ''))))
 
     kw = {}
+    if extra.get('moves'):
+        kw['wrksrc_top'] = extra['wrksrc_top']
+        kw['src_moves'] = ['%s:%s' % m for m in extra['moves']]
     deps = []
     unconv = []
     fdeps = []
@@ -374,6 +482,11 @@ def _convert(root, origin, converted, overrides):
         kw['meson_args'] = argv('MESON_ARGS')
     elif syst in ('gnu_configure', 'perl_mm', 'perl_build', 'gem'):
         kw['configure_args'] = pa(lambda p: split_words(p.expand(p.vars.get('CONFIGURE_ARGS', ''))) + fw_cargs)
+        if has_configure:
+            kw['gnu_args'] = False
+            cs = p0.expand(p0.vars.get('CONFIGURE_SCRIPT', ''))
+            if cs and cs != 'configure':
+                kw['configure_script'] = cs
     if syst in ('make', 'gnu_configure', 'perl_mm', 'perl_build', 'gem'):
         kw['make_args'] = argv('MAKE_ARGS')
         bt = p0.expand(p0.vars.get('ALL_TARGET', ''))
@@ -405,6 +518,12 @@ def _convert(root, origin, converted, overrides):
     env.update(fw_env)
     if env:
         kw['env'] = env
+    kw.update(wsub)
+    if p0.vars.get('WRKSRC_SUBDIR'):
+        sd = p0.expand(p0.vars['WRKSRC_SUBDIR'])
+        if '$' in sd or sd.startswith('/'):
+            problems.append('WRKSRC_SUBDIR=%s' % sd)
+        kw['wrksrc_subdir'] = sd
     if p0.vars.get('SHEBANG_FILES'):
         kw['shebang_files'] = [x.replace('${WRKSRC}/', '') for x in split_words(p0.expand(p0.vars['SHEBANG_FILES']))]
         if syst == 'recipe' and 'perl5' in {u.split(':')[0] for u in uses[ARCHES[0]]}:
@@ -420,8 +539,26 @@ def _convert(root, origin, converted, overrides):
         kw['sub_files'] = split_words(p0.expand(p0.vars.get('SUB_FILES', ''))) + [x for x in rc if x not in split_words(p0.expand(p0.vars.get('SUB_FILES', '')))]
         kw['sub_list'] = dict(p0.sub_list)
         kw['sub_list'].update({'PORTNAME': p0.expand(p0.vars['PORTNAME']), 'PORTVERSION': p0.lookup('PORTVERSION')})
-    if 'libtool' in uses[ARCHES[0]]:
-        kw['remove_la'] = True
+    if 'dos2unix' in {u.split(':')[0] for u in uses[ARCHES[0]]}:
+        if p0.vars.get('DOS2UNIX_WRKSRC'):
+            problems.append('DOS2UNIX_WRKSRC=%s' % p0.vars['DOS2UNIX_WRKSRC'])
+        for var, mode in (('DOS2UNIX_FILES', 'files'), ('DOS2UNIX_REGEX', 'regex'), ('DOS2UNIX_GLOB', 'glob')):
+            if p0.vars.get(var):
+                kw['dos2unix'] = [mode] + split_words(p0.expand(p0.vars[var]))
+                break
+        else:
+            kw['dos2unix'] = ['all']
+    ar = [u for u in uses[ARCHES[0]] if u.split(':')[0] == 'autoreconf']
+    if ar and 'build' not in ar[0].split(':')[1:]:
+        kw['autoreconf'] = '2.69' if '2.69' in ar[0].split(':')[1:] else '2.73'
+        if p0.vars.get('AUTORECONF_WRKSRC'):
+            problems.append('AUTORECONF_WRKSRC=%s' % p0.vars['AUTORECONF_WRKSRC'])
+        if p0.vars.get('AUTORECONF_ARGS'):
+            kw['autoreconf_args'] = split_words(p0.expand(p0.vars['AUTORECONF_ARGS']))
+    lt = [u for u in uses[ARCHES[0]] if u.split(':')[0] == 'libtool']
+    if lt:
+        kw['libtool'] = True
+        kw['keepla' if 'keepla' in lt[0].split(':')[1:] else 'remove_la'] = True
     if p0.vars.get('INFO'):
         kw['info'] = split_words(p0.expand(p0.vars['INFO']))
     if 'pathfix' in uses[ARCHES[0]]:
@@ -478,26 +615,33 @@ def _convert(root, origin, converted, overrides):
         ok = [a for a in ARCHES if (not ofa or a in ofa) and a not in nfa]
         if set(ok) != set(ARCHES):
             compat = [CPU[a] for a in ok]
-    out = [MARK, '', 'load("//bazel:ports.bzl", "port")', '', 'exports_files([%s])' % ', '.join(x for x in ('"distinfo"' if dists else '', '"pkg-plist"' if has_plist else '') if x), '']
+    if origin in exported:
+        exp = 'exports_files(glob(["distinfo", "pkg-plist*", "files/*"], allow_empty = True))'
+    else:
+        exp = 'exports_files([%s])' % ', '.join(x for x in ('"distinfo"' if dists else '', '"pkg-plist"' if os.path.exists(os.path.join(pdir, 'pkg-plist')) else '') if x)
+    out = [MARK, '', 'load("//bazel:ports.bzl", "port")', '', exp, '']
     if not dists:
         out.insert(-1, 'filegroup(name = "nosrc", srcs = [])   # a port without distfiles (metaport)\n')
     args = [('name', 'pkg'), ('portname', p0.expand(p0.vars['PORTNAME'])), ('system', syst), ('src', '@ports_hub//:%s_src' % key if dists else ':nosrc')]
     if has_patches:
-        args.append(('patches', Raw('glob(["files/patch-*"])')))
+        args.append(('patches', Raw('glob(["files/patch-*"])') if local_patches else patch_labels))
     if has_files:
-        args.append(('files', Raw('glob(["files/*"], exclude = ["files/patch-*"])')))
+        args.append(('files', Raw('glob(["files/*"], exclude = ["files/patch-*"])') if local_files else file_labels))
     if patchfiles:
         args.append(('dist_patches', ['@ports_hub//:%s_patches' % key]))
         args.append(('dist_patch_args', pargs))
     if deps:
         args.append(('deps', [label_of(d) for d in deps]))
+    xt = [t for t in uses_tools(uses[ARCHES[0]], converted) if t[2:-4] not in deps and t != label_of(origin)]
+    if xt:
+        args.append(('extra_tools', xt))
     for k in sorted(kw):
         args.append((k, kw[k]))
     unresolved = {t for t in strings_of(plist_files) if '${' in t}
     if unresolved:
         return None, None, ['PLIST_FILES uses %s' % sorted(unresolved)[0][:40]]
     if has_plist:
-        args.append(('plist', 'pkg-plist'))
+        args.append(('plist', plist_label))
     if plist_files and not (isinstance(plist_files, list) and not plist_files):
         args.append(('plist_files', plist_files))
     if autoplist:
@@ -530,6 +674,10 @@ def _convert(root, origin, converted, overrides):
     if unconv:
         out.insert(2, '# Dependencies not converted yet (provided by the host): ' + ' '.join(unconv))
     entry = {'dists': dists} if dists else None   # no distfiles: nothing to fetch, no hub entry
+    if entry is not None:
+        if distinfo_label != 'distinfo':
+            entry['distinfo'] = distinfo_label
+        entry['refs'] = sorted(loc.refs)
     if overrides.get('native'):
         # hand-written cc rules need the sources at the repository root
         dists[0]['strip'] = p0.lookup('DISTNAME')
@@ -624,13 +772,24 @@ def main():
     items = read_list(os.path.join(root, a.list))
     converted = set(items)
     index, bad, stale = {}, [], []
-    for o, ov in sorted(items.items()):
+    exported = set()
+    for o, ov in sorted(items.items()):      # pass 1: which ports does a converted port take files from
         text, entry, problems = convert(root, o, converted, ov)
+        if text is not None:
+            exported.update(entry['refs'] if entry else [])
+    texts = {}
+    for o, ov in sorted(items.items()):
+        text, entry, problems = convert(root, o, converted, ov, exported)
         if text is None:
             bad.append((o, problems))
             continue
         if entry:
+            entry.pop('refs')
             index[o] = entry
+        texts[o] = text
+    for o in sorted(exported - set(texts)):  # a master that is not converted still exports its files
+        texts[o] = MARK + '\n\nexports_files(glob(["distinfo", "pkg-plist*", "files/*"], allow_empty = True))\n'
+    for o, text in sorted(texts.items()):
         bp = os.path.join(root, o, 'BUILD.bazel')
         cur = open(bp).read() if os.path.exists(bp) else None
         if cur is not None and not cur.startswith(MARK):
