@@ -73,6 +73,13 @@ def _port_build_impl(ctx):
     s += _var("SUB_FILES", " ".join(ctx.attr.sub_files))
     s += _var("SUB_SED", "\n".join(["s|%%" + k + "%%|" + v + "|g" for k, v in ctx.attr.sub_list.items()]))
     s += _var("PATHFIX", "yes" if ctx.attr.pathfix else "")
+    s += _var("NO_STRIP_TOP", "yes" if ctx.attr.no_wrksubdir else "")
+    s += _var("EXTRACT_ONLY_SET", "yes" if ctx.attr.extract_only else "")
+    s += _var("EXTRACT_ONLY", " ".join([e for e in ctx.attr.extract_only if e != "-"]))
+    s += _var("DIST_SUBDIR", ctx.attr.dist_subdir)
+    s += _var("WRKSRC_REL", ctx.attr.wrksrc)
+    s += _var("DISTNAME_DIR", ctx.attr.distname_dir)
+    s += _var("EXTRACT_COPY", ctx.attr.extract_copy)
     s += _var("INFO", " ".join(ctx.attr.info))
     s += _var("REMOVE_LA", "yes" if ctx.attr.remove_la else "")
     s += _var("RC_SUBR", " ".join(ctx.attr.rc_subr))
@@ -84,7 +91,7 @@ def _port_build_impl(ctx):
     s += _var("GEM_DOCS", "yes" if ctx.attr.gem_docs else "")
     exports = ["export %s=%s" % (k, _dq_env(v)) for k, v in ctx.attr.env.items()]
     s += _var("ENV_EXPORTS", "\n".join(exports) if exports else ":")
-    for hook in ["post_patch", "pre_configure", "post_configure", "pre_build", "post_build", "pre_install", "post_install", "post_install_options"]:
+    for hook in ["post_extract", "pre_patch", "post_patch", "pre_configure", "do_configure", "post_configure", "pre_build", "do_build", "post_build", "pre_install", "do_install", "post_install", "post_install_options", "post_stage"]:
         s += _var(hook.upper(), "\n".join(getattr(ctx.attr, hook)))
     inputs = ctx.files.src + patches + ctx.files.dist_patches + ctx.files.files + [ctx.file._driver, ctx.file._pyinstall]
     for k in ctx.attr.native_inputs:
@@ -117,7 +124,7 @@ port_build = rule(
     implementation = _port_build_impl,
     attrs = {
         "portname": attr.string(mandatory = True),
-        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "cargo", "perl_mm", "perl_build", "gem"]),
+        "system": attr.string(mandatory = True, values = ["stage", "make", "gnu_configure", "cmake", "meson", "python_pep517", "cargo", "recipe", "perl_mm", "perl_build", "gem"]),
         "src": attr.label(mandatory = True, allow_files = True),
         "patches": attr.label_list(allow_files = True),
         "dist_patches": attr.label_list(allow_files = True),
@@ -160,7 +167,19 @@ port_build = rule(
         "pathfix": attr.bool(default = False, doc = "kept for readability: fixup-lib-pkgconfig always runs"),
         "info": attr.string_list(doc = "INFO"),
         "native_inputs": attr.label_keyed_string_dict(allow_files = True),
+        "distname_dir": attr.string(doc = "DISTNAME: WRKSRC (system recipe) when the archive has that directory, even beside others"),
+        "wrksrc": attr.string(doc = "WRKSRC relative to WRKDIR when the Makefile sets it (. is WRKDIR itself)"),
+        "extract_copy": attr.string(doc = "EXTRACT_CMD=${CP}: the distfiles are copied into this directory of WRKDIR (. for WRKDIR)"),
+        "no_wrksubdir": attr.bool(default = False, doc = "NO_WRKSUBDIR: the distfiles unpack into WRKDIR itself"),
+        "extract_only": attr.string_list(doc = "EXTRACT_ONLY: the distfiles that are unpacked; [\"-\"] when none is"),
+        "dist_subdir": attr.string(doc = "DIST_SUBDIR: where recipes find the distfiles below DISTDIR"),
+        "post_extract": attr.string_list(doc = "post-extract recipe lines (translated by Tools/bazel/recipes.py)"),
+        "pre_patch": attr.string_list(),
         "post_patch": attr.string_list(),
+        "do_configure": attr.string_list(doc = "do-configure recipe: replaces the default configure step (system recipe only)"),
+        "do_build": attr.string_list(doc = "do-build recipe: replaces the default build step"),
+        "do_install": attr.string_list(doc = "do-install recipe: replaces the default install step"),
+        "post_stage": attr.string_list(),
         "pre_configure": attr.string_list(),
         "post_configure": attr.string_list(),
         "pre_build": attr.string_list(),

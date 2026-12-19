@@ -15,7 +15,7 @@ port(
         "-Dtinyxml2_BUILD_TESTING:BOOL=OFF",
     ],
     post_install = [
-        "${MKDIR} ${STAGEDIR}/usr/local/share/examples/tinyxml2/",
+        "mkdir -p ${STAGEDIR}/usr/local/share/examples/tinyxml2/",
         "cd ${WRKSRC}/ && ${COPYTREE_SHARE} resources ${STAGEDIR}/usr/local/share/examples/tinyxml2/",
     ],
     plist = "pkg-plist",

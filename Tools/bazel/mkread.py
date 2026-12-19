@@ -655,6 +655,8 @@ class Port:
 
     def _subst_loop(self, line, vals):
         def one(m):
+            if m.group(5):
+                return vals.get(m.group(5), m.group(0))   # $i: a one-letter variable, no braces
             name = m.group(1) or m.group(3)
             if name not in vals:
                 inner = self._subst_loop(m.group(2), vals) if m.group(2) else ''
@@ -671,7 +673,7 @@ class Port:
                     self.vars.pop(name, None)
                 else:
                     self.vars[name] = saved
-        pat = r'\$\{(\w+)((?::[^{}]*(?:\{[^{}]*\}[^{}]*)*)?)\}|\$\((\w+)()\)'
+        pat = r'\$\{(\w+)((?::[^{}]*(?:\{[^{}]*\}[^{}]*)*)?)\}|\$\((\w+)()\)|(?<!\$)\$([A-Za-z0-9])'
         return re.sub(pat, one, line)
 
     def _run(self, lines, st):

@@ -15,7 +15,7 @@ port(
     perl_flavor = "modbuild",
     perl_script = "Build.PL",
     perl_ver = "5.42",
-    post_patch = ["${RM} ${WRKSRC}/bin/config_data"],
+    post_patch = ["rm ${WRKSRC}/bin/config_data"],
     shebang_interp = "perl",
     plist = "pkg-plist",
     perl_packlist = True,

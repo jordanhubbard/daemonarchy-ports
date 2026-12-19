@@ -14,14 +14,14 @@ port(
         "PKGCONFIG=${STAGEDIR}/usr/local/libdata/pkgconfig",
     ],
     post_install = [
-        "${MKDIR} ${STAGEDIR}/usr/local/share/doc/bitstream",
-        "${INSTALL_DATA} ${WRKSRC}/AUTHORS ${STAGEDIR}/usr/local/share/doc/bitstream/",
-        "${INSTALL_DATA} ${WRKSRC}/README ${STAGEDIR}/usr/local/share/doc/bitstream/",
-        "${INSTALL_DATA} ${WRKSRC}/NEWS ${STAGEDIR}/usr/local/share/doc/bitstream/",
-        "${INSTALL_DATA} ${WRKSRC}/TODO ${STAGEDIR}/usr/local/share/doc/bitstream/",
+        "mkdir -p ${STAGEDIR}/usr/local/share/doc/bitstream",
+        "install -m 0644 ${WRKSRC}/AUTHORS ${STAGEDIR}/usr/local/share/doc/bitstream/",
+        "install -m 0644 ${WRKSRC}/README ${STAGEDIR}/usr/local/share/doc/bitstream/",
+        "install -m 0644 ${WRKSRC}/NEWS ${STAGEDIR}/usr/local/share/doc/bitstream/",
+        "install -m 0644 ${WRKSRC}/TODO ${STAGEDIR}/usr/local/share/doc/bitstream/",
     ],
     post_patch = [
-        "${REINPLACE_CMD} -e 's|^\t@|\t|' ${WRKSRC}/Makefile",
+        "sed -i '' -e 's|^\t@|\t|' ${WRKSRC}/Makefile",
     ],
     plist = "pkg-plist",
     plist_sub = {

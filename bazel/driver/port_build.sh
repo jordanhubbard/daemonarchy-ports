@@ -22,6 +22,16 @@ for _d in bin sbin lib libexec include etc share/man/man1 share/man/man3 share/m
     mkdir -p "$STAGEDIR$PREFIX/$_d"
 done
 
+# DISTDIR: the distfiles, under DIST_SUBDIR, for recipes that install a distfile as it is.
+DISTDIR="$WRKDIR/distfiles"
+mkdir -p "$DISTDIR/${DIST_SUBDIR:-.}"
+for f in $SRC_DISTS; do ln -s "$(abs "$f")" "$DISTDIR/${DIST_SUBDIR:-.}/$(basename "$f")"; done
+# EXTRACT_ONLY: the distfiles the framework unpacks (all of them unless the port says otherwise).
+extract_list() {
+    if [ -z "${EXTRACT_ONLY_SET:-}" ]; then printf '%s\n' $SRC_DISTS; return; fi
+    for _f in $SRC_DISTS; do for _e in ${EXTRACT_ONLY:-}; do [ "$(basename "$_f")" = "$_e" ] && printf '%s\n' "$_f"; done; done
+    return 0
+}
 # Source tree: unpack the distfiles (all of them, as the ports framework does) into a work directory.
 mkdir -p "$WRKDIR/work"
 if [ -n "${SRCMARK:-}" ]; then
@@ -37,8 +47,12 @@ else
         chmod +x "$WRKDIR/bin/gem"
         PATH="$WRKDIR/bin:$PATH"; export PATH
         for f in $SRC_DISTS; do RB_USER_INSTALL=yes gem unpack --target="$WRKDIR/work" "$(abs "$f")" >/dev/null; done
+    elif [ -n "${EXTRACT_COPY:-}" ]; then
+        # EXTRACT_CMD=${CP}: the distfiles are used as they are
+        mkdir -p "$WRKDIR/work/$EXTRACT_COPY"
+        for f in $(extract_list); do cp "$(abs "$f")" "$WRKDIR/work/$EXTRACT_COPY/"; done
     else
-        for f in $SRC_DISTS; do tar -xf "$(abs "$f")" -C "$WRKDIR/work"; done
+        for f in $(extract_list); do tar -xf "$(abs "$f")" -C "$WRKDIR/work"; done
     fi
 fi
 chmod -R u+w "$WRKDIR/work"
@@ -49,6 +63,13 @@ else
     WRKSRC="$WRKDIR/work"
 fi
 [ -z "${WRKSRC_SUBDIR:-}" ] || WRKSRC="$WRKSRC/$WRKSRC_SUBDIR"
+# system recipe: the directory named DISTNAME is WRKSRC when the archive has it (other top-level entries may be beside it)
+if [ -n "${DISTNAME_DIR:-}" ] && [ -d "$WRKDIR/work/$DISTNAME_DIR" ]; then WRKSRC="$WRKDIR/work/$DISTNAME_DIR"; fi
+# system recipe: WRKSRC is what the Makefile says (WRKDIR/DISTNAME unless NO_WRKSUBDIR or WRKSRC is set)
+if [ -n "${WRKSRC_REL:-}" ]; then
+    case $WRKSRC_REL in .) WRKSRC="$WRKDIR/work" ;; *) WRKSRC="$WRKDIR/work/$WRKSRC_REL" ;; esac
+    mkdir -p "$WRKSRC"
+fi
 
 # Files that recipes name by variable (IN_<name>) are given as execroot-relative paths.
 for _v in ${NATIVE_INPUTS:-}; do eval "$_v=\$(abs \"\$$_v\")"; done
@@ -106,8 +127,14 @@ ${DIRS:-}
 EOD
 # COPYTREE_SHARE SRC DEST: copy a tree below DEST (the ports framework macro).
 COPYTREE_SHARE='_cpt'
-_cpt() { find "$1" -type f ! -name '*.bak' | cpio -dumpl "$2" >/dev/null 2>&1; }
-export PREFIX LOCALBASE STAGEDIR WRKDIR WRKSRC FILESDIR DOCSDIR EXAMPLESDIR DATADIR ETCDIR
+# (as Mk/bsd.port.mk: copy with cpio, then modes 755 for directories and 644 for files; $1 and $3 are word-split on purpose)
+_cpt() {
+    # shellcheck disable=SC2086
+    find -Ed $1 ${3:-} | cpio -dumpl "$2" >/dev/null 2>&1 || return 1
+    # shellcheck disable=SC2086
+    find -Ed $1 ${3:-} \( -type d -exec sh -c 'cd "$0" && chmod 755 "$@"' "$2" {} + -o -type f -exec sh -c 'cd "$0" && chmod 644 "$@"' "$2" {} + \)
+}
+export PREFIX LOCALBASE STAGEDIR WRKDIR WRKSRC DISTDIR FILESDIR DOCSDIR EXAMPLESDIR DATADIR ETCDIR
 
 JOBS=${PORT_JOBS:-4}
 # need TOOL [PORT]: the tool must come from a toolchain port. With host_tools set (transition) the host PATH may
@@ -170,11 +197,14 @@ run_hooks() { # name script
     printf '%s\n' "$2" >"$WRKDIR/hook.lines"
     while IFS= read -r line; do
         [ -n "$line" ] || continue
-        ( cd "$WRKSRC" && eval "$line" ) || exit 1
+        ( cd "$WRKSRC" && WRKDIR="$WRKDIR/work" && eval "$line" ) || exit 1
     done <"$WRKDIR/hook.lines"
 }
 
+run_hooks post-extract "${POST_EXTRACT:-}"
+run_hooks pre-patch "${PRE_PATCH:-}"
 # Patches: port files/patch-* (-p0, relative to WRKSRC) then PATCHFILES with their own strip option.
+find "$WRKDIR/work" -type f -name '*.orig' 2>/dev/null | sort >"$WRKDIR/orig.before"
 for p in ${PATCHES:-}; do
     echo "==> patch $(basename "$p")"
     patch -d "$WRKSRC" -E -t -s -p0 <"$(abs "$p")"
@@ -189,9 +219,14 @@ for e in ${DIST_PATCHES:-}; do # file=-p1
     *) cat "$(abs "$f")" ;;
     esac | patch -d "$WRKSRC" -E -t -s $o
 done
-for f in ${SHEBANG_FILES:-}; do
-    sed -i .bak -E "1s,^#![[:space:]]*[^[:space:]]*(python[0-9.]*|perl[0-9.]*|env[[:space:]]+python[0-9.]*),#!/usr/local/bin/${SHEBANG_INTERP:-python3.12}," "$WRKSRC/$f"
-    rm -f "${WRKSRC:?}/$f.bak"
+# patch(1) leaves .orig backups of what it changed; they are not part of the sources
+find "$WRKDIR/work" -type f -name '*.orig' 2>/dev/null | sort | comm -13 "$WRKDIR/orig.before" - | while IFS= read -r _b; do rm -f "${_b:?}"; done
+for g in ${SHEBANG_FILES:-}; do
+    for f in "$WRKSRC"/$g; do   # SHEBANG_FILES may name globs
+        [ -f "$f" ] || continue
+        sed -i .bak -E "1s,^#![[:space:]]*[^[:space:]]*(python[0-9.]*|perl[0-9.]*|env[[:space:]]+python[0-9.]*),#!/usr/local/bin/${SHEBANG_INTERP:-python3.12}," "$f"
+        rm -f "$f.bak"
+    done
 done
 find "$WRKSRC" -type f \( -name '*.bak' -o -name '*.orig' \) 2>/dev/null | sort >"$WRKDIR/bak.before"
 run_hooks post-patch "${POST_PATCH:-}"
@@ -208,14 +243,27 @@ case $SYSTEM in
 stage)
     :
     ;;
+recipe)
+    # No upstream build system: the port's own recipes (do-configure, do-build, do-install) are the whole build.
+    # They are explicit command lines translated from the Makefile (Tools/bazel/recipes.py).
+    run_hooks do-configure "${DO_CONFIGURE:-}"
+    run_hooks post-configure "${POST_CONFIGURE:-}"
+    run_hooks pre-build "${PRE_BUILD:-}"
+    run_hooks do-build "${DO_BUILD:-}"
+    run_hooks post-build "${POST_BUILD:-}"
+    ;;
 make)
     need gmake
     run_hooks pre-build "${PRE_BUILD:-}"
+    if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
     echo "==> gmake ${BUILD_TARGET:-all}"
     ( cd "$WRKSRC" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
+    fi
     run_hooks post-build "${POST_BUILD:-}"
+    if [ -z "${DO_INSTALL:-}" ]; then
     echo "==> gmake ${INSTALL_TARGET:-install}"
     ( cd "$WRKSRC" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
+    fi
     ;;
 gnu_configure)
     need gmake
@@ -224,11 +272,15 @@ gnu_configure)
         || { tail -50 "$WRKSRC/config.log" >&2 || true; exit 1; }
     run_hooks post-configure "${POST_CONFIGURE:-}"
     run_hooks pre-build "${PRE_BUILD:-}"
+    if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else
     echo "==> gmake ${BUILD_TARGET:-all}"
     ( cd "$WRKSRC" && eval "gmake -j$JOBS $MAKE_ARGV ${BUILD_TARGET:-}" )
+    fi
     run_hooks post-build "${POST_BUILD:-}"
+    if [ -z "${DO_INSTALL:-}" ]; then
     echo "==> gmake ${INSTALL_TARGET:-install}"
     ( cd "$WRKSRC" && eval "gmake $MAKE_ARGV DESTDIR=\"$STAGEDIR\" ${INSTALL_TARGET:-install}" )
+    fi
     ;;
 cmake)
     need cmake; need ninja
@@ -238,9 +290,9 @@ cmake)
         -DCMAKE_PREFIX_PATH=$DEPLOCAL -DFETCHCONTENT_FULLY_DISCONNECTED:BOOL=ON -DCMAKE_C_COMPILER=$CC -DCMAKE_CXX_COMPILER=$CXX \
         -DCMAKE_C_FLAGS=\"\$CFLAGS\" -DCMAKE_CXX_FLAGS=\"\$CXXFLAGS\" -DTHREADS_HAVE_PTHREAD_ARG:BOOL=YES -DCMAKE_INSTALL_RPATH_USE_LINK_PATH=YES $CMAKE_ARGV"
     run_hooks post-configure "${POST_CONFIGURE:-}"
-    ninja -C "$BLD" -j"$JOBS"
+    if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else ninja -C "$BLD" -j"$JOBS"; fi
     run_hooks post-build "${POST_BUILD:-}"
-    DESTDIR="$STAGEDIR" ninja -C "$BLD" install
+    [ -n "${DO_INSTALL:-}" ] || DESTDIR="$STAGEDIR" ninja -C "$BLD" install
     ;;
 meson)
     need meson; need ninja
@@ -248,9 +300,9 @@ meson)
     BLD="$WRKDIR/build"
     eval "meson setup \"$BLD\" \"$WRKSRC\" --prefix $PREFIX --localstatedir /var --infodir share/info --auto-features=enabled -Dpython.bytecompile=-1 --buildtype release --strip -Db_colorout=never $MESON_ARGV"
     run_hooks post-configure "${POST_CONFIGURE:-}"
-    ninja -C "$BLD" -j"$JOBS"
+    if [ -n "${DO_BUILD:-}" ]; then run_hooks do-build "$DO_BUILD"; else ninja -C "$BLD" -j"$JOBS"; fi
     run_hooks post-build "${POST_BUILD:-}"
-    meson install -C "$BLD" --destdir "$STAGEDIR" --no-rebuild
+    [ -n "${DO_INSTALL:-}" ] || meson install -C "$BLD" --destdir "$STAGEDIR" --no-rebuild
     ;;
 python_pep517)
     need python3.12 python312
@@ -353,9 +405,9 @@ for s in ${SUB_FILES:-}; do
         # shellcheck disable=SC2086
         sed -e "s|%%PREFIX%%|$PREFIX|g" -e "s|%%LOCALBASE%%|$LOCALBASE|g" -e "s|%%DATADIR%%|$DATADIR|g" -e "s|%%DOCSDIR%%|$DOCSDIR|g" \
             -e "s|%%EXAMPLESDIR%%|$EXAMPLESDIR|g" -e "s|%%WWWDIR%%|$WWWDIR|g" -e "s|%%ETCDIR%%|$ETCDIR|g" -e "s|%%RC_SUBR%%|/etc/rc.subr|g" \
-            -e "s|%%PORTNAME%%|$PORTNAME|g" -f "$WRKDIR/sub.sed" -e '/^@comment /d' "$FILESDIR/$s.in" >"$WRKDIR/$s"
+            -e "s|%%PORTNAME%%|$PORTNAME|g" -f "$WRKDIR/sub.sed" -e '/^@comment /d' "$FILESDIR/$s.in" >"$WRKDIR/work/$s"
     else
-        cp "$FILESDIR/$s" "$WRKDIR/$s"
+        cp "$FILESDIR/$s" "$WRKDIR/work/$s"
     fi
 done
 # USES=pathfix: pkg-config files live in libdata/pkgconfig on FreeBSD.
@@ -368,12 +420,14 @@ if true; then
     done
 fi
 run_hooks pre-install "${PRE_INSTALL:-}"
+run_hooks do-install "${DO_INSTALL:-}"
 run_hooks post-install "${POST_INSTALL:-}"
 run_hooks post-install-options "${POST_INSTALL_OPTIONS:-}"
+run_hooks post-stage "${POST_STAGE:-}"
 # USE_RC_SUBR: the rc.d scripts made from files/<name>.in
 for i in ${RC_SUBR:-}; do
     mkdir -p "$STAGEDIR$PREFIX/etc/rc.d"
-    install -m 555 "$WRKDIR/$i" "$STAGEDIR$PREFIX/etc/rc.d/${i%.sh}"
+    install -m 555 "$WRKDIR/work/$i" "$STAGEDIR$PREFIX/etc/rc.d/${i%.sh}"
 done
 
 # USES=perl5: packlists name installed paths without the stage; empty .bs files and perllocal.pod are not packaged.

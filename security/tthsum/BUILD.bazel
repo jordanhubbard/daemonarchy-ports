@@ -11,9 +11,7 @@ port(
     src = "@ports_hub//:security_tthsum_src",
     patches = glob(["files/patch-*"]),
     make_args = [],
-    post_install = [
-        "${STRIP_CMD} ${STAGEDIR}/usr/local/bin/tthsum",
-    ],
+    post_install = ["strip ${STAGEDIR}/usr/local/bin/tthsum"],
     plist_files = ["bin/tthsum", "share/man/man1/tthsum.1.gz"],
     plist_sub = {
         "DATADIR": "share/tthsum",
