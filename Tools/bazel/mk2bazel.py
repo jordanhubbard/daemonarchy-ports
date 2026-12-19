@@ -40,7 +40,7 @@ RUNTIME_VARS = {'STAGEDIR', 'WRKDIR', 'WRKSRC', 'FILESDIR', 'PREFIX', 'LOCALBASE
                 'LN', 'RM', 'MV', 'CP', 'FIND', 'CHMOD', 'REINPLACE_CMD', 'STRIP_CMD', 'SETENV', 'TOUCH', 'ECHO', 'ECHO_CMD',
                 'TRUE', 'RMDIR', 'CAT', 'GREP', 'TR', 'SH', 'SED', 'GMAKE', 'TEST_WRKSRC'}
 # Variables that name hooks or behaviour we do not translate: their presence needs review.
-UNSUPPORTED_VARS = ('USE_RUBY', 'USE_KDE', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
+UNSUPPORTED_VARS = ('USE_RUBY', 'KDE_INVENT', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
                     'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'USE_PHP', 'CARGO_CARGOLOCK',
                     'PATCH_WRKSRC')
 UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do-install', 'pre-extract', 'post-extract', 'pre-patch',
@@ -49,7 +49,7 @@ UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do
 
 # USES whose effect on the build is not modelled: a port using one is reported, not converted wrongly.
 UNSUPPORTED_USES = {'gnustep', 'kmod', 'apache', 'php', 'java', 'erlang', 'ocaml', 'waf', 'cran', 'ruby', 'imake', 'scons', 'mono', 'pyqt',
-                    'tex', 'mate', 'xfce', 'qt-dist', 'kde', 'xorg-cat', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
+                    'tex', 'mate', 'xfce', 'qt-dist', 'xorg-cat', 'cabal', 'lazarus', 'dotnet', 'elixir', 'zig', 'nodejs', 'linux'}
 # More USES whose effect a `recipe` port would silently lose (found by building recipe ports); other systems are unchanged.
 RECIPE_UNSUPPORTED_USES = {'pear', 'horde', 'ada', 'dos2unix', 'fortran', 'vala', 'elfctl', 'electronfix', 'makeself'}
 
@@ -175,6 +175,17 @@ def qt_version(uses):
         for x in qt_args(uses, n):
             if x in ('5', '6'):
                 return x
+    return None
+
+
+def kde_version(uses):
+    """'5' or '6' from USES=kde:6; '6' for USES=kde without a version (the components that do not depend on it); None when no KDE"""
+    for u in uses:
+        if u.split(':')[0] == 'kde':
+            for x in u.split(':')[1:]:
+                if x in ('5', '6'):
+                    return x
+            return '6'
     return None
 
 
@@ -305,6 +316,13 @@ def fw_sub(p, syst):
     if qv:
         for k, v in frameworks.qt_dirs(qv).items():
             out['QT_%sDIR' % k] = v
+    if kde_version(p.expand(p.vars.get('USES', '')).split()):
+        kv = mkread.kde_versions(p.root)
+        out.update({'KDE_PREFIX': '/usr/local', 'KDE_APPLICATIONS_VERSION': kv.get('KDE_APPLICATIONS6_VERSION', ''),
+                    'KDE_FRAMEWORKS_VERSION': kv.get('KDE_FRAMEWORKS6_VERSION', ''), 'KDE_PLASMA_VERSION': kv.get('KDE_PLASMA6_VERSION', '')})
+        if 'kde-applications' in p.vars.get('CATEGORIES', ''):
+            out['KDE_PIM_SHLIB_VER'] = kv.get('KDE_PIM6_SHLIB_VER', '')
+            out['KDE_APPLICATIONS_VERSION_SHORT'] = kv.get('KDE_APPLICATIONS6_VERSION', '').split('.')[0]
     if 'PERL_VER' in fw:
         out.update({'PERL_VERSION': fw['PERL_VERSION'], 'PERL_VER': fw['PERL_VER'], 'PERL5_MAN1': fw['SITE_MAN1_REL'],
                     'PERL5_MAN3': fw['SITE_MAN3_REL'], 'SITE_PERL': fw['SITE_PERL_REL'], 'SITE_ARCH': fw['SITE_ARCH_REL']})
@@ -542,6 +560,17 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         problems += pr
         fw_env['QT_SELECT'] = 'qt' + qtv
         fw_env['QMAKEMODULES'] = '${WRKSRC}/mkspecs/modules:/usr/local/lib/qt%s/mkspecs/modules' % qtv
+    kdev = kde_version(uses[ARCHES[0]])
+    kde_cargs = []
+    if kdev:
+        ku = p0.expand(p0.vars.get('USE_KDE', ''))
+        o, pr = frameworks.kde(root, kdev, ku)
+        fdeps += o
+        problems += pr
+        # Mk/Uses/kde.mk: what it adds to CMAKE_ARGS (the prefix and module path are the driver's, which knows the dependency trees)
+        kde_cargs = ['-DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=true', '-DQT_MAJOR_VERSION=' + (qtv or '6')]
+        if not p0.vars.get('TEST_TARGET'):
+            kde_cargs.append('-DBUILD_TESTING:BOOL=false')
     if p0.vars.get('USE_XORG'):
         o, ca, pr = frameworks.xorg(root, p0.expand(p0.vars['USE_XORG']), bool(p0.vars.get('GNU_CONFIGURE')))
         fdeps += o
@@ -572,8 +601,10 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
                 args.append(mkread._cmake(x, 'ON'))
             for x in split_words(p.expand(p.vars.get('CMAKE_OFF', ''))):
                 args.append(mkread._cmake(x, 'OFF'))
-            return args
+            return args + kde_cargs
         kw['cmake_args'] = pa(cm)
+        if kdev:
+            kw['kde_version'] = kdev
     elif syst == 'meson':
         kw['meson_args'] = argv('MESON_ARGS')
     elif syst in ('gnu_configure', 'perl_mm', 'perl_build', 'gem'):

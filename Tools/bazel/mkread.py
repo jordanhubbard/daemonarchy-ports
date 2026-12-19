@@ -137,6 +137,57 @@ def framework_vars(p):
     return out
 
 
+_KDE = {}
+
+
+def kde_versions(root):
+    """KDE_*_VERSION/BRANCH defaults of Mk/Uses/kde.mk"""
+    if root not in _KDE:
+        v = {}
+        path = os.path.join(root, 'Mk', 'Uses', 'kde.mk')
+        if os.path.exists(path):
+            for m in re.finditer(r'^(KDE_(?:PLASMA|FRAMEWORKS|APPLICATIONS)\d_(?:VERSION|BRANCH)|KDE_PIM\d_SHLIB_VER)\?=\s*(\S+)', open(path, errors='replace').read(), re.M):
+                v[m.group(1)] = m.group(2)
+        _KDE[root] = v
+    return _KDE[root]
+
+
+def kde_defaults(p):
+    """Lines for _run: what Mk/Uses/kde.mk defines for a port that uses it: the version variables and, for a port of a KDE
+    distribution (kde-applications, kde-plasma, kde-frameworks), the ?= settings of the category"""
+    uses = p.vars.get('USES', '')
+    m = re.search(r'(?:^|\s)kde:(\d)', uses)
+    if not m and 'kde' not in uses.split():
+        return []
+    cats = p.vars.get('CATEGORIES', '').split()
+    kv = m.group(1) if m else '6'
+    v = kde_versions(p.root)
+    pv = '6lts' if 'kde-plasma6lts' in cats else '6'
+    out = ['KDE_PREFIX?=\t/usr/local', '_KDE_VERSION?=\t' + kv, '_PLASMA_VER?=\t' + pv, 'KDE_PLASMA_DEFAULT?=\t6']
+    for k, val in sorted(v.items()):
+        if k.endswith(('_VERSION', '_BRANCH', '_SHLIB_VER')):
+            out.append('%s?=\t%s' % (k, val))
+    out += ['KDE_PLASMA_VERSION?=\t${KDE_PLASMA%s_VERSION}' % pv, 'KDE_PLASMA_BRANCH?=\t${KDE_PLASMA%s_BRANCH}' % pv,
+            'KDE_FRAMEWORKS_VERSION?=\t${KDE_FRAMEWORKS%s_VERSION}' % kv, 'KDE_FRAMEWORKS_BRANCH?=\t${KDE_FRAMEWORKS%s_BRANCH}' % kv,
+            'KDE_APPLICATIONS_VERSION?=\t${KDE_APPLICATIONS6_VERSION}', 'KDE_APPLICATIONS_BRANCH?=\t${KDE_APPLICATIONS6_BRANCH}']
+    fw = v.get('KDE_FRAMEWORKS%s_VERSION' % kv, '')
+    pl = v.get('KDE_PLASMA%s_VERSION' % pv, '')
+    ap = v.get('KDE_APPLICATIONS6_VERSION', '')
+    if 'kde-applications' in cats:
+        out += ['PORTVERSION?=\t' + ap, 'MASTER_SITES?=\tKDE/%s/release-service/%s/src' % (v.get('KDE_APPLICATIONS6_BRANCH', 'stable'), ap),
+                'DIST_SUBDIR?=\tKDE/release-service/' + ap]
+        if 'DOCS' in (p.vars.get('OPTIONS_DEFINE', '') + ' ').split():
+            out += ['DOCSDIR=\t/usr/local/share/doc', 'PORTDOCS?=\tHTML/*', 'USE_KDE+=\tdoctools:build']
+    elif 'kde-plasma' in cats or 'kde-plasma6lts' in cats:
+        out += ['PORTVERSION?=\t' + pl, 'PKGNAMEPREFIX?=\tplasma%s-' % pv, 'MASTER_SITES?=\tKDE/%s/plasma/%s' % (v.get('KDE_PLASMA%s_BRANCH' % pv, 'stable'), pl),
+                'DIST_SUBDIR?=\tKDE/plasma/' + pl]
+    elif 'kde-frameworks' in cats:
+        out += ['PORTVERSION?=\t' + fw, 'PKGNAMEPREFIX?=\tkf%s-' % kv,
+                'MASTER_SITES?=\tKDE/%s/frameworks/%s' % (v.get('KDE_FRAMEWORKS%s_BRANCH' % kv, 'stable'), fw.rpartition('.')[0]),
+                'DIST_SUBDIR?=\tKDE/frameworks/' + (fw.rpartition('.')[0] if kv == '6' else fw)]
+    return out
+
+
 def split_delim(s, d):
     """Split s on the unescaped delimiter d (a backslash escapes d and itself); keep other escapes."""
     parts, cur, i = [], '', 0
@@ -611,6 +662,8 @@ class Port:
         crates = os.path.join(self.path, 'Makefile.crates')
         if os.path.exists(crates) and re.search(r'\bcargo\b', self.vars.get('USES', '')):
             self._read_file(crates)
+        # USES=kde (Mk/Uses/kde.mk): the defaults a port of a KDE distribution gets when its Makefile did not set them
+        self._run(kde_defaults(self), {'stack': [], 'target': None, 'depth': 0})
 
     def _eval_if(self, d, rest):
         rest = strip_comment(rest)

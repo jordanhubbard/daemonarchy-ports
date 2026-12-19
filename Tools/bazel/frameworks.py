@@ -209,3 +209,46 @@ def qt(root, ver, use):
         elif not re.match(r'^[\w.+-]+/[\w.+-]+$', o):
             problems.append('USE_QT component %s port %s' % (c, v))
     return origins, problems
+
+
+def _kde_table(root):
+    key = (root, 'kde-table')
+    if key in _CACHE:
+        return _CACHE[key]
+    path = os.path.join(root, 'Mk', 'Uses', 'kde.mk')
+    ports = {}
+    if os.path.exists(path):
+        with open(path, errors='replace') as f:
+            lines = [mkread.strip_comment(l.strip()) for l in mkread.logical_lines(f.read())]
+        for s in lines:
+            m = re.match(r'^kde-([\w+.-]+)_PORT([56]?)\s*=\s*(\S+)', s)
+            if m:
+                ports.setdefault(m.group(1), {})[m.group(2)] = m.group(3)
+    _CACHE[key] = ports
+    return ports
+
+
+def kde(root, ver, use):
+    """USE_KDE words -> (dep origins, problems) for KDE Frameworks `ver` ('5' or '6'); components that do not depend on
+    the version (ecm, breeze-icons, apidox ...) are the ones of version 6"""
+    ports = _kde_table(root)
+    origins, problems = [], []
+    for w in use.split():
+        c, _, typ = w.partition(':')
+        if typ == 'test':
+            continue
+        ent = ports.get(c)
+        if ent is None:
+            problems.append('USE_KDE component %s is not in kde.mk' % c)
+            continue
+        v = ent.get(ver) or ent.get('')
+        if v is None or '${kde-' in v or '${_QT_RELNAME}' in v.split('@')[0]:
+            problems.append('USE_KDE component %s has no port for KDE %s' % (c, ver))
+            continue
+        o = v.replace('${_KDE_VERSION}', ver).replace('${KDE_PLASMA_DEFAULT}', '6').replace('${_PLASMA_VER}', '6').split('@')[0]
+        if re.match(r'^[\w.+-]+/[\w.+-]+$', o):
+            if o not in origins:
+                origins.append(o)
+        else:
+            problems.append('USE_KDE component %s port %s' % (c, v))
+    return origins, problems
