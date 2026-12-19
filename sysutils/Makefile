@@ -1239,6 +1239,7 @@
     SUBDIR += rinse
     SUBDIR += rkbin
     SUBDIR += rldd
+    SUBDIR += rmi-touchpad
     SUBDIR += rmlint
     SUBDIR += rocinante
     SUBDIR += rocr
