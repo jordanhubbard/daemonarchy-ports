@@ -16,5 +16,5 @@ ROWS = [
     "dns/py-tldextract|5.3.0|dns/py-idna,sysutils/py-filelock,www/py-requests-file|x",
     "dns/rdap|0.10.2_3||",
     "dns/rubygem-simpleidn02|0.2.3||x",
-    "dns/unbound|1.26.2_1|devel/libevent,security/libsodium,textproc/expat2,www/libnghttp2|x",
+    "dns/unbound|1.26.2_1|devel/libevent,security/libsodium,textproc/expat2,www/libnghttp2|xa",
 ]

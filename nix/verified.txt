@@ -1647,7 +1647,7 @@ dns/py-idna amd64
 dns/py-py3dns amd64
 dns/py-tldextract amd64
 dns/rubygem-simpleidn02 amd64
-dns/unbound amd64
+dns/unbound amd64 aarch64
 editors/treeform amd64
 filesystems/py-fsspec amd64
 filesystems/py-kerchunk amd64
