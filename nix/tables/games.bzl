@@ -6,6 +6,7 @@ ROWS = [
     "games/iqpuzzle|1.5.1||x",
     "games/openmsx|0.4.2||x",
     "games/peg-e|1.3.7||x",
+    "games/sex|1.0_2||",
     "games/simsu|1.4.8||x",
     "games/wordsearch|2.1||x",
 ]

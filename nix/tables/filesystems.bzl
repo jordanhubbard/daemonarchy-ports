@@ -5,5 +5,7 @@ ROWS = [
     "filesystems/py-pyfakefs|6.3.2||x",
     "filesystems/py-s3fs|2026.9.0|devel/py-aiobotocore,filesystems/py-fsspec|x",
     "filesystems/py-universal-pathlib|0.3.10|devel/py-pathlib-abc,filesystems/py-fsspec|x",
+    "filesystems/scan_ffs|1.2_1||",
+    "filesystems/ufs_copy|20060921_2||",
     "filesystems/zfs-stats|1.3.2||x",
 ]
