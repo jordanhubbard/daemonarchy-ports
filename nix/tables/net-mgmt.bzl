@@ -2,4 +2,5 @@
 ROWS = [
     "net-mgmt/icinga-php-library|1.2.1||",
     "net-mgmt/ipcalc|0.51||x",
+    "net-mgmt/py-prometheus-client|0.22.0|devel/py-twisted|",
 ]

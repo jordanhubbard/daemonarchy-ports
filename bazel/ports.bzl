@@ -7,7 +7,7 @@ port()       the macro a generated per-port BUILD.bazel calls: port_build + port
 
 load(":toolchain.bzl", "BASE_ENV", "PLIST_PYTHON", "hermetic", "toolchain_for")
 
-PortInfo = provider(doc = "The package contents of a port.", fields = {"root": "tree artifact with usr/local/...", "plist": "file listing the package"})
+PortInfo = provider(doc = "The package contents of a port.", fields = {"root": "tree artifact with usr/local/...", "plist": "file listing the package", "closure": "depset of the roots of the port and of all the ports it depends on"})
 
 def _q(s):
     return "'" + s.replace("'", "'\\''") + "'"
@@ -32,7 +32,7 @@ def _port_build_impl(ctx):
     marks = [f for f in ctx.files.src if f.basename == ".port_root"]   # a native port's unpacked tree
     if len(marks) > 1:
         fail("%s: src must contain at most one .port_root marker" % ctx.label)
-    dep_roots = [d[PortInfo].root for d in ctx.attr.deps]
+    dep_roots = depset(transitive = [d[PortInfo].closure for d in ctx.attr.deps]).to_list()   # a port runs against its dependencies and theirs
     tool_roots = [d[PortInfo].root for d in ctx.attr.tools]
     patches = ctx.files.patches
     dist_patches = []
@@ -285,12 +285,14 @@ def _port_install_impl(ctx):
         progress_message = "Checking the plist of %s" % ctx.label.name,
         use_default_shell_env = True,
     )
-    return [DefaultInfo(files = depset([out, lst])), PortInfo(root = out, plist = lst)]
+    closure = depset([out], transitive = [d[PortInfo].closure for d in ctx.attr.deps])
+    return [DefaultInfo(files = depset([out, lst])), PortInfo(root = out, plist = lst, closure = closure)]
 
 port_install = rule(
     implementation = _port_install_impl,
     attrs = {
         "stage": attr.label(mandatory = True, allow_files = True),
+        "deps": attr.label_list(providers = [PortInfo], doc = "the dependencies of the port: its package carries their closure"),
         "plist": attr.label(allow_single_file = True),
         "plist_files": attr.string_list(doc = "PLIST_FILES entries"),
         "plist_sub": attr.string_dict(doc = "PLIST_SUB, %%KEY%% replaced by value"),
@@ -338,6 +340,7 @@ def port(name, portname, system, src, plist = None, plist_files = [], plist_sub 
     port_install(
         name = name,
         stage = ":" + name + "_stage",
+        deps = deps,
         plist = plist,
         plist_files = plist_files,
         plist_sub = plist_sub,

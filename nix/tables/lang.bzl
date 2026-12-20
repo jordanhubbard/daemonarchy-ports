@@ -2,6 +2,10 @@
 ROWS = [
     "lang/fasm|1.73.35||x",
     "lang/libstdc++_stldoc_4.2.2|20071101_1||x",
+    "lang/p5-List-MoreUtils|0.430|devel/p5-Exporter-Tiny,lang/p5-List-MoreUtils-XS|",
+    "lang/p5-List-MoreUtils-XS|0.430||",
+    "lang/p5-Scalar-List-Utils|1.70||",
+    "lang/p5-Try-Tiny|0.32||",
     "lang/pkl|0.26.0_2||x",
     "lang/python-mode.el|1.0_2||x",
 ]
