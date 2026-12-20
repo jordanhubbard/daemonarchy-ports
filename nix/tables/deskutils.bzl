@@ -3,4 +3,5 @@ ROWS = [
     "deskutils/clipnotify|1.0.2-6||x",
     "deskutils/pueue|4.0.5||x",
     "deskutils/py-send2trash|2.2.0||",
+    "deskutils/py-vobject|0.9.6.1_3|devel/py-python-dateutil,devel/py-pytz,devel/py-six|",
 ]

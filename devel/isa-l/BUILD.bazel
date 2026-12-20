@@ -11,6 +11,7 @@ port(
     src = "@ports_hub//:devel_isa_l_src",
     patches = glob(["files/patch-*"]),
     deps = ["//devel/nasm:pkg"],
+    extra_tools = ["//devel/automake:pkg"],
     autoreconf = "2.73",
     configure_args = ["--enable-programs"],
     install_target = "install-strip",
