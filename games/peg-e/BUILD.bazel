@@ -10,6 +10,7 @@ port(
     portname = "peg-e",
     system = "cmake",
     src = "@ports_hub//:games_peg_e_src",
+    extra_tools = ["//devel/gettext-tools:pkg"],
     cmake_args = [],
     env = {
         "QT_SELECT": "qt6",

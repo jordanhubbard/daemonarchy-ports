@@ -9,6 +9,7 @@ port(
     portname = "patchelf",
     system = "gnu_configure",
     src = "@ports_hub//:sysutils_patchelf_src",
+    extra_tools = ["//devel/automake:pkg"],
     autoreconf = "2.73",
     configure_args = [],
     make_args = [],

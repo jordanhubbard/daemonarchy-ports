@@ -2,5 +2,9 @@
 ROWS = [
     "net-mgmt/icinga-php-library|1.2.1||",
     "net-mgmt/ipcalc|0.51||x",
+    "net-mgmt/p5-Net-CIDR|0.27||",
+    "net-mgmt/p5-Net-IP|1.26_1||",
+    "net-mgmt/p5-Net-Netmask|2.0003||",
+    "net-mgmt/py-msrest|0.7.1_1|devel/py-isodate,security/py-certifi,www/py-requests-oauthlib|",
     "net-mgmt/py-prometheus-client|0.22.0|devel/py-twisted|",
 ]

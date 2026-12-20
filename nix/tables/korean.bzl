@@ -2,4 +2,5 @@
 ROWS = [
     "korean/hanyangfonts|1.0_5||x",
     "korean/hmconv|1.0.3_1||x",
+    "korean/libhangul|0.2.0_1||",
 ]
