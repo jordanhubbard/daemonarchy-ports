@@ -3,7 +3,6 @@ ROWS = [
     "mail/dovecot|2.3.21.1_4|archivers/zstd|",
     "mail/imaptools|1.135_1||x",
     "mail/libspf2|1.2.11_3||",
-    "mail/libsrs2|1.0.18_4||",
     "mail/mailutils|3.21_1|databases/gdbm,devel/boehm-gc-threaded,devel/libltdl,devel/libunistring|",
     "mail/mbox2imap|1.0_2||x",
     "mail/mbox2mdir|1.4||x",

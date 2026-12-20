@@ -3,7 +3,6 @@ ROWS = [
     "net/apache-commons-net|3.13.0||x",
     "net/asio|1.38.2||",
     "net/bctoolbox|5.4.121|devel/bcunit|",
-    "net/deviceatlas-enterprise-c|3.2.3|archivers/libzip|",
     "net/enet|1.3.18||",
     "net/fping|5.5||",
     "net/freeradius-client|1.1.8||",

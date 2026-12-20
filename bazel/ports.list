@@ -1376,7 +1376,6 @@ multimedia/ffnvcodec-headers
 multimedia/libudfread
 multimedia/libvdpau
 multimedia/svt-av1
-multimedia/v4l_compat
 net/libmaxminddb
 net/libnet
 net/libpcap
@@ -1504,7 +1503,6 @@ www/rubygem-jwt
 net/libvncserver
 math/dune-common
 devel/py-filetype
-devel/py-nanobind
 www/p5-HTML-WikiConverter
 devel/p5-Test-LongString
 www/rubygem-puma
@@ -1545,7 +1543,6 @@ devel/p5-Term-ReadLine-Perl
 devel/re2c
 mail/p5-Email-Address
 devel/p5-Glib
-devel/apache-ant
 multimedia/assimp
 converters/py-unidecode
 audio/libgme
@@ -1560,13 +1557,11 @@ databases/rubygem-activerecord-gitlab
 www/py-httplib2
 databases/tokyocabinet
 net/asio
-textproc/enchant
 devel/cli11
 devel/py-debtcollector
 devel/rubygem-highline
 net/enet
 math/z3
-devel/cereal
 sysutils/gkrellm2
 dns/ldns
 databases/rubygem-dm-core
@@ -1626,25 +1621,21 @@ devel/p5-Test-Script
 devel/p5-File-MMagic
 devel/clthreads
 audio/libshout
-sysutils/bsdisks
 audio/chromaprint
 devel/py-fasteners
 audio/rtmidi
 devel/qcoro
 devel/p5-Test-WWW-Mechanize-Catalyst
 textproc/p5-XML-LibXSLT
-java/apache-commons-logging
 textproc/p5-XML-Atom
 devel/rubygem-bindex
 textproc/p5-PDF-API2
 net/libngtcp2
-devel/netsurf-buildsystem
 graphics/svgalib
 devel/rubygem-capybara
 textproc/py-pyaml
 www/rubygem-actionpack60
 archivers/rubygem-rubyzip
-misc/mime-support
 net/p5-Net-OAuth
 devel/rubygem-gettext
 net/rubygem-ipaddress
@@ -1661,7 +1652,6 @@ devel/rubygem-orm_adapter
 devel/py-absl-py
 devel/p5-Class-MethodMaker
 lang/p5-Expect
-devel/maven38
 print/libspectre
 devel/rubygem-mixlib-shellout
 devel/shapelib
@@ -1733,7 +1723,6 @@ net/p5-Net-CIDR-Lite
 www/p5-Catalyst-View-TT
 textproc/p5-XML-Feed
 www/py-libsass
-devel/p5-Coro
 textproc/p5-Data-FormValidator
 www/rubygem-rack-session
 devel/rubygem-coffee-script
@@ -1763,7 +1752,6 @@ devel/p5-Class-Accessor-Chained
 devel/rubygem-lint_roller
 devel/p5-boolean
 devel/py-oslo.context
-textproc/py-enchant
 devel/py-argparse
 devel/p5-MooseX-Clone
 devel/p5-Data-Object-Class
@@ -1781,7 +1769,6 @@ textproc/discount
 graphics/lensfun
 graphics/frei0r
 security/rubygem-net-scp
-databases/py-duckdb
 devel/fstrm
 x11/menu-cache
 devel/p5-FFI-CheckLib
@@ -1791,7 +1778,6 @@ devel/p5-Proc-Daemon
 multimedia/totem-pl-parser
 audio/zita-convolver
 audio/soundtouch
-audio/faac
 audio/libxmp
 textproc/liblrdf
 devel/microsoft-gsl
@@ -1852,7 +1838,6 @@ devel/p5-SVN-Notify
 devel/libfwnt
 devel/py-opentelemetry-util-http
 print/fig2dev
-devel/jetbrains-sqlite
 graphics/jpeg-turbo
 devel/p5-Term-Size
 graphics/p5-Cairo
@@ -1877,7 +1862,6 @@ archivers/lzop
 audio/codec2
 audio/id3lib
 audio/opencore-amr
-audio/timidity
 devel/libbacktrace
 audio/portmidi
 devel/py-pooch
@@ -1894,7 +1878,6 @@ devel/rubygem-actionview61
 devel/rubygem-spring
 www/rubygem-turbolinks
 security/p5-Crypt-SysRandom
-lang/jruby
 devel/rubygem-actionview60
 devel/p5-Sub-Override
 www/p5-HTML-TreeBuilder-XPath
@@ -1979,7 +1962,6 @@ devel/py-pytest-retry
 math/flann
 devel/ode
 devel/py-num2words
-misc/chmlib
 comms/p5-SMS-Send
 graphics/py-mapclassify
 devel/py-rtree
@@ -1988,7 +1970,6 @@ devel/p5-Term-ANSIColor
 graphics/leptonica
 print/gsfonts
 multimedia/ffmpegthumbnailer
-net/deviceatlas-enterprise-c
 sysutils/bhyve-firmware
 net/p5-IO-Interface
 net/rubygem-omniauth-oauth2-gitlab
@@ -2011,9 +1992,7 @@ math/eigen3
 www/p5-Catalyst-Plugin-ConfigLoader
 databases/p5-DBIx-Class-TimeStamp
 textproc/p5-Number-Format
-java/apache-commons-lang3
 devel/rubygem-actionview52
-devel/p5-Event
 devel/rubygem-actionview50
 www/rubygem-faraday_middleware0
 textproc/p5-HTML-Format
@@ -2079,7 +2058,6 @@ math/secp256k1
 devel/py-python-distutils-extra
 devel/gettext-tools
 devel/range-v3
-x11/slurp
 devel/p5-Data-Dmp
 devel/p5-Test-Reporter
 devel/py-openupgradelib
@@ -2136,7 +2114,6 @@ x11-fonts/freefont-ttf
 archivers/draco
 graphics/icoutils
 mail/py-authres
-mail/libsrs2
 textproc/libexttextcat
 security/stunnel
 x11-toolkits/girara
@@ -2146,10 +2123,8 @@ multimedia/libdv
 security/p5-Crypt-IDEA
 devel/bcunit
 devel/bats-core
-devel/gsoap
 textproc/p5-Spreadsheet-WriteExcel
 devel/rubygem-mixlib-config
-textproc/dsssl-docbook-modular
 textproc/py-agate
 sysutils/liburcu
 devel/rubygem-semantic_puppet
@@ -2157,7 +2132,6 @@ security/rubygem-net-sftp
 security/doas
 x11-fonts/py-defcon
 databases/p5-SQL-Statement
-news/husky-huskylib
 devel/py-capstone
 math/cryptominisat
 security/tpm2-tss
@@ -2170,7 +2144,6 @@ archivers/gzip
 archivers/py-pyzstd
 devel/yyjson
 multimedia/libdca
-audio/libgpod
 devel/py-testfixtures
 devel/bsddialog
 www/p5-HTML-FormFu
@@ -2196,7 +2169,6 @@ devel/rubygem-actionview-gitlab
 www/p5-HTML-Selector-XPath
 devel/libada
 www/p5-URI-Escape-XS
-textproc/libwapcaplet
 textproc/libsass
 graphics/rubygem-mini_magick
 devel/p5-Test-Expect
@@ -2343,15 +2315,12 @@ devel/rubygem-json1
 sysutils/rubygem-winrm
 www/py-aiohttp-client-cache
 security/p5-Authen-PAM
-astro/wcslib
 math/mppp
 textproc/p5-Lingua-Stem
 devel/rubygem-mixlib-cli
 textproc/py-python-pptx
 devel/py-looseversion
-japanese/eb
 misc/mtx
-sysutils/dvd+rw-tools
 security/ykpers
 security/p5-Bytes-Random-Secure
 sysutils/auto-admin
@@ -2499,7 +2468,6 @@ textproc/p5-PPIx-Regexp
 textproc/p5-PPIx-QuoteLike
 mail/p5-MIME-Charset
 textproc/utf8proc
-multimedia/libv4l
 devel/xtl-quant-stack
 textproc/py-cjkwrap
 www/p5-Template-Timer
@@ -2554,7 +2522,6 @@ devel/p5-Hash-Util-FieldHash-Compat
 math/py-affine
 devel/py-pytest-recording
 graphics/libspiro
-graphics/libnsgif
 print/enscript-a4
 textproc/py-scour
 graphics/libwpg03
@@ -2667,7 +2634,6 @@ textproc/py-anyascii
 www/py-django-tasks
 www/py-django-filter
 converters/p5-Convert-Bencode_XS
-security/p5-MD5
 textproc/p5-XML-Dumper
 converters/p5-Bencode
 devel/p5-PHP-Serialization
@@ -2720,7 +2686,6 @@ math/m4ri
 devel/py-saneyaml
 audio/libresidfp
 devel/gnome-common
-sysutils/sg3_utils
 devel/p5-Test-Aggregate
 devel/p5-MooseX-Aliases
 www/p5-HTTP-Session2
@@ -2787,7 +2752,6 @@ www/rubygem-faraday-retry-gitlab
 devel/rubygem-nori
 devel/rubygem-gyoku
 net/py-url-normalize
-astro/cfitsio
 textproc/p5-Lingua-Stem-Fr
 textproc/p5-Text-German
 textproc/p5-Lingua-Stem-Snowball-Da
@@ -2847,7 +2811,6 @@ devel/rubygem-singleton
 devel/rubygem-forwardable
 devel/py-pyhcl
 security/py-jwcrypto
-textproc/libfyaml
 devel/py-asgi-lifespan
 devel/rubygem-hashie5
 textproc/rubygem-action_text-trix
@@ -2902,7 +2865,6 @@ devel/py-cronsim
 textproc/py-rich-rst
 math/p5-Math-VectorReal
 devel/py-py3nvml
-graphics/py-pandarm
 security/py-cryptography-vectors
 devel/autoconf-archive
 devel/p5-Test-WWW-Mechanize-PSGI
@@ -2945,7 +2907,6 @@ devel/py-mktestdocs
 devel/py-pynvml
 devel/py-nvidia-ml-py
 www/py-dash
-audio/py-soxr
 devel/py-pytest-mpl
 audio/py-resampy
 devel/py-types-decorator

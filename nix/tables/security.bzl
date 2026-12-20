@@ -53,7 +53,6 @@ ROWS = [
     "security/p5-Digest-SHA1|2.13_2||",
     "security/p5-Digest-SHA3|1.05||",
     "security/p5-IO-Socket-SSL|2.099|net/p5-URI,security/p5-Net-SSLeay,www/p5-Mozilla-CA|",
-    "security/p5-MD5|2.03_1||",
     "security/p5-Module-Signature|0.93_1||",
     "security/p5-Net-SSLeay|1.94||",
     "security/p5-POE-Component-SSLify|1.012|devel/p5-Task-Weaken,security/p5-Net-SSLeay|",

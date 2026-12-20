@@ -2,7 +2,6 @@
 ROWS = [
     "lang/cython|3.2.9||",
     "lang/fasm|1.73.35||x",
-    "lang/jruby|9.2.17.0_3||",
     "lang/libstdc++_stldoc_4.2.2|20071101_1||x",
     "lang/luajit-openresty|2.1-20261023_1||",
     "lang/mujs|1.3.11_1||",
