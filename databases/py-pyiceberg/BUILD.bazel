@@ -12,6 +12,7 @@ port(
     src = "@ports_hub//:databases_py_pyiceberg_src",
     patches = glob(["files/patch-*"]),
     deps = [
+        "//lang/cython:pkg",
         "//devel/py-setuptools:pkg",
         "//devel/py-wheel:pkg",
         "//devel/py-cachetools:pkg",

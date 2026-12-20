@@ -10,7 +10,7 @@ port(
     system = "python_distutils",
     src = "@ports_hub//:devel_py_homebase_src",
     patches = glob(["files/patch-*"]),
-    deps = ["//devel/py-setuptools:pkg"],
+    deps = ["//devel/py-setuptools:pkg", "//lang/cython:pkg"],
     configure_args = [],
     make_args = [],
     autoplist = True,

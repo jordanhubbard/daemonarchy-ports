@@ -10,7 +10,7 @@ ROWS = [
     "science/p5-Chemistry-Pattern|0.27_1|science/p5-Chemistry-Mol|",
     "science/p5-Chemistry-Ring|0.20_1|math/p5-Statistics-Regression,science/p5-Chemistry-Mol|",
     "science/py-ase|3.29.0||",
-    "science/py-dwave-cloud-client|0.14.9|devel/py-click,devel/py-diskcache-community,devel/py-homebase,devel/py-importlib-metadata,devel/py-packaging,devel/py-plucky,devel/py-typing-extensions,net/py-urllib3,security/py-authlib,www/py-http-sf|",
+    "science/py-dwave-cloud-client|0.14.9|devel/py-click,devel/py-diskcache-community,devel/py-homebase,devel/py-importlib-metadata,devel/py-packaging,devel/py-plucky,devel/py-typing-extensions,net/py-urllib3,security/py-authlib,www/py-http-sf,www/py-werkzeug|",
     "science/py-dwave-graphs|1.3.0||",
     "science/py-esda|2.10.0|graphics/py-geopandas,science/py-libpysal|",
     "science/py-galore|0.10.0||",

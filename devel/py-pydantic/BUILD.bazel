@@ -9,7 +9,11 @@ port(
     portname = "pydantic",
     system = "python_distutils",
     src = "@ports_hub//:devel_py_pydantic_src",
-    deps = ["//devel/py-setuptools:pkg", "//devel/py-typing-extensions:pkg"],
+    deps = [
+        "//devel/py-setuptools:pkg",
+        "//lang/cython:pkg",
+        "//devel/py-typing-extensions:pkg",
+    ],
     configure_args = [],
     make_args = [],
     autoplist = True,
