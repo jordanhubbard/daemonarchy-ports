@@ -577,6 +577,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
                 fdeps.append(port)
     if syst == 'python_distutils' and p0.expand(p0.vars.get('PORTNAME', '')) != 'setuptools':
         fdeps.append('devel/py-setuptools')
+    if syst in ('python_pep517', 'python_distutils') and {'cython', 'cython_run'} & set(p0.expand(p0.vars.get('USE_PYTHON', '')).split()):
+        fdeps.append('lang/cython')   # USE_PYTHON=cython: python.mk adds CYTHON_DEPENDS to BUILD_DEPENDS (cython_run: RUN_DEPENDS)
     fw_cargs, fw_env = [], {}
     if p0.vars.get('USE_GNOME'):
         o, ca, ev, pr = frameworks.gnome(root, p0.expand(p0.vars['USE_GNOME']))
@@ -829,6 +831,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
     plist_sub = pa(plist_subs)
     plist_files = pa(lambda p: [x[len(p.expand('${PREFIX}')) + 1:] if x.startswith(p.expand('${PREFIX}') + '/') else x for x in split_words(p.expand(p.vars.get('PLIST_FILES', '')))])
     autoplist = not has_plist and not any(ps[a].vars.get('PLIST_FILES') for a in ARCHES)
+    if syst in ('python_pep517', 'python_distutils') and 'autoplist' in p0.expand(p0.vars.get('USE_PYTHON', '')).split():
+        autoplist = True   # USE_PYTHON=autoplist: python.mk lists every staged file, pkg-plist only adds to it
     ofa = split_words(p0.expand(p0.vars.get('ONLY_FOR_ARCHS', '')))
     nfa = split_words(p0.expand(p0.vars.get('NOT_FOR_ARCHS', '')))
     compat = None

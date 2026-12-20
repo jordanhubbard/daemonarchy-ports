@@ -47,6 +47,8 @@ ROWS = [
     "databases/py-python-memcached|1.62_1||",
     "databases/py-redis|8.1.0|devel/py-async_timeout|",
     "databases/py-redshift-connector|2.2.0|devel/py-botocore,devel/py-packaging,devel/py-pytz,devel/py-setuptools,security/py-scramp,www/py-boto3|",
+    "databases/py-sqlalchemy14|1.4.54_2|devel/py-greenlet|",
+    "databases/py-sqlalchemy20|2.0.57_1|devel/py-greenlet,devel/py-typing-extensions|",
     "databases/py-sqlframe|4.10.0|databases/py-sqlglot,devel/py-more-itertools,devel/py-prettytable,devel/py-typing-extensions|",
     "databases/py-sqlglot|30.29.0||",
     "databases/py-sqlparse|0.6.1_1||",

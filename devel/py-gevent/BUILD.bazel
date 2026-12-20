@@ -10,6 +10,7 @@ port(
     system = "python_pep517",
     src = "@ports_hub//:devel_py_gevent_src",
     deps = [
+        "//lang/cython:pkg",
         "//dns/c-ares:pkg",
         "//devel/libev:pkg",
         "//devel/libuv:pkg",

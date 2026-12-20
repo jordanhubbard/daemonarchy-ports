@@ -54,7 +54,7 @@ ROWS = [
     "net/py-netifaces|0.11.0_1||",
     "net/py-paho-mqtt|2.1.0||",
     "net/py-pysocks|1.7.1_1||",
-    "net/py-python-ldap|3.4.7|devel/py-pyasn1|",
+    "net/py-python-ldap|3.4.7|devel/py-pyasn1,devel/py-pyasn1-modules|",
     "net/py-python-socks|3.2.2|devel/py-async_timeout,net/py-trio|",
     "net/py-pyu2f|0.1.5_1|devel/py-six|",
     "net/py-s3transfer|0.19.3|devel/py-botocore|",

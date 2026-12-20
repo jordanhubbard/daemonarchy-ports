@@ -9,7 +9,11 @@ port(
     portname = "aspectlib",
     system = "python_pep517",
     src = "@ports_hub//:devel_py_aspectlib_src",
-    deps = ["//devel/py-setuptools:pkg", "//devel/py-wheel:pkg"],
+    deps = [
+        "//lang/cython:pkg",
+        "//devel/py-setuptools:pkg",
+        "//devel/py-wheel:pkg",
+    ],
     autoplist = True,
     plist_sub = {
         "DATADIR": "share/aspectlib",

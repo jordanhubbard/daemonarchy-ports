@@ -11,6 +11,7 @@ port(
     src = "@ports_hub//:www_py_falcon_src",
     deps = [
         "//devel/py-setuptools:pkg",
+        "//lang/cython:pkg",
         "//devel/py-python-mimeparse:pkg",
         "//devel/py-six:pkg",
     ],

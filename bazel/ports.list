@@ -2941,3 +2941,9 @@ dns/py-dnslib
 devel/py-aiothreads
 devel/py-raven
 devel/py-forklib
+devel/py-pyyaml
+www/py-werkzeug
+www/py-django52
+databases/py-sqlalchemy14
+databases/py-sqlalchemy20
+devel/py-pyasn1-modules

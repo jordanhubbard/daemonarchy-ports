@@ -9,7 +9,11 @@ port(
     portname = "ruamel.yaml.clib",
     system = "python_pep517",
     src = "@ports_hub//:devel_py_ruamel_yaml_clib_src",
-    deps = ["//devel/py-setuptools:pkg", "//devel/py-wheel:pkg"],
+    deps = [
+        "//lang/cython:pkg",
+        "//devel/py-setuptools:pkg",
+        "//devel/py-wheel:pkg",
+    ],
     post_install = [
         "find ${STAGEDIR}/usr/local/lib/python3.12/site-packages -name '*.so' -exec strip {} +",
     ],
