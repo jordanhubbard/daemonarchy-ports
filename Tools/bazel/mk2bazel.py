@@ -731,7 +731,9 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         kw['crates'] = '@ports_hub//:%s_crates' % key
     for var, attr in (('CFLAGS', 'cflags'), ('CXXFLAGS', 'cxxflags'), ('LDFLAGS', 'ldflags'), ('CPPFLAGS', 'cppflags')):
         if any(p.vars.get(var) for p in ps.values()):
-            kw[attr] = argv(var)
+            # `$(pkg-config <dep> --cflags-only-I)` (a shell substitution the driver does not run) only names the -I/-L of a dependency,
+            # which the driver already passes for every dependency in deps; it is dropped.
+            kw[attr] = pa(lambda p, var=var: split_words(re.sub(r'\$\(pkg-config\s[^)]*\)', '', p.expand(p.vars.get(var, '')))))
     if qtv:
         # Mk/Uses/qt.mk: Qt's generated version scripts name a symbol only the main library defines; lld >= 17 would fail
         kw['ldflags'] = pa(lambda p: split_words(p.expand(p.vars.get('LDFLAGS', ''))) + ['-Wl,--undefined-version'])
