@@ -1968,7 +1968,6 @@ devel/py-rtree
 devel/p5-File-Tail
 devel/p5-Term-ANSIColor
 graphics/leptonica
-print/gsfonts
 multimedia/ffmpegthumbnailer
 sysutils/bhyve-firmware
 net/p5-IO-Interface
@@ -2747,7 +2746,6 @@ misc/p5-Geography-Countries
 devel/py-funcparserlib
 japanese/font-vlgothic
 japanese/font-ipa
-audio/gsm
 www/rubygem-faraday-retry-gitlab
 devel/rubygem-nori
 devel/rubygem-gyoku

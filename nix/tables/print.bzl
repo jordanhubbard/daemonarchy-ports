@@ -5,7 +5,6 @@ ROWS = [
     "print/enscript-a4|1.6.6_5||",
     "print/fig2dev|3.2.9a_1|graphics/png|",
     "print/freetype2|2.14.3_1|graphics/png|x",
-    "print/gsfonts|8.11_8||",
     "print/latexdiff|1.4.0||x",
     "print/libharu|2.4.6|graphics/png|",
     "print/libmspub01|0.1.5|textproc/librevenge|",
