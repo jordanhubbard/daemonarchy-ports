@@ -2962,3 +2962,6 @@ devel/cvs2cl
 devel/cvs2html
 devel/svn_load_dirs
 net/tcpshow
+ftp/tnftp
+net/wireguard-tools
+net/hostapd
