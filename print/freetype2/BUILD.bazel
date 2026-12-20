@@ -12,6 +12,7 @@ port(
     src = "@ports_hub//:print_freetype2_src",
     files = glob(["files/*"], exclude = ["files/patch-*"]),
     deps = ["//graphics/png:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     cmake_args = [
         "-DFT_REQUIRE_BROTLI:BOOL=true",
         "-DFT_DISABLE_BROTLI:BOOL=false",

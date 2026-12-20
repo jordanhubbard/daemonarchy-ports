@@ -11,6 +11,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:x11_xhost_src",
     deps = ["//x11/libXau:pkg", "//devel/xorg-macros:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = ["--x-libraries=/usr/local/lib", "--x-includes=/usr/local/include"],
     make_args = [],
     plist_files = ["bin/xhost", "share/man/man1/xhost.1.gz"],

@@ -10,6 +10,7 @@ port(
     portname = "sag",
     system = "go",
     src = "@ports_hub//:audio_sag_src",
+    extra_tools = ["//devel/pkgconf:pkg"],
     extract_only = ["v0.3.0.zip"],
     go_buildflags = [
         "-buildmode=exe",

@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:textproc_gnugrep_src",
     deps = ["//devel/pcre2:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = [
         "--program-prefix=g",
         "--with-libiconv-prefix=/usr/local",

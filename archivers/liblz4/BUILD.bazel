@@ -9,6 +9,7 @@ port(
     portname = "lz4",
     system = "make",
     src = "@ports_hub//:archivers_liblz4_src",
+    extra_tools = ["//devel/pkgconf:pkg"],
     cflags = ["-DLZ4IO_MULTITHREAD", "-pthread"],
     env = {
         "TARGET_ARCH": "",

@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:audio_lame_src",
     deps = ["//audio/mpg123:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = [
         "--enable-nasm",
         "--enable-mp3rtp",

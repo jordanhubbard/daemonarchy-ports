@@ -11,6 +11,7 @@ port(
     src = "@ports_hub//:audio_libcanberra_src",
     patches = glob(["files/patch-*"]),
     deps = ["//audio/libvorbis:pkg", "//devel/libltdl:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = [
         "--disable-alsa",
         "--disable-lynx",

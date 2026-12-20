@@ -9,6 +9,7 @@ port(
     portname = "libsodium",
     system = "gnu_configure",
     src = "@ports_hub//:security_libsodium_src",
+    extra_tools = ["//devel/pkgconf:pkg"],
     cflags = [
         "-ftree-vectorize",
         "-ftree-slp-vectorize",

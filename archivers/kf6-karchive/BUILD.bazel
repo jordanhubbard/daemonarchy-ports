@@ -11,6 +11,7 @@ port(
     system = "cmake",
     src = "@ports_hub//:archivers_kf6_karchive_src",
     deps = ["//archivers/zstd:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     cmake_args = [
         "-DKDE_INSTALL_USE_QT_SYS_PATHS:BOOL=true",
         "-DQT_MAJOR_VERSION=6",

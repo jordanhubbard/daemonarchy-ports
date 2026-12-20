@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:x11_xcb_proto_src",
     deps = ["//textproc/libxml2:pkg", "//devel/xorg-macros:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = ["--x-libraries=/usr/local/lib", "--x-includes=/usr/local/include"],
     dirs = {
         "DATADIR": "share/xcb",

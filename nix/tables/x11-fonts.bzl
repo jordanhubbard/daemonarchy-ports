@@ -2,9 +2,11 @@
 ROWS = [
     "x11-fonts/amigafonts|1.02||x",
     "x11-fonts/artwiz-aleczapka-se|1.3_4||x",
+    "x11-fonts/bdftopcf|1.1.2||",
     "x11-fonts/bpmf-special|1.500||x",
     "x11-fonts/c64bdf|1.0_4||x",
     "x11-fonts/commit-mono|1.141||x",
+    "x11-fonts/dejavu|2.37_4||",
     "x11-fonts/firacode|6.2||x",
     "x11-fonts/font-tex-gyre-bonum-math|1.005_1||x",
     "x11-fonts/geist-sans|1.3.0||x",

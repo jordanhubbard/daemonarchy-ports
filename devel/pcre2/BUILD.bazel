@@ -9,6 +9,7 @@ port(
     portname = "pcre2",
     system = "cmake",
     src = "@ports_hub//:devel_pcre2_src",
+    extra_tools = ["//devel/pkgconf:pkg"],
     cmake_args = [
         "-DCMAKE_DISABLE_FIND_PACKAGE_BZip2:BOOL=True",
         "-DCMAKE_DISABLE_FIND_PACKAGE_Editline:BOOL=True",

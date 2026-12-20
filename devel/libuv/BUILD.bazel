@@ -14,6 +14,7 @@ port(
     dist_patch_args = {
         "096a02d14cb9d3de6d55a29ec02c4dfcb7643c7f.patch": "-p1",
     },
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = ["--disable-maintainer-mode"],
     install_target = "install-strip",
     libtool = True,
