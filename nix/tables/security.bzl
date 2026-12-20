@@ -13,7 +13,6 @@ ROWS = [
     "security/libntlm|1.8_1||x",
     "security/libotr|4.1.1_2||x",
     "security/libretls|3.8.1_2||x",
-    "security/libscrypt|1.22||x",
     "security/libsodium|1.0.22||x",
     "security/libssh2|1.11.1_2||x",
     "security/libtatsu|1.0.5|devel/libplist|x",
@@ -116,6 +115,5 @@ ROWS = [
     "security/stunnel|5.82_1||x",
     "security/tpm2-tss|4.1.3|devel/json-c|x",
     "security/tthsum|1.3.2_2||x",
-    "security/unix-selfauth-helper|1.1_1||x",
     "security/ykpers|1.19.0_2|devel/json-c,security/libyubikey|x",
 ]

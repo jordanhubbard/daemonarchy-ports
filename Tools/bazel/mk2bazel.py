@@ -502,11 +502,10 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             for bad in sorted(pa_ & {'ext', 'zend', 'phpize', 'pecl', 'mod'}):
                 problems.append('USES=php:%s is not modelled (needs PHP, its phpize or Apache as a host tool)' % bad)
     syst = system_of(p0, uses[ARCHES[0]])
-    bsdmake = False
     if has_configure and syst == 'make':
         syst = 'gnu_configure'   # run ./configure with the arguments of the Makefile only (no --prefix ...)
         if 'gmake' not in {u.split(':')[0] for u in uses[ARCHES[0]]}:
-            bsdmake = True   # configure, then the base system's make (a Makefile for BSD make)
+            problems.append('HAS_CONFIGURE port whose Makefile is for BSD make (no USES=gmake)')
     if overrides.get('system'):
         syst = overrides['system']
     wsub = {}
@@ -534,8 +533,6 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
             problems.append('USES=%s is not modelled' % bad_uses[0])
         if why:
             problems.append(why)
-        if syst == 'make' and 'gmake' not in {u.split(':')[0] for u in uses[ARCHES[0]]}:
-            bsdmake = True   # the upstream Makefile is for BSD make: the base system's make builds it
     extra = {}
     dists, patchfiles, pargs, dp = dists_of(p0, distinfo, uses[ARCHES[0]], extra)
     gomod = None
@@ -732,8 +729,6 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         kw['cargo_install_paths'] = split_words(p0.expand(p0.vars.get('CARGO_INSTALL_PATH', ''))) or ['.']
         kw['cargo_features'] = argv('CARGO_FEATURES')
         kw['crates'] = '@ports_hub//:%s_crates' % key
-    if bsdmake and syst in ('make', 'gnu_configure'):
-        kw['bsdmake'] = True
     for var, attr in (('CFLAGS', 'cflags'), ('CXXFLAGS', 'cxxflags'), ('LDFLAGS', 'ldflags'), ('CPPFLAGS', 'cppflags')):
         if any(p.vars.get(var) for p in ps.values()):
             kw[attr] = argv(var)

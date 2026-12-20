@@ -13,6 +13,9 @@ port(
     deps = ["//devel/libinotify:pkg"],
     extra_tools = ["//devel/pkgconf:pkg"],
     cmake_args = ["-DVERSION=20230112"],
+    extra_patches = [
+        "extrapatch-cmake_target__definitions.cmake",
+    ],
     plist = "pkg-plist",
     plist_sub = {
         "CMAKE_BUILD_TYPE": "release",

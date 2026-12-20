@@ -253,28 +253,6 @@ textproc/kf6-kcodecs
 devel/kf6-kitemmodels
 x11-toolkits/kf6-kwidgetsaddons
 devel/kf6-threadweaver
-accessibility/sct
-archivers/packddir
-converters/bmfdec
-converters/unix2dos
-databases/dbview
-deskutils/clipnotify
-devel/envsubst
-devel/replay
-devel/safe-iop
-net/tcprtt
-ports-mgmt/distilator
-security/libscrypt
-sysutils/aird
-sysutils/devstat
-sysutils/jtransfer
-sysutils/pidof
-sysutils/setsid
-sysutils/smart
-textproc/chkascii
-www/asql
-x11/lsw
-x11/sprop
 devel/jakarta-annotation-api
 devel/jackson-annotations
 devel/flexjson
@@ -451,7 +429,6 @@ textproc/py-alabaster
 graphics/py-imagesize
 devel/py-hatch-fancy-pypi-readme
 devel/py-process-tests
-graphics/jbigkit
 audio/speexdsp
 devel/py-tzdata
 textproc/py-xlrd
@@ -1128,7 +1105,6 @@ converters/libiconv
 converters/p5-Convert-ASN1
 converters/p5-Convert-BinHex
 converters/rubygem-base64
-databases/lmdb0
 databases/py-db-dtypes
 databases/py-mysqlclient
 databases/py-partd
@@ -1159,7 +1135,6 @@ devel/level-zero
 devel/libevdev
 devel/libfmt
 devel/libpciaccess
-devel/libsysinfo
 devel/libudev-devd
 devel/meson-python
 devel/nspr
@@ -1612,14 +1587,12 @@ textproc/py-nltk
 devel/py-pint
 net/bctoolbox
 net/p5-Net-Pcap
-devel/libxtend
 security/rubygem-rex-text
 devel/vc
 archivers/libarchive
 archivers/p5-Compress-Bzip2
 devel/p5-Test-Script
 devel/p5-File-MMagic
-devel/clthreads
 audio/libshout
 audio/chromaprint
 devel/py-fasteners
@@ -1689,7 +1662,6 @@ devel/rubygem-multi_json-gitlab
 devel/rubygem-rdoc
 databases/rubygem-activerecord80
 devel/p5-String-CRC32
-security/unix-selfauth-helper
 x11-fonts/noto-emoji
 graphics/py-PyOpenGL
 x11-toolkits/py-python-xlib
@@ -1765,7 +1737,6 @@ devel/py-configargparse
 textproc/py-python-docx
 science/py-ase
 mail/dovecot
-textproc/discount
 graphics/lensfun
 graphics/frei0r
 security/rubygem-net-scp
@@ -1847,11 +1818,9 @@ devel/rubygem-mixlib-log
 x11-toolkits/qwt6
 math/pdal
 security/p5-Crypt-OpenSSL-X509
-databases/lmdb
 textproc/p5-Net-IDN-Encode
 archivers/libmspack
 net/librsync
-sysutils/libsunacl
 devel/skalibs
 security/p5-Crypt-OpenSSL-Guess
 sysutils/smartmontools
@@ -1972,7 +1941,6 @@ multimedia/ffmpegthumbnailer
 sysutils/bhyve-firmware
 net/p5-IO-Interface
 net/rubygem-omniauth-oauth2-gitlab
-net/libpfctl
 sysutils/dtc
 korean/libhangul
 devel/p5-DateTime-Format-W3CDTF
@@ -2079,7 +2047,6 @@ devel/py-buildbot-pkg
 devel/rubygem-sidekiq
 math/py-uncertainties
 textproc/rubygem-xml-simple
-devel/jam
 sysutils/rubygem-chef-utils
 devel/rubygem-gettext_i18n_rails
 converters/rubygem-po_to_json
@@ -2136,7 +2103,6 @@ math/cryptominisat
 security/tpm2-tss
 devel/py-commoncode
 devel/p5-Object-Tiny
-archivers/arc
 archivers/cabextract
 archivers/rubygem-minitar
 archivers/gzip
@@ -2144,7 +2110,6 @@ archivers/py-pyzstd
 devel/yyjson
 multimedia/libdca
 devel/py-testfixtures
-devel/bsddialog
 www/p5-HTML-FormFu
 devel/p5-Log-Dispatch-Config
 net/rubygem-simple_oauth
@@ -2221,7 +2186,6 @@ devel/p5-Data-MessagePack
 devel/p5-Module-List
 devel/py-rich-click
 devel/p5-JSON-RPC
-textproc/lowdown
 devel/date
 x11/grim
 devel/py-pyinotify
@@ -2322,7 +2286,6 @@ devel/py-looseversion
 misc/mtx
 security/ykpers
 security/p5-Bytes-Random-Secure
-sysutils/auto-admin
 databases/p5-Redis
 databases/p5-DBIx-TransactionManager
 dns/p5-Net-Domain-TLD
@@ -2567,7 +2530,6 @@ archivers/lazperf
 dns/p5-Net-DNS-Resolver-Programmable
 archivers/p5-Compress-Raw-Bzip2
 archivers/p5-Compress-Raw-Zlib
-audio/alsa-seq-server
 converters/p5-Sereal
 devel/p5-String-Random
 www/rubygem-turbolinks-source
@@ -2952,7 +2914,6 @@ audio/minimp3
 cad/kicad-library-templates-devel
 archivers/unlzx
 devel/cvs-syncmail
-games/tbclock
 misc/clpbar
 net/wmwifi
 shells/rc
