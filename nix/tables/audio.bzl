@@ -7,7 +7,6 @@ ROWS = [
     "audio/fdk-aac|3.0.0||",
     "audio/flac|1.5.0_1|audio/libogg|",
     "audio/fluidsynth|2.6.2_1||",
-    "audio/gsm|1.0.24||",
     "audio/id3lib|3.8.3.20240114_2||",
     "audio/lame|4.0_1|audio/mpg123|",
     "audio/liba52|0.8.0_2||",
