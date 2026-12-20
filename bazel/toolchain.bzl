@@ -21,6 +21,7 @@ TOOLCHAIN = {
     "python_distutils": [],
     "go": [],
     "qmake": ["//devel/gmake:pkg"],
+    "perl_mm": ["//devel/gmake:pkg"],
     "cargo": [],
 }
 

@@ -442,7 +442,7 @@ class Port:
             'PREFIX': '/usr/local', 'LOCALBASE': '/usr/local', 'STAGEDIR': '${STAGEDIR}', 'WRKDIR': '${WRKDIR}',
             'WRKSRC': '${WRKSRC}', 'FILESDIR': '${FILESDIR}', 'PORTNAME': None,
             'PORT_OPTIONS': ' '.join(sorted(self.options)),
-            'PYTHON_PKGNAMEPREFIX': 'py312-', 'PY_FLAVOR': 'py312', 'PYTHON_VER': '3.12', 'PYTHON_VERSION': 'python3.12',
+            'PYTHON_PKGNAMEPREFIX': 'py312-', 'PY_FLAVOR': 'py312', 'PY_SETUPTOOLS': 'py312-setuptools>0:devel/py-setuptools@py312', 'PYTHON_VER': '3.12', 'PYTHON_VERSION': 'python3.12',
             'PYTHON_CMD': '/usr/local/bin/python3.12', 'PYTHON_SITELIBDIR': '/usr/local/lib/python3.12/site-packages',
             'EXTRACT_SUFX': self.extract_sufx(), 'CC': 'cc', 'CXX': 'c++', 'GMAKE': '${GMAKE}',
             'NOPORTDOCS': None, 'WITH_DEBUG': None, 'DISTVERSIONFULL': self.distversionfull(),

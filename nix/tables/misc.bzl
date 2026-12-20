@@ -2,5 +2,10 @@
 ROWS = [
     "misc/asr-manpages|20000406_1||x",
     "misc/localedata|5.4_2||x",
+    "misc/p5-Array-Diff|0.09|devel/p5-Algorithm-Diff,devel/p5-Class-Accessor|",
+    "misc/p5-Locale-US|3.04|devel/p5-Data-Section-Simple|",
+    "misc/p5-Software-License|0.104007|devel/p5-Data-Section,devel/p5-MRO-Compat,textproc/p5-Text-Template|",
+    "misc/py-pexpect|4.9.0_1|sysutils/py-ptyprocess|",
+    "misc/py-tqdm|4.70.1_1||",
     "misc/sssnips|0.05_1||x",
 ]

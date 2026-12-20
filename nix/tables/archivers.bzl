@@ -5,8 +5,11 @@ ROWS = [
     "archivers/kf6-karchive|6.32.0|archivers/zstd|x",
     "archivers/liblz4|1.11.1_1||xa",
     "archivers/nfpm|2.49.0_1||",
+    "archivers/p5-Archive-Any-Lite|0.11|archivers/p5-Archive-Zip|",
+    "archivers/p5-Archive-Zip|1.68||",
     "archivers/packddir|0.0.6_1||x",
     "archivers/py-bz2file|0.98_1||x",
+    "archivers/py-zstandard|0.25.0||",
     "archivers/py-zstd|1.5.7.2|archivers/zstd|x",
     "archivers/zstd|1.5.7_4|archivers/liblz4|xa",
 ]
