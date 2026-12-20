@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:devel_libevent_src",
     patches = glob(["files/patch-*"]),
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = ["--enable-openssl", "--enable-thread-support"],
     install_target = "install-strip",
     libtool = True,

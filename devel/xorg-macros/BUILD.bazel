@@ -9,6 +9,7 @@ port(
     portname = "xorg-macros",
     system = "gnu_configure",
     src = "@ports_hub//:devel_xorg_macros_src",
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = [],
     make_args = [
         "pkgconfigdir=/usr/local/libdata/pkgconfig",

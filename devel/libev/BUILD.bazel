@@ -11,6 +11,7 @@ port(
     src = "@ports_hub//:devel_libev_src",
     patches = glob(["files/patch-*"]),
     files = glob(["files/*"], exclude = ["files/patch-*"]),
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = ["--disable-static"],
     install_target = "install-strip",
     libtool = True,

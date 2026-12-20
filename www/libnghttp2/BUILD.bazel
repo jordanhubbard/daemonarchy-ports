@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:www_libnghttp2_src",
     patches = glob(["files/patch-*"]),
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = ["--enable-lib-only"],
     install_target = "install-strip",
     libtool = True,

@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:security_libcaes_src",
     deps = ["//devel/py-setuptools:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = [
         "--enable-python",
         "--with-openssl=no",

@@ -11,6 +11,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:x11_libXdmcp_src",
     deps = ["//devel/xorg-macros:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     cflags = ["-Werror=uninitialized"],
     configure_args = [
         "--disable-docs",

@@ -10,6 +10,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:textproc_libxml2_src",
     deps = ["//devel/readline:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = [
         "--sysconfdir=/usr/local/share/",
         "--without-python",

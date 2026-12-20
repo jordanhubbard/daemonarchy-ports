@@ -12,6 +12,7 @@ port(
     src = "@ports_hub//:net_usbredir_src",
     patches = glob(["files/patch-*"]),
     deps = ["//devel/gettext-runtime:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     libtool = True,
     meson_args = [],
     remove_la = True,

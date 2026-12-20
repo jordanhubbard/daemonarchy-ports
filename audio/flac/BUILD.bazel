@@ -11,6 +11,7 @@ port(
     src = "@ports_hub//:audio_flac_src",
     patches = glob(["files/patch-*"]),
     deps = ["//audio/libogg:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = [
         "--enable-static",
         "--with-ogg=/usr/local",

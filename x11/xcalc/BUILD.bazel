@@ -11,6 +11,7 @@ port(
     system = "gnu_configure",
     src = "@ports_hub//:x11_xcalc_src",
     deps = ["//devel/xorg-macros:pkg"],
+    extra_tools = ["//devel/pkgconf:pkg"],
     configure_args = ["--x-libraries=/usr/local/lib", "--x-includes=/usr/local/include"],
     make_args = [],
     plist = "pkg-plist",

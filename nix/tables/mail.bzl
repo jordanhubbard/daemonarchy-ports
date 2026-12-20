@@ -5,6 +5,7 @@ ROWS = [
     "mail/mbox2mdir|1.4||x",
     "mail/p5-Email-Date-Format|1.008||",
     "mail/p5-MIME-Lite|3.033|mail/p5-Email-Date-Format,mail/p5-MIME-Types,mail/p5-Mail-Tools|",
+    "mail/p5-MIME-Tools|5.523|converters/p5-Convert-BinHex,mail/p5-Mail-Tools|",
     "mail/p5-MIME-Types|2.29||",
     "mail/p5-Mail-Sender|0.903||",
     "mail/p5-Mail-Sendmail|0.82_1|sysutils/p5-Sys-Hostname-Long|",
@@ -13,4 +14,9 @@ ROWS = [
     "mail/postfix-logwatch|1.40.07||x",
     "mail/py-validate_email|1.3_1|dns/py-py3dns|",
     "mail/roundcube-larry|1.6.1-3||",
+    "mail/rubygem-mail|2.9.1_1|devel/rubygem-logger,mail/rubygem-mini_mime,mail/rubygem-net-imap,mail/rubygem-net-pop,mail/rubygem-net-smtp|",
+    "mail/rubygem-mini_mime|1.1.5||",
+    "mail/rubygem-net-imap|0.6.8|devel/rubygem-date,net/rubygem-net-protocol|",
+    "mail/rubygem-net-pop|0.1.2|net/rubygem-net-protocol|",
+    "mail/rubygem-net-smtp|0.5.2|net/rubygem-net-protocol|",
 ]

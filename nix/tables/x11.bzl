@@ -2,10 +2,15 @@
 ROWS = [
     "x11/libXau|1.0.12||",
     "x11/libXdmcp|1.1.5_1||",
+    "x11/libxcvt|0.1.3||",
     "x11/lsw|0.3_3||x",
+    "x11/plasma-wayland-protocols|1.23.0||",
+    "x11/setxkbmap|1.3.5||",
     "x11/sprop|0.1||x",
     "x11/xcalc|1.1.3||",
     "x11/xcb-proto|1.17.0||",
     "x11/xhost|1.0.10||",
+    "x11/xkbcomp|1.5.0||",
     "x11/xprop|1.2.8||",
+    "x11/xset|1.2.6||",
 ]
