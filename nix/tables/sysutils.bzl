@@ -63,7 +63,7 @@ ROWS = [
     "sysutils/rubygem-winrm|2.4.2|converters/rubygem-base64,devel/rubygem-builder,devel/rubygem-gyoku,devel/rubygem-logger,devel/rubygem-nori,net/rubygem-rubyntlm,security/rubygem-gssapi,textproc/rubygem-rexml,www/rubygem-httpclient|x",
     "sysutils/sec|2.9.4||x",
     "sysutils/signond|8.61_1||x",
-    "sysutils/smart|1.0.3||x",
+    "sysutils/smart|1.0.3||xa",
     "sysutils/smartmontools|7.5_4||x",
     "sysutils/ssd_report|0.4||x",
     "sysutils/tw_cli|9.5.5_2||x",

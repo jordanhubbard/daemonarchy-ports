@@ -12,6 +12,7 @@ ROWS = [
     "net/gotthard|1.3_1||",
     "net/graphpath|1.2||x",
     "net/gssdp|1.6.6||x",
+    "net/hostapd|2.12_3||xa",
     "net/libdnet|1.13_5||x",
     "net/libmaxminddb|1.14.1_1||x",
     "net/libnet|1.3_1||x",
@@ -103,5 +104,6 @@ ROWS = [
     "net/tcpshow|1.74_3||",
     "net/toxiproxy-server|2.12.0_20||",
     "net/usbredir|0.13.0||x",
+    "net/wireguard-tools|1.0.20260223_2||xa",
     "net/wmwifi|0.4_5||",
 ]

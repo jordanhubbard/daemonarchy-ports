@@ -1633,7 +1633,7 @@ devel/zfp amd64
 devel/zix amd64
 devel/zziplib amd64
 dns/c-ares amd64
-dns/ldns amd64
+dns/ldns amd64 aarch64
 dns/p5-Net-DNS amd64
 dns/p5-Net-DNS-Resolver-Mock amd64
 dns/p5-Net-DNS-Resolver-Programmable amd64
@@ -1658,6 +1658,7 @@ finance/p5-Business-CreditCard amd64
 finance/py-openbb-core amd64
 ftp/py-pycurl amd64
 ftp/rubygem-net-ftp amd64
+ftp/tnftp amd64 aarch64
 games/cowsay amd64
 games/exhaust-doc amd64
 games/gottet amd64
@@ -1966,6 +1967,7 @@ net/fping amd64
 net/freeradius-client amd64
 net/graphpath amd64
 net/gssdp amd64
+net/hostapd amd64 aarch64
 net/libdnet amd64
 net/libmaxminddb amd64
 net/libnet amd64
@@ -2054,6 +2056,7 @@ net/rubygem-uri-gitlab amd64
 net/sflowtool amd64
 net/tcprtt amd64
 net/usbredir amd64
+net/wireguard-tools amd64 aarch64
 ports-mgmt/distilator amd64
 ports-mgmt/port-index-uniquifier amd64
 print/adobe-cmaps amd64
@@ -2259,7 +2262,7 @@ sysutils/rubygem-winrm amd64
 sysutils/sec amd64
 sysutils/setsid amd64
 sysutils/signond amd64
-sysutils/smart amd64
+sysutils/smart amd64 aarch64
 sysutils/smartmontools amd64
 sysutils/ssd_report amd64
 sysutils/tw_cli amd64

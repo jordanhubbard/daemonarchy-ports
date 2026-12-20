@@ -2,4 +2,5 @@
 ROWS = [
     "ftp/py-pycurl|7.49.0||x",
     "ftp/rubygem-net-ftp|0.3.9|devel/rubygem-time,net/rubygem-net-protocol|x",
+    "ftp/tnftp|20260211||xa",
 ]
