@@ -9,7 +9,7 @@ port(
     portname = "vulkan-headers",
     system = "cmake",
     src = "@ports_hub//:graphics_vulkan_headers_src",
-    cmake_args = ["-DVULKAN_HEADERS_ENABLE_MODULE:BOOL=OFF"],
+    cmake_args = [],
     post_extract = [
         "find ${WRKSRC}/registry -name \\*.py -exec sed -i '' -i '' '/^#!/d' {} +",
     ],

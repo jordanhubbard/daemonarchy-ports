@@ -219,8 +219,13 @@ def make_free_system(p, gmake):
     no_install = 'NO_INSTALL' in v or 'do-install' in r
     if no_build and no_install:
         return 'recipe', None
-    # a port whose upstream Makefile is for BSD make: the driver runs the base system's make on it (the make system with bsdmake)
-    return 'make', None
+    if gmake:
+        return 'make', None
+    if no_build:
+        return 'make', 'no do-install recipe: the default install target runs the upstream Makefile with BSD make'
+    if no_install:
+        return 'make', 'no do-build recipe: the default build target runs the upstream Makefile with BSD make'
+    return 'make', 'upstream Makefile is built by the default targets with BSD make (no do-build, no do-install)'
 
 
 # Which hooks the driver can run for which build system (bazel/driver/port_build.sh).
