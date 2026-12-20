@@ -643,3 +643,29 @@ Verified: all 266 packages of the amd64 set that build were built with Nix as ro
 (`nix/install-ports.sh`: 266 packages laid out); 13 on aarch64 (the ports of the pilot), rootless, each equal to its
 plist. Not built: go ports (no Go toolchain on the workers) and the ports of `ports.list` that need Qt 5, so they have a row but no
 verified flag.
+
+## 10. Static translation of simple BSD-make Makefiles (BAZEL-PORTS-006)
+
+The 1.7 build has no make, so a port whose upstream source builds with `.include <bsd.prog.mk>` cannot use the frameworks default build.
+
+## 10. Static translation of simple BSD-make Makefiles (BAZEL-PORTS-006)
+
+The 1.7 build has no make, so a port whose upstream source builds with `.include <bsd.prog.mk>` cannot use the framework's default build.
+`Tools/bazel/bsdmk.py ORIGIN...` reads that Makefile as text, once, when the port is added to the tree (it fetches the distfile, checks it
+against `distinfo`, unpacks it, applies the port's `files/patch-*`) and writes the commands as the overlay recipes
+`bazel/recipes/<category>_<port>.do-build` and `.do-install`, which `recipes.apply_overlay` already reads. The files are checked in and are the
+build: the port becomes a `recipe` port, and neither the tool nor the build runs make, `make -V` or the upstream Makefile.
+
+Understood: `VAR=`, `+=`, `?=`, `:=`, `${VAR}`, `.include <bsd.prog.mk>`, one `PROG`, `SRCS` (default `PROG.c`; C and C++), `CFLAGS`, `LDADD`,
+`LIBADD`, `LDFLAGS`, `MAN`/`MANn`/`NO_MAN`, `BINDIR`, `MANDIR`, `LINKS` and `MLINKS`, and the `VAR=value` words of the port's `MAKE_ARGS`.
+The port's own `CFLAGS`/`LDFLAGS` reach the compiler through `${CFLAGS}`/`${LDFLAGS}` as in a make build. When the port installs the man pages
+itself (`post-install`), the build writes the `.gz` copies make would have built. Refused, with the reason printed: any other directive
+(`.if`, `.PHONY`, `.SUFFIXES`), targets and recipe lines, variable modifiers, unknown variables, other sources (`.y`, `.l`), several programs,
+`SUBDIR`, `bsd.lib.mk` (libraries are not handled yet), a port that edits the Makefile in `post-patch`, `EXTRA_PATCHES`, `PATCHFILES`.
+`MLINKS` are symbolic links, not hard links.
+
+Of the 1,686 ports whose only blocker was the BSD-make default build, 32 are translated. Most of the rest are Makefiles written for any make
+with their own targets (`all: $(OBJS)`, `.PHONY`, `.POSIX`, suffix rules), which need a make emulation, not a PROG translation; others use
+`bsd.subdir.mk` or `bsd.lib.mk`, have no Makefile, or have distfiles that cannot be fetched. Coverage: 25,500 before, 25,532 after (71.5%).
+
+Built and plist matched on amd64 (msibsd), all 32: devel/tradcpp, filesystems/scan_ffs, filesystems/ufs_copy, games/sex, irc/icbirc, mail/bsd-vacation, misc/hulgalugha, misc/ftdi-eeprom, misc/shuffle, misc/team, net/dual-dhclient-daemon, net/gotthard, net/arpdig, net/suckblow, net/tcplog_dumper, security/mkcacerts, security/pam_worker, sysutils/aird, sysutils/bsdfan, sysutils/checkrestart, sysutils/ebsnvme-id, sysutils/egress-monitor, sysutils/eppctl, sysutils/extrace-freebsd, sysutils/filemon, sysutils/mfid, sysutils/obliterate, sysutils/pstack, sysutils/rdate, sysutils/smart, sysutils/jruls, x11/xidle.

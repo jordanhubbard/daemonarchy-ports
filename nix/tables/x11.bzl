@@ -14,6 +14,7 @@ ROWS = [
     "x11/xcb-proto|1.17.0||",
     "x11/xcb-util-cursor|0.1.6||x",
     "x11/xhost|1.0.10||",
+    "x11/xidle|26052015_2||",
     "x11/xkbcomp|1.5.0||x",
     "x11/xprop|1.2.8||x",
     "x11/xset|1.2.6||x",

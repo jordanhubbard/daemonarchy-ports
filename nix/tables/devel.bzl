@@ -1405,6 +1405,7 @@ ROWS = [
     "devel/tllist|1.1.0||xa",
     "devel/tnt|1.2.6||x",
     "devel/tomlplusplus|3.4.0||x",
+    "devel/tradcpp|0.5.3||",
     "devel/utf8cpp|4.2.1||x",
     "devel/uthash|2.3.0||x",
     "devel/vc|1.4.5||x",
