@@ -11,9 +11,13 @@ port(
     src = "@ports_hub//:devel_libinotify_src",
     files = glob(["files/*"], exclude = ["files/patch-*"]),
     configure_args = ["--enable-skip-subfiles=fusefs,smbfs"],
+    extra_patches = ["extra-patch-libinotify.pc.in"],
     install_target = "install-strip",
     libtool = True,
     make_args = [],
+    post_install = [
+        "install -m 0644 ${FILESDIR}/inotify.h ${STAGEDIR}/usr/local/include/sys/inotify.h",
+    ],
     remove_la = True,
     plist = "pkg-plist",
     plist_sub = {

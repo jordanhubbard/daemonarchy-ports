@@ -5,6 +5,7 @@ ROWS = [
     "comms/libusbmuxd|2.1.1_1|comms/libimobiledevice-glue,devel/libplist|x",
     "comms/p5-SMS-Send|1.06_1|devel/p5-Class-Adapter,devel/p5-Params-Util|x",
     "comms/py-pyserial|3.5_4||x",
+    "comms/rtl-sdr|2.0.3_1||",
     "comms/rubygem-ruby-termios|1.2.0||x",
     "comms/spandsp|3.0.0.g20211014_2|graphics/tiff|x",
 ]

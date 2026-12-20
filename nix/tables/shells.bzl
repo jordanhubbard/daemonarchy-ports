@@ -2,4 +2,5 @@
 ROWS = [
     "shells/antibody|6.1.1_48||",
     "shells/bash-completion-zfs|2.4.1||x",
+    "shells/rc|1.7.4_6||",
 ]

@@ -9,7 +9,7 @@ port(
     portname = "zfp",
     system = "cmake",
     src = "@ports_hub//:devel_zfp_src",
-    cmake_args = ["-DZFP_WITH_OPENMP:BOOL=OFF"],
+    cmake_args = [],
     ldflags = ["-lm"],
     plist = "pkg-plist",
     plist_sub = {

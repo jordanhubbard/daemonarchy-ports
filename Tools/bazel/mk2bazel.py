@@ -39,8 +39,10 @@ RUNTIME_VARS = {'STAGEDIR', 'WRKDIR', 'WRKSRC', 'FILESDIR', 'PREFIX', 'LOCALBASE
                 'WWWDIR', 'MKDIR', 'INSTALL_DATA', 'INSTALL_PROGRAM', 'INSTALL_SCRIPT', 'INSTALL_MAN', 'INSTALL_LIB', 'COPYTREE_SHARE',
                 'LN', 'RM', 'MV', 'CP', 'FIND', 'CHMOD', 'REINPLACE_CMD', 'STRIP_CMD', 'SETENV', 'TOUCH', 'ECHO', 'ECHO_CMD',
                 'TRUE', 'RMDIR', 'CAT', 'GREP', 'TR', 'SH', 'SED', 'GMAKE', 'TEST_WRKSRC'}
+# The driver's compiler settings (CFLAGS = the framework's flags plus the port's own): arguments may name them.
+COMPILER_VARS = {'CFLAGS', 'CXXFLAGS', 'CPPFLAGS', 'LDFLAGS', 'CC', 'CXX'}
 # Variables that name hooks or behaviour we do not translate: their presence needs review.
-UNSUPPORTED_VARS = ('USE_RUBY', 'KDE_INVENT', 'EXTRA_PATCHES', 'DISTFILES_SUBST',
+UNSUPPORTED_VARS = ('USE_RUBY', 'KDE_INVENT', 'DISTFILES_SUBST',
                     'DEV_WARNING', 'USE_LINUX', 'USE_JAVA', 'CARGO_CARGOLOCK',
                     'PATCH_WRKSRC')
 UNSUPPORTED_TARGETS = ('do-extract', 'do-patch', 'do-configure', 'do-build', 'do-install', 'pre-extract', 'post-extract', 'pre-patch',
@@ -216,6 +218,7 @@ def dists_of(p, distinfo, uses, extra):
     sufx = p.extract_sufx()
     typ = {'.tar.zst': 'tar.zst', '.tar.xz': 'tar.xz', '.tar.bz2': 'tar.bz2', '.tar.gz': 'tar.gz', '.tgz': 'tar.gz', '.zip': 'zip', '.tar': 'tar', '.tar.lz': 'tar.lz'}.get(sufx, '')
     fg = sites.forge(p)
+    want_normal = False
     if fg is not None:
         fd, top, moves, fp = fg
         problems += fp
@@ -230,9 +233,11 @@ def dists_of(p, distinfo, uses, extra):
         dists += fd
         extra['wrksrc_top'] = top
         extra['moves'] = moves
-        if not top and not fp:
+        # nodefault: the port's own DISTFILES/MASTER_SITES are the sources and the tuples are extras moved below them
+        want_normal = not top and not fp and 'nodefault' in (p.expand(v.get('USE_GITHUB', '')) + ' ' + p.expand(v.get('USE_GITLAB', ''))).split()
+        if not top and not fp and not want_normal:
             problems.append('USE_GITHUB/USE_GITLAB without a default archive')
-    else:
+    if fg is None or want_normal:
         groups, sp = sites.resolve(p)
         problems += sp
         subdir = ex('DIST_SUBDIR')
@@ -362,6 +367,7 @@ def fw_sub(p, syst):
 # converted (then it is a label; otherwise the tool still comes from the host, as before).
 USES_TOOLS = {
     'pkgconfig': ['devel/pkgconf'],
+    'gmake': ['devel/gmake'],
     'autoreconf': ['devel/autoconf', 'devel/automake', 'devel/libtool'],
     'libtool:build': ['devel/libtool'],
     'makeinfo': ['print/texinfo'],
@@ -564,6 +570,23 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         return pa(lambda p: split_words(p.expand(p.vars.get(var, ''))))
 
     kw = {}
+    def extra_patches(p):
+        # EXTRA_PATCHES: files of the port's files/ directory the framework applies before the patch-* files (a directory, a glob
+        # or a file elsewhere is not modelled)
+        out = []
+        for w in split_words(p.vars.get('EXTRA_PATCHES', '')):
+            w = re.sub(r'^\$[{(](?:PATCHDIR|FILESDIR)[})]/|^\$[{(]\.CURDIR[})]/files/', '', w)
+            w = p.expand(w)
+            if not w or any(c in w for c in '/$*?[') or w.startswith('patch-') or w not in local_files_set:
+                problems.append('EXTRA_PATCHES entry %r is not a plain file of files/' % w)
+                return []
+            out.append(w)
+        return out
+    local_files_set = set(file_labels) if local_files else set()
+    if any(p.vars.get('EXTRA_PATCHES') for p in ps.values()):
+        kw['extra_patches'] = pa(extra_patches)
+        if problems:
+            return None, None, problems
     if extra.get('moves'):
         kw['wrksrc_top'] = extra['wrksrc_top']
         kw['src_moves'] = ['%s:%s' % m for m in extra['moves']]
@@ -800,8 +823,8 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
     for k, v in kw.items():
         for t in strings_of(v):
             for name in re.findall(r'\$[{(](\w+)', t):
-                if name not in RUNTIME_VARS:
-                    bad.add(name)
+                if name not in RUNTIME_VARS and name not in COMPILER_VARS:
+                    bad.add(name if os.environ.get('M2B_DEBUG') is None else '%s in %s: %s' % (name, k, t[:60]))
     if bad:
         return None, None, ['argument uses ${%s}, not defined by the Makefile' % n for n in sorted(bad)]
     if has_patches:
@@ -857,7 +880,7 @@ def _convert(root, origin, converted, overrides, exported=frozenset()):
         args.append(('dist_patch_args', pargs))
     if deps:
         args.append(('deps', [label_of(d) for d in deps]))
-    xt = [t for t in uses_tools(uses[ARCHES[0]], converted) if t[2:-4] not in deps and t != label_of(origin)]
+    xt = [t for t in uses_tools(uses[ARCHES[0]], converted) if t[2:-4] not in deps and t != label_of(origin) and (t != '//devel/gmake:pkg' or syst == 'recipe')]
     if xt:
         args.append(('extra_tools', xt))
     for k in sorted(kw):
@@ -962,6 +985,10 @@ def coverage(root):
         res = pool.map(_cov_one, ports, chunksize=50)
     ok = collections.Counter(s for _, s, _ in res if s)
     block = collections.Counter(re.sub(r'\d+', 'N', pr[0])[:64] for _, s, pr in res if not s)
+    if os.environ.get('M2B_DUMP'):
+        with open(os.environ['M2B_DUMP'], 'w') as fh:
+            for o, s_, pr in res:
+                fh.write('%s\t%s\t%s\n' % (o, s_ or '-', ' ;; '.join(pr) if pr else ''))
     print('ports: %d, converted: %d (%.1f%%)' % (len(res), sum(ok.values()), 100.0 * sum(ok.values()) / len(res)))
     for k, v in ok.most_common():
         print('  %-14s %6d' % (k, v))

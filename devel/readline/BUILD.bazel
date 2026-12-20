@@ -31,6 +31,7 @@ port(
     ],
     post_patch = [
         "sed -i '' -e 's|%%PREFIX%%|/usr/local|' ${WRKSRC}/rlconf.h ${WRKSRC}/doc/readline.3 ${WRKSRC}/doc/readline.info ${WRKSRC}/doc/rluserman.info",
+        "sed -i '' 's|-ltermcap|-ltermcapw|g' ${WRKSRC}/configure",
     ],
     plist = "pkg-plist",
     plist_sub = {

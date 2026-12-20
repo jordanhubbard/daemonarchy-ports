@@ -97,6 +97,8 @@ ROWS = [
     "net/rubygem-uri-gitlab|1.1.1||x",
     "net/sflowtool|6.10||x",
     "net/tcprtt|g20191022_1||x",
+    "net/tcpshow|1.74_3||",
     "net/toxiproxy-server|2.12.0_20||",
     "net/usbredir|0.13.0||x",
+    "net/wmwifi|0.4_5||",
 ]

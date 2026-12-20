@@ -10,6 +10,7 @@ port(
     system = "recipe",
     src = "@ports_hub//:devel_sse2neon_src",
     patches = glob(["files/patch-*"]),
+    extra_tools = ["//devel/gmake:pkg"],
     distname_dir = "sse2neon-v1.9.1",
     do_install = [
         "install -m 0644 ${WRKSRC}/sse2neon.h ${STAGEDIR}/usr/local/include/",

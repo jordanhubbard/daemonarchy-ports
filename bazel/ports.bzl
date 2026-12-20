@@ -48,6 +48,7 @@ def _port_build_impl(ctx):
     s += _var("GOMODTXT", ctx.file._gomodtxt.path)
     s += _var("PATCHES", " ".join([p.path for p in patches]))
     s += _var("DIST_PATCHES", " ".join(dist_patches))
+    s += _var("EXTRA_PATCHES", " ".join(ctx.attr.extra_patches))
     s += _var("FILES", " ".join([f.path for f in ctx.files.files]))
     s += _var("DEP_TREES", " ".join([d.path for d in dep_roots]))
     s += _var("TOOL_TREES", " ".join([d.path for d in tool_roots]))
@@ -114,7 +115,7 @@ def _port_build_impl(ctx):
     s += _var("GEM_DOCS", "yes" if ctx.attr.gem_docs else "")
     exports = ["export %s=%s" % (k, _dq_env(v)) for k, v in ctx.attr.env.items()]
     s += _var("ENV_EXPORTS", "\n".join(exports) if exports else ":")
-    for hook in ["post_extract", "pre_patch", "post_patch", "pre_configure", "do_configure", "post_configure", "pre_build", "do_build", "post_build", "pre_install", "do_install", "post_install", "post_install_options", "post_stage"]:
+    for hook in ["do_extract", "post_extract", "pre_patch", "post_patch", "pre_configure", "do_configure", "post_configure", "pre_build", "do_build", "post_build", "pre_install", "do_install", "post_install", "post_install_options", "post_stage"]:
         s += _var(hook.upper(), "\n".join(getattr(ctx.attr, hook)))
     inputs = ctx.files.src + patches + ctx.files.dist_patches + ctx.files.files + [ctx.file._driver, ctx.file._pyinstall, ctx.file._gomodtxt]
     for k in ctx.attr.native_inputs:
@@ -155,6 +156,7 @@ port_build = rule(
         "src": attr.label(mandatory = True, allow_files = True),
         "patches": attr.label_list(allow_files = True),
         "dist_patches": attr.label_list(allow_files = True),
+        "extra_patches": attr.string_list(doc = "EXTRA_PATCHES: files of the port's files/ directory, applied before the patch-* files"),
         "dist_patch_args": attr.string_dict(),
         "files": attr.label_list(allow_files = True),
         "deps": attr.label_list(providers = [PortInfo]),
@@ -223,6 +225,7 @@ port_build = rule(
         "no_wrksubdir": attr.bool(default = False, doc = "NO_WRKSUBDIR: the distfiles unpack into WRKDIR itself"),
         "extract_only": attr.string_list(doc = "EXTRACT_ONLY: the distfiles that are unpacked; [\"-\"] when none is"),
         "dist_subdir": attr.string(doc = "DIST_SUBDIR: where recipes find the distfiles below DISTDIR"),
+        "do_extract": attr.string_list(doc = "do-extract recipe: replaces the unpacking of the distfiles (system recipe only); runs in WRKDIR"),
         "post_extract": attr.string_list(doc = "post-extract recipe lines (translated by Tools/bazel/recipes.py)"),
         "pre_patch": attr.string_list(),
         "post_patch": attr.string_list(),

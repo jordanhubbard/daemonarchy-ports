@@ -31,7 +31,7 @@ SENT = '\x01'   # stands for a literal `$` (written `$$` in a Makefile) while ma
 
 # Hook targets of the phases, in the order make runs them.  (kind, hook name) per phase target.
 HOOK_OF = {
-    'pre-extract': 'pre_extract', 'post-extract': 'post_extract',
+    'do-extract': 'do_extract', 'pre-extract': 'pre_extract', 'post-extract': 'post_extract',
     'pre-patch': 'pre_patch', 'post-patch': 'post_patch',
     'pre-configure': 'pre_configure', 'do-configure': 'do_configure', 'post-configure': 'post_configure',
     'pre-build': 'pre_build', 'do-build': 'do_build', 'post-build': 'post_build',
@@ -41,7 +41,7 @@ HOOK_OF = {
 # Targets the build never runs: the test phase and packaging.
 NOT_RUN = ('pre-test', 'do-test', 'post-test', 'pre-package', 'do-package', 'post-package', 'pre-fetch', 'do-fetch', 'post-fetch')
 # Targets that replace a framework step the driver performs itself; a port that defines one is reported.
-REPLACES_FRAMEWORK = ('do-extract', 'do-patch')
+REPLACES_FRAMEWORK = ('do-patch',)
 HOOK_NAMES = tuple(HOOK_OF.values())
 PHASE_ORDER = {h: i for i, h in enumerate(HOOK_NAMES)}
 
@@ -63,6 +63,7 @@ TOOLS = {
     'MANPREFIX': '/usr/local', 'MAN1PREFIX': '/usr/local', 'MAN3PREFIX': '/usr/local', 'MAN5PREFIX': '/usr/local',
     'MAN8PREFIX': '/usr/local', 'LINUXBASE': '/compat/linux', 'MAN1': '', 'MAN3': '', 'MAN8': '',
     'NOP': 'true', 'SETENVI': 'env', 'PAX': 'pax', 'AR': 'ar', 'NM': 'nm', 'RANLIB': 'ranlib', 'LD': 'ld', 'CPP': 'cpp',
+    'GZCAT': 'gzcat', 'BZCAT': 'bzcat', 'XZCAT': 'xzcat', 'ZSTD_CMD': 'zstd', 'ZCAT': 'zcat',
     'RLN': 'install -l rs', 'MAKEINFO': 'makeinfo',
     'OBJCOPY': 'objcopy', 'STRIP': 'strip', 'LDCONFIG': 'true', 'CCACHE_BIN': '',
 }
@@ -77,6 +78,7 @@ WRKSRC_LIKE = ('BUILD_WRKSRC', 'INSTALL_WRKSRC', 'PATCH_WRKSRC', 'CONFIGURE_WRKS
 # Commands of make itself: running one needs make in the build.
 MAKE_VARS = ('MAKE', 'MAKE_CMD', 'GMAKE', 'BSDMAKE', 'MAKEFILE', 'MAKE_ARGS', 'MAKE_FLAGS', 'ALL_TARGET', 'INSTALL_TARGET',
              'DO_MAKE_BUILD', 'MAKE_JOBS', '_MAKE_JOBS')
+MAKE_WORD_NOG = re.compile(r'(?:^|[;&|(`]|\bthen\b|\bdo\b|\belse\b|\benv\b)\s*(?:\w+=\S+\s+)*(?:/\S*/)?bmake\b')
 MAKE_WORD = re.compile(r'(?:^|[;&|(`]|\bthen\b|\bdo\b|\belse\b|\benv\b)\s*(?:\w+=\S+\s+)*(?:/\S*/)?(?:g|b)?make\b')
 REF = re.compile(r'\$(?:\{([^}]*)\}|\(([^)]*)\))')
 AUTOMATIC = re.compile(r'\$[@<^*?%]')
@@ -116,6 +118,20 @@ def translate_line(p, raw, problems):
     if AUTOMATIC.search(ln):
         problems.append('recipe uses a make automatic variable')
         return None
+    gmake_ok = bool(re.search(r'(?:^|\s)gmake(?:[:\s]|$)', p.vars.get('USES', '')))
+    if gmake_ok:   # GNU make, a toolchain port (USES=gmake), as for the make build system
+        def mk(m):
+            n = m.group(1)
+            if n in ('MAKE_CMD', 'GMAKE', 'MAKE'):
+                return 'gmake'
+            return p.expand(p.vars.get(n, '')) or {'ALL_TARGET': 'all', 'INSTALL_TARGET': 'install'}.get(n, '')
+        ln = re.sub(r'\$[{(](MAKE_CMD|GMAKE|MAKE|MAKE_ARGS|ALL_TARGET|INSTALL_TARGET)[})]', mk, ln)
+    # DISTFILES / EXTRACT_ONLY of a recipe that unpacks by itself: the distfile names (without a :group)
+    if re.search(r'\$[{(](DISTFILES|EXTRACT_ONLY)[})]', ln):
+        names = [w.partition(':')[0] for w in p.expand(p.vars.get('DISTFILES', '')).split()] or [(p.lookup('DISTNAME') or '') + p.extract_sufx()]
+        only = p.expand(p.vars.get('EXTRACT_ONLY', '')).split() or names
+        ln = re.sub(r'\$[{(]DISTFILES[})]', ' '.join(names), ln)
+        ln = re.sub(r'\$[{(]EXTRACT_ONLY[})]', ' '.join(only), ln)
     ln = p.expand(ln)
     for name in WRKSRC_LIKE:
         ln = re.sub(r'\$[{(]%s[})]' % name, '${WRKDIR}' if name == 'EXTRACT_WRKDIR' else '${WRKSRC}', ln)
@@ -149,7 +165,7 @@ def translate_line(p, raw, problems):
         return m.group(0)
 
     ln = REF.sub(sub, ln)
-    if MAKE_WORD.search(ln):
+    if (MAKE_WORD_NOG if gmake_ok else MAKE_WORD).search(ln):
         problems.append('recipe runs make')
     ln = re.sub('\x02(\\w+)\x03', lambda m: '${%s}' % m.group(1), ln.replace(SENT, '$'))
     return ln + (' || true' if ignore else '')
@@ -214,6 +230,8 @@ REPLACES_BUILD = ('make', 'gnu_configure', 'cmake', 'meson', 'recipe', 'python_d
 def unsupported_hooks(system, present):
     """Reasons the driver cannot honour the hooks the port defines for its build system."""
     out = []
+    if present.get('do_extract') and system != 'recipe':
+        out.append('do-extract recipe replaces the extraction of a %s build; not supported' % system)
     if present.get('pre_extract'):
         out.append('pre-extract recipe is not supported (it runs before the sources exist)')
     if present.get('do_configure') and system != 'recipe':
