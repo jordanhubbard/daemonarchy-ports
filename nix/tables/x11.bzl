@@ -10,7 +10,6 @@ ROWS = [
     "x11/menu-cache|1.1.0|x11/libfm-extra|",
     "x11/plasma-wayland-protocols|1.23.0||",
     "x11/setxkbmap|1.3.5||",
-    "x11/slurp|1.6.0||",
     "x11/sprop|0.1||x",
     "x11/wl-clipboard|2.3.0||",
     "x11/xcalc|1.1.3||",

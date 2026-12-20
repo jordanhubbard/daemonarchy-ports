@@ -31,7 +31,6 @@ ROWS = [
     "databases/p5-Time-Piece-MySQL|0.06_2||",
     "databases/py-aiosqlite|0.22.1||",
     "databases/py-db-dtypes|1.9.0|devel/py-packaging|",
-    "databases/py-duckdb|2.0.0_1||",
     "databases/py-fakeredis|2.40.0|databases/py-redis,devel/py-sortedcontainers,devel/py-typing-extensions|",
     "databases/py-mongoengine|0.29.3||",
     "databases/py-mongomock|4.3.0|devel/py-packaging,devel/py-pytz,devel/py-sentinels|",

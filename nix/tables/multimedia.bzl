@@ -11,11 +11,9 @@ ROWS = [
     "multimedia/libdv|1.0.0_9|devel/popt|",
     "multimedia/librist|0.2.20|archivers/liblz4,devel/libcjson,security/mbedtls3|",
     "multimedia/libudfread|1.2.0_1||",
-    "multimedia/libv4l|1.23.0_5|devel/libudev-devd|",
     "multimedia/libvdpau|1.5||",
     "multimedia/svt-av1|4.3.0||",
     "multimedia/totem-pl-parser|3.26.7||",
-    "multimedia/v4l_compat|1.23.0_7||",
     "multimedia/xporthdmv|1.01||x",
     "multimedia/yamdi|1.9||x",
 ]
