@@ -56,6 +56,7 @@ for raw in lines:
     m = re.match(r'^@\([^)]*\)\s*(.*)$', s)        # @(owner,group,mode) file
     if m:
         s = m.group(1)
+    s = re.sub(r'^(@(?:dir|rmdir|dirrm))\([^)]*\)', r'\1', s)   # @dir(owner,group,mode) path
     if s.startswith('@'):
         kw, _, arg = s.partition(' ')
         if kw in ('@dir', '@rmdir', '@dirrm'):

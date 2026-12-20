@@ -2965,3 +2965,4 @@ net/tcpshow
 ftp/tnftp
 net/wireguard-tools
 net/hostapd
+dns/unbound
