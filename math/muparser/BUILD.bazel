@@ -10,7 +10,7 @@ port(
     system = "cmake",
     src = "@ports_hub//:math_muparser_src",
     patches = glob(["files/patch-*"]),
-    cmake_args = ["-DENABLE_OPENMP:BOOL=OFF", "-DENABLE_SAMPLES:BOOL=OFF"],
+    cmake_args = ["-DENABLE_SAMPLES:BOOL=OFF"],
     post_install = [
         "cd ${WRKSRC} && ${COPYTREE_SHARE} samples ${STAGEDIR}/usr/local/share/examples/muparser",
     ],

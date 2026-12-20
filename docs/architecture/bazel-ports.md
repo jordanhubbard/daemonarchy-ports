@@ -393,6 +393,7 @@ measured on a tree with six more directories): each step is one pull request, th
 | `USES=java:ant` (ant on the host), `GO_MOD_DIST` forge sources with locks, absolute `@dir` | 26,070 (73.0%) | +198 |
 | `USES=xorg-cat` (Mk/Uses/xorg-cat.mk) | 26,264 (73.6%) | +194 |
 | `USES=php` without an extension build (system `recipe`, `USE_PHP` dependencies) | 26,392 (73.9%) | +128 |
+| generator gaps: `${CFLAGS}` in arguments, `EXTRA_PATCHES`, `do-extract`, `nodefault` forge ports, `gmake` in recipes | 26,820 (75.1%) | +428 |
 
 ### `python_distutils`
 
@@ -604,6 +605,31 @@ convert; the rest are blocked by `do-extract`, `${WWWOWN}`/`${WWWGRP}`, option c
 
 Built and plist matched on amd64 and aarch64: databases/adodb5, mail/phpmailer7, net/nusoap, devel/php-laminas-stdlib, graphics/phplot,
 net-mgmt/icinga-php-library, mail/roundcube-larry.
+
+### Generator gaps: compiler variables, `EXTRA_PATCHES`, `do-extract`, `USE_GITHUB=nodefault`, `gmake` in recipes
+
+- **`${CFLAGS}` and the other compiler variables** (`CXXFLAGS`, `CPPFLAGS`, `LDFLAGS`, `CC`, `CXX`) in `MAKE_ARGS`, `CONFIGURE_ARGS` or `MAKE_ENV`
+  are allowed: the driver defines them (the framework's flags plus the port's own) and each argument is double-quoted when it is evaluated.
+  165 ports were blocked by this; about 60 more were behind it (about 100 of the ports it frees are BSD-make `make` ports, see section 8).
+- **`EXTRA_PATCHES`** naming plain files of `files/` (`${FILESDIR}/x`, `${PATCHDIR}/x`, `${.CURDIR}/files/x`) become the attribute
+  `extra_patches`; the driver applies them before the `patch-*` files, as `do-patch` does. Directories, globs and files elsewhere are reported.
+- **`do-extract`** of a `recipe` port becomes the hook `do_extract`: it replaces the unpacking, runs in `WRKDIR`, and WRKSRC is where the Makefile
+  says it is. `${DISTFILES}` and `${EXTRACT_ONLY}` are the distfile names; `${GZCAT}`, `${BZCAT}`, `${XZCAT}`, `${ZCAT}` are the commands.
+- **`USE_GITHUB=nodefault`/`USE_GITLAB=nodefault`** with `GH_TUPLE`/`GL_TUPLE`: the port's own `DISTFILES`/`MASTER_SITES` are the source and
+  the tuples are the extra archives moved below it (this was reported as "without a default archive").
+- **`${MAKE_CMD}`, `${GMAKE}`, `${MAKE}`, `${MAKE_ARGS}`, `${ALL_TARGET}`, `${INSTALL_TARGET}` in the recipes of a `USES=gmake` port** are GNU make
+  (`gmake`, a toolchain port added to the port's tools), exactly as the `make` build system runs it for such a port; a recipe of any other port that
+  runs make (BSD make) is still reported. `${DO_MAKE_BUILD}`, `${MAKE_FLAGS}` and `${MAKEFILE}` are not translated.
+- `Tools/bazel/mk2bazel.py --coverage` writes one line per port (origin, build system, blockers) to the file named by `M2B_DUMP`.
+
+Built and plist matched on amd64 (msibsd): `EXTRA_PATCHES` audio/alac, comms/rtl-sdr, editors/joe, devel/libinotify; `nodefault` audio/minimp3,
+cad/kicad-library-templates-devel, x11-fonts/league-gothic, x11-fonts/raleway, x11-fonts/league-spartan; `do-extract` archivers/unlzx,
+devel/cvs-syncmail, devel/cvs2cl, devel/cvs2html, devel/svn_load_dirs, net/tcpshow; `gmake` recipes devel/py3c, devel/qbe, math/glucose,
+math/lingeling; compiler variables games/tbclock, misc/clpbar, net/wmwifi, shells/rc, print/abcm2ps, math/mpdecimal. On aarch64 (yowza VM) the
+same set built except the three `EXTRA_PATCHES` ports that run `autoreconf` (alac, rtl-sdr, rc: the VM has no autoconf toolchain port), clpbar and
+wmwifi (their configure scripts fail there); those five are unverified on aarch64. Not built, with the cause:
+plzip (lzlib on the host), totd (its Makefile installs without `DESTDIR`), poly-lv2 (LV2 SDK), sqlite-ext-pcre (`-Werror` with the
+host compiler), havoc (a patch fails), jiri (no `go.mod` in its tarball), and ports whose distfile sites are gone.
 
 ## 9. Nix packages of the ports (BAZEL-PORTS-NIX)
 

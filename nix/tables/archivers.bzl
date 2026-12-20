@@ -38,6 +38,7 @@ ROWS = [
     "archivers/rubygem-minitar|1.2.0_1||x",
     "archivers/rubygem-rubyzip|3.7.0_1||x",
     "archivers/snappy|1.3.1_1||x",
+    "archivers/unlzx|1.1||",
     "archivers/zlib-ng|2.3.3||x",
     "archivers/zopfli|1.0.3_1||x",
     "archivers/zstd|1.5.7_4|archivers/liblz4|xa",

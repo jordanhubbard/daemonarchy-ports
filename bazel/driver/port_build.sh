@@ -47,6 +47,16 @@ else
         chmod +x "$WRKDIR/bin/gem"
         PATH="$WRKDIR/bin:$PATH"; export PATH
         for f in $SRC_DISTS; do RB_USER_INSTALL=yes gem unpack --target="$WRKDIR/work" "$(abs "$f")" >/dev/null; done
+    elif [ -n "${DO_EXTRACT:-}" ]; then
+        # the port's own do-extract recipe unpacks (or copies) the distfiles; WRKSRC is where the Makefile says it is
+        case ${WRKSRC_REL:-${DISTNAME_DIR:-}} in ""|.) WRKSRC="$WRKDIR/work" ;; *) WRKSRC="$WRKDIR/work/${WRKSRC_REL:-$DISTNAME_DIR}" ;; esac
+        mkdir -p "$WRKSRC"
+        echo "==> do-extract"
+        printf '%s\n' "$DO_EXTRACT" >"$WRKDIR/hook.lines"
+        while IFS= read -r line; do
+            [ -n "$line" ] || continue
+            ( cd "$WRKDIR/work" && WRKDIR="$WRKDIR/work" && eval "$line" ) || exit 1
+        done <"$WRKDIR/hook.lines"
     elif [ -n "${EXTRACT_COPY:-}" ]; then
         # EXTRACT_CMD=${CP}: the distfiles are used as they are
         mkdir -p "$WRKDIR/work/$EXTRACT_COPY"
@@ -295,6 +305,10 @@ if [ -n "${DOS2UNIX:-}" ]; then
 fi
 # Patches: port files/patch-* (-p0, relative to WRKSRC) then PATCHFILES with their own strip option.
 find "$WRKDIR/work" -type f -name '*.orig' 2>/dev/null | sort >"$WRKDIR/orig.before"
+for e in ${EXTRA_PATCHES:-}; do   # EXTRA_PATCHES: files of files/, before the patch-* files
+    echo "==> patch $e"
+    patch -d "$WRKSRC" -E -t -s -p0 <"$FILESDIR/$e"
+done
 for p in ${PATCHES:-}; do
     echo "==> patch $(basename "$p")"
     patch -d "$WRKSRC" -E -t -s -p0 <"$(abs "$p")"
