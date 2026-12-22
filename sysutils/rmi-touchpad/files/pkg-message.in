@@ -1,0 +1,14 @@
+rmi-touchpad is a userspace RMI4 touchpad daemon for Synaptics I2C HID
+touchpads such as SYNA3105:00 06CB:7EA5.
+
+To enable the daemon and stop moused(8) from grabbing the touchpad:
+
+  sysrc rmi_touchpad_enable=YES
+  sysrc moused_enable=NO
+  sysrc moused_nondefault_enable=NO
+  sysrc kld_list="hidraw"
+  service rmi_touchpad start
+
+The daemon creates a virtual evdev touchpad through uinput(4).  On Wayland,
+Hyprland reads it directly; enable natural scrolling in the compositor
+configuration if desired.

@@ -1,0 +1,11 @@
+Userspace RMI4 touchpad daemon for FreeBSD.
+
+The Synaptics TM3242-001 (SYNA3105:00 06CB:7EA5) I2C HID touchpad exposes
+only a relative HID mouse collection plus Synaptics vendor RMI4 reports, so
+hmt(4) cannot attach and hms(4) exposes it as a relative mouse with no scroll
+wheel.  This daemon speaks enough of the RMI4-over-HID transport and the
+F01/F11/F30 functions to create a standard evdev multitouch clickpad through
+uinput(4).  It detaches the conflicting touchpad hms(4) child while leaving
+real mice alone.
+
+WWW: https://github.com/grigio/rmi-touchpad
