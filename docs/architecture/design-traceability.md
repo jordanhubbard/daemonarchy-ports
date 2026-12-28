@@ -1,6 +1,6 @@
 # Ports authority and acceptance map
 
-<!-- literate-ai:authority-reviewed sha256:5b713cdd7d170aa7fbfe37dfadafd03c7b6b94bb0dce4cecdb39d3c930f7b24e -->
+<!-- literate-ai:authority-reviewed sha256:809aa70f4c4f9b0d83630c5f5335b1cb90276c2a10df279170139439f72a13ff -->
 
 `PROJECT.md` owns the complete ports requirements. The
 [unit guide](../user/ports-units.md) defines the initial real closure; the
