@@ -1,0 +1,4 @@
+interface:
+  display_name: "daemonarchy-ports (Literate AI)"
+  short_description: "Maintain daemonarchy-ports 1.6.x contracts, evidence, and FreeBSD ports authority"
+  default_prompt: "Use $literate-ai to follow SKILL.md and AGENTS.md when planning and validating daemonarchy-ports 1.6.x changes."
