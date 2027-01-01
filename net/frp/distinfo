@@ -1,5 +1,5 @@
-TIMESTAMP = 1793846183
-SHA256 (go/net_frp/frp-v0.72.0/v0.72.0.mod) = 48afbcd84392510c2888f98247eaa0ebc66c0ce4b8d5a9e79cbc95de57e2c9e1
-SIZE (go/net_frp/frp-v0.72.0/v0.72.0.mod) = 2798
-SHA256 (go/net_frp/frp-v0.72.0/v0.72.0.zip) = 52aa3a04666234b1b9f09f98e34be9c5ee6e3b1d4ce5cc40425ef5d2d2df9e43
-SIZE (go/net_frp/frp-v0.72.0/v0.72.0.zip) = 1206027
+TIMESTAMP = 1798657033
+SHA256 (go/net_frp/frp-v0.73.0/v0.73.0.mod) = 736b48999910f75f7d854c4374de39fa17b905b7fdb6c8f5126f0766023a7d5c
+SIZE (go/net_frp/frp-v0.73.0/v0.73.0.mod) = 2798
+SHA256 (go/net_frp/frp-v0.73.0/v0.73.0.zip) = 1899643003e81411cfb18d5a3ebc639d1e3db151d95757432ea83020fa4a30e4
+SIZE (go/net_frp/frp-v0.73.0/v0.73.0.zip) = 1869364

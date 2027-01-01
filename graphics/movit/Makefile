@@ -1,7 +1,9 @@
 PORTNAME=	movit
 PORTVERSION=	1.7.2
+PORTREVISION=	1
 CATEGORIES=	graphics
-MASTER_SITES=	http://${PORTNAME}.sesse.net/
+MASTER_SITES=	LOCAL/jhale/movit \
+		https://${PORTNAME}.sesse.net/
 
 MAINTAINER=	jhale@FreeBSD.org
 COMMENT=	High-performance video filters for the GPU

@@ -8,11 +8,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	OO-interface to database schemas
 WWW=		https://metacpan.org/release/DBIx-DBSchema
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-DBI>=0:databases/p5-DBI
 
 USES=		perl5
 USE_PERL5=	configure

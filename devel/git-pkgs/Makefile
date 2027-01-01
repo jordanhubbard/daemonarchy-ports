@@ -1,5 +1,5 @@
 PORTNAME=	git-pkgs
-PORTVERSION=	0.22.0
+PORTVERSION=	0.23.0
 DISTVERSIONPREFIX=	v
 CATEGORIES=	devel
 
@@ -24,7 +24,7 @@ OPTIONS_DEFAULT=MANPAGES
 OPTIONS_SUB=	yes
 
 post-build-MANPAGES-on:
-	@cd ${WRKSRC} && ${GO_CMD} run scripts/generate-man/main.go
+	@cd ${WRKSRC} && ${SETENVI} ${WRK_ENV} ${MAKE_ENV} ${GO_ENV} GOMAXPROCS=${MAKE_JOBS_NUMBER} GOPROXY=off ${GO_CMD} run scripts/generate-man/main.go
 
 post-install-MANPAGES-on:
 	${INSTALL_MAN} ${WRKSRC}/man/*.1 ${STAGEDIR}${PREFIX}/share/man/man1/

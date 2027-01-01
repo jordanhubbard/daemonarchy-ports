@@ -1,7 +1,7 @@
 PORTNAME?=	nginx
 PORTVERSION=	${NGINX_VERSION}
-PORTREVISION=	4
 .include "version.mk"
+PORTREVISION=	5
 CATEGORIES=	www
 MASTER_SITES=	https://nginx.org/download/
 PKGNAMESUFFIX?=	-devel
@@ -267,25 +267,6 @@ NJS_CONFIGURE_ARGS+=	--cc-opt="${CFLAGS} -I${LOCALBASE}/include/quickjs" \
 
 pre-everything::
 	@${ECHO_MSG}
-.if ${PORT_OPTIONS:MHTTP_NOTICE}
-	@${ECHO_MSG} "${PORTNAME} can return a fixed body itself.  HTTP_NOTICE will be"
-	@${ECHO_MSG} "removed after 2026-12-31: replace notice with return 200 and the"
-	@${ECHO_MSG} "text, and notice_type with default_type.  Unlike a static file,"
-	@${ECHO_MSG} "return answers every request method."
-.endif
-.if ${PORT_OPTIONS:MHTTP_UPSTREAM_FAIR}
-	@${ECHO_MSG} "${PORTNAME} can balance by least connections itself.  HTTP_UPSTREAM_FAIR"
-	@${ECHO_MSG} "will be removed after 2026-12-31: replace fair; with least_conn;, and"
-	@${ECHO_MSG} "fair weight_mode=peak; with least_conn; plus a max_conns= parameter on"
-	@${ECHO_MSG} "each server."
-	@${ECHO_MSG} "Enable http_ssl module to build upstream_fair with SSL support"
-.endif
-.if ${PORT_OPTIONS:MHTTP_UPSTREAM_STICKY}
-	@${ECHO_MSG} "${PORTNAME} has its own sticky directive since 1.29.6, and the module"
-	@${ECHO_MSG} "defines the same name.  HTTP_UPSTREAM_STICKY will be removed after"
-	@${ECHO_MSG} "2026-12-31: drop the option and use the built-in sticky, which takes"
-	@${ECHO_MSG} "domain=, path=, expires= and samesite=."
-.endif
 .if ${PORT_OPTIONS:MNJS}
 	@${ECHO_MSG} "The built-in njs scripting engine is EOL, deprecated since njs 1.0.0."
 	@${ECHO_MSG} "Upstream recommends the QuickJS engine instead: enable the NJS_QJS"
@@ -326,6 +307,12 @@ pre-configure-HTTP_IP2LOCATION-on:
 	@${RM} -rf ${WRKSRC_ip2location}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-ip2location ${WRKSRC_ip2location}
 	@${CHMOD} -R u+w ${WRKSRC_ip2location}
+
+pre-configure-HTTP_IP2PROXY-on:
+	@${RM} -rf ${WRKSRC_ip2proxy}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-ip2proxy \
+		${WRKSRC_ip2proxy}
+	@${CHMOD} -R u+w ${WRKSRC_ip2proxy}
 
 pre-configure-SMALL_LIGHT-on:
 	( cd ${WRKSRC_small_light} && ./setup )
@@ -420,6 +407,12 @@ pre-configure-HTTP_UPLOAD-on:
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upload ${WRKSRC_upload}
 	@${CHMOD} -R u+w ${WRKSRC_upload}
 
+pre-configure-HTTP_UPLOAD_PROGRESS-on:
+	@${RM} -rf ${WRKSRC_uploadprogress}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upload-progress \
+		${WRKSRC_uploadprogress}
+	@${CHMOD} -R u+w ${WRKSRC_uploadprogress}
+
 pre-configure-HTTP_DAV_EXT-on:
 	@${RM} -rf ${WRKSRC_dav_ext}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-dav-ext ${WRKSRC_dav_ext}
@@ -444,6 +437,12 @@ pre-configure-HTTP_UPSTREAM_CHECK-on:
 	@${RM} -rf ${WRKSRC_upstreamcheck}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upstream-check ${WRKSRC_upstreamcheck}
 	@${CHMOD} -R u+w ${WRKSRC_upstreamcheck}
+
+pre-configure-HTTP_VIDEO_THUMBEXTRACTOR-on:
+	@${RM} -rf ${WRKSRC_vte}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-video-thumbextractor \
+		${WRKSRC_vte}
+	@${CHMOD} -R u+w ${WRKSRC_vte}
 
 pre-configure-LINK-on:
 	@${RM} -rf ${WRKSRC_link}
@@ -607,6 +606,12 @@ pre-configure-SRCACHE-on:
 	@${RM} -rf ${WRKSRC_srcache}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-srcache ${WRKSRC_srcache}
 	@${CHMOD} -R u+w ${WRKSRC_srcache}
+
+pre-configure-NATS-on:
+	@${RM} -rf ${WRKSRC_nats}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-nats \
+		${WRKSRC_nats}
+	@${CHMOD} -R u+w ${WRKSRC_nats}
 
 pre-configure-NAXSI-on:
 	@${RM} -rf ${WRKSRC_naxsi}

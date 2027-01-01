@@ -14,7 +14,8 @@ MAINTAINER=	madpilot@FreeBSD.org
 COMMENT=	Ebook management application
 WWW=		https://calibre-ebook.com/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 EXTRACT_DEPENDS=	${LOCALBASE}/share/certs/ca-root-nss.crt:security/ca_root_nss
 BUILD_DEPENDS=		${LOCALBASE}/bin/cmake:devel/cmake-core \
@@ -81,7 +82,7 @@ RUN_DEPENDS=		${PYTHON_PKGNAMEPREFIX}apsw>=3.50.4.0:databases/py-apsw@${PY_FLAVO
 			xdg-open:devel/xdg-utils
 
 USES=		cpe desktop-file-utils gettext-runtime:build gl \
-		localbase:ldflags pkgconfig pyqt:6 python:3.11+ qt:6 \
+		localbase:ldflags pkgconfig pyqt:6 python qt:6 \
 		shared-mime-info shebangfix sqlite ssl tar:xz xorg
 CPE_VENDOR=	calibre-ebook
 USE_GITHUB=	nodefault

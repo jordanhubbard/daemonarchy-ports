@@ -4,7 +4,7 @@ CATEGORIES=	security
 MASTER_SITES=	DEBIAN_POOL
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	joneum@FreeBSD.org
 COMMENT=	Auditing tool for system logs on Unix boxes
 WWW=		https://salsa.debian.org/debian/logcheck
 
@@ -16,9 +16,9 @@ RUN_DEPENDS=	bash:shells/bash \
 		lockfile-create:sysutils/lockfile-progs \
 		mime-construct:mail/mime-construct
 
-
 # Enable Perl dependency for logtail script
-USES=		perl5 shebangfix tar:xz
+USES=		cpe perl5 shebangfix tar:xz
+CPE_VENDOR=	debian
 SHEBANG_FILES=	src/detectrotate/*.dtr src/logcheck src/logtail src/logtail2
 BINMODE=	755
 SUB_FILES=	pkg-deinstall pkg-install pkg-message
@@ -41,6 +41,7 @@ PORTDOCS=	${DOCS:T}
 OPTIONS_DEFINE=		CRON DOCS EXAMPLES
 OPTIONS_DEFAULT=	CRON
 CRON_DESC=		Install cron script automatically
+CRON_IMPLIES=		EXAMPLES
 
 # None. portlint compliance
 BASEDIR?=

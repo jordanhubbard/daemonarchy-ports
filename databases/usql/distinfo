@@ -1,5 +1,5 @@
-TIMESTAMP = 1790191194
-SHA256 (go/databases_usql/usql-v0.21.6/v0.21.6.mod) = 6cf2d8f4c06139497dad4613da3750ae957da383577cb492eb20f355dde769f6
-SIZE (go/databases_usql/usql-v0.21.6/v0.21.6.mod) = 19543
-SHA256 (go/databases_usql/usql-v0.21.6/v0.21.6.zip) = 25564e924e14ff569969ed3f4020189c1817144fd4b599d90f22011efdfcd61f
-SIZE (go/databases_usql/usql-v0.21.6/v0.21.6.zip) = 429872
+TIMESTAMP = 1798656923
+SHA256 (go/databases_usql/usql-v0.22.2/v0.22.2.mod) = 08da80afe2921a4358c1395331f8f24f65d6ec243d60c2766c949c4580ab539d
+SIZE (go/databases_usql/usql-v0.22.2/v0.22.2.mod) = 8447
+SHA256 (go/databases_usql/usql-v0.22.2/v0.22.2.zip) = d8b09d939d19f073921ce663328fa4391af8d22a48b896007736d67a258b6b79
+SIZE (go/databases_usql/usql-v0.22.2/v0.22.2.zip) = 1065820

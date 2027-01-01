@@ -1,10 +1,9 @@
 PORTNAME=	libmikmod
-DISTVERSION=	3.3.15
-PORTREVISION=	1
+DISTVERSION=	3.3.18
 CATEGORIES=	audio
 MASTER_SITES=	SF/mikmod/${PORTNAME}/${DISTVERSION}/
 
-MAINTAINER=	neuroworker@gmail.com
+MAINTAINER=	laxul@pm.me
 COMMENT=	MikMod Sound Library
 WWW=		https://mikmod.sourceforge.net/
 

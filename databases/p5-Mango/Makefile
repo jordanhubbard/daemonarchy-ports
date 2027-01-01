@@ -10,11 +10,10 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Pure-Perl non-blocking I/O MongoDB driver
 WWW=		https://metacpan.org/release/Mango
 
-LICENSE=	ART20
+LICENSE=	Artistic-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Mojolicious>=5.40:www/p5-Mojolicious
+BUILD_RUN_DEPENDS=	p5-Mojolicious>=5.40:www/p5-Mojolicious
 
 USES=		perl5
 USE_PERL5=	configure

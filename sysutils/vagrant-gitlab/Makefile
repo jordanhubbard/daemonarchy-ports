@@ -1,7 +1,7 @@
 PORTNAME=	vagrant
 PORTVERSION=	2.4.9
 DISTVERSIONPREFIX=	v
-PORTREVISION=	4
+PORTREVISION=	5
 CATEGORIES=	sysutils rubygems devel
 PKGNAMESUFFIX=	-gitlab
 
@@ -9,8 +9,10 @@ MAINTAINER=	mfechner@FreeBSD.org
 COMMENT=	Vagrant Virtual Machine Manager
 WWW=		https://www.vagrantup.com/
 
-LICENSE=	MIT
+LICENSE=	BUSL11
+LICENSE_NAME=	Business Source License 1.1
 LICENSE_FILE=	${WRKSRC}/LICENSE
+LICENSE_PERMS=	dist-mirror pkg-mirror pkg-sell auto-accept
 
 BROKEN_i386=	Platform i386 is not supported
 
@@ -38,7 +40,7 @@ RUN_DEPENDS=	ca_root_nss>=0:security/ca_root_nss \
 		rubygem-net-ssh-gitlab>=7.0<8:security/rubygem-net-ssh-gitlab \
 		rubygem-ostruct>=0.6.0<0.7:devel/rubygem-ostruct \
 		rubygem-rb-kqueue>=0.2.0<0.3:devel/rubygem-rb-kqueue \
-		rubygem-rexml>=3.2<4:textproc/rubygem-rexml \
+		rubygem-rexml-gitlab>=3.2<4:textproc/rubygem-rexml-gitlab \
 		rubygem-rubyzip-gitlab>=2.3.2:archivers/rubygem-rubyzip-gitlab \
 		rubygem-vagrant_cloud-gitlab>=3.1.2<3.2:sysutils/rubygem-vagrant_cloud-gitlab \
 		rubygem-wdm>=0.2.0<0.3:devel/rubygem-wdm \

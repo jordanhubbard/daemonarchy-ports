@@ -1,5 +1,5 @@
 PORTNAME=	tin
-DISTVERSION=	2.6.6
+DISTVERSION=	2.6.7
 CATEGORIES=	news
 MASTER_SITES=	https://ftp.icm.edu.pl/pub/unix/news/tin/v${DISTVERSION:R}/ \
 		ftp://ftp.tin.org/pub/news/clients/tin/v${DISTVERSION:R}/
@@ -18,8 +18,9 @@ LIB_DEPENDS=	libexttextcat-2.0.so:textproc/libexttextcat \
 		libuu.so:converters/uulib
 RUN_DEPENDS=	${LOCALBASE}/etc/mime.types:misc/mime-support
 
-USES=		gmake iconv localbase:ldflags ncurses pkgconfig shebangfix \
+USES=		cpe gmake iconv localbase:ldflags ncurses pkgconfig shebangfix \
 		tar:xz
+CPE_VENDOR=	debian
 SHEBANG_FILES=	tools/*.pl
 
 GNU_CONFIGURE=	yes

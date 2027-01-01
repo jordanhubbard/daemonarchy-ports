@@ -1,5 +1,5 @@
 PORTNAME=	ompl
-DISTVERSION=	2.0.2
+DISTVERSION=	2.0.3
 PORTREVISION=	1
 CATEGORIES=	misc comms
 
@@ -50,6 +50,6 @@ post-patch-${o}-off:
 post-patch-DEMOS-on:
 	@${REINPLACE_CMD} 's|#add_subdirectory(demos)|add_subdirectory(demos)|' ${WRKSRC}/CMakeLists.txt
 
-# tests as of 2.0.2: 100% tests passed, 0 tests failed out of 23
+# tests as of 2.0.3: 100% tests passed, 0 tests failed out of 32
 
 .include <bsd.port.mk>

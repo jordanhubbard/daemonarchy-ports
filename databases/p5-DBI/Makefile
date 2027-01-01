@@ -10,7 +10,7 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl5 Database Interface, required for DBD::* modules
 WWW=		https://metacpan.org/release/DBI
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
@@ -23,8 +23,7 @@ SHEBANG_FILES=	dbixs_rev.pl
 OPTIONS_DEFINE=	PROXY
 PROXY_DESC=	Build DBI::Proxy
 
-PROXY_BUILD_DEPENDS=	p5-PlRPC>=0.2001:net/p5-PlRPC
-PROXY_RUN_DEPENDS=	p5-PlRPC>=0.2001:net/p5-PlRPC
+PROXY_BUILD_RUN_DEPENDS=	p5-PlRPC>=0.2001:net/p5-PlRPC
 
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/${SITE_ARCH_REL}/auto/DBI/DBI.so

@@ -81,8 +81,10 @@
     SUBDIR += badwolf
     SUBDIR += baikal
     SUBDIR += bareos-webui
+    SUBDIR += bareos-webui-vue
     SUBDIR += bareos23-webui
     SUBDIR += bareos24-webui
+    SUBDIR += bareos25-webui
     SUBDIR += beehive
     SUBDIR += bluefish
     SUBDIR += bombadillo
@@ -155,10 +157,9 @@
     SUBDIR += dojo
     SUBDIR += dokuwiki
     SUBDIR += dolibarr
-    SUBDIR += dolibarr19
-    SUBDIR += dolibarr20
     SUBDIR += dolibarr21
     SUBDIR += dolibarr22
+    SUBDIR += dolibarr23
     SUBDIR += domoticz
     SUBDIR += domoticz-devel
     SUBDIR += dooble
@@ -191,7 +192,6 @@
     SUBDIR += fabio
     SUBDIR += falkon
     SUBDIR += fancybox
-    SUBDIR += faup
     SUBDIR += fcgi
     SUBDIR += fcgiwrap
     SUBDIR += feroxbuster
@@ -212,7 +212,6 @@
     SUBDIR += forgejo
     SUBDIR += forgejo-lts
     SUBDIR += forgejo15
-    SUBDIR += forgejo16
     SUBDIR += forgejo17
     SUBDIR += formication
     SUBDIR += foswiki
@@ -275,6 +274,7 @@
     SUBDIR += h2o
     SUBDIR += habari
     SUBDIR += hedgedoc
+    SUBDIR += heimdall-dashboard
     SUBDIR += hiawatha
     SUBDIR += hiawatha-monitor
     SUBDIR += homepage
@@ -343,9 +343,6 @@
     SUBDIR += kcgi
     SUBDIR += kdsoap
     SUBDIR += kdsoap-ws-discovery-client
-    SUBDIR += kf5-khtml
-    SUBDIR += kf5-kjs
-    SUBDIR += kf5-kjsembed
     SUBDIR += kineto
     SUBDIR += kiwix-tools
     SUBDIR += ladybird
@@ -386,9 +383,9 @@
     SUBDIR += linux-rl9-webkit2gtk3-jsc
     SUBDIR += linux-vieb
     SUBDIR += linux-widevine-cdm
+    SUBDIR += litehtml
     SUBDIR += litmus
     SUBDIR += littlefedi
-    SUBDIR += ljdeps
     SUBDIR += llhttp
     SUBDIR += loco
     SUBDIR += logswan
@@ -421,6 +418,7 @@
     SUBDIR += mediawiki143
     SUBDIR += mediawiki145
     SUBDIR += mediawiki146
+    SUBDIR += mediawiki147
     SUBDIR += mergelog
     SUBDIR += mhonarc
     SUBDIR += micro_httpd
@@ -430,7 +428,6 @@
     SUBDIR += mimetex
     SUBDIR += mini_httpd
     SUBDIR += miniflux
-    SUBDIR += minio
     SUBDIR += minio-client
     SUBDIR += miniserve
     SUBDIR += mirrorselect
@@ -442,7 +439,6 @@
     SUBDIR += mod_auth_gssapi
     SUBDIR += mod_auth_kerb2
     SUBDIR += mod_auth_mellon
-    SUBDIR += mod_auth_mysql2
     SUBDIR += mod_auth_mysql_another
     SUBDIR += mod_auth_openidc
     SUBDIR += mod_auth_pam2
@@ -461,7 +457,6 @@
     SUBDIR += mod_fileiri
     SUBDIR += mod_gnutls
     SUBDIR += mod_h264_streaming
-    SUBDIR += mod_http2
     SUBDIR += mod_jk
     SUBDIR += mod_limitipconn2
     SUBDIR += mod_log_sql
@@ -472,7 +467,6 @@
     SUBDIR += mod_mono
     SUBDIR += mod_mpm_itk
     SUBDIR += mod_perl2
-    SUBDIR += mod_php82
     SUBDIR += mod_php83
     SUBDIR += mod_php84
     SUBDIR += mod_php85
@@ -491,11 +485,9 @@
     SUBDIR += mod_webauth
     SUBDIR += mod_webkit
     SUBDIR += mod_wsgi
-    SUBDIR += mod_wsgi4
     SUBDIR += mod_xsendfile
     SUBDIR += mohawk
     SUBDIR += moin2
-    SUBDIR += moinmoin
     SUBDIR += moinmoincli
     SUBDIR += mongoose
     SUBDIR += monolith
@@ -504,6 +496,7 @@
     SUBDIR += moodle52
     SUBDIR += moodle53
     SUBDIR += morty
+    SUBDIR += mullvad-browser
     SUBDIR += multisort
     SUBDIR += multiwatch
     SUBDIR += mybb
@@ -567,6 +560,7 @@
     SUBDIR += nginx-module-iconv
     SUBDIR += nginx-module-ip-anon
     SUBDIR += nginx-module-ip2location
+    SUBDIR += nginx-module-ip2proxy
     SUBDIR += nginx-module-json-status
     SUBDIR += nginx-module-let
     SUBDIR += nginx-module-link
@@ -575,6 +569,7 @@
     SUBDIR += nginx-module-memc
     SUBDIR += nginx-module-modsecurity3
     SUBDIR += nginx-module-mogilefs
+    SUBDIR += nginx-module-nats
     SUBDIR += nginx-module-naxsi
     SUBDIR += nginx-module-nchan
     SUBDIR += nginx-module-ndk
@@ -593,13 +588,16 @@
     SUBDIR += nginx-module-shibboleth
     SUBDIR += nginx-module-slowfs-cache
     SUBDIR += nginx-module-srcache
+    SUBDIR += nginx-module-sticky
     SUBDIR += nginx-module-stream-limit-req
     SUBDIR += nginx-module-sts
     SUBDIR += nginx-module-subs-filter
     SUBDIR += nginx-module-syslog5424
     SUBDIR += nginx-module-tarantool
     SUBDIR += nginx-module-upload
+    SUBDIR += nginx-module-upload-progress
     SUBDIR += nginx-module-upstream-check
+    SUBDIR += nginx-module-video-thumbextractor
     SUBDIR += nginx-module-vod
     SUBDIR += nginx-module-vts
     SUBDIR += nginx-module-websockify
@@ -608,6 +606,7 @@
     SUBDIR += nginx-module-zstd
     SUBDIR += nginx-naxsi
     SUBDIR += nginx-prometheus-exporter
+    SUBDIR += nginx-proxy-manager
     SUBDIR += nginx-ultimate-bad-bot-blocker
     SUBDIR += nift
     SUBDIR += node
@@ -643,11 +642,6 @@
     SUBDIR += owncloud
     SUBDIR += p5-AMF-Perl
     SUBDIR += p5-Acme-Monta
-    SUBDIR += p5-Amon2
-    SUBDIR += p5-Amon2-Lite
-    SUBDIR += p5-Amon2-Plugin-LogDispatch
-    SUBDIR += p5-Amon2-Plugin-Web-CSRFDefender
-    SUBDIR += p5-Amon2-Plugin-Web-MobileAgent
     SUBDIR += p5-Any-Template
     SUBDIR += p5-Any-URI-Escape
     SUBDIR += p5-AnyEvent-HTTP
@@ -757,7 +751,6 @@
     SUBDIR += p5-CGI-Upload
     SUBDIR += p5-CGI-Utils
     SUBDIR += p5-CGI-XMLApplication
-    SUBDIR += p5-CIF-Client
     SUBDIR += p5-CSS-DOM
     SUBDIR += p5-CSS-Inliner
     SUBDIR += p5-Catalyst-Action-REST
@@ -915,7 +908,6 @@
     SUBDIR += p5-Data-TreeDumper-Renderer-DHTML
     SUBDIR += p5-Data-Validate-URI
     SUBDIR += p5-Emplacken
-    SUBDIR += p5-FAQ-OMatic
     SUBDIR += p5-FCGI
     SUBDIR += p5-FCGI-Async
     SUBDIR += p5-FCGI-Client
@@ -936,7 +928,6 @@
     SUBDIR += p5-FurlX-Coro
     SUBDIR += p5-Gantry
     SUBDIR += p5-Gazelle
-    SUBDIR += p5-Geo-Caching
     SUBDIR += p5-Google-Search
     SUBDIR += p5-Gungho
     SUBDIR += p5-GunghoX-FollowLinks
@@ -1100,7 +1091,6 @@
     SUBDIR += p5-HTTP-Session
     SUBDIR += p5-HTTP-Session-State-MobileAgentID
     SUBDIR += p5-HTTP-Session-Store-DBI
-    SUBDIR += p5-HTTP-Session2
     SUBDIR += p5-HTTP-Simple
     SUBDIR += p5-HTTP-SimpleLinkChecker
     SUBDIR += p5-HTTP-Size
@@ -1451,7 +1441,6 @@
     SUBDIR += p5-WebService-GData
     SUBDIR += p5-WebService-Google-Reader
     SUBDIR += p5-WebService-Google-Sets
-    SUBDIR += p5-WebService-IMDB
     SUBDIR += p5-WebService-ISBNDB
     SUBDIR += p5-WebService-MoviePosterDB
     SUBDIR += p5-WebService-MusicBrainz
@@ -1542,9 +1531,6 @@
     SUBDIR += php-laminas-feed
     SUBDIR += php-solr
     SUBDIR += php-url-highlight
-    SUBDIR += php82-opcache
-    SUBDIR += php82-session
-    SUBDIR += php82-tidy
     SUBDIR += php83-opcache
     SUBDIR += php83-session
     SUBDIR += php83-tidy
@@ -1557,13 +1543,9 @@
     SUBDIR += php86-tidy
     SUBDIR += phpbb3
     SUBDIR += phpfpmtop
-    SUBDIR += phpgroupware
     SUBDIR += phpmyfaq
     SUBDIR += phprecipebook
     SUBDIR += phpsysinfo
-    SUBDIR += phpvirtualbox
-    SUBDIR += phpvirtualbox-70
-    SUBDIR += phpvirtualbox-71
     SUBDIR += phpvirtualbox-72
     SUBDIR += phpvirtualbox-legacy
     SUBDIR += piwigo
@@ -1750,8 +1732,6 @@
     SUBDIR += py-django-libsass
     SUBDIR += py-django-markdownx
     SUBDIR += py-django-markwhat
-    SUBDIR += py-django-mezzanine-filebrowser
-    SUBDIR += py-django-mezzanine-grappelli
     SUBDIR += py-django-model-utils
     SUBDIR += py-django-modelcluster
     SUBDIR += py-django-mptt
@@ -1762,7 +1742,6 @@
     SUBDIR += py-django-otp
     SUBDIR += py-django-otp-yubikey
     SUBDIR += py-django-permissionedforms
-    SUBDIR += py-django-pglocks
     SUBDIR += py-django-photologue
     SUBDIR += py-django-picklefield
     SUBDIR += py-django-pipeline
@@ -1814,7 +1793,6 @@
     SUBDIR += py-djangoql
     SUBDIR += py-djangorestframework
     SUBDIR += py-djangorestframework-csv
-    SUBDIR += py-djangorestframework-filters
     SUBDIR += py-djangorestframework-guardian
     SUBDIR += py-djangorestframework-xml
     SUBDIR += py-djangosaml2
@@ -1859,7 +1837,6 @@
     SUBDIR += py-flask-migrate
     SUBDIR += py-flask-moment
     SUBDIR += py-flask-mongoengine
-    SUBDIR += py-flask-oauthlib
     SUBDIR += py-flask-peewee
     SUBDIR += py-flask-principal
     SUBDIR += py-flask-restful
@@ -1965,7 +1942,6 @@
     SUBDIR += py-inlinestyler
     SUBDIR += py-internetarchive
     SUBDIR += py-jh2
-    SUBDIR += py-jonpy
     SUBDIR += py-kiss-headers
     SUBDIR += py-klein
     SUBDIR += py-laces
@@ -2032,7 +2008,6 @@
     SUBDIR += py-python-dotenv
     SUBDIR += py-python-fasthtml
     SUBDIR += py-python-multipart
-    SUBDIR += py-pyweblib
     SUBDIR += py-pywebview-gtk
     SUBDIR += py-pywebview-qt
     SUBDIR += py-pywikibot
@@ -2044,7 +2019,6 @@
     SUBDIR += py-quilt3
     SUBDIR += py-random-user-agent
     SUBDIR += py-readability-lxml
-    SUBDIR += py-recaptcha
     SUBDIR += py-requests
     SUBDIR += py-requests-aws4auth
     SUBDIR += py-requests-cache
@@ -2137,7 +2111,6 @@
     SUBDIR += py-whitenoise
     SUBDIR += py-wikipedia
     SUBDIR += py-woob
-    SUBDIR += py-woob-qt
     SUBDIR += py-wsgidav
     SUBDIR += py-wsgiproxy2
     SUBDIR += py-xandikos
@@ -2150,7 +2123,6 @@
     SUBDIR += py-yubal-api
     SUBDIR += pydio-cells
     SUBDIR += qdecoder
-    SUBDIR += qhttpengine
     SUBDIR += qt5-webchannel
     SUBDIR += qt5-webglplugin
     SUBDIR += qt5-websockets
@@ -2178,6 +2150,7 @@
     SUBDIR += restbed
     SUBDIR += restinio
     SUBDIR += retawq
+    SUBDIR += rspack-binding
     SUBDIR += rss-bridge
     SUBDIR += rsskit
     SUBDIR += rssroll
@@ -2215,7 +2188,6 @@
     SUBDIR += rubygem-acts-as-taggable-on
     SUBDIR += rubygem-acts_as_taggable
     SUBDIR += rubygem-addressable
-    SUBDIR += rubygem-addressable28
     SUBDIR += rubygem-adsf
     SUBDIR += rubygem-akami
     SUBDIR += rubygem-amazon-ecs
@@ -2245,7 +2217,6 @@
     SUBDIR += rubygem-cal-heatmap-rails
     SUBDIR += rubygem-carrierwave
     SUBDIR += rubygem-carrierwave-gitlab
-    SUBDIR += rubygem-carrierwave1
     SUBDIR += rubygem-cgi
     SUBDIR += rubygem-cgi_multipart_eof_fix
     SUBDIR += rubygem-chosen-rails
@@ -2554,6 +2525,7 @@
     SUBDIR += rubygem-rdf
     SUBDIR += rubygem-rdf-normalize
     SUBDIR += rubygem-redcloth
+    SUBDIR += rubygem-redcloth-gitlab
     SUBDIR += rubygem-redis-rack
     SUBDIR += rubygem-redis-rack-gitlab
     SUBDIR += rubygem-redis-rack2
@@ -2830,6 +2802,7 @@
     SUBDIR += w3m-img
     SUBDIR += w3mir
     SUBDIR += wabt
+    SUBDIR += wabt1041
     SUBDIR += wasm-bindgen-cli
     SUBDIR += wasm-pack
     SUBDIR += wasmtime
@@ -2850,7 +2823,6 @@
     SUBDIR += websocat
     SUBDIR += websocketd
     SUBDIR += webstone
-    SUBDIR += webtrees21
     SUBDIR += webtrees22
     SUBDIR += wget2
     SUBDIR += wgetpaste

@@ -1,5 +1,6 @@
 PORTNAME=	lightgbm
 DISTVERSION=	4.7.0
+PORTREVISION=	1
 CATEGORIES=	misc # machine-learning
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -23,8 +24,9 @@ BUILD_DEPENDS=	cmake:devel/cmake-core \
 		${PYTHON_PKGNAMEPREFIX}scikit-build-core>=0.11.0:devel/py-scikit-build-core@${PY_FLAVOR}
 RUN_DEPENDS=	${PY_DEPENDS}
 
-USES=		eigen:3 python
+USES=		cpe eigen:3 python
 USE_PYTHON=	pep517 autoplist
+CPE_VENDOR=	microsoft
 
 CXXFLAGS+=	-I${LOCALBASE}/include/eigen3
 

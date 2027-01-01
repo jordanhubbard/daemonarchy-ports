@@ -1,5 +1,6 @@
 PORTNAME=	makemkv
 DISTVERSION=	1.17.7
+PORTREVISION=	1
 CATEGORIES=	multimedia
 MASTER_SITES=	http://www.makemkv.com/download/:makemkv \
 		http://www.makemkv.com/download/old/:makemkv \
@@ -26,13 +27,19 @@ LICENSE_DISTFILES_FDK_AAC=	${DISTFL_FDKAAC}
 LICENSE_DISTFILES_LGPL21+ =	${DISTFL_FFMPEG}
 LICENSE_DISTFILES_MAKEMKV=	${DISTFL_MAKEMKV}
 
+DEPRECATED=	Requires Linux -devel packages that are only available for CentOS 7 (EOL since June 2024)
+EXPIRATION_DATE=	2027-01-31
+
 ONLY_FOR_ARCHS=	aarch64 amd64 i386
-USES=		gmake linux:c7 pkgconfig
+USES=		cpe gmake linux:c7 pkgconfig
 USE_CSTD=	c11
 USE_CXXSTD=	c++11
 USE_LINUX=	base expat \
 		devtools:build expat-devel:build openssl-devel:build \
 		zlib-devel:build
+CPE_PRODUCT=	ffmpeg
+CPE_TARGET_SW=	linux
+CPE_VERSION=	${FFMPEGVERSION}
 BUILD_DEPENDS=	patchelf:sysutils/patchelf \
 		${BUILD_DEPENDS_${FFMPEG_ARCH}}
 BUILD_DEPENDS_x86=	nasm:devel/nasm

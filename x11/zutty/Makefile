@@ -1,5 +1,5 @@
 PORTNAME=	zutty
-DISTVERSION=	0.18
+DISTVERSION=	0.19
 CATEGORIES=	x11
 MASTER_SITES=	https://git.hq.sig7.se/zutty.git/snapshot/${ZUTTY_COMMIT}?dummy=/
 
@@ -13,12 +13,13 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 LIB_DEPENDS=	libfreetype.so:print/freetype2
 RUN_DEPENDS=	font-misc-misc>1.1.0:x11-fonts/font-misc-misc
 
-USES=		gl pkgconfig waf xorg
+USES=		cpe gl pkgconfig waf xorg
 USE_GL=		egl glesv2
 USE_XORG=	x11 xmu xt
+CPE_VENDOR=	zutty_project
 
-WRKSRC=		${WRKDIR}/${PORTNAME}-f88edf7
-ZUTTY_COMMIT=	f88edf7ecc87708415dbfb2c7d6a886fbe4e5a01
+WRKSRC=		${WRKDIR}/${PORTNAME}-0b328ca
+ZUTTY_COMMIT=	0b328ca49886521df52427c272c13e745d786d27
 
 PLIST_FILES=	bin/zutty \
 		share/applications/zutty.desktop \

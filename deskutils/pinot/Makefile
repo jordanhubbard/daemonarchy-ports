@@ -1,13 +1,14 @@
 PORTNAME=	pinot
 PORTVERSION=	1.24
-PORTREVISION=	2
+PORTREVISION=	4
 CATEGORIES=	deskutils
 
 MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Personal search and metasearch for the Free Desktop
 WWW=		https://github.com/FabriceColin/pinot/
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
+LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	desktop-file-install:devel/desktop-file-utils	\
 		update-mime-database:misc/shared-mime-info
@@ -26,7 +27,7 @@ LIB_DEPENDS=	libxapian.so:databases/xapian-core		\
 		libtag.so:audio/taglib				\
 		libcurl.so:ftp/curl
 RUN_DEPENDS=	update-mime-database:misc/shared-mime-info	\
-		antiword:textproc/antiword			\
+		catdoc:textproc/catdoc			\
 		xdg-open:devel/xdg-utils			\
 		catppt:textproc/catdoc				\
 		unrtf:textproc/unrtf				\

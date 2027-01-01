@@ -141,7 +141,6 @@
     SUBDIR += guile1
     SUBDIR += guile2
     SUBDIR += guile3
-    SUBDIR += halide
     SUBDIR += harec
     SUBDIR += haskell-mode.el
     SUBDIR += hermes
@@ -153,12 +152,12 @@
     SUBDIR += huc
     SUBDIR += idris2
     SUBDIR += inko
+    SUBDIR += intel-compute-runtime
     SUBDIR += intercal
-    SUBDIR += io
-    SUBDIR += io-devel
     SUBDIR += itcl
     SUBDIR += itcl4
     SUBDIR += janet
+    SUBDIR += janet-spork
     SUBDIR += jimtcl
     SUBDIR += jpm
     SUBDIR += jruby
@@ -166,7 +165,6 @@
     SUBDIR += jython
     SUBDIR += kawa
     SUBDIR += kefir
-    SUBDIR += kf5-kross
     SUBDIR += kotlin
     SUBDIR += kturtle
     SUBDIR += lafontaine
@@ -202,7 +200,6 @@
     SUBDIR += mmix
     SUBDIR += mono
     SUBDIR += mono-basic
-    SUBDIR += mono5.10
     SUBDIR += mono5.20
     SUBDIR += mono6.8
     SUBDIR += mosh
@@ -276,8 +273,6 @@
     SUBDIR += pfe
     SUBDIR += pharo
     SUBDIR += php-mode.el
-    SUBDIR += php82
-    SUBDIR += php82-extensions
     SUBDIR += php83
     SUBDIR += php83-extensions
     SUBDIR += php84
@@ -308,8 +303,6 @@
     SUBDIR += python-doc-text
     SUBDIR += python-mode.el
     SUBDIR += python-tools
-    SUBDIR += python2
-    SUBDIR += python27
     SUBDIR += python3
     SUBDIR += python311
     SUBDIR += python312
@@ -375,6 +368,7 @@
     SUBDIR += spidermonkey140
     SUBDIR += spidermonkey153
     SUBDIR += squeak
+    SUBDIR += squeak6
     SUBDIR += squirrel
     SUBDIR += starlark-rust
     SUBDIR += swift510
@@ -392,14 +386,16 @@
     SUBDIR += tolua++
     SUBDIR += trealla-prolog
     SUBDIR += tuareg-mode.el
+    SUBDIR += typescript
     SUBDIR += typescript-devel
-    SUBDIR += typescript-go
     SUBDIR += typstyle
     SUBDIR += ucc
     SUBDIR += urweb
     SUBDIR += v
     SUBDIR += v8
     SUBDIR += v8-beta
+    SUBDIR += v8-beta-headers
+    SUBDIR += v8-headers
     SUBDIR += vala
     SUBDIR += voc
     SUBDIR += yabasic
@@ -408,7 +404,6 @@
     SUBDIR += ypsilon
     SUBDIR += zephir
     SUBDIR += zig
-    SUBDIR += zig014
     SUBDIR += zig015
     SUBDIR += zig016
 

@@ -8,13 +8,16 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Provides access to SQLite2 databases through the DBI
 WWW=		https://www.sqlite.org/
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=1.625:databases/p5-DBI
+BUILD_RUN_DEPENDS=	p5-DBI>=1.625:databases/p5-DBI
 
-USES=		perl5
+USES=		cpe perl5
+CPE_VENDOR=	sqlite
+CPE_PRODUCT=	sqlite
+# Bundled SQLite version; recheck when updating DBD-SQLite2.
+CPE_VERSION=	2.8.15
 USE_PERL5=	configure
 
 post-patch:

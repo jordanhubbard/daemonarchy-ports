@@ -1,30 +1,33 @@
 PORTNAME=	streamvbyte
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.0.0
+DISTVERSION=	3.3.2
 CATEGORIES=	archivers
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	mzar@FreeBSD.org
 COMMENT=	Integer compression with SIMD based on Google\'s varint
-WWW=		https://github.com/lemire/streamvbyte/
+WWW=		https://github.com/fast-pack/streamvbyte
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-# From 0.5.2.  Retest with 3.0.0.
-BROKEN_powerpc=		test fails on big-endian systems
-BROKEN_powerpc64=	test fails on big-endian systems
+USES=		cmake:testing
 
-USES=		cmake
 USE_GITHUB=	yes
+GH_ACCOUNT=	fast-pack
 
-GH_ACCOUNT=	lemire
+USE_LDCONFIG=	yes
 
-CFLAGS+=	-fPIC	# For vbz-compression using static lib
+CMAKE_TESTING_ON=	STREAMVBYTE_ENABLE_TESTS
 
-PLIST_FILES=	include/streamvbyte.h include/streamvbyte_zigzag.h \
-		include/streamvbytedelta.h lib/libstreamvbyte.a
+# test fails on big-endian systems
+TESTING_UNSAFE=	yes
 
-do-test:
-	cd ${WRKDIR}/.build && ./unit
+PLIST_FILES=	include/streamvbyte.h \
+		include/streamvbyte_zigzag.h \
+		include/streamvbytedelta.h \
+		lib/libstreamvbyte.a \
+		lib/libstreamvbyte.so \
+		lib/libstreamvbyte.so.3 \
+		lib/libstreamvbyte.so.3.3.2
 
 .include <bsd.port.mk>

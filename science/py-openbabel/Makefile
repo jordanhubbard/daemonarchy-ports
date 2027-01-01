@@ -1,5 +1,6 @@
 PORTNAME=	openbabel
 DISTVERSION=	3.2.1
+PORTREVISION=	1
 CATEGORIES=	science # chemistry
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -21,8 +22,10 @@ LIB_DEPENDS=	libcoordgen.so:science/coordgenlibs \
 		libopenbabel.so:science/openbabel \
 		libxml2.so:textproc/libxml2
 
-USES=		python
+USES=		cpe python
 USE_PYTHON=	pep517 autoplist pytest
+CPE_VENDOR=	openbabel
+CPE_PRODUCT=	open_babel
 
 BINARY_ALIAS=	python=${PYTHON_CMD}
 

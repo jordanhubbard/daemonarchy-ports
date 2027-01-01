@@ -1,7 +1,7 @@
 PORTNAME=	aoostar-rs
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.2.0
-PORTREVISION=	7
+PORTREVISION=	8
 CATEGORIES=	sysutils
 
 MAINTAINER=	kiwi@FreeBSD.org
@@ -280,6 +280,7 @@ SUB_LIST=	ASTERCTL=${PREFIX}/bin/asterctl \
 		DEVICE=/dev/cuaU0
 
 PLIST_FILES=	bin/asterctl \
-		bin/aster-sysinfo
+		bin/aster-sysinfo \
+		"@comment bin/demo"
 
 .include <bsd.port.mk>

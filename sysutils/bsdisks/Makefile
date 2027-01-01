@@ -1,12 +1,12 @@
 PORTNAME=	bsdisks
-DISTVERSION=	0.41
+DISTVERSION=	0.42
 CATEGORIES=	sysutils
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	UDisks2 service implementation for FreeBSD
 WWW=		https://foss.heptapod.net/bsdutils/bsdisks
 
-LICENSE=	BSD3CLAUSE
+LICENSE=	BSD-3-Clause
 
 LIB_DEPENDS=	libpolkit-qt6-core-1.so:sysutils/polkit-qt-1@qt6
 

@@ -1,7 +1,11 @@
 PORTNAME=	anki
-DISTVERSION=	26.09.4
+DISTVERSION=	26.11
+PORTREVISION=	2
 # Don't forget to update ${_MY_BUILDHASH} if DISTVERSION changes
 CATEGORIES=	games education python
+
+PATCH_SITES=	https://patch-diff.githubusercontent.com/raw/ankitects/anki/pull/
+PATCHFILES=	6119.patch:-p1
 
 MAINTAINER=	kai@FreeBSD.org
 COMMENT=	Flashcard trainer with spaced repetition
@@ -27,7 +31,7 @@ RUN_DEPENDS=	lame:audio/lame \
 		${PYTHON_PKGNAMEPREFIX}jsonschema>0:devel/py-jsonschema@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}send2trash>0:deskutils/py-send2trash@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}distro>0:sysutils/py-distro@${PY_FLAVOR} \
-		${PYTHON_PKGNAMEPREFIX}orjson>0:devel/py-orjson@${PY_FLAVOR} \
+		${PYTHON_PKGNAMEPREFIX}meteorjson>0:textproc/py-meteorjson@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}markdown>0:textproc/py-markdown@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}beautifulsoup4>0:www/py-beautifulsoup4@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}requests>0:www/py-requests@${PY_FLAVOR} \
@@ -39,13 +43,14 @@ RUN_DEPENDS=	lame:audio/lame \
 		${PYTHON_PKGNAMEPREFIX}waitress>=2.0.0:www/py-waitress@${PY_FLAVOR}
 
 # USES=ssl is required for the compilation of the Rust code
-USES=		cargo desktop-file-utils ninja nodejs:build npm:yarn4 pyqt:6 \
+USES=		cargo cpe desktop-file-utils ninja nodejs:build npm:yarn4 pyqt:6 \
 	        python shebangfix ssl
 USE_GITHUB=	yes
+CPE_VENDOR=	ankitects
 GH_ACCOUNT=	ankitects
 # Translation files
-GH_TUPLE=	ankitects:anki-core-i18n:4992570:ftlrslib \
-		ankitects:anki-desktop-ftl:8a58eb9:ftlextra
+GH_TUPLE=	ankitects:anki-core-i18n:63a316b:ftlrslib \
+		ankitects:anki-desktop-ftl:5f3558d:ftlextra
 
 USE_PYQT=	pyqt6 sip:build webengine
 
@@ -124,7 +129,7 @@ NPM_CACHE_SETUP_CMD=	${SH} -c "${NPM_CMDNAME} config set enableGlobalCache false
 # Should contain the most recent commit that reflects ${DISTVERSION} and must
 # be exactly 8 digits otherwise the check for newer versions won't work as
 # expected.
-_MY_BUILDHASH=	c06370ff
+_MY_BUILDHASH=	3bd44804
 # Remove ${CARGO_BUILD_TARGET} from ${CARGO_ENV} to avoid problems with
 # hardcoded paths as the "runner" build system expects its components
 # in ${WRKSRC}/out/rust/debug

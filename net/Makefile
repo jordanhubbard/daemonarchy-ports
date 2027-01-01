@@ -101,6 +101,7 @@
     SUBDIR += corosync3
     SUBDIR += courier-authlib-ldap
     SUBDIR += courier-sox
+    SUBDIR += cppserver
     SUBDIR += cppzmq
     SUBDIR += croc
     SUBDIR += cryptcat
@@ -317,7 +318,6 @@
     SUBDIR += k6
     SUBDIR += kafka
     SUBDIR += kamailio
-    SUBDIR += kcalutils
     SUBDIR += kcat
     SUBDIR += kdenetwork
     SUBDIR += kdenetwork-filesharing
@@ -325,12 +325,6 @@
     SUBDIR += kea-devel
     SUBDIR += keama
     SUBDIR += keycloak
-    SUBDIR += kf5-kcalendarcore
-    SUBDIR += kf5-kcontacts
-    SUBDIR += kf5-kdav
-    SUBDIR += kf5-kholidays
-    SUBDIR += kf5-kxmlrpcclient
-    SUBDIR += kf5-syndication
     SUBDIR += kf6-kcalendarcore
     SUBDIR += kf6-kcontacts
     SUBDIR += kf6-kdav
@@ -362,7 +356,6 @@
     SUBDIR += kube-apiserver
     SUBDIR += kube-controller-manager
     SUBDIR += kube-scheduler
-    SUBDIR += l2tpd
     SUBDIR += ladvd
     SUBDIR += lambdamoo
     SUBDIR += latd
@@ -379,7 +372,6 @@
     SUBDIR += libarcus
     SUBDIR += libarms
     SUBDIR += libbgpdump
-    SUBDIR += libcapn
     SUBDIR += libcharon
     SUBDIR += libcloudproviders
     SUBDIR += libcmis
@@ -401,7 +393,6 @@
     SUBDIR += libkgapi
     SUBDIR += libksieve
     SUBDIR += liblinphone
-    SUBDIR += libmaia
     SUBDIR += libmateweather
     SUBDIR += libmaxminddb
     SUBDIR += libmdf
@@ -521,7 +512,6 @@
     SUBDIR += nats-nkeys
     SUBDIR += nats-nsc
     SUBDIR += nats-server
-    SUBDIR += nats-streaming-server
     SUBDIR += nats-surveyor
     SUBDIR += nats-top
     SUBDIR += nats-tui
@@ -537,6 +527,7 @@
     SUBDIR += nekobox
     SUBDIR += nemesis
     SUBDIR += netatalk4
+    SUBDIR += netavark
     SUBDIR += netcat
     SUBDIR += netcode
     SUBDIR += netdiscover
@@ -967,7 +958,6 @@
     SUBDIR += pear-Net_Finger
     SUBDIR += pear-Net_Geo
     SUBDIR += pear-Net_GeoIP
-    SUBDIR += pear-Net_Growl
     SUBDIR += pear-Net_IDNA
     SUBDIR += pear-Net_IPv4
     SUBDIR += pear-Net_IPv6
@@ -1005,9 +995,6 @@
     SUBDIR += pen
     SUBDIR += php-oauth
     SUBDIR += php-xmlrpc
-    SUBDIR += php82-ldap
-    SUBDIR += php82-soap
-    SUBDIR += php82-sockets
     SUBDIR += php83-ldap
     SUBDIR += php83-soap
     SUBDIR += php83-sockets
@@ -1158,7 +1145,6 @@
     SUBDIR += py-python-openstackclient
     SUBDIR += py-python-socks
     SUBDIR += py-python-twitter
-    SUBDIR += py-pyu2f
     SUBDIR += py-pyvmomi
     SUBDIR += py-pyzmq
     SUBDIR += py-qt5-networkauth
@@ -1167,6 +1153,7 @@
     SUBDIR += py-radix
     SUBDIR += py-raet
     SUBDIR += py-rdap
+    SUBDIR += py-rfc3161-client
     SUBDIR += py-ripe.atlas.cousteau
     SUBDIR += py-ripe.atlas.sagan
     SUBDIR += py-ripe.atlas.tools
@@ -1197,6 +1184,7 @@
     SUBDIR += py-transip
     SUBDIR += py-trio
     SUBDIR += py-trio-websocket
+    SUBDIR += py-tsp-client
     SUBDIR += py-tweepy
     SUBDIR += py-twitter-tools
     SUBDIR += py-txamqp
@@ -1239,7 +1227,6 @@
     SUBDIR += rathole
     SUBDIR += rayfish
     SUBDIR += rclone
-    SUBDIR += rclone-browser
     SUBDIR += rdapper
     SUBDIR += rdesktop
     SUBDIR += rdist6
@@ -1497,7 +1484,6 @@
     SUBDIR += rubygem-spamcheck
     SUBDIR += rubygem-stackdriver-core
     SUBDIR += rubygem-stompserver
-    SUBDIR += rubygem-t
     SUBDIR += rubygem-train
     SUBDIR += rubygem-train-core
     SUBDIR += rubygem-train-core-gitlab
@@ -1707,7 +1693,6 @@
     SUBDIR += v2ray
     SUBDIR += vde
     SUBDIR += vde2
-    SUBDIR += vether-kmod
     SUBDIR += viamillipede
     SUBDIR += vinagre
     SUBDIR += vino

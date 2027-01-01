@@ -1,5 +1,5 @@
 PORTNAME=	amazon-ssm-plugin
-DISTVERSION=	1.2.896.0
+DISTVERSION=	1.2.936.0
 PORTREVISION=	0
 CATEGORIES=	sysutils
 
@@ -10,7 +10,13 @@ WWW=		https://github.com/aws/session-manager-plugin/
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	aws:devel/py-awscli@${PY_FLAVOR}
+FLAVORS=	awscli2 awscli1
+FLAVOR?=	${FLAVORS:[1]}
+
+awscli1_PKGNAMESUFFIX=	-awscli1
+
+awscli1_RUN_DEPENDS=	aws:devel/py-awscli@${PY_FLAVOR}
+awscli2_RUN_DEPENDS=	aws:devel/py-awscli2@${PY_FLAVOR}
 
 USES=		go python:env
 USE_GITHUB=	yes
@@ -45,8 +51,6 @@ LOGDIR=		${DESTDIR}/var/log/${PORTNAME}
 
 OPTIONS_DEFINE=	DOCS
 
-RECOMMEND_VERSION=	1.3.0.0
-
 post-extract:
 	@${MKDIR} ${WRKDIR}/src
 	@${LN} -s ${WRKSRC} ${GO_WRKSRC}
@@ -58,8 +62,8 @@ post-extract:
 	${LN} -s  ${WRKSRC}                             ${WRKDIR}/src/vendor/github.com/${GH_ACCOUNT}/${GH_PROJECT}
 
 post-patch:
-	${PRINTF} "${RECOMMEND_VERSION}" > ${WRKSRC}/VERSION
-	${REINPLACE_CMD} -e 's|%%VERSION%%|${RECOMMEND_VERSION}|' ${WRKSRC}/src/version/version.go
+	${PRINTF} "${DISTVERSION}" > ${WRKSRC}/VERSION
+	${REINPLACE_CMD} -e 's|%%VERSION%%|${DISTVERSION}|' ${WRKSRC}/src/version/version.go
 	${REINPLACE_CMD} -e 's|%%ETCDIR%%|${ETCDIR}|g; s|%%LOGDIR%%|${LOGDIR}|g' ${WRKSRC}/seelog_unix.xml
 	${REINPLACE_CMD} -e 's|%%ETCDIR%%|${ETCDIR}|g; s|%%LOGDIR%%|${LOGDIR}|g' ${WRKSRC}/src/log/log_unix.go
 

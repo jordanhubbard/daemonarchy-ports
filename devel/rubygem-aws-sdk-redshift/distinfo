@@ -1,3 +1,3 @@
-TIMESTAMP = 1795351267
-SHA256 (rubygem/aws-sdk-redshift-1.180.0.gem) = e1c6180303b34749ff3347e08785003c3d0c0cb2e6a55897b65982721d3193b0
-SIZE (rubygem/aws-sdk-redshift-1.180.0.gem) = 236032
+TIMESTAMP = 1798021504
+SHA256 (rubygem/aws-sdk-redshift-1.185.0.gem) = 04ca7604c58b617b12afdca133a161c79020549b243d28a267081b687da7affc
+SIZE (rubygem/aws-sdk-redshift-1.185.0.gem) = 240640

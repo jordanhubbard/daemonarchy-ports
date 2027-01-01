@@ -1,6 +1,5 @@
 PORTNAME=	rabbitmq
-DISTVERSION=	4.4.1
-PORTREVISION=	2
+DISTVERSION=	4.4.2
 CATEGORIES=	net
 MASTER_SITES=	https://github.com/${PORTNAME}/${PORTNAME}-server/releases/download/v${DISTVERSION}/
 DISTNAME=	${PORTNAME}-server-${DISTVERSION}
@@ -30,7 +29,7 @@ CPE_VENDOR=	pivotal_software
 USE_GITHUB=	nodefault
 # The publisher source distribution bundles external dependencies but omits
 # tests. Retain the complete matching upstream checkout as well.
-GH_TUPLE=	rabbitmq:rabbitmq-server:aa914c53d2f40f4be3d3a8738d0d5018ea1537e4:original
+GH_TUPLE=	rabbitmq:rabbitmq-server:9ece0b3d054e805f36f769de1b0412b94cdc7244:original
 USE_RC_SUBR=	${PORTNAME}
 
 CONFLICTS_INSTALL=	${PORTNAME}*

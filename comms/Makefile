@@ -25,8 +25,8 @@
     SUBDIR += cwdaemon
     SUBDIR += cwstudio
     SUBDIR += cyclonedds
-    SUBDIR += dcf77pi
     SUBDIR += deforaos-phone
+    SUBDIR += dfu-buddy
     SUBDIR += dfu-programmer
     SUBDIR += dfu-util
     SUBDIR += digiham
@@ -188,7 +188,6 @@
     SUBDIR += sdr++
     SUBDIR += sdrangel
     SUBDIR += ser2net
-    SUBDIR += serialoverip
     SUBDIR += sigdigger
     SUBDIR += sigutils
     SUBDIR += smstools3
@@ -240,5 +239,6 @@
     SUBDIR += xnecview
     SUBDIR += yagiuda
     SUBDIR += yfklog
+    SUBDIR += zeenkovna
 
 .include <bsd.port.subdir.mk>

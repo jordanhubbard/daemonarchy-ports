@@ -7,7 +7,7 @@ MAINTAINER=	bofh@FreeBSD.org
 COMMENT=	Common library of all Centreon projects written in C or C++
 WWW=		https://www.centreon.com/
 
-LICENSE=	APACHE20
+LICENSE=	Apache-2.0
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libfmt.so:devel/libfmt
@@ -20,9 +20,9 @@ GH_PROJECT=	centreon-collect
 
 WRKSRC_SUBDIR=	clib
 
-COLLECT_MAJOR=24
-COLLECT_MINOR=10
-COLLECT_PATCH=1
+COLLECT_MAJOR=25
+COLLECT_MINOR=05
+COLLECT_PATCH=0
 
 CMAKE_ARGS=	-DCMAKE_INSTALL_PREFIX=${PREFIX} \
 		-DWITH_PREFIX_INC=${PREFIX}/include/centreon \
@@ -31,7 +31,6 @@ CXXFLAGS+=	-std=c++11
 
 post-patch:
 	@${REINPLACE_CMD} -e 's|$${COLLECT_MAJOR}|${COLLECT_MAJOR}|g; s|$${COLLECT_MINOR}|${COLLECT_MINOR}|g; s|$${COLLECT_PATCH}|${COLLECT_PATCH}|g' \
-		${WRKSRC}/CMakeLists.txt \
 		${WRKSRC}/cmake/package.cmake
 	@${REINPLACE_CMD} -e 's|@COLLECT_MAJOR@|${COLLECT_MAJOR}|g; s|@COLLECT_MINOR@|${COLLECT_MINOR}|g; s|@COLLECT_PATCH@|${COLLECT_PATCH}|g' \
 		${WRKSRC}/inc/com/centreon/clib/version.hh.in

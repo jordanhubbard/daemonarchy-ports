@@ -1,0 +1,27 @@
+--- Makefile.am.orig
++++ Makefile.am
+@@ -191,7 +191,7 @@
+ 	@echo ""
+ 
+ install-exec-am:
+-	for d in bin doc etc include lib ; do \
++	for d in bin etc include lib ; do \
+ 	  if test ! -d $(DESTDIR)@vpopmaildir@/$$d; then \
+ 	    $(INSTALL) -d -g @vpopgroup@ -m 0755 -o @vpopuser@ \
+ 	      $(DESTDIR)@vpopmaildir@/$$d ; \
+@@ -294,15 +294,7 @@
+ 	    $(INSTALL) -o root -m 0444 $$include \
+ 		$(DESTDIR)@vpopmaildir@/include/ ; \
+ 	done
+-
+-	$(INSTALL) -d $(DESTDIR)@vpopmaildir@/doc/man_html
+-	$(INSTALL) -d $(DESTDIR)@vpopmaildir@/doc/doc_html
+-	$(INSTALL) -o @vpopuser@ -m 0444 -g @vpopgroup@ \
+-	  doc/man_html/*.* $(DESTDIR)@vpopmaildir@/doc/man_html/
+ 
+-	$(INSTALL) -o @vpopuser@ -m 0444 -g @vpopgroup@ \
+-	  doc/doc_html/*.* $(DESTDIR)@vpopmaildir@/doc/doc_html/
+-
+ fix-priv:
+ 	if test -r $(MYSQLCONF); then \
+ 	  chown @vpopuser@  $(MYSQLCONF) ; \

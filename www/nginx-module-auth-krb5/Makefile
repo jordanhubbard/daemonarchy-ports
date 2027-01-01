@@ -1,6 +1,6 @@
 PORTNAME=	nginx-module-auth-krb5
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.1.3
+DISTVERSION=	1.1.4
 CATEGORIES=	www
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -30,5 +30,10 @@ do-install:
 	${INSTALL_DATA} ${WRKSRC}/config \
 		${WRKSRC}/ngx_http_auth_spnego_module.c \
 		${STAGEDIR}${MODULESDIR}
+
+USES+=		cpe
+CPE_VENDOR=	spnego_http_authentication_module_project
+CPE_PRODUCT=	spnego_http_authentication_module
+CPE_TARGET_SW=	nginx
 
 .include <bsd.port.mk>

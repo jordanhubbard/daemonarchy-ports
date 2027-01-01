@@ -1,6 +1,7 @@
 PORTNAME=	node
 PORTVERSION=	${NODEJS_PORTVERSION}
 DISTVERSIONPREFIX=	v
+PORTREVISION=	2
 CATEGORIES=	www
 MASTER_SITES=	https://nodejs.org/dist/v${PORTVERSION}/
 PKGNAMESUFFIX=	${PORTVERSION:R:R}
@@ -37,7 +38,7 @@ LIB_DEPENDS=	libada.so:devel/libada \
 		libzstd.so:archivers/zstd
 RUN_DEPENDS=	corepack>=0:www/corepack
 
-USES=		cargo compiler:c++20-lang gmake localbase pkgconfig python:build shebangfix sqlite tar:xz
+USES=		cargo compiler:c++20-lang cpe gmake localbase pkgconfig python:build shebangfix sqlite tar:xz
 
 # merve stays bundled: devel/merve links the system libsimdutf, while node
 # bundles and exports its own simdutf. rtld binds libsimdutf's internal calls
@@ -82,11 +83,14 @@ REINPLACE_ARGS=	-i ''
 # Temporal is built by gyp from the Rust crates vendored in deps/crates;
 # only the cargo toolchain and environment are needed from USES=cargo.
 CARGO_BUILD=	no
-CARGO_CONFIGURE=	no
+CARGO_CONFIGURE=no
 CARGO_INSTALL=	no
 CARGO_TEST=	no
 
 CONFLICTS_INSTALL=	node[0-9][0-9]
+
+CPE_VENDOR=	nodejs
+CPE_PRODUCT=	node.js
 
 SHEBANG_FILES=	deps/v8/third_party/inspector_protocol/*.py \
 		deps/v8/tools/*.py \

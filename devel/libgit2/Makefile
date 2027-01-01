@@ -5,8 +5,7 @@
 
 PORTNAME=	libgit2
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.9.7
-PORTREVISION=	1
+DISTVERSION=	1.9.8
 CATEGORIES=	devel
 
 MAINTAINER=	mfechner@FreeBSD.org
@@ -14,7 +13,7 @@ COMMENT=	Portable, pure C implementation of the Git core
 WWW=		https://libgit2.org \
 		https://github.com/libgit2/libgit2
 
-LICENSE=	GPLv2
+LICENSE=	GPL-2.0-only
 
 LIB_DEPENDS=	libpcre2-8.so:devel/pcre2 \
 		libllhttp.so:www/llhttp

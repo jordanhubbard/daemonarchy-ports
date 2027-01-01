@@ -1,7 +1,7 @@
 PORTNAME=	freenginx
 PORTVERSION=	${NGINX_VERSION}
 .include "version.mk"
-PORTREVISION?=	3
+PORTREVISION?=	4
 CATEGORIES=	www
 MASTER_SITES=	https://freenginx.org/download/ \
 		LOCAL/joneum
@@ -256,19 +256,6 @@ NJS_CONFIGURE_ARGS+=	--cc-opt="${CFLAGS} -I${LOCALBASE}/include/quickjs" \
 
 pre-everything::
 	@${ECHO_MSG}
-.if ${PORT_OPTIONS:MHTTP_NOTICE}
-	@${ECHO_MSG} "${PORTNAME} can return a fixed body itself.  HTTP_NOTICE will be"
-	@${ECHO_MSG} "removed after 2026-12-31: replace notice with return 200 and the"
-	@${ECHO_MSG} "text, and notice_type with default_type.  Unlike a static file,"
-	@${ECHO_MSG} "return answers every request method."
-.endif
-.if ${PORT_OPTIONS:MHTTP_UPSTREAM_FAIR}
-	@${ECHO_MSG} "${PORTNAME} can balance by least connections itself.  HTTP_UPSTREAM_FAIR"
-	@${ECHO_MSG} "will be removed after 2026-12-31: replace fair; with least_conn;, and"
-	@${ECHO_MSG} "fair weight_mode=peak; with least_conn; plus a max_conns= parameter on"
-	@${ECHO_MSG} "each server."
-	@${ECHO_MSG} "Enable http_ssl module to build upstream_fair with SSL support"
-.endif
 .if ${PORT_OPTIONS:MNJS}
 	@${ECHO_MSG} "The built-in njs scripting engine is EOL, deprecated since njs 1.0.0."
 	@${ECHO_MSG} "Upstream recommends the QuickJS engine instead: enable the NJS_QJS"
@@ -307,6 +294,12 @@ pre-configure-HTTP_IP2LOCATION-on:
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-ip2location ${WRKSRC_ip2location}
 	@${CHMOD} -R u+w ${WRKSRC_ip2location}
 
+pre-configure-HTTP_IP2PROXY-on:
+	@${RM} -rf ${WRKSRC_ip2proxy}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-ip2proxy \
+		${WRKSRC_ip2proxy}
+	@${CHMOD} -R u+w ${WRKSRC_ip2proxy}
+
 pre-configure-SMALL_LIGHT-on:
 	( cd ${WRKSRC_small_light} && ./setup )
 
@@ -320,7 +313,7 @@ pre-configure-ARRAYVAR-on:
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-array-var ${WRKSRC_arrayvar}
 	@${CHMOD} -R u+w ${WRKSRC_arrayvar}
 
-pre-configure-AWS_AUTH-on:
+pre-patch-AWS_AUTH-on:
 	@${RM} -rf ${WRKSRC_aws_auth}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-aws-auth ${WRKSRC_aws_auth}
 	@${CHMOD} -R u+w ${WRKSRC_aws_auth}
@@ -400,6 +393,12 @@ pre-configure-HTTP_UPLOAD-on:
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upload ${WRKSRC_upload}
 	@${CHMOD} -R u+w ${WRKSRC_upload}
 
+pre-configure-HTTP_UPLOAD_PROGRESS-on:
+	@${RM} -rf ${WRKSRC_uploadprogress}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upload-progress \
+		${WRKSRC_uploadprogress}
+	@${CHMOD} -R u+w ${WRKSRC_uploadprogress}
+
 pre-configure-HTTP_DAV_EXT-on:
 	@${RM} -rf ${WRKSRC_dav_ext}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-dav-ext ${WRKSRC_dav_ext}
@@ -419,6 +418,17 @@ pre-configure-HTTP_UPSTREAM_CHECK-on:
 	@${RM} -rf ${WRKSRC_upstreamcheck}
 	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-upstream-check ${WRKSRC_upstreamcheck}
 	@${CHMOD} -R u+w ${WRKSRC_upstreamcheck}
+
+pre-configure-HTTP_VIDEO_THUMBEXTRACTOR-on:
+	@${RM} -rf ${WRKSRC_vte}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-video-thumbextractor \
+		${WRKSRC_vte}
+	@${CHMOD} -R u+w ${WRKSRC_vte}
+
+pre-configure-HTTP_UPSTREAM_STICKY-on:
+	@${RM} -rf ${WRKSRC_upstreamsticky}
+	@${CP} -R ${LOCALBASE}/share/nginx/modules/nginx-module-sticky ${WRKSRC_upstreamsticky}
+	@${CHMOD} -R u+w ${WRKSRC_upstreamsticky}
 
 pre-configure-LINK-on:
 	@${RM} -rf ${WRKSRC_link}

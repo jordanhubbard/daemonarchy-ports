@@ -1,5 +1,5 @@
 PORTNAME=	drupal10
-PORTVERSION=	10.6.15
+PORTVERSION=	10.6.24
 CATEGORIES=	www
 MASTER_SITES=	http://ftp.drupal.org/files/projects/
 DISTNAME=	drupal-${PORTVERSION}
@@ -11,9 +11,13 @@ WWW=		https://www.drupal.org/
 
 LICENSE=	GPLv2+
 
-USES=		php:web shebangfix
+DEPRECATED=	End-of-Life upstream, use www/drupal11 instead
+EXPIRATION_DATE=2027-03-31
+
+USES=		cpe php:web shebangfix
 USE_PHP=	dom filter gd mbstring opcache pdo session \
 		simplexml tokenizer xml
+CPE_PRODUCT=	drupal
 SHEBANG_FILES=	core/scripts/password-hash.sh
 
 NO_ARCH=	yes

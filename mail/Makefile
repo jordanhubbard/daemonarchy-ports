@@ -35,6 +35,8 @@
     SUBDIR += bsfilter
     SUBDIR += bsmtp
     SUBDIR += bulk_mailer
+    SUBDIR += bulwark
+    SUBDIR += bulwark-lite
     SUBDIR += c-sig
     SUBDIR += claws-mail
     SUBDIR += claws-mail-acpi_notifier
@@ -216,6 +218,7 @@
     SUBDIR += mailslurper
     SUBDIR += mailutils
     SUBDIR += mailx
+    SUBDIR += mailyzer
     SUBDIR += mairix
     SUBDIR += mb2md
     SUBDIR += mbar
@@ -475,10 +478,8 @@
     SUBDIR += perdition
     SUBDIR += pflogsumm
     SUBDIR += pfqueue
-    SUBDIR += php82-imap
     SUBDIR += php83-imap
     SUBDIR += phplist
-    SUBDIR += phpmailer
     SUBDIR += phpmailer6
     SUBDIR += phpmailer7
     SUBDIR += pine-pgp-filters
@@ -585,7 +586,6 @@
     SUBDIR += rblcheck
     SUBDIR += renattach
     SUBDIR += ripmime
-    SUBDIR += rmilter
     SUBDIR += roundcube
     SUBDIR += roundcube-automatic_addressbook
     SUBDIR += roundcube-calendar-kolab
@@ -604,7 +604,6 @@
     SUBDIR += roundcube-veximaccountadmin
     SUBDIR += roundcube-yubikey_auth
     SUBDIR += rspamd
-    SUBDIR += rspamd-devel
     SUBDIR += rss2email3
     SUBDIR += ruby-notmuch
     SUBDIR += rubygem-actionmailbox-gitlab
@@ -763,7 +762,6 @@
     SUBDIR += sympa
     SUBDIR += t-prot
     SUBDIR += tarpitd
-    SUBDIR += textmail
     SUBDIR += thunderbird
     SUBDIR += thunderbird-dictionaries
     SUBDIR += thunderbird-esr
@@ -795,5 +793,6 @@
     SUBDIR += xmailbox
     SUBDIR += xmailwatcher
     SUBDIR += xpbiff
+    SUBDIR += yarilo
 
 .include <bsd.port.subdir.mk>

@@ -1,20 +1,18 @@
 --- tests/frontend/upgrade.sh.orig
 +++ tests/frontend/upgrade.sh
-@@ -33,7 +33,10 @@
- 	confirm_removal \
- 	hold_back \
+@@ -37,6 +37,9 @@
  	hold_back_force \
--	removal_automatic
-+	removal_automatic \
+ 	hold_back_shlib \
+ 	removal_automatic \
 +	preloaded_shlib_incompatible_upgrade \
 +	preloaded_shlib_coherent_upgrade \
-+	local_archive_upgrade
- 
- # bar-1.0 owns ${TMPDIR}/file1 and is installed, either explicitly or, when no
- # is passed as first argument, as an automatic package.  The repository then
-@@ -1360,3 +1363,126 @@
- 		pkg -o REPOS_DIR="${TMPDIR}/repoconf" \
- 		-o PKG_CACHEDIR="${TMPDIR}" upgrade -n
++	local_archive_upgrade \
+ 	multiple_versions \
+ 	fetch_only \
+ 	vital_no_reinstall
+@@ -1716,3 +1719,126 @@
+ 		pkg -o REPOS_DIR="${TMPDIR}/reposconf" \
+ 		    -o PKG_CACHEDIR="${TMPDIR}" upgrade -ny
  }
 +
 +# Candidate discovery preloads an unchanged installed consumer. Its ELF library

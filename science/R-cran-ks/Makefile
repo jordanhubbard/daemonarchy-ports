@@ -1,5 +1,5 @@
 PORTNAME=	ks
-PORTVERSION=	1.15.3
+PORTVERSION=	1.15.4
 CATEGORIES=	science
 DISTNAME=	${PORTNAME}_${PORTVERSION}
 
@@ -7,7 +7,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Kernel Smoothing
 WWW=		https://cran.r-project.org/package=ks
 
-LICENSE=	GPLv2+
+LICENSE=	GPL-2.0-only GPL-3.0-only
+LICENSE_COMB=	dual
 
 RUN_DEPENDS=	R-cran-FNN>0:math/R-cran-FNN	\
 		R-cran-mclust>0:math/R-cran-mclust	\
