@@ -1,10 +1,10 @@
 PORTNAME=	sqlmap
-PORTVERSION=	1.9.12
+DISTVERSION=	1.10.12
 CATEGORIES=	security python
 MASTER_SITES=	PYPI
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
 
-MAINTAINER=	rm@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Automatic SQL injection tool
 WWW=		https://sqlmap.org/
 

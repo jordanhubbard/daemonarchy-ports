@@ -32,6 +32,10 @@ USE_PYTHON=	autoplist cython pep517
 #GH_PROJECT=	LivingLogic.Python.xist
 #GH_TAGNAME=	rel-5-85
 
+# remove when logic providing both 5.85 and latest is added
+# 5.86 and later use t-strings available only in Python 3.14+
+PORTSCOUT=	limit:5\.85
+
 #post-patch:
 #	${REINPLACE_CMD} -e 's/pytest-reporter-html1//' ${WRKSRC}/pytest.ini
 

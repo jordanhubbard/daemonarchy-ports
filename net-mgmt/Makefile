@@ -304,7 +304,6 @@
     SUBDIR += peering-manager
     SUBDIR += pftabled
     SUBDIR += php-fpm_exporter
-    SUBDIR += php82-snmp
     SUBDIR += php83-snmp
     SUBDIR += php84-snmp
     SUBDIR += php85-snmp
@@ -328,7 +327,6 @@
     SUBDIR += py-adal
     SUBDIR += py-aggregate6
     SUBDIR += py-arouteserver
-    SUBDIR += py-ciscoconfparse
     SUBDIR += py-ciscoconfparse2
     SUBDIR += py-dnsdiag
     SUBDIR += py-gstat_exporter
@@ -337,7 +335,6 @@
     SUBDIR += py-ipy
     SUBDIR += py-junos-eznc
     SUBDIR += py-msrest
-    SUBDIR += py-msrestazure
     SUBDIR += py-napalm
     SUBDIR += py-napalm-logs
     SUBDIR += py-ncclient
@@ -355,9 +352,9 @@
     SUBDIR += py-pysmi
     SUBDIR += py-pysnmp
     SUBDIR += py-pysnmp-mibs
-    SUBDIR += py-pyzabbix
     SUBDIR += py-snmp_passpersist
     SUBDIR += py-snmpclitools
+    SUBDIR += py-zabbix-utils
     SUBDIR += rackmonkey
     SUBDIR += rancid3
     SUBDIR += rate

@@ -1,6 +1,6 @@
 PORTNAME=	sendmail
-PORTVERSION=	8.19.0.2
-PORTREVISION=	1
+PORTVERSION=	8.19.0.13
+PORTREVISION=	0
 CATEGORIES=	mail
 MASTER_SITES=	ftp://ftp.sendmail.org/pub/sendmail/snapshots/
 PKGNAMESUFFIX?=	-devel${PKGNAMESUFFIX2}
@@ -49,7 +49,7 @@ OPTIONS_DEFINE?=	SHMEM SEM LA NIS IPV6 TLS DANE SASL SASLAUTHD LDAP \
 			PICKY_HELO_CHECK MILTER MTA_STS \
 			TLS_CERT_CHAIN DOCS
 OPTIONS_DEFAULT?=	SHMEM SEM LA NIS TLS DANE SASL SASLAUTHD BDB1 \
-			BLOCKLISTD PICKY_HELO_CHECK MILTER
+			BLOCKLISTD PICKY_HELO_CHECK MILTER TLS_CERT_CHAIN
 NO_OPTIONS_SORT=yes
 SHMEM_DESC=		System V shared memory support
 LA_DESC=		load averages support
@@ -73,7 +73,7 @@ SASLAUTHD_RUN_DEPENDS=	saslauthd:security/cyrus-sasl2-saslauthd
 DANE_IMPLIES=	TLS
 LDAP_USES=	ldap
 LDAP_IMPLIES=	DANE
-BDB_USES=	bdb
+BDB_USES=	bdb:18
 GDBM_LIB_DEPENDS=	libgdbm.so:databases/gdbm
 GDBM_CONFIGURE_WITH=	compat
 CYRUSLOOKUP_IMPLIES=	SOCKETMAP
@@ -146,6 +146,8 @@ SITE+=	${FILESDIR}/site.config.m4.smtputf8
 SITE+=	${FILESDIR}/site.config.m4.milter
 .endif
 .if ${PORT_OPTIONS:MGDBM}
+LICENSE=	LicenseRef-Sendmail-8.23-GDBM
+LICENSE_NAME=	Sendmail License 8.23 (linked with GDBM)
 LICENSE_PERMS=	dist-mirror dist-sell no-pkg-mirror no-pkg-sell auto-accept
 SITE+=	${FILESDIR}/site.config.m4.gdbm
 .endif

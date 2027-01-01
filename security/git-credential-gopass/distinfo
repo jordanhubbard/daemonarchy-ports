@@ -1,7 +1,7 @@
-TIMESTAMP = 1795454535
-SHA256 (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.17.5_GH0/v1.17.5.mod) = b7f98841df9fbf4cabed35c936cbd12add1bef02258de0cf96c3e4eab3f1c881
-SIZE (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.17.5_GH0/v1.17.5.mod) = 2577
-SHA256 (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.17.5_GH0/v1.17.5.zip) = 246136d52d2a715f39156c5c4a14c6331287030a8ac5e0b0bff0476ae29777d5
-SIZE (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.17.5_GH0/v1.17.5.zip) = 39034
-SHA256 (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.17.5_GH0/gopasspw-git-credential-gopass-v1.17.5_GH0.tar.gz) = 3f6f71d1b8220b2cc9bc4eeb154127b91979ac0fac43e99f9c0ef89a210bdbf3
-SIZE (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.17.5_GH0/gopasspw-git-credential-gopass-v1.17.5_GH0.tar.gz) = 30999
+TIMESTAMP = 1797977313
+SHA256 (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.18.2_GH0/v1.18.2.mod) = e1aaf780782a4fd80cb4bf1953f79f50ffc258d9d359f9aed03de611d766cd1d
+SIZE (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.18.2_GH0/v1.18.2.mod) = 3061
+SHA256 (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.18.2_GH0/v1.18.2.zip) = 74d255b9e16b739d58ee1c5c9a170b1d84766168e2ad51b0a6e2ebfa80c584df
+SIZE (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.18.2_GH0/v1.18.2.zip) = 39898
+SHA256 (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.18.2_GH0/gopasspw-git-credential-gopass-v1.18.2_GH0.tar.gz) = 03d7e0d294be9ac48d5ba2e90256a53953d49da3458d7cc3648875c36625d930
+SIZE (go/security_git-credential-gopass/gopasspw-git-credential-gopass-v1.18.2_GH0/gopasspw-git-credential-gopass-v1.18.2_GH0.tar.gz) = 31739

@@ -602,7 +602,6 @@ bin/yt-dlp-devel
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/peertv.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/peloton.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/performgroup.py
-%%PYTHON_SITELIBDIR%%/yt_dlp/extractor/periscope.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/pgatour.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/philharmoniedeparis.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/phoenix.py
@@ -751,6 +750,7 @@ bin/yt-dlp-devel
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/sportdeutschland.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/spreaker.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/sproutvideo.py
+%%PYTHON_SITELIBDIR%%/yt_dlp/extractor/spwn.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/srgssr.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/srmediathek.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/stacommu.py
@@ -764,6 +764,7 @@ bin/yt-dlp-devel
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/streamcz.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/streetvoice.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/stripchat.py
+%%PYTHON_SITELIBDIR%%/yt_dlp/extractor/studyflix.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/stv.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/subsplash.py
 %%PYTHON_SITELIBDIR%%/yt_dlp/extractor/substack.py

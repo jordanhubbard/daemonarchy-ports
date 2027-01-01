@@ -1,5 +1,5 @@
-TIMESTAMP = 1795310502
-SHA256 (go/dns_blocky/blocky-v0.37.0/v0.37.0.mod) = e0192bd1a79116cf35f81e814481657f9239bc16f653bfed9f6cdcc2fa26f7c8
-SIZE (go/dns_blocky/blocky-v0.37.0/v0.37.0.mod) = 9350
-SHA256 (go/dns_blocky/blocky-v0.37.0/v0.37.0.zip) = 2ddc12394cdd2c74ac73ae3c6b5afb2b1c3a03945c05f1b0ee75eb8261beecbc
-SIZE (go/dns_blocky/blocky-v0.37.0/v0.37.0.zip) = 8241737
+TIMESTAMP = 1798100380
+SHA256 (go/dns_blocky/blocky-v0.39.0/v0.39.0.mod) = 9b55e8c8d89fd66baddab43c8b26ea07a3a730083ff20351b8c3be2f25eaf60d
+SIZE (go/dns_blocky/blocky-v0.39.0/v0.39.0.mod) = 9135
+SHA256 (go/dns_blocky/blocky-v0.39.0/v0.39.0.zip) = bdef2e72053b5ba52d321d7eeaa5f69a5a1fb522d325f5104583b82c558b8f85
+SIZE (go/dns_blocky/blocky-v0.39.0/v0.39.0.zip) = 8431114

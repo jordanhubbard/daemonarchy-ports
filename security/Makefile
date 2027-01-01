@@ -63,6 +63,7 @@
     SUBDIR += bsmtrace
     SUBDIR += bsmtrace3
     SUBDIR += bumblebee
+    SUBDIR += burpsuite
     SUBDIR += bzrtp
     SUBDIR += c-siphash
     SUBDIR += ca_root_nss
@@ -76,9 +77,12 @@
     SUBDIR += ccsrch
     SUBDIR += cdxgen
     SUBDIR += certificate_maker
+    SUBDIR += certigo
+    SUBDIR += certimate
     SUBDIR += certmgr
     SUBDIR += certmonger
     SUBDIR += certspotter
+    SUBDIR += certstrap
     SUBDIR += cfssl
     SUBDIR += cfv
     SUBDIR += chaosreader
@@ -154,8 +158,10 @@
     SUBDIR += enc
     SUBDIR += enchive
     SUBDIR += eschalot
+    SUBDIR += evil-winrm
     SUBDIR += expiretable
     SUBDIR += exploit-pattern
+    SUBDIR += exploitdb
     SUBDIR += fakeident
     SUBDIR += fakeroot
     SUBDIR += farmhash
@@ -195,7 +201,6 @@
     SUBDIR += go-tuf
     SUBDIR += gokart
     SUBDIR += gokey
-    SUBDIR += gonepass
     SUBDIR += gopass
     SUBDIR += gorilla
     SUBDIR += gosec
@@ -234,8 +239,6 @@
     SUBDIR += honeytrap
     SUBDIR += honggfuzz
     SUBDIR += horcrux
-    SUBDIR += howdy
-    SUBDIR += hpenc
     SUBDIR += hs-cryptol
     SUBDIR += hydra
     SUBDIR += hyperhotp
@@ -263,17 +266,14 @@
     SUBDIR += keepass-diff
     SUBDIR += keepass-plugin-keepassrpc
     SUBDIR += keepassxc
-    SUBDIR += keepassxc276
     SUBDIR += keepsecret
     SUBDIR += keybase
     SUBDIR += keychain
     SUBDIR += keyprint
     SUBDIR += keysmith
     SUBDIR += keyward
-    SUBDIR += kf5-kdesu
     SUBDIR += kf6-kdesu
     SUBDIR += kgpg
-    SUBDIR += kickpass
     SUBDIR += klee
     SUBDIR += kleopatra
     SUBDIR += knock
@@ -353,6 +353,7 @@
     SUBDIR += linux-c7-openssl-devel
     SUBDIR += linux-c7-p11-kit
     SUBDIR += linux-c7-trousers
+    SUBDIR += linux-nessus
     SUBDIR += linux-rl9-ca-certificates
     SUBDIR += linux-rl9-cyrus-sasl2
     SUBDIR += linux-rl9-gnupg
@@ -384,6 +385,7 @@
     SUBDIR += mac-robber
     SUBDIR += mailzu
     SUBDIR += makepasswd
+    SUBDIR += maltego
     SUBDIR += maltrail
     SUBDIR += masscan
     SUBDIR += mate-pam-helper
@@ -395,6 +397,7 @@
     SUBDIR += metasploit
     SUBDIR += mhash
     SUBDIR += mindterm-binary
+    SUBDIR += minica
     SUBDIR += minisign
     SUBDIR += mkcacerts
     SUBDIR += mkcert
@@ -403,6 +406,8 @@
     SUBDIR += modsecurity3-nginx
     SUBDIR += monkeysphere
     SUBDIR += monocypher
+    SUBDIR += mullvad-vpn
+    SUBDIR += mullvad-vpn-gui
     SUBDIR += munge
     SUBDIR += n2n
     SUBDIR += naabu
@@ -440,6 +445,7 @@
     SUBDIR += op
     SUBDIR += open-vulnerability-cli
     SUBDIR += openbao
+    SUBDIR += openbao-plugin-auth-github
     SUBDIR += openbsm
     SUBDIR += openca-ocspd
     SUBDIR += openconnect
@@ -460,6 +466,7 @@
     SUBDIR += openssh-portable
     SUBDIR += openssl
     SUBDIR += openssl-agent
+    SUBDIR += openssl-fips
     SUBDIR += openssl-oqsprovider
     SUBDIR += openssl-pkcs11provider
     SUBDIR += openssl-unsafe
@@ -768,7 +775,6 @@
     SUBDIR += pam-pgsql
     SUBDIR += pam_google_authenticator
     SUBDIR += pam_helper
-    SUBDIR += pam_howdy
     SUBDIR += pam_jail
     SUBDIR += pam_kde
     SUBDIR += pam_krb5
@@ -784,7 +790,6 @@
     SUBDIR += pam_script
     SUBDIR += pam_search_list
     SUBDIR += pam_ssh_agent
-    SUBDIR += pam_ssh_agent_auth
     SUBDIR += pam_u2f
     SUBDIR += pam_worker
     SUBDIR += pam_yubico
@@ -842,9 +847,8 @@
     SUBDIR += pgpdump
     SUBDIR += pgpgpg
     SUBDIR += pgpin
+    SUBDIR += php-lbuchs-webauthn
     SUBDIR += php-mcrypt
-    SUBDIR += php82-filter
-    SUBDIR += php82-sodium
     SUBDIR += php83-filter
     SUBDIR += php83-sodium
     SUBDIR += php84-filter
@@ -917,6 +921,7 @@
     SUBDIR += py-blake3
     SUBDIR += py-btchip-python
     SUBDIR += py-cart
+    SUBDIR += py-casbin
     SUBDIR += py-cerealizer
     SUBDIR += py-cert-human
     SUBDIR += py-certbot
@@ -931,6 +936,7 @@
     SUBDIR += py-certbot-dns-google
     SUBDIR += py-certbot-dns-linode
     SUBDIR += py-certbot-dns-luadns
+    SUBDIR += py-certbot-dns-manager
     SUBDIR += py-certbot-dns-nsone
     SUBDIR += py-certbot-dns-ovh
     SUBDIR += py-certbot-dns-powerdns
@@ -1079,7 +1085,6 @@
     SUBDIR += py-python-jose
     SUBDIR += py-python-nmap
     SUBDIR += py-python-nss
-    SUBDIR += py-python-openid
     SUBDIR += py-python-pam
     SUBDIR += py-python-pkcs11
     SUBDIR += py-python-registry
@@ -1141,6 +1146,7 @@
     SUBDIR += py-xmlsec
     SUBDIR += py-yara
     SUBDIR += py-yara-python-dex
+    SUBDIR += py-yara-x
     SUBDIR += py-yubikey-manager
     SUBDIR += py-zaproxy
     SUBDIR += py-zkg
@@ -1188,7 +1194,6 @@
     SUBDIR += rubygem-devise-two-factor
     SUBDIR += rubygem-devise-two-factor-rails-gitlab
     SUBDIR += rubygem-devise-two-factor-rails5
-    SUBDIR += rubygem-devise-two-factor-rails70
     SUBDIR += rubygem-devise_pam_authenticatable2
     SUBDIR += rubygem-digest
     SUBDIR += rubygem-digest-crc
@@ -1374,8 +1379,6 @@
     SUBDIR += softether5
     SUBDIR += softhsm2
     SUBDIR += sops
-    SUBDIR += spass
-    SUBDIR += spass-qt5
     SUBDIR += spectre-meltdown-checker
     SUBDIR += spm
     SUBDIR += sqlmap
@@ -1495,6 +1498,7 @@
     SUBDIR += yafic
     SUBDIR += yapet
     SUBDIR += yara
+    SUBDIR += yara-x
     SUBDIR += yersinia
     SUBDIR += ykclient
     SUBDIR += ykpers

@@ -5,7 +5,6 @@
     SUBDIR += aquamarine
     SUBDIR += blt
     SUBDIR += bwidget
-    SUBDIR += como
     SUBDIR += copperspice
     SUBDIR += ctk
     SUBDIR += fltk
@@ -21,7 +20,6 @@
     SUBDIR += granite7
     SUBDIR += gstreamer1-plugins-gtk
     SUBDIR += gstreamer1-plugins-pango
-    SUBDIR += gstreamer1-plugins-qt5
     SUBDIR += gstreamer1-plugins-qt6
     SUBDIR += gtk-layer-shell
     SUBDIR += gtk-session-lock
@@ -56,17 +54,6 @@
     SUBDIR += itk
     SUBDIR += iwidgets
     SUBDIR += kddockwidgets
-    SUBDIR += kf5-attica
-    SUBDIR += kf5-kcompletion
-    SUBDIR += kf5-kconfigwidgets
-    SUBDIR += kf5-kdesignerplugin
-    SUBDIR += kf5-kguiaddons
-    SUBDIR += kf5-kirigami2
-    SUBDIR += kf5-kitemviews
-    SUBDIR += kf5-kjobwidgets
-    SUBDIR += kf5-ktextwidgets
-    SUBDIR += kf5-kwidgetsaddons
-    SUBDIR += kf5-kxmlgui
     SUBDIR += kf6-attica
     SUBDIR += kf6-kcompletion
     SUBDIR += kf6-kconfigwidgets
@@ -79,7 +66,6 @@
     SUBDIR += kf6-kxmlgui
     SUBDIR += kirigami-addons-qt6
     SUBDIR += kirigami-app-components
-    SUBDIR += kproperty
     SUBDIR += lesstif
     SUBDIR += libXaw
     SUBDIR += libXaw3d
@@ -138,7 +124,6 @@
     SUBDIR += p5-Gtk2-Ex-FormFactory
     SUBDIR += p5-Gtk2-Ex-PodViewer
     SUBDIR += p5-Gtk2-Ex-Simple-List
-    SUBDIR += p5-Gtk2-Ex-Utils
     SUBDIR += p5-Gtk2-ImageView
     SUBDIR += p5-Gtk2-PathButtonBar
     SUBDIR += p5-Gtk3
@@ -191,6 +176,7 @@
     SUBDIR += py-python-xlib
     SUBDIR += py-qt5-charts
     SUBDIR += py-qt5-datavis3d
+    SUBDIR += py-qt6-canvaspainter
     SUBDIR += py-qt6-charts
     SUBDIR += py-qt6-datavis3d
     SUBDIR += py-qt6-graphs
@@ -215,7 +201,6 @@
     SUBDIR += qt5-uiplugin
     SUBDIR += qt5-virtualkeyboard
     SUBDIR += qt5-widgets
-    SUBDIR += qt5pas
     SUBDIR += qt6-canvaspainter
     SUBDIR += qt6-charts
     SUBDIR += qt6-datavis3d
@@ -227,7 +212,6 @@
     SUBDIR += qt6-virtualkeyboard
     SUBDIR += qt6pas
     SUBDIR += qtermwidget
-    SUBDIR += qtermwidget-qt5
     SUBDIR += qwt5-qt5
     SUBDIR += qwt6
     SUBDIR += redkite

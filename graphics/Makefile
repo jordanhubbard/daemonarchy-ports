@@ -60,7 +60,6 @@
     SUBDIR += alizams
     SUBDIR += aloadimage
     SUBDIR += alpng
-    SUBDIR += ampasACES-container
     SUBDIR += ampasCTL
     SUBDIR += animorph
     SUBDIR += ansilove
@@ -229,6 +228,10 @@
     SUBDIR += fractgen
     SUBDIR += fraqtive
     SUBDIR += freeglut
+    SUBDIR += freehep-graphics2d
+    SUBDIR += freehep-graphicsbase
+    SUBDIR += freehep-graphicsio
+    SUBDIR += freehep-graphicsio-emf
     SUBDIR += freeimage
     SUBDIR += freetype-gl
     SUBDIR += freeze
@@ -289,7 +292,6 @@
     SUBDIR += glfw
     SUBDIR += glfw2
     SUBDIR += gliv
-    SUBDIR += glosm
     SUBDIR += glpng
     SUBDIR += glslang
     SUBDIR += glvis
@@ -419,10 +421,6 @@
     SUBDIR += kdegraphics-thumbnailers
     SUBDIR += kdiagram-qt6
     SUBDIR += kealib
-    SUBDIR += kf5-kimageformats
-    SUBDIR += kf5-kplotting
-    SUBDIR += kf5-kquickcharts
-    SUBDIR += kf5-prison
     SUBDIR += kf6-kimageformats
     SUBDIR += kf6-kplotting
     SUBDIR += kf6-kquickcharts
@@ -683,7 +681,6 @@
     SUBDIR += openicc-config
     SUBDIR += openimageio
     SUBDIR += openjpeg
-    SUBDIR += openjpeg15
     SUBDIR += openjph
     SUBDIR += openjump
     SUBDIR += openmvs
@@ -846,11 +843,10 @@
     SUBDIR += photopc
     SUBDIR += photoqt
     SUBDIR += phototonic
+    SUBDIR += php-bacon-qr-code
     SUBDIR += php-facedetect
     SUBDIR += php-geos
     SUBDIR += php-qrencode
-    SUBDIR += php82-exif
-    SUBDIR += php82-gd
     SUBDIR += php83-exif
     SUBDIR += php83-gd
     SUBDIR += php84-exif
@@ -937,6 +933,7 @@
     SUBDIR += py-colour
     SUBDIR += py-colour-science
     SUBDIR += py-contextily
+    SUBDIR += py-datashader
     SUBDIR += py-descartes
     SUBDIR += py-diplib
     SUBDIR += py-dj60-sorl-thumbnail
@@ -970,7 +967,6 @@
     SUBDIR += py-gvgen
     SUBDIR += py-h3
     SUBDIR += py-haishoku
-    SUBDIR += py-hiplot
     SUBDIR += py-hsluv
     SUBDIR += py-imagecodecs
     SUBDIR += py-imageio
@@ -1019,6 +1015,7 @@
     SUBDIR += py-pillow-heif
     SUBDIR += py-pillow-jxl-plugin
     SUBDIR += py-pivy
+    SUBDIR += py-pixelmatch
     SUBDIR += py-plotly
     SUBDIR += py-png
     SUBDIR += py-pointpats
@@ -1251,6 +1248,7 @@
     SUBDIR += skanpage
     SUBDIR += skia
     SUBDIR += skia124
+    SUBDIR += slang
     SUBDIR += spirv-cross
     SUBDIR += spirv-headers
     SUBDIR += spirv-tools
@@ -1293,9 +1291,7 @@
     SUBDIR += ufraw
     SUBDIR += unpaper
     SUBDIR += upscaler
-    SUBDIR += urho3d
     SUBDIR += vapoursynth-fmtconv
-    SUBDIR += vapoursynth-waifu2x-ncnn-vulkan
     SUBDIR += vapoursynth-waifu2x-w2xc
     SUBDIR += variety
     SUBDIR += vcg

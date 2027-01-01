@@ -5,6 +5,150 @@ they are unavoidable.
 You should get into the habit of checking this file for changes each time
 you update your ports collection, before attempting any port upgrades.
 
+20261230:
+  AFFECTS: users of mail/vpopmail and mail/qmailadmin
+  AUTHOR: joneum@FreeBSD.org
+
+  vpopmail 5.7.2 stores passwords as SHA-512 by default.  With MySQL or
+  PostgreSQL, widen the password column before you upgrade, otherwise
+  users may no longer be able to log in:
+
+    MySQL:       ALTER TABLE vpopmail MODIFY pw_passwd VARCHAR(128);
+    PostgreSQL:  ALTER TABLE vpopmail
+                   ALTER COLUMN pw_passwd TYPE varchar(128);
+
+  PostgreSQL connection settings are now read from
+  /usr/local/vpopmail/etc/vpopmail.pgsql.
+
+  qmailadmin 1.3.0 requires HTTPS.
+
+  For further database changes see
+  /usr/local/vpopmail/doc/UPGRADE.md.
+
+20261228:
+  AFFECTS: users of security/openssh-portable
+  AUTHOR: bdrewery@FreeBSD.org
+
+  OpenSSH has moved LDNS support to "experimental". The port's LDNS option
+  has been renamed to LDNS_EXPERIMENTAL and is no longer enabled by default.
+  Saved settings for the old option are ignored.
+
+  Disabling LDNS does not by itself make "VerifyHostKeyDNS yes" safe.  The
+  default is "no"; if you have not changed it, no action is needed.
+
+  If you use "VerifyHostKeyDNS yes", with or without LDNS:
+
+  - Run a validating resolver on the same machine.  If you do not already
+    have one, local-unbound(8) also sets up /etc/resolv.conf:
+
+      # sysrc local_unbound_enable=YES
+      # service local_unbound start
+
+  - Make sure /etc/resolv.conf lists only the local resolver:
+
+      nameserver 127.0.0.1
+      options edns0
+
+  Otherwise use "VerifyHostKeyDNS ask" or leave it off.
+
+20261224:
+  AFFECTS: users of security/openbao
+  AUTHOR: jsi@jules.de
+
+  OpenBao has been updated to 2.7.4. Version 2.7.0 removed the following
+  features from the bao binary:
+
+  - The "file" storage backend. A server that uses it no longer starts.
+    Before you start the new version, stop the server, back up the data
+    directory and migrate it to "pebbledb" (or "raft") with
+    "bao operator migrate". The migrate command of 2.7.x can still read
+    the "file" backend. Example configuration (adjust the paths):
+
+      storage_source "file" {
+        path = "/var/db/openbao/file"
+      }
+      storage_destination "pebbledb" {
+        path = "/var/db/openbao/pebbledb"
+      }
+
+    Then change the "storage" stanza in /usr/local/etc/openbao.hcl to
+    the new backend.
+
+  - The built-in LDAP, Kerberos and RADIUS auth methods, the LDAP secrets
+    engine and the pkcs11, alicloudkms, awskms, azurekeyvault, gcpckms
+    and ocikms seals. These are now available as external plugins from
+    https://github.com/openbao/openbao-plugins.
+
+  See https://github.com/openbao/openbao/releases/tag/v2.7.0 for all
+  changes.
+
+20261215:
+  AFFECTS: users of sysutils/anvil
+  AUTHOR: dvl@FreeBSD.org
+
+  anvil 0.0.21 changes the sudoers rules that cert-puller needs.
+  cert-puller now installs certificates with install(1) as root:wheel,
+  mode 0644, instead of with cp -a, which left them owned by anvil:anvil.
+  The old "/bin/cp -a ..." sudoers rules no longer match.
+
+  Until sudoers is updated, every certificate install fails with a FATAL
+  message. The installed certificates stay in place and no services are
+  restarted, but renewed certificates are not installed, and the old
+  ones will eventually expire.
+
+  After upgrading, and before the next cron run of cert-puller, print the
+  new rules:
+
+    # sudo -u anvil cert-puller -s
+
+  In your sudoers file for anvil, replace each "/bin/cp -a ..." line with
+  the matching "/usr/bin/install -o root -g wheel -m 0644 ..." line. The
+  mv and service lines are unchanged.
+
+  Certificates already installed stay anvil:anvil until each one is next
+  renewed; chown them to root:wheel to fix them now. See "Upgrading" in
+  https://github.com/dlangille/anvil/blob/main/README.md
+
+20261208:
+  AFFECTS: users of www/remark42
+  AUTHOR: delphij@FreeBSD.org
+
+  remark42 has been updated to 1.19.0, which has incompatible changes.
+  Back up your data (service remark backup) and read the upstream
+  upgrade notes before restarting the service:
+
+    https://github.com/umputun/remark42/releases/tag/v1.19.0
+
+  Most notably, comments with links are now held for admin approval by
+  default (set remark_premoderation="none" to keep the old behaviour),
+  and email sign-in and notifications are disabled unless
+  remark_auth_email_from and remark_notify_email_from are set.
+
+  The rc script now stores a generated secret in /var/db/remark42/secret
+  when remark_secret is unset, instead of making a new one on every start.
+
+20261206:
+  AFFECTS: users of net/xrdp
+  AUTHOR: meta@FreeBSD.org
+
+  xrdp no longer supports running xrdp daemon process with root privileges
+  as of 0.10.7 to enhance security.
+
+  When upgrading from xrdp prior to 0.10.7, please review the following
+  settings (uncomment if they are commented out) to ensure xrdp runs with
+  non-root privileges (the _xrdp user and group are created by this package).
+
+  In xrdp.ini (see also xrdp.ini.sample):
+    runtime_user=_xrdp
+    runtime_group=_xrdp
+
+  In sesman.ini (see also sesman.ini.sample):
+    SessionSockdirGroup=_xrdp
+
+  If you use your own key and certificate, make them readable by runtime_group
+  as well. There is a also script, %%PREFIX%%/share/xrdp/xrdp-chkpriv, that
+  shows you what needs to be changed.
+
 20261127:
   AFFECTS: users of mail/mutt
   AUTHOR: dereks@lifeofadishwasher.com

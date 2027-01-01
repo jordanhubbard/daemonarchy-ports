@@ -1,13 +1,18 @@
 PORTNAME=	emacs
 DISTVERSION=	31.1
-PORTREVISION=	5
+PORTREVISION=	10
 PORTEPOCH=	3
 CATEGORIES=	editors
 MASTER_SITES=	GNU
 
 PATCH_SITES=	https://github.com/emacs-mirror/emacs/commit/
 PATCHFILES=	205ae0b0583dbfe09e258164adbc49e130645221.patch?full_index=1:-p1 \
-		5bf385dad6e5a2c2a9584252b99484cdbfeae66b.patch?full_index=1:-p1
+		5bf385dad6e5a2c2a9584252b99484cdbfeae66b.patch?full_index=1:-p1 \
+		084d9a516f3709a2384902f51d9c580a1fa314e5.patch?full_index=1:-p1 \
+		4d338b3cbc6bd4c842c3095addd02873373eac58.patch?full_index=1:-p1 \
+		f1fee8291127b090046e3c2f3b442ecd15334ae8.patch?full_index=1:-p1 \
+		25a99b0a22335e7b66263a0fb64f353e4dbb1b8e.patch?full_index=1:-p1
+
 .if ${FLAVOR:U} == canna
 PATCH_SITES+=	https://www.gentei.org/~yuuji/software/emacs31canna/:canna
 PATCHFILES+=	emacs31.1canna-20260824.diff.gz:-p1:canna
@@ -47,10 +52,6 @@ CONFIGURE_ARGS=		--disable-build-details \
 			--without-selinux
 .if ${FLAVOR:U} == canna
 CONFIGURE_ARGS+=	--with-canna
-# isearch-ext.el is a file that comes with the canna patch.  Native compiling it
-# during bootstrap creates the native-lisp directory early on in the build, and
-# that causes AOT to be silently skipped.
-MAKE_ARGS+=		BYTE_COMPILE_EXTRA_FLAGS="--eval '(setq native-comp-bootstrap-deny-list (list \"isearch-ext\"))'"
 .elif ${FLAVOR:U} == nox
 CONFIGURE_ARGS+=	--with-sound=no \
 			--with-x-toolkit=no \
@@ -81,6 +82,11 @@ CONFIGURE_ARGS+=	--with-x
 .endif
 # See r468320 to determine if/when the next line can be removed
 CONFIGURE_ENV=		ac_cv_header_sys_sysinfo_h=no
+# Patching .el files causes them to be native compiled at the bootstrap stage,
+# which creates the native-lisp directory.  This in turn causes AOT to be
+# silently skipped.  Only byte-compile them then, so the AOT pass native
+# compiles everything later.
+MAKE_ARGS+=		BYTE_COMPILE_EXTRA_FLAGS="--eval '(setq native-comp-bootstrap-deny-list (list \".\"))'"
 
 CONFLICTS_INSTALL=	emacs-devel emacs-devel-nox
 
@@ -319,6 +325,14 @@ post-install-MAILUTILS-on:
 post-install-NATIVECOMP-on:
 	@(cd ${WRKSRC} && ${FIND} native-lisp -type f | ${SED} -e 's,^,lib/emacs/${DISTVERSION}/,') >> ${TMPPLIST}
 	@${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION}/native-lisp/ -name '*.eln*' -exec ${STRIP_CMD} {} +
+	@${TEST} $$(${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION}/native-lisp -name '*.eln' | wc -l) -ge 1500 || \
+		(${ECHO_MSG} "===> AOT native compilation was skipped"; ${FALSE})
+# site-start.el relies on these internals to load ports' elisp as native code; fail if they have disappeared
+	@${WRKSRC}/src/emacs -Q --batch --eval "(unless (and \
+		(boundp 'comp-eln-to-el-h) \
+		(boundp 'comp-deferred-pending-h) \
+		(fboundp 'native--compile-async)) (kill-emacs 1))" || \
+		(${ECHO_MSG} "===> site-start.el: native compilation internals have changed"; ${FALSE})
 
 post-install-SOURCES-on:
 	@${MKDIR} ${STAGEDIR}${DATADIR}/${DISTVERSION}/src

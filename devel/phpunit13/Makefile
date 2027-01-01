@@ -1,6 +1,5 @@
 PORTNAME=	phpunit
-PORTVERSION=	13.4.7
-PORTREVISION=	1
+PORTVERSION=	13.5.6
 CATEGORIES=	devel www
 MASTER_SITES=	https://phar.phpunit.de/
 PKGNAMESUFFIX=	13${PHP_PKGNAMESUFFIX}
@@ -16,7 +15,7 @@ LICENSE=	BSD3CLAUSE
 USES=		cpe php:flavors
 USE_PHP=	ctype dom mbstring phar tokenizer xml xmlwriter
 
-IGNORE_WITH_PHP=82 83
+IGNORE_WITH_PHP=83
 NO_ARCH=	yes
 NO_BUILD=	yes
 

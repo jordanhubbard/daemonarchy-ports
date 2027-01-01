@@ -1,6 +1,7 @@
 PORTNAME=	powershell
 DISTVERSIONPREFIX=v
-DISTVERSION=	7.6.9
+DISTVERSION=	7.6.10
+PORTREVISION=	1
 CATEGORIES=	shells
 
 MAINTAINER=	arrowd@FreeBSD.org
@@ -11,15 +12,13 @@ LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 BUILD_DEPENDS=	dotnet>=${DOTNET_VER}:lang/dotnet
-LIB_DEPENDS=	libbrotlienc.so:archivers/brotli \
-		libinotify.so:devel/libinotify \
-		libunwind.so:devel/libunwind
+LIB_DEPENDS=	libunwind.so.11:devel/libunwind-devel
 RUN_DEPENDS=	dotnet:lang/dotnet-host \
 		terminfo-db>0:misc/terminfo-db \
 		${LOCALBASE}/lib/powershell/libpsl-native.so:shells/libpowershell-native \
 		${LOCALBASE}/lib/libicuuc.so:devel/icu
 
-USES=		cpe gssapi:mit ssl:run
+USES=		cpe gssapi:mit inotify ssl:run
 
 CPE_VENDOR=	microsoft
 
@@ -27,8 +26,8 @@ USE_GITHUB=	yes
 GH_ACCOUNT=	PowerShell
 GH_PROJECT=	PowerShell
 
-DOTNET_VER=	10.0.14
-DOTNET_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/}
+DOTNET_VER=	10.0.15
+DOTNET_ARCH=	${ARCH:S/amd64/x64/:S/aarch64/arm64/:S/powerpc64le/ppc64le/}
 
 NUGET_GROUPS=	NUGET PWSH
 NUGET_NUPKGS=	DotNetAnalyzers.DocumentationAnalyzers:1.0.0-beta.59 \
@@ -149,6 +148,14 @@ PWSH_MOD_EXTRACT_ARGS=	-x "\[Content_Types\].xml" \
 
 DOTNET_CMD=	${SETENV} HOME=${WRKDIR} ${LOCALBASE}/bin/dotnet
 
+.include <bsd.port.options.mk>
+
+.if ${ARCH} == powerpc64le
+PLIST_SUB+=	CORECLR="@comment " MONO=
+.else
+PLIST_SUB+=	CORECLR= MONO="@comment "
+.endif
+
 post-extract:
 	${MKDIR} ${WRKSRC}/src/Microsoft.PowerShell.SDK/obj
 	${CP} ${FILESDIR}/Microsoft.PowerShell.SDK.csproj.TypeCatalog.targets \
@@ -160,7 +167,7 @@ post-patch:
 		${WRKSRC}/nuget.config
 	${REINPLACE_CMD} -e 's|%%PORTVERSION%%|${PORTVERSION}|' \
 		${WRKSRC}/PowerShell.Common.props
-	${REINPLACE_CMD} -e 's|10.0.403|10.0.114|' ${WRKSRC}/global.json
+	${REINPLACE_CMD} -e 's|10.0.404|10.0.115|' ${WRKSRC}/global.json
 
 do-build:
 	cd ${WRKSRC}/src/ResGen && \

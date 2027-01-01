@@ -1,5 +1,5 @@
 PORTNAME=	zabbix8
-DISTVERSION=	8.0.0
+DISTVERSION=	8.0.1
 PORTREVISION?=	0
 CATEGORIES=	net-mgmt
 MASTER_SITES=	https://cdn.zabbix.com/zabbix/sources/stable/${DISTVERSION:R}/
@@ -177,6 +177,15 @@ USES+=		java
 JAVA_VERSION=	11+
 .endif
 
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-agent || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-frontend || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-java || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-proxy || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-server
+USES+=		cpe
+CPE_PRODUCT=	zabbix
+.endif
+
 .include <bsd.port.pre.mk>
 
 post-patch:
@@ -260,6 +269,15 @@ post-install:
 .endif
 
 .else # frontend
+.if ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-agent || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-frontend || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-java || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-proxy || \
+    ${.CURDIR:H:T}/${.CURDIR:T} == net-mgmt/zabbix8-server
+USES+=		cpe
+CPE_PRODUCT=	zabbix
+.endif
+
 .include <bsd.port.pre.mk>
 .endif
 

@@ -1,4 +1,7 @@
 EFI framebuffer reservation on FreeBSD
+
+Upstream drm-kmod carries this change as of drm_v6.12.110_3, so the port no
+longer patches it in. The test below still applies to the upstream helper.
 =====================================
 
 vt(efifb) can keep drawing until drmfb attaches. The firmware framebuffer may

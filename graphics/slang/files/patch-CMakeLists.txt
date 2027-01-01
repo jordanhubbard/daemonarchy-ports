@@ -1,0 +1,31 @@
+--- CMakeLists.txt.orig	2026-12-18 05:22:40 UTC
++++ CMakeLists.txt
+@@ -80,6 +80,8 @@ include(CheckSecureCRT)
+ include(FetchedSharedLibrary)
+ include(CheckSecureCRT)
+ 
++include(FindPkgConfig)
++
+ #
+ # Options
+ #
+@@ -638,6 +640,7 @@ find_package(Threads REQUIRED)
+ #
+ 
+ find_package(Threads REQUIRED)
++find_package(cmark REQUIRED)
+ 
+ if(${SLANG_USE_SYSTEM_UNORDERED_DENSE})
+     find_package(unordered_dense CONFIG QUIET)
+@@ -648,10 +651,7 @@ if(${SLANG_USE_SYSTEM_MINIZ})
+ endif()
+ 
+ if(${SLANG_USE_SYSTEM_MINIZ})
+-    find_package(miniz REQUIRED)
+-    if(NOT TARGET miniz)
+-        add_library(miniz ALIAS miniz::miniz)
+-    endif()
++    pkg_check_modules(%%LOCALBASE%% REQUIRED miniz)
+ endif()
+ 
+ if(${SLANG_USE_SYSTEM_LZ4})

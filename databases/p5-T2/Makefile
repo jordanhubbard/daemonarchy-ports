@@ -10,14 +10,13 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Object Relational mapping system
 WWW=		https://metacpan.org/release/SAMV/T2-0.10
 
-LICENSE=	ART10 GPLv2
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-Class-Tangram>=0:devel/p5-Class-Tangram \
-		p5-DBI>=0:databases/p5-DBI \
-		p5-Set-Object>=0:devel/p5-Set-Object \
-		p5-Tangram>=0:databases/p5-Tangram
+BUILD_RUN_DEPENDS=	p5-Class-Tangram>=0:devel/p5-Class-Tangram \
+			p5-DBI>=0:databases/p5-DBI \
+			p5-Set-Object>=0:devel/p5-Set-Object \
+			p5-Tangram>=0:databases/p5-Tangram
 
 USES=		perl5
 USE_PERL5=	configure

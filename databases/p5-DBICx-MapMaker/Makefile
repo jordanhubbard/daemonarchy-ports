@@ -10,17 +10,17 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	Perl 5 module to automatically create a DBIx::Class mapping table
 WWW=		https://metacpan.org/release/DBICx-MapMaker
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-RUN_DEPENDS=	p5-Moose>=0.39:devel/p5-Moose
-BUILD_DEPENDS=	p5-DBIx-Class>=0.07003:databases/p5-DBIx-Class \
-		p5-DBICx-TestDatabase>=0.02:databases/p5-DBICx-TestDatabase \
-		p5-Moose>=0.39:devel/p5-Moose
+BUILD_RUN_DEPENDS=	p5-Moose>=0.39:devel/p5-Moose
+BUILD_DEPENDS=		p5-DBICx-TestDatabase>=0.02:databases/p5-DBICx-TestDatabase \
+			p5-DBIx-Class>=0.07003:databases/p5-DBIx-Class
 
-NO_ARCH=	yes
 USES=		perl5
 USE_PERL5=	configure
+
+NO_ARCH=	yes
 
 .include <bsd.port.mk>

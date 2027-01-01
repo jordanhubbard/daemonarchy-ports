@@ -48,7 +48,6 @@
     SUBDIR += hlextract
     SUBDIR += innoextract
     SUBDIR += javatar
-    SUBDIR += kf5-karchive
     SUBDIR += kf6-karchive
     SUBDIR += kzip
     SUBDIR += laszip
@@ -93,6 +92,7 @@
     SUBDIR += makeself
     SUBDIR += mar
     SUBDIR += maxcso
+    SUBDIR += miniz
     SUBDIR += minizip
     SUBDIR += minizip-ng
     SUBDIR += mscompress
@@ -165,10 +165,6 @@
     SUBDIR += php-lz4
     SUBDIR += php-snappy
     SUBDIR += php-zstd
-    SUBDIR += php82-bz2
-    SUBDIR += php82-phar
-    SUBDIR += php82-zip
-    SUBDIR += php82-zlib
     SUBDIR += php83-bz2
     SUBDIR += php83-phar
     SUBDIR += php83-zip
@@ -220,6 +216,7 @@
     SUBDIR += py-pyppmd
     SUBDIR += py-python-lhafile
     SUBDIR += py-python-lzo
+    SUBDIR += py-python-neo-lzf
     SUBDIR += py-python-rpm-packaging
     SUBDIR += py-pyunpack
     SUBDIR += py-pyzstd

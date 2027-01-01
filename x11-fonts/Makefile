@@ -190,6 +190,7 @@
     SUBDIR += linux-rl9-fontconfig
     SUBDIR += linuxlibertine
     SUBDIR += linuxlibertine-g
+    SUBDIR += literata
     SUBDIR += lohit
     SUBDIR += manrope
     SUBDIR += manu-gothica
@@ -359,7 +360,6 @@
     SUBDIR += oxygen-fonts
     SUBDIR += p5-Font-AFM
     SUBDIR += p5-Font-TTF
-    SUBDIR += p5-Font-TTFMetrics
     SUBDIR += p5-type1inst
     SUBDIR += padauk
     SUBDIR += paratype
@@ -444,5 +444,6 @@
     SUBDIR += xorg-fonts-miscbitmaps
     SUBDIR += xorg-fonts-truetype
     SUBDIR += xorg-fonts-type1
+    SUBDIR += young-serif
 
 .include <bsd.port.subdir.mk>

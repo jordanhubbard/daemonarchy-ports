@@ -1,6 +1,6 @@
 PORTNAME=	lean-ctx
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.12.7
+DISTVERSION=	3.12.32
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -104,7 +104,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		const-oid-0.10.2 \
 		constant_time_eq-0.4.2 \
 		constant_time_eq-0.6.1 \
-		cookie-0.18.2 \
+		cookie-0.18.3 \
 		cookie_store-0.22.0 \
 		core-foundation-0.9.4 \
 		core-foundation-0.10.1 \
@@ -147,7 +147,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		dunce-1.0.5 \
 		dyn-clone-1.0.20 \
 		ecb-0.1.2 \
-		ecdsa-0.17.0 \
+		ecdsa-0.17.1 \
 		ed25519-2.2.3 \
 		ed25519-dalek-2.2.0 \
 		either-1.17.0 \
@@ -319,7 +319,7 @@ CARGO_CRATES=	adler2-2.0.1 \
 		pbkdf2-0.13.0 \
 		pdf-extract-0.12.0 \
 		percent-encoding-2.3.2 \
-		pin-project-lite-0.2.17 \
+		pin-project-lite-0.2.19 \
 		pkcs8-0.10.2 \
 		pkcs8-0.11.0 \
 		pkg-config-0.3.33 \
@@ -401,11 +401,11 @@ CARGO_CRATES=	adler2-2.0.1 \
 		security-framework-3.7.0 \
 		security-framework-sys-2.17.0 \
 		semver-1.0.28 \
-		serde-1.0.229 \
-		serde_core-1.0.229 \
-		serde_derive-1.0.229 \
+		serde-1.0.230 \
+		serde_core-1.0.230 \
+		serde_derive-1.0.230 \
 		serde_derive_internals-0.30.0 \
-		serde_json-1.0.151 \
+		serde_json-1.0.157 \
 		serde_path_to_error-0.1.20 \
 		serde_repr-0.1.21 \
 		serde_spanned-1.1.1 \

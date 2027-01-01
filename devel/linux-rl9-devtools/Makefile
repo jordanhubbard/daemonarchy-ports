@@ -8,10 +8,14 @@ WWW=		https://gcc.gnu.org/
 
 # LICENSE=	Various GNU
 
-USES=		linux:rl9
+USES=		cpe linux:rl9
 USE_LDCONFIG=	yes
 USE_LINUX=	elfutils-libs
 USE_LINUX_RPM=	yes
+CPE_VENDOR=	gnu
+CPE_PRODUCT=	gcc
+CPE_TARGET_SW=	linux
+CPE_VERSION=	${GCCVERSION:C/-.*//}
 WANT_LINUX32=	yes
 
 QA_ENV+=		USESLIBTOOL=no
@@ -39,6 +43,7 @@ LIB_DISTNAMES=	binutils-devel-${BUVERSION} \
 LIB_DISTNAMES_aarch64=	k/kernel-headers-${KERNELVERSION}
 LIB_DISTNAMES_amd64=	g/glibc-headers-${GLIBCVERSION} \
 			k/kernel-headers-${KERNELVERSION}
+LIB_DISTNAMES_powerpc64le=	k/kernel-headers-${KERNELVERSION}
 
 SRC_DISTFILES=	binutils-${BUVERSION}${SRC_SUFX}:SOURCE \
 		glibc-${GLIBCVERSION}${SRC_SUFX}:SOURCE \
@@ -66,6 +71,9 @@ post-install:
 .if ${ARCH} == aarch64
 	${LN} -sfh ../../../../lib64/libgcc_s.so.1 \
 	${STAGEDIR}${PREFIX}/usr/lib/gcc/aarch64-redhat-linux/11/libgcc_s.so
+.elif ${ARCH} == powerpc64le
+	${LN} -sfh ../../../../lib64/libgcc_s.so.1 \
+	${STAGEDIR}${PREFIX}/usr/lib/gcc/ppc64le-redhat-linux/11/libgcc_s.so
 .elif ${ARCH} == amd64
 	${LN} -sfh ../../../../lib64/libgcc_s.so.1 \
 	${STAGEDIR}${PREFIX}/usr/lib/gcc/x86_64-redhat-linux/11/libgcc_s.so

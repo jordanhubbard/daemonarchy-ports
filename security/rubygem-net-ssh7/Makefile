@@ -1,5 +1,5 @@
 PORTNAME=	net-ssh
-PORTVERSION=	7.3.10
+PORTVERSION=	7.3.11
 CATEGORIES=	security rubygems
 MASTER_SITES=	RG
 PKGNAMESUFFIX=	7
@@ -13,7 +13,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
 RUN_DEPENDS=	rubygem-logger>=0:devel/rubygem-logger
 
-USES=		gem shebangfix
+USES=		cpe gem shebangfix
+CPE_TARGET_SW=	ruby
 
 NO_ARCH=	yes
 

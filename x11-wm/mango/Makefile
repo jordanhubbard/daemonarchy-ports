@@ -1,5 +1,5 @@
 PORTNAME=	mango
-DISTVERSION=	0.19.3
+DISTVERSION=	0.19.22
 PORTREVISION=	0
 CATEGORIES=	x11-wm
 
@@ -7,7 +7,7 @@ MAINTAINER=	nivit@FreeBSD.org
 COMMENT=	Lightweight, high-performance Wayland compositor built on dwl
 WWW=		https://mangowm.github.io/
 
-LICENSE=	GPLv3
+LICENSE=	GPL-3.0-only
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	evdev-proto>=5.8:devel/evdev-proto \
@@ -28,9 +28,10 @@ LIB_DEPENDS=	libcjson.so:devel/libcjson \
 RUN_DEPENDS=	hwdata>=0.399:misc/hwdata \
 		Xwayland:x11-servers/xwayland
 
-USES=		gnome meson pkgconfig xorg
+USES=		gl gnome meson pkgconfig xorg
 USE_GITHUB=	yes
 GH_ACCOUNT=	mangowm
+USE_GL=		glesv2
 USE_GNOME=	cairo glib20 pango
 USE_XORG=	xcb
 

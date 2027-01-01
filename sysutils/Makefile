@@ -29,6 +29,7 @@
     SUBDIR += aird
     SUBDIR += alloy
     SUBDIR += am-utils
+    SUBDIR += amazon-cloudwatch-agent
     SUBDIR += amazon-ssm-agent
     SUBDIR += amazon-ssm-plugin
     SUBDIR += amdmsrtweaker
@@ -77,6 +78,7 @@
     SUBDIR += autorestic
     SUBDIR += awslim
     SUBDIR += azure-agent
+    SUBDIR += azure-pipelines-agent
     SUBDIR += b2sum
     SUBDIR += b3sum
     SUBDIR += b43-fwcutter
@@ -107,7 +109,9 @@
     SUBDIR += bareos24-client
     SUBDIR += bareos24-server
     SUBDIR += bareos24-traymonitor
-    SUBDIR += barrier
+    SUBDIR += bareos25-client
+    SUBDIR += bareos25-server
+    SUBDIR += bareos25-traymonitor
     SUBDIR += bashtop
     SUBDIR += bastille
     SUBDIR += batmon
@@ -117,18 +121,16 @@
     SUBDIR += bchunk
     SUBDIR += beadm
     SUBDIR += beats8
-    SUBDIR += beats91
-    SUBDIR += beats92
-    SUBDIR += beats93
     SUBDIR += beats94
     SUBDIR += beats95
+    SUBDIR += beats96
+    SUBDIR += beszel
     SUBDIR += bfs
     SUBDIR += bhyve-firmware
     SUBDIR += bhyve-rc
     SUBDIR += bhyvemgr
     SUBDIR += bhyvemgrd
     SUBDIR += bin
-    SUBDIR += biosfont
     SUBDIR += bkpupsd
     SUBDIR += bksh
     SUBDIR += bkt
@@ -385,7 +387,6 @@
     SUBDIR += evhz
     SUBDIR += evisum
     SUBDIR += evtviewer
-    SUBDIR += exa
     SUBDIR += extipl
     SUBDIR += extrace-freebsd
     SUBDIR += eza
@@ -430,13 +431,13 @@
     SUBDIR += flog
     SUBDIR += flowgger
     SUBDIR += fluent-bit
+    SUBDIR += flyctl
     SUBDIR += fonteditfs
     SUBDIR += foremost
     SUBDIR += fortunelock
     SUBDIR += fpart
     SUBDIR += framework-system
     SUBDIR += framework-tool-tui
-    SUBDIR += frand
     SUBDIR += freebsd-bsdlabel
     SUBDIR += freebsd-fdisk
     SUBDIR += freebsd-rustdate
@@ -597,7 +598,6 @@
     SUBDIR += ipsc
     SUBDIR += isc-cron
     SUBDIR += isomaster
-    SUBDIR += istio
     SUBDIR += jadm
     SUBDIR += jail-primer
     SUBDIR += jail_exporter
@@ -634,8 +634,6 @@
     SUBDIR += kdialog
     SUBDIR += keyboard-daemon
     SUBDIR += keyd
-    SUBDIR += kf5-baloo
-    SUBDIR += kf5-kwallet
     SUBDIR += kf6-baloo
     SUBDIR += kf6-kuserfeedback
     SUBDIR += kf6-kwallet
@@ -682,7 +680,6 @@
     SUBDIR += libmbus
     SUBDIR += libptytty
     SUBDIR += libsunacl
-    SUBDIR += libsysstat
     SUBDIR += libsysstat-qt6
     SUBDIR += libtpms
     SUBDIR += libtree
@@ -709,11 +706,9 @@
     SUBDIR += logrotate
     SUBDIR += logstalgia
     SUBDIR += logstash8
-    SUBDIR += logstash91
-    SUBDIR += logstash92
-    SUBDIR += logstash93
     SUBDIR += logstash94
     SUBDIR += logstash95
+    SUBDIR += logstash96
     SUBDIR += logtool
     SUBDIR += logwatch
     SUBDIR += loki
@@ -736,7 +731,6 @@
     SUBDIR += lxqt-policykit
     SUBDIR += lxqt-powermanagement
     SUBDIR += lxqt-qt6plugin
-    SUBDIR += lxqt-qtplugin
     SUBDIR += lxsplit
     SUBDIR += lxtask
     SUBDIR += lxterminal
@@ -1012,8 +1006,6 @@
     SUBDIR += pfstat
     SUBDIR += pftables
     SUBDIR += pftop
-    SUBDIR += php82-fileinfo
-    SUBDIR += php82-posix
     SUBDIR += php83-fileinfo
     SUBDIR += php83-posix
     SUBDIR += php84-fileinfo
@@ -1074,6 +1066,7 @@
     SUBDIR += powermon
     SUBDIR += pp
     SUBDIR += prips
+    SUBDIR += proc-cli
     SUBDIR += procenv
     SUBDIR += process-viewer
     SUBDIR += procmap
@@ -1163,6 +1156,7 @@
     SUBDIR += py-puremagic
     SUBDIR += py-py-consul
     SUBDIR += py-py-cpuinfo2
+    SUBDIR += py-pySMART
     SUBDIR += py-pyinfra
     SUBDIR += py-python-bareos
     SUBDIR += py-python-consul
@@ -1190,6 +1184,7 @@
     SUBDIR += py-tmuxp
     SUBDIR += py-truenas-api-client
     SUBDIR += py-uptime
+    SUBDIR += py-zettarepl
     SUBDIR += py-zfsstat
     SUBDIR += qchroot
     SUBDIR += qdirstat
@@ -1337,7 +1332,6 @@
     SUBDIR += rubygem-sys-cpu
     SUBDIR += rubygem-sys-filesystem
     SUBDIR += rubygem-sys-filesystem-gitlab
-    SUBDIR += rubygem-sys-filesystem14
     SUBDIR += rubygem-sys-host
     SUBDIR += rubygem-sys-proctable
     SUBDIR += rubygem-sys-uname
@@ -1421,6 +1415,7 @@
     SUBDIR += signon-plugin-oauth2
     SUBDIR += signon-ui
     SUBDIR += signond
+    SUBDIR += sigu
     SUBDIR += simplesnap
     SUBDIR += sispmctl
     SUBDIR += skopeo
@@ -1505,6 +1500,7 @@
     SUBDIR += testdisk
     SUBDIR += tflint
     SUBDIR += thefish
+    SUBDIR += thunar-disk-usage-plugin
     SUBDIR += tiempo
     SUBDIR += timelimit
     SUBDIR += timemon
@@ -1617,6 +1613,7 @@
     SUBDIR += u-boot-starfive-visionfive2
     SUBDIR += u-boot-tools
     SUBDIR += u-boot-wandboard
+    SUBDIR += u8hd
     SUBDIR += ua
     SUBDIR += ucored
     SUBDIR += ucspi-ipc
@@ -1660,6 +1657,7 @@
     SUBDIR += vbetool
     SUBDIR += vchanger
     SUBDIR += vcp
+    SUBDIR += vector
     SUBDIR += viddy
     SUBDIR += videogen
     SUBDIR += vii
@@ -1754,7 +1752,6 @@
     SUBDIR += yazi
     SUBDIR += ytop
     SUBDIR += z
-    SUBDIR += zbackup
     SUBDIR += zeitgeist
     SUBDIR += zellij
     SUBDIR += zelta
@@ -1765,6 +1762,7 @@
     SUBDIR += zfs-set
     SUBDIR += zidrav
     SUBDIR += zli
+    SUBDIR += zmx
     SUBDIR += znapzend
     SUBDIR += zogftw
     SUBDIR += zot

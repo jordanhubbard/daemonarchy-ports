@@ -52,7 +52,6 @@
     SUBDIR += amberfish
     SUBDIR += angle-grinder
     SUBDIR += ansifilter
-    SUBDIR += antiword
     SUBDIR += apache-commons-csv
     SUBDIR += apache-poi
     SUBDIR += apache-solr
@@ -139,6 +138,7 @@
     SUBDIR += cy-hunspell
     SUBDIR += da-aspell
     SUBDIR += dadadodo
+    SUBDIR += dart-sass
     SUBDIR += dasel
     SUBDIR += datamash
     SUBDIR += db2latex
@@ -187,6 +187,7 @@
     SUBDIR += elasticsearch8
     SUBDIR += elasticsearch94
     SUBDIR += elasticsearch95
+    SUBDIR += elasticsearch96
     SUBDIR += en-aspell
     SUBDIR += en-hunspell
     SUBDIR += en-mythes
@@ -207,7 +208,6 @@
     SUBDIR += fa-aspell
     SUBDIR += fblog
     SUBDIR += fcitx-m17n
-    SUBDIR += fcitx-qt5
     SUBDIR += fcitx-table-other
     SUBDIR += fcitx5
     SUBDIR += fcitx5-afrim
@@ -359,19 +359,13 @@
     SUBDIR += jtc
     SUBDIR += kdiff3
     SUBDIR += kepubify
-    SUBDIR += kf5-kcodecs
-    SUBDIR += kf5-sonnet
-    SUBDIR += kf5-syntax-highlighting
     SUBDIR += kf6-kcodecs
     SUBDIR += kf6-sonnet
     SUBDIR += kf6-syntax-highlighting
     SUBDIR += kibana8
-    SUBDIR += kibana91
-    SUBDIR += kibana92
-    SUBDIR += kibana93
     SUBDIR += kibana94
     SUBDIR += kibana95
-    SUBDIR += kiss-templates
+    SUBDIR += kibana96
     SUBDIR += kmfl-european-latin
     SUBDIR += kmfl-khmer
     SUBDIR += kmfl-sil-ezra
@@ -384,7 +378,6 @@
     SUBDIR += kn-aspell
     SUBDIR += kompare
     SUBDIR += krep
-    SUBDIR += kreport
     SUBDIR += ku-aspell
     SUBDIR += ky-aspell
     SUBDIR += l2a
@@ -414,7 +407,6 @@
     SUBDIR += libixion
     SUBDIR += libjcat
     SUBDIR += libkmfl
-    SUBDIR += libkolabxml
     SUBDIR += libkomparediff2
     SUBDIR += liblrdf
     SUBDIR += libmrss
@@ -498,6 +490,7 @@
     SUBDIR += mathml-xsd
     SUBDIR += md2roff
     SUBDIR += md4c
+    SUBDIR += md4qt
     SUBDIR += mdbook
     SUBDIR += mdbook-linkcheck
     SUBDIR += mdbook-mermaid
@@ -554,9 +547,6 @@
     SUBDIR += opensearch-dashboards
     SUBDIR += opensearch-dashboards219
     SUBDIR += opensearch13
-    SUBDIR += opensearch210
-    SUBDIR += opensearch213
-    SUBDIR += opensearch216
     SUBDIR += opensearch219
     SUBDIR += opensp
     SUBDIR += openvanilla-framework
@@ -977,6 +967,7 @@
     SUBDIR += p5-Text-Locus
     SUBDIR += p5-Text-Lorem
     SUBDIR += p5-Text-Markdown
+    SUBDIR += p5-Text-Markdown-Discount
     SUBDIR += p5-Text-MarkdownTable
     SUBDIR += p5-Text-Match-FastAlternatives
     SUBDIR += p5-Text-Metaphone
@@ -1296,15 +1287,6 @@
     SUBDIR += peg
     SUBDIR += perl2html
     SUBDIR += php-pspell
-    SUBDIR += php82-ctype
-    SUBDIR += php82-dom
-    SUBDIR += php82-enchant
-    SUBDIR += php82-pspell
-    SUBDIR += php82-simplexml
-    SUBDIR += php82-xml
-    SUBDIR += php82-xmlreader
-    SUBDIR += php82-xmlwriter
-    SUBDIR += php82-xsl
     SUBDIR += php83-ctype
     SUBDIR += php83-dom
     SUBDIR += php83-enchant
@@ -1476,6 +1458,7 @@
     SUBDIR += py-flor
     SUBDIR += py-fluent.syntax
     SUBDIR += py-ftfy
+    SUBDIR += py-frostwork
     SUBDIR += py-furo
     SUBDIR += py-gambit-elasticsearch
     SUBDIR += py-genshi
@@ -1483,7 +1466,6 @@
     SUBDIR += py-gi-docgen
     SUBDIR += py-gladtex
     SUBDIR += py-graphemeu
-    SUBDIR += py-grep-ast
     SUBDIR += py-griffe
     SUBDIR += py-griffecli
     SUBDIR += py-griffelib
@@ -1558,6 +1540,7 @@
     SUBDIR += py-mdx_wikilink_plus
     SUBDIR += py-meilisearch
     SUBDIR += py-merge3
+    SUBDIR += py-meteorjson
     SUBDIR += py-mf2py
     SUBDIR += py-mike
     SUBDIR += py-misaka
@@ -1578,11 +1561,9 @@
     SUBDIR += py-mkdocs-nature
     SUBDIR += py-mkdocs-redirects
     SUBDIR += py-mkdocs-rss-plugin
-    SUBDIR += py-mkdocs-simple-hooks
     SUBDIR += py-mkdocstrings
     SUBDIR += py-mkdocstrings-crystal
     SUBDIR += py-mkdocstrings-python
-    SUBDIR += py-mkdocstrings-python-legacy
     SUBDIR += py-morse3
     SUBDIR += py-multimark
     SUBDIR += py-mwparserfromhell
@@ -1679,7 +1660,6 @@
     SUBDIR += py-python-ulid2
     SUBDIR += py-python-xmp-toolkit
     SUBDIR += py-pytidylib
-    SUBDIR += py-pytkdocs
     SUBDIR += py-pytomlpp
     SUBDIR += py-pyx12
     SUBDIR += py-pyxlsb2
@@ -1799,7 +1779,6 @@
     SUBDIR += py-textual-fastdatatable
     SUBDIR += py-textual-image
     SUBDIR += py-textual-speedups
-    SUBDIR += py-textual-textarea
     SUBDIR += py-textual0
     SUBDIR += py-textwrap3
     SUBDIR += py-three-merge
@@ -1823,6 +1802,7 @@
     SUBDIR += py-tree-sitter-language-pack
     SUBDIR += py-ttp
     SUBDIR += py-ttp-templates
+    SUBDIR += py-turbohtml
     SUBDIR += py-typogrify
     SUBDIR += py-typst
     SUBDIR += py-uc-micro-py
@@ -1884,7 +1864,6 @@
     SUBDIR += redet
     SUBDIR += redisearch
     SUBDIR += redisearch2
-    SUBDIR += redisearch24
     SUBDIR += redisearch26
     SUBDIR += redisearch28
     SUBDIR += redland
@@ -1935,6 +1914,7 @@
     SUBDIR += rubygem-asciidoctor-pdf
     SUBDIR += rubygem-asciidoctor-plantuml
     SUBDIR += rubygem-asciidoctor-plantuml00
+    SUBDIR += rubygem-asciidoctor-revealjs
     SUBDIR += rubygem-autoprefixer-rails
     SUBDIR += rubygem-babel-source
     SUBDIR += rubygem-babel-transpiler
@@ -1962,8 +1942,8 @@
     SUBDIR += rubygem-cucumber-gherkin39
     SUBDIR += rubygem-cucumber-gherkin42
     SUBDIR += rubygem-cucumber-html-formatter
-    SUBDIR += rubygem-cucumber-html-formatter22
     SUBDIR += rubygem-cucumber-html-formatter23
+    SUBDIR += rubygem-cucumber-html-formatter24
     SUBDIR += rubygem-dartsass
     SUBDIR += rubygem-diff-lcs
     SUBDIR += rubygem-diff_match_patch
@@ -2095,6 +2075,7 @@
     SUBDIR += rubygem-representable
     SUBDIR += rubygem-reverse_markdown
     SUBDIR += rubygem-rexml
+    SUBDIR += rubygem-rexml-gitlab
     SUBDIR += rubygem-ri_cal
     SUBDIR += rubygem-rly
     SUBDIR += rubygem-rmmseg-cpp
@@ -2305,6 +2286,7 @@
     SUBDIR += vbindiff
     SUBDIR += ve-hunspell
     SUBDIR += vgrep
+    SUBDIR += vimcat
     SUBDIR += vss-text
     SUBDIR += wa-aspell
     SUBDIR += wa-hunspell
@@ -2317,7 +2299,6 @@
     SUBDIR += wordnet
     SUBDIR += write-good
     SUBDIR += wv
-    SUBDIR += wv2
     SUBDIR += xalan-j
     SUBDIR += xan
     SUBDIR += xenv

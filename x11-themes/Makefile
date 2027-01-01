@@ -5,8 +5,6 @@
     SUBDIR += adapta-gtk-theme
     SUBDIR += adwaita-icon-theme
     SUBDIR += adwaita-icon-theme-legacy
-    SUBDIR += adwaita-qt5
-    SUBDIR += adwaita-qt6
     SUBDIR += aether
     SUBDIR += ant-dracula-theme
     SUBDIR += arc-gruvbox-theme
@@ -99,9 +97,6 @@
     SUBDIR += irssi-themes
     SUBDIR += kde-icons-black-and-white
     SUBDIR += kde-icons-nuovext2
-    SUBDIR += kf5-kemoticons
-    SUBDIR += kf5-kiconthemes
-    SUBDIR += kf5-qqc2-desktop-style
     SUBDIR += kf6-breeze-icons
     SUBDIR += kf6-kcolorscheme
     SUBDIR += kf6-kiconthemes
@@ -164,7 +159,6 @@
     SUBDIR += qt6gtk2
     SUBDIR += qtcurve
     SUBDIR += qtcurve-gtk2
-    SUBDIR += qtcurve-kf5
     SUBDIR += qtcurve-kf6
     SUBDIR += qtcurve-qt5
     SUBDIR += qtcurve-qt6

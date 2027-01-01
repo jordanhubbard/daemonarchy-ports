@@ -1,6 +1,5 @@
 PORTNAME=	emacs
-DISTVERSION=	32.0.50.20261117
-PORTREVISION=	1
+DISTVERSION=	32.0.50.20261231
 PORTEPOCH=	3
 CATEGORIES=	editors
 PKGNAMESUFFIX=	-devel
@@ -25,7 +24,7 @@ USES=		autoreconf:build cpe gmake localbase:ldflags makeinfo ncurses \
 CPE_VENDOR=	gnu
 USE_GITHUB=	yes
 GH_ACCOUNT=	emacs-mirror
-GH_TAGNAME=	abc45ea6427404e4b0583ad58068067031878809
+GH_TAGNAME=	1bf7f71b58e550488d71482040bd3a897d0dd46e
 
 GNU_CONFIGURE=		yes
 CONFIGURE_ARGS=		--disable-build-details \
@@ -288,6 +287,14 @@ post-install-MAILUTILS-on:
 post-install-NATIVECOMP-on:
 	@(cd ${WRKSRC} && ${FIND} native-lisp -type f | ${SED} -e 's,^,lib/emacs/${DISTVERSION:R}/,') >> ${TMPPLIST}
 	@${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION:R}/native-lisp/ -name '*.eln*' -exec ${STRIP_CMD} {} +
+	@${TEST} $$(${FIND} ${STAGEDIR}${PREFIX}/lib/emacs/${DISTVERSION:R}/native-lisp -name '*.eln' | wc -l) -ge 1500 || \
+		(${ECHO_MSG} "===> AOT native compilation was skipped"; ${FALSE})
+# site-start.el relies on these internals to load ports' elisp as native code; fail if they have disappeared
+	@${WRKSRC}/src/emacs -Q --batch --eval "(unless (and \
+		(boundp 'comp-eln-to-el-h) \
+		(boundp 'comp-deferred-pending-h) \
+		(fboundp 'native--compile-async)) (kill-emacs 1))" || \
+		(${ECHO_MSG} "===> site-start.el: native compilation internals have changed"; ${FALSE})
 
 post-install-SOURCES-on:
 	@${MKDIR} ${STAGEDIR}${DATADIR}/${DISTVERSION:R}/src

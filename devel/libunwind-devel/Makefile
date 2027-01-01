@@ -1,13 +1,7 @@
 PORTNAME=	libunwind
-PORTVERSION=	g20261022
-PORTREVISION=	1
+PORTVERSION=	g20261218
 CATEGORIES=	devel
 PKGNAMESUFFIX=	-devel
-
-PATCH_SITES=	https://github.com/libunwind/libunwind/commit/
-PATCHFILES=	7bae8433c97aa3a1438cfe06ada4818dcbd2f9b0.patch?full_index=1:-p1 \
-		57ba263fbb51ffef1a46a43e8c82e2783159069f.patch?full_index=1:-p1 \
-		a99915a4e7ffc87f78f08583f53a195958d4a4c6.patch?full_index=1:-p1
 
 MAINTAINER=	arrowd@FreeBSD.org
 COMMENT=	Generic stack unwinding library (development version)
@@ -35,7 +29,7 @@ TEST_TARGET=	check
 USE_LDCONFIG=	yes
 
 USE_GITHUB=	yes
-GH_TAGNAME=	6b186af8553eb8e15bd42691c92bc0c895a154fe
+GH_TAGNAME=	7980a47fd0846aab8987d2750dba88e19e4e0b0c
 
 LIBUNWIND_ARCH=	${ARCH:S|amd64|x86_64|:C|armv.|arm|:S|i386|x86|:C|powerpc64.*|ppc64|:S|powerpc|ppc32|}
 PLIST_SUB=	ARCH=${LIBUNWIND_ARCH}

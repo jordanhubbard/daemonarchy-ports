@@ -1,6 +1,7 @@
 PORTNAME=	woodpecker
 DISTVERSIONPREFIX=	v
-DISTVERSION=	3.20.1
+DISTVERSION=	3.21.0
+PORTREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://github.com/woodpecker-ci/woodpecker/releases/download/${DISTVERSIONPREFIX}${DISTVERSION}/
 DISTNAME=	woodpecker-src
@@ -18,7 +19,8 @@ RUN_DEPENDS=	git:devel/git \
 		plugin-git:devel/woodpecker-plugin-git
 .endif
 
-USES=		go:1.27+,modules
+USES=		cpe go:modules
+CPE_VENDOR=	woodpecker-ci
 
 # The release's source tarball carries vendor/ and the built web UI
 # (web/dist), so neither Go modules nor pnpm are fetched at build time.
@@ -40,7 +42,7 @@ GO_TARGET=	./cmd/agent:${PREFIX}/bin/woodpecker-agent
 ROLE=		server
 GO_TARGET=	./cmd/cli:${PREFIX}/bin/woodpecker-cli \
 		./cmd/server:${PREFIX}/bin/woodpecker-server
-GO_BUILDFLAGS=	-tags sqlite_unlock_notify
+GO_BUILDFLAGS=	-tags "sqlite sqlite_unlock_notify"
 .endif
 USE_RC_SUBR=	woodpecker_${ROLE}
 PKGMESSAGE=	${WRKDIR}/pkg-message${PKGNAMESUFFIX:U}

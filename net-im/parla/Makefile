@@ -1,5 +1,5 @@
 PORTNAME=	parla
-DISTVERSION=	0.10.8
+DISTVERSION=	0.14.0
 PORTREVISION=	0
 CATEGORIES=	net-im
 
@@ -20,9 +20,18 @@ USE_GNOME=	gdkpixbuf gtk40 libadwaita
 USE_GITHUB=	yes
 GH_ACCOUNT=	trufae
 
-OPTIONS_DEFINE=	WEBXDC
-OPTIONS_DEFAULT=
-WEBXDC_LIB_DEPENDS=	libwebkitgtk-6.0.so:www/webkit2-gtk@60
-WEBXDC_MESON_OFF=	-Dwebxdc=false
+# Disable as updates must come through pkg
+# and video calls not yet validated on FreeBSD
+# glottie requires a git subproject right now and fails too
+MESON_ARGS=	-Dupdate_checks=false -Dvideo_calls=disabled -Dglottie=disabled
+
+# WebXDC completely unsupported on FreeBSD at this time as the webkitgtk does
+# not sandbox on FreeBSD which creates a potential security vulnerability
+# if a user opens malicious WebXDC apps
+#OPTIONS_DEFINE=	WEBXDC
+#OPTIONS_DEFAULT=
+#WEBXDC_DESC=	Allow running WebXDC apps
+#WEBXDC_LIB_DEPENDS=	libwebkitgtk-6.0.so:www/webkit2-gtk@60
+#WEBXDC_MESON_OFF=	-Dwebxdc=false
 
 .include <bsd.port.mk>

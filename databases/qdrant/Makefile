@@ -1,15 +1,14 @@
 PORTNAME=	qdrant
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.20.2
-PORTREVISION=	1
+DISTVERSION=	1.21.0
 PORTEPOCH=	1
 CATEGORIES=	databases
 
 PATCH_SITES=	https://github.com/${GH_ACCOUNT}/${GH_PROJECT}/commit/
 # https://github.com/qdrant/qdrant/pull/11321
 # "fix: build for targets that enable no target features (ppc64le, s390x)"
-PATCHFILES+=	e1d8c216ce5b2cb75f0aa5378fbfecd5976e63f0.patch:-p1 \
-		b54ddb8d0338547aa21c73d416ec9fbbcbe9c76a.patch:-p1
+# its second commit, b54ddb8d0338, is in files/, rebased onto 1.21.0
+PATCHFILES+=	e1d8c216ce5b2cb75f0aa5378fbfecd5976e63f0.patch:-p1
 
 MAINTAINER=	yuri@FreeBSD.org
 COMMENT=	Vector search engine and database for the next gen AI applications
@@ -25,7 +24,7 @@ BROKEN_i386=	compilation breaks with fatal warning: implicit conversion from 'st
 BUILD_DEPENDS=	protoc:devel/protobuf
 LIB_DEPENDS=	libzstd.so:archivers/zstd
 
-USES=		cargo cpe gmake llvm:min=13 perl5 pkgconfig
+USES=		cargo cpe gmake llvm:min=14 perl5 pkgconfig
 USE_GITHUB=	yes
 
 # aws-lc-sys's jitterentropy must be built with -O0, but ports CFLAGS adds -O2

@@ -8,12 +8,11 @@ MAINTAINER=	perl@FreeBSD.org
 COMMENT=	DBI interface for accessing LDAP servers
 WWW=		https://metacpan.org/release/DBD-LDAP
 
-LICENSE=	ART10 GPLv1+
+LICENSE=	Artistic-1.0 GPL-1.0-or-later
 LICENSE_COMB=	dual
 
-BUILD_DEPENDS=	${RUN_DEPENDS}
-RUN_DEPENDS=	p5-DBI>=1.03:databases/p5-DBI \
-		p5-perl-ldap>=0.01:net/p5-perl-ldap
+BUILD_RUN_DEPENDS=	p5-DBI>=1.03:databases/p5-DBI \
+			p5-perl-ldap>=0.01:net/p5-perl-ldap
 
 USES=		perl5
 USE_PERL5=	configure

@@ -1,5 +1,5 @@
-TIMESTAMP = 1795532429
-SHA256 (erlang/erlang-otp-OTP-28.5.0.9_GH0.tar.gz) = ec31985aa8715be44d19329dbcc33e89a7d5a43bf63aca4556273701b317e9b4
-SIZE (erlang/erlang-otp-OTP-28.5.0.9_GH0.tar.gz) = 64582383
+TIMESTAMP = 1797846812
+SHA256 (erlang/erlang-otp-OTP-28.5.0.11_GH0.tar.gz) = 89bc38b023133734b506717c6ff03751658925797c69a9364779b6e476932227
+SIZE (erlang/erlang-otp-OTP-28.5.0.11_GH0.tar.gz) = 64635878
 SHA256 (erlang/erlang-corba-5.2.2_GH0.tar.gz) = fb79989da922c72fafdc9a5fc68fd0c8e78b7a42328fd17ac4579e864616222e
 SIZE (erlang/erlang-corba-5.2.2_GH0.tar.gz) = 1400778

@@ -18,7 +18,6 @@
     SUBDIR += avidemux-cli
     SUBDIR += avidemux-plugins
     SUBDIR += avidemux-qt5
-    SUBDIR += baka-mplayer
     SUBDIR += bcmatroska2
     SUBDIR += bino
     SUBDIR += bitstream
@@ -35,12 +34,14 @@
     SUBDIR += clutter-gst3
     SUBDIR += cmrt
     SUBDIR += cmrtlib
+    SUBDIR += cosmic-player
     SUBDIR += cx88
     SUBDIR += dav1d
     SUBDIR += deforaos-camera
     SUBDIR += deforaos-player
     SUBDIR += dovi_tool
     SUBDIR += dragon
+    SUBDIR += dragon-media-backend
     SUBDIR += droidcam
     SUBDIR += dtv-scan-tables
     SUBDIR += dv2sub
@@ -57,7 +58,6 @@
     SUBDIR += ffdec
     SUBDIR += ffmpeg
     SUBDIR += ffmpeg-netint
-    SUBDIR += ffmpeg3
     SUBDIR += ffmpeg4
     SUBDIR += ffmpegthumbnailer
     SUBDIR += ffms2
@@ -71,9 +71,13 @@
     SUBDIR += get_iplayer
     SUBDIR += gmmlib
     SUBDIR += gmp-api
+    SUBDIR += go2rtc
     SUBDIR += go2tv
     SUBDIR += gpac
     SUBDIR += gpodder
+    SUBDIR += gpu-screen-recorder
+    SUBDIR += gpu-screen-recorder-notification
+    SUBDIR += gpu-screen-recorder-ui
     SUBDIR += graft
     SUBDIR += gst123
     SUBDIR += gstreamer1
@@ -136,8 +140,6 @@
     SUBDIR += kdemultimedia-ffmpegthumbs
     SUBDIR += kdenlive
     SUBDIR += kew
-    SUBDIR += kf5-kmediaplayer
-    SUBDIR += kmplayer
     SUBDIR += kodi
     SUBDIR += kodi-addon-inputstream.adaptive
     SUBDIR += kodi-addon-peripheral.joystick
@@ -195,7 +197,6 @@
     SUBDIR += libva-utils
     SUBDIR += libva-vdpau-driver
     SUBDIR += libvdpau
-    SUBDIR += libvdpau-va-gl
     SUBDIR += libvlcpp
     SUBDIR += libvpl
     SUBDIR += libvpl-tools
@@ -269,7 +270,6 @@
     SUBDIR += obs-text-pthread
     SUBDIR += obs-waveform
     SUBDIR += obuparse
-    SUBDIR += oggvideotools
     SUBDIR += ogmtools
     SUBDIR += olive
     SUBDIR += omacut
@@ -305,6 +305,7 @@
     SUBDIR += pwcbsd
     SUBDIR += pwcview
     SUBDIR += py-av
+    SUBDIR += py-av18
     SUBDIR += py-cec
     SUBDIR += py-enzyme
     SUBDIR += py-gstreamer1

@@ -71,7 +71,6 @@
     SUBDIR += gen6dns
     SUBDIR += getdns
     SUBDIR += godns
-    SUBDIR += hesiod
     SUBDIR += hetzner_ddns
     SUBDIR += hostdb
     SUBDIR += https_dns_proxy
@@ -80,7 +79,6 @@
     SUBDIR += inadyn
     SUBDIR += ipcheck
     SUBDIR += kadnode
-    SUBDIR += kf5-kdnssd
     SUBDIR += kf6-kdnssd
     SUBDIR += knock
     SUBDIR += knot-resolver

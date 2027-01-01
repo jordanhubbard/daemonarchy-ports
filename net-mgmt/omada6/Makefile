@@ -1,5 +1,5 @@
 PORTNAME=	omada6
-PORTVERSION=	6.3.0.111
+PORTVERSION=	6.4.0.53
 PORTREVISION=	1
 CATEGORIES=	net-mgmt java
 MASTER_SITES=	https://static.tp-link.com/upload/software/${OMADAY}/${OMADAY}${OMADAM}/${OMADAY}${OMADAM}${OMADAD}/
@@ -20,9 +20,9 @@ USE_RC_SUBR=	omada
 
 # Master site and distname helpers
 OMADAY=	2026
-OMADAM=	10
+OMADAM=	12
 OMADAD=	16
-OMADA_REL=	20261009150926
+OMADA_REL=	20261212093455
 
 CONFLICTS_INSTALL=	omada5
 
@@ -51,7 +51,7 @@ post-extract:
 
 # post-patch below for dynamically patching out the Linux-check from the jar file
 ISLINUXOS_CLASSDIR=	com/tplink/smb/omada/common/util
-ISLINUXOS_CLASS=	com/tplink/smb/omada/common/util/ab.class
+ISLINUXOS_CLASS=	com/tplink/smb/omada/common/util/aa.class
 JARFILE=	${WRKSRC}/lib/omada-common-${PORTVERSION}.jar
 SCRATCH=	${WRKDIR}/scratch
 post-patch:
@@ -73,5 +73,10 @@ do-install:
 	(cd ${WRKSRC} && \
 		${COPYTREE_SHARE} . ${STAGEDIR}${JAVASHAREDIR}/omada)
 	${RLN} /usr/bin/true ${STAGEDIR}${JAVASHAREDIR}/omada/bin/topdf
+
+# Runtime directory for uploaded device firmware, declared in pkg-plist.
+# It is not part of the distfile, so it has to be created here.
+post-install:
+	${MKDIR} ${STAGEDIR}${JAVASHAREDIR}/omada/data/device-firmware
 
 .include <bsd.port.mk>

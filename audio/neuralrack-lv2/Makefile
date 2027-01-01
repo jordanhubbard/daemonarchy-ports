@@ -1,6 +1,7 @@
 PORTNAME=	neuralrack
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.4.1
+PORTREVISION=	1
 CATEGORIES=	audio
 PKGNAMESUFFIX=	-lv2
 
@@ -13,7 +14,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 BUILD_DEPENDS=	lv2>0:audio/lv2 \
 		xxd:sysutils/xxd \
-		${LOCALBASE}/include/eigen3/Eigen:math/eigen3
+		eigen>0:math/eigen3
 LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 		libjack.so:audio/jack \
 		libsndfile.so:audio/libsndfile \

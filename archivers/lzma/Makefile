@@ -1,9 +1,7 @@
 PORTNAME=	lzma
-PORTVERSION=	26.05
-PORTREVISION=	1
+PORTVERSION=	26.07
 CATEGORIES=	archivers
-MASTER_SITES=	SF/sevenzip/LZMA%20SDK/ \
-		https://www.7-zip.org/a/
+MASTER_SITES=	https://github.com/ip7z/7zip/releases/download/${PORTVERSION}/
 DISTNAME=	lzma${PORTVERSION:S/.//g}
 
 MAINTAINER=	fuz@FreeBSD.org

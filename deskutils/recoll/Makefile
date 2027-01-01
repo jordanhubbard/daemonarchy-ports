@@ -1,6 +1,6 @@
 PORTNAME=	recoll
 PORTVERSION=	1.33.1
-PORTREVISION=	15
+PORTREVISION=	16
 CATEGORIES=	deskutils
 MASTER_SITES=	${WWW}
 
@@ -14,8 +14,7 @@ LICENSE_FILE=	${WRKSRC}/COPYING
 BUILD_DEPENDS=	${PY_SETUPTOOLS}
 LIB_DEPENDS=	libfam.so.0:devel/gamin \
 		libxapian.so:databases/xapian-core
-RUN_DEPENDS=	antiword:textproc/antiword \
-		catdoc:textproc/catdoc \
+RUN_DEPENDS=	catdoc:textproc/catdoc \
 		unrar:archivers/unrar \
 		unrtf:textproc/unrtf \
 		wpd2html:textproc/libwpd010

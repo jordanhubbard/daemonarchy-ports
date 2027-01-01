@@ -1,7 +1,6 @@
 PORTNAME=	hyprgraphics
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.6.0
-PORTREVISION=	1
+DISTVERSION=	0.9.0
 CATEGORIES=	graphics
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -12,6 +11,7 @@ LICENSE=	BSD3CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libhyprutils.so:devel/hyprutils \
+		libgif.so:graphics/giflib \
 		libdrm.so:graphics/libdrm \
 		libheif.so:graphics/libheif \
 		libjxl.so:graphics/libjxl \
@@ -31,7 +31,7 @@ USE_XORG=	pixman
 
 LDFLAGS+=	-pthread
 
-PLIST_SUB=	SOVERSION_MAJOR=5 \
+PLIST_SUB=	SOVERSION_MAJOR=8 \
 		SOVERSION_FULL=${DISTVERSION:C/-.*//}
 
 .include <bsd.port.mk>

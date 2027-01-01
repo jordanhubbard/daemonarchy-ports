@@ -1,7 +1,7 @@
-TIMESTAMP = 1794894893
-SHA256 (go/www_evcc/evcc-io-evcc-0.319.1_GH0/evcc-npm-cache-0.319.1.tar.zst) = 9c211362010b5c7676e24fa7e68527d1dd41ce6c7d597b6584c4498ff25e3eef
-SIZE (go/www_evcc/evcc-io-evcc-0.319.1_GH0/evcc-npm-cache-0.319.1.tar.zst) = 91420174
-SHA256 (go/www_evcc/evcc-io-evcc-0.319.1_GH0/go.mod) = 46539523fc4e8d1ff81a083bcf959982f6b146c432a35efc77ce7309becaf393
-SIZE (go/www_evcc/evcc-io-evcc-0.319.1_GH0/go.mod) = 12769
-SHA256 (go/www_evcc/evcc-io-evcc-0.319.1_GH0/evcc-io-evcc-0.319.1_GH0.tar.gz) = 33034c9fb104a24130be248210472928e99f255160180810fea7f3a6a440523c
-SIZE (go/www_evcc/evcc-io-evcc-0.319.1_GH0/evcc-io-evcc-0.319.1_GH0.tar.gz) = 4776917
+TIMESTAMP = 1798020323
+SHA256 (go/www_evcc/evcc-io-evcc-0.321.1_GH0/evcc-npm-cache-0.321.1.tar.zst) = efa505de9566988e5a87b48afd07a37d495fc39aeed3ac5bc45ee2531a4724c5
+SIZE (go/www_evcc/evcc-io-evcc-0.321.1_GH0/evcc-npm-cache-0.321.1.tar.zst) = 93257108
+SHA256 (go/www_evcc/evcc-io-evcc-0.321.1_GH0/go.mod) = 559263da15b22566f70bab0cd0ca315e3fd6e240e4e623604c5c0f53a8aeeaae
+SIZE (go/www_evcc/evcc-io-evcc-0.321.1_GH0/go.mod) = 12359
+SHA256 (go/www_evcc/evcc-io-evcc-0.321.1_GH0/evcc-io-evcc-0.321.1_GH0.tar.gz) = da8ebacecea04b976c684f0209d411c27bebcee5e58649af06c48dc422643b54
+SIZE (go/www_evcc/evcc-io-evcc-0.321.1_GH0/evcc-io-evcc-0.321.1_GH0.tar.gz) = 5020609

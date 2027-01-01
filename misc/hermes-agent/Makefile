@@ -1,5 +1,6 @@
 PORTNAME=	hermes-agent
 PORTVERSION=	${HERMES_VERSION}
+PORTREVISION=	1
 CATEGORIES=	misc python
 MASTER_SITES+=	LOCAL/olivier:webdist
 DISTFILES+=	${PORTNAME}-web-dist-${PORTVERSION}${EXTRACT_SUFX}:webdist
@@ -68,7 +69,7 @@ RUN_DEPENDS=	${PYTHON_PKGNAMEPREFIX}agent-client-protocol>=0.9.0:devel/py-agent-
 		${PYTHON_PKGNAMEPREFIX}watchfiles>=0.20:devel/py-watchfiles@${PY_FLAVOR} \
 		${PYTHON_PKGNAMEPREFIX}websockets>=15.0.1:devel/py-websockets@${PY_FLAVOR}
 
-USES=		gettext-runtime python:3.11+ shebangfix
+USES=		gettext-runtime python shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	NousResearch
 GH_PROJECT=	hermes-agent
@@ -160,10 +161,14 @@ PLIST_SUB+=	HERMES_LIBDIR=${HERMES_LIBDIR:S,^${PREFIX}/,,}
 # diff the top-level dirs holding __init__.py against this list (0.22.5
 # added pm, upstream's uv-backed dependency manager; 0.23.2 added
 # hermes_agent, the module-move compat shims, and turned utils.py into
-# utils/).  evals/ and tests/ are dev-only,
-# deliberately excluded.
-HERMES_PKGS=	acp_adapter agent cron gateway hermes_agent hermes_cli \
-		hermes_platform plugins pm providers tools tui_gateway utils
+# utils/; 0.23.5 added persistence and session_rules; 0.23.6 added
+# approval, bots, browser, speech and terminal_backends; 1.0.7 added
+# hermes_secret_port; 1.1.1 added hermes_sdk).  evals/ and tests/
+# are dev-only, deliberately excluded.
+HERMES_PKGS=	acp_adapter agent approval bots browser cron gateway \
+		hermes_agent hermes_cli hermes_platform hermes_sdk \
+		hermes_secret_port persistence plugins pm providers \
+		session_rules speech terminal_backends tools tui_gateway utils
 
 SHEBANG_FILES=	*.py
 

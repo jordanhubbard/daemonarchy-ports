@@ -1,5 +1,5 @@
 PORTNAME=	dnsdist
-DISTVERSION=	2.1.3
+DISTVERSION=	2.1.4
 PORTREVISION=	1
 CATEGORIES=	dns net
 MASTER_SITES=	https://downloads.powerdns.com/releases/

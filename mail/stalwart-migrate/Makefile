@@ -1,23 +1,24 @@
 PORTNAME=	stalwart-migrate
 DISTVERSIONPREFIX=	v
-DISTVERSION=	1.0.8
+DISTVERSION=	1.2.0
 CATEGORIES=	mail
 
 MAINTAINER=	jsi@jules.de
-COMMENT=	Migrate Stalwart Mail Server data stores from v0.16 to v1
-WWW=		https://github.com/stalwartlabs/stalwart-migrate
+COMMENT=	Migrate Stalwart Mail Server data stores from v0.15/v0.16 to v1
+WWW=		https://github.com/stalwartlabs/stalwart-migrate \
+		https://stalw.art/docs/install/upgrade/from-0-16/
 
-LICENSE=		AGPLv3 SELv2
-LICENSE_COMB=		dual
-LICENSE_NAME_SELv2=	Stalwart Enterprise License 2.0
-LICENSE_FILE_AGPLv3=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
-LICENSE_FILE_SELv2=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
+LICENSE=			AGPL-3.0-only LicenseRef-SEL
+LICENSE_COMB=			dual
+LICENSE_NAME_LicenseRef-SEL=	Stalwart Enterprise License 2.0
+LICENSE_FILE_AGPL-3.0-only=	${WRKSRC}/LICENSES/AGPL-3.0-only.txt
+LICENSE_FILE_LicenseRef-SEL=	${WRKSRC}/LICENSES/LicenseRef-SEL.txt
 # Stalwart Labs permits the FreeBSD Project, its mirrors and users to
 # distribute stalwart-migrate free of charge, including builds with the
 # enterprise feature (e-mail to the maintainer, November 2026).
-LICENSE_PERMS_SELv2=	dist-mirror pkg-mirror auto-accept
+LICENSE_PERMS_LicenseRef-SEL=	dist-mirror pkg-mirror auto-accept
 
-DEPRECATED=	Stalwart 0.16 is end-of-life; only needed while migrating to Stalwart 1.x
+DEPRECATED=	Stalwart 0.15 and 0.16 are end-of-life; only needed while migrating to Stalwart 1.x
 EXPIRATION_DATE=	2027-11-02
 BROKEN_i386=	rustc-LLVM ERROR: out of memory
 
@@ -42,7 +43,14 @@ SUB_FILES=	pkg-message
 
 # rusqlite is built with the "bundled" feature; link databases/sqlite3
 # instead.  librocksdb-sys runs bindgen on the databases/rocksdb headers.
-CARGO_ENV=	LIBCLANG_PATH=${LLVM_PREFIX}/lib \
+# LTO (from the framework and upstream's release profile) with one codegen
+# unit needs more memory for the binary than the package builders have:
+# rustc is killed.  LTO_UNSAFE only turns off the framework's LTO, so
+# turn off upstream's as well.
+LTO_UNSAFE=	yes
+CARGO_ENV=	CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
+		CARGO_PROFILE_RELEASE_LTO=false \
+		LIBCLANG_PATH=${LLVM_PREFIX}/lib \
 		LIBSQLITE3_SYS_USE_PKG_CONFIG=1 \
 		ROCKSDB_INCLUDE_DIR=${LOCALBASE}/include
 CARGO_FEATURES=	--no-default-features
@@ -71,7 +79,7 @@ S3_DESC=		S3 storage backend
 SQLITE_DESC=		SQLite backend
 
 AZURE_VARS=		CARGO_FEATURES+=azure
-CLI_PLAN_USES=		python:3.11+,run shebangfix
+CLI_PLAN_USES=		python:run shebangfix
 CLI_PLAN_VARS=		SHEBANG_FILES=cli-plan/convert_plan.py
 CLI_PLAN_PLIST_FILES=	bin/stalwart-migrate-convert-plan \
 			${DATADIR_REL}/cli-plan/convert_plan.py \
@@ -92,7 +100,7 @@ SQLITE_VARS=		CARGO_FEATURES+=sqlite
 # The enterprise feature compiles code that is only available under the
 # SELv2, so both licenses apply to the enterprise flavor.
 .if ${FLAVOR:U} == enterprise
-LICENSE_COMB=		multi
+LICENSE_COMB=			multi
 CARGO_FEATURES+=	enterprise
 .endif
 

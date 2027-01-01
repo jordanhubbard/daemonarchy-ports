@@ -1,0 +1,8 @@
+/*
+ * FreeBSD port: stand-in for the variable class of next/font/google.
+ * The @font-face rules come from the @fontsource-variable package that
+ * app/(main)/layout.tsx imports.
+ */
+.freebsd-font-hanken {
+  --font-hanken: "Hanken Grotesk Variable";
+}

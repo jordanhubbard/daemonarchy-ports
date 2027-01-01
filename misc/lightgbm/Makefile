@@ -1,6 +1,7 @@
 PORTNAME=	lightgbm
 DISTVERSIONPREFIX=	v
 DISTVERSION=	4.7.0
+PORTREVISION=	1
 CATEGORIES=	misc # machine-learning
 
 MAINTAINER=	yuri@FreeBSD.org
@@ -13,7 +14,8 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 TEST_DEPENDS=	googletest>0:devel/googletest
 
-USES=		cmake:testing compiler:c++11-lang eigen:3
+USES=		cmake:testing compiler:c++11-lang cpe eigen:3
+CPE_VENDOR=	microsoft
 
 USE_GITHUB=	yes
 GH_ACCOUNT=	microsoft

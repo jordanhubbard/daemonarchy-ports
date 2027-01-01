@@ -1,6 +1,6 @@
 PORTNAME=	guacamole-server
 DISTVERSION=	1.6.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	net
 MASTER_SITES=	APACHE/guacamole/${DISTVERSION}/source/
 
@@ -11,13 +11,18 @@ WWW=		https://guacamole.incubator.apache.org
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
+DEPRECATED=	Depends on expired net/freerdp
+EXPIRATION_DATE=2027-02-01
+
 LIB_DEPENDS=	libossp-uuid.so:misc/ossp-uuid \
 		libpng.so:graphics/png
 
 CONFLICTS_BUILD=pulseaudio-*+jack_* ffmpeg-*+jack_*
 
-USES=		autoreconf compiler:c11 gnome jpeg libtool localbase pkgconfig \
+USES=		autoreconf compiler:c11 cpe gnome jpeg libtool localbase pkgconfig \
 		shebangfix
+CPE_VENDOR=	apache
+CPE_PRODUCT=	guacamole
 
 USE_GNOME=	cairo
 USE_LDCONFIG=	yes

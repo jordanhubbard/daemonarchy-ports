@@ -22,7 +22,6 @@
     SUBDIR += Nanosaur
     SUBDIR += OpenLara
     SUBDIR += OpenLoco
-    SUBDIR += OpenTomb
     SUBDIR += SRB2
     SUBDIR += SpaceCadetPinball
     SUBDIR += SpaceCadetPinball-devel
@@ -98,7 +97,6 @@
     SUBDIR += blackjackclient
     SUBDIR += blackshadeselite
     SUBDIR += blinken
-    SUBDIR += blinkensisters
     SUBDIR += blobby
     SUBDIR += blobwars
     SUBDIR += block
@@ -112,7 +110,6 @@
     SUBDIR += bomber
     SUBDIR += bomberclone
     SUBDIR += bombherman
-    SUBDIR += bomns
     SUBDIR += bovo
     SUBDIR += braincurses
     SUBDIR += brainparty
@@ -211,7 +208,6 @@
     SUBDIR += doom-wolfendoom
     SUBDIR += doomlegacy
     SUBDIR += doomsday
-    SUBDIR += dreamchess
     SUBDIR += duel
     SUBDIR += dunelegacy
     SUBDIR += dungeon
@@ -301,7 +297,6 @@
     SUBDIR += fretsonfire
     SUBDIR += fretsonfire-data
     SUBDIR += frikqcc
-    SUBDIR += frobtads
     SUBDIR += frotz
     SUBDIR += frozen-bubble
     SUBDIR += fs2open
@@ -689,7 +684,6 @@
     SUBDIR += nwndata
     SUBDIR += nxengine
     SUBDIR += oblige
-    SUBDIR += odamex
     SUBDIR += oldrunner
     SUBDIR += omega
     SUBDIR += oneko-sakura
@@ -712,7 +706,6 @@
     SUBDIR += openbubbles
     SUBDIR += openbve
     SUBDIR += opencity
-    SUBDIR += openclaw
     SUBDIR += openclonk
     SUBDIR += openenroth
     SUBDIR += openfodder
@@ -728,7 +721,6 @@
     SUBDIR += openrct2
     SUBDIR += opensfx
     SUBDIR += opensonic
-    SUBDIR += openspades
     SUBDIR += openssn
     SUBDIR += opensurge
     SUBDIR += openttd
@@ -859,7 +851,6 @@
     SUBDIR += redeclipse-data16
     SUBDIR += redeclipse16
     SUBDIR += redorblack
-    SUBDIR += regoth
     SUBDIR += reminiscence
     SUBDIR += rescue
     SUBDIR += retroarch
@@ -984,7 +975,6 @@
     SUBDIR += toycars
     SUBDIR += trackballs
     SUBDIR += tractorgen
-    SUBDIR += traingame
     SUBDIR += tremulous
     SUBDIR += trenchbroom
     SUBDIR += trigger-rally
@@ -1023,8 +1013,6 @@
     SUBDIR += urbanterror-data
     SUBDIR += vamos
     SUBDIR += vanilla-conquer
-    SUBDIR += vavoom
-    SUBDIR += vavoom-extras
     SUBDIR += vcmi
     SUBDIR += vectoroids
     SUBDIR += veloren-weekly
@@ -1059,7 +1047,6 @@
     SUBDIR += wordwarvi
     SUBDIR += worldofpadman
     SUBDIR += wtf
-    SUBDIR += wxlauncher
     SUBDIR += xasteroids
     SUBDIR += xbat
     SUBDIR += xbill
@@ -1166,7 +1153,6 @@
     SUBDIR += zangband
     SUBDIR += zatacka
     SUBDIR += zaz
-    SUBDIR += zdoom
     SUBDIR += zhlt
     SUBDIR += zoom
     SUBDIR += ztrack

@@ -1,6 +1,6 @@
 PORTNAME=	vinagre
 PORTVERSION=	3.22.0
-PORTREVISION=	12
+PORTREVISION=	14
 CATEGORIES=	net gnome
 MASTER_SITES=	GNOME
 DIST_SUBDIR=	gnome3
@@ -32,7 +32,6 @@ USES=		autoreconf:2.69 desktop-file-utils gettext gmake gnome \
 USE_GNOME=	cairo gtk30 intlhack libxml2 vte3
 USE_XORG=	x11
 GNU_CONFIGURE=	yes
-GNU_CONFIGURE_MANPREFIX=${PREFIX}/share
 CONFIGURE_ARGS=	--enable-ssh
 CPPFLAGS+=	-Wno-format-nonliteral
 
@@ -58,9 +57,10 @@ TELEPATHY_CONFIGURE_WITH=	telepathy
 TELEPATHY_LIB_DEPENDS=	libtelepathy-glib.so:net-im/telepathy-glib \
 			libdbus-glib-1.so:devel/dbus-glib
 RDP_DESC=	MS Windows remote desktop support
+#RDP_BROKEN=		Doesn't support FreeRDP 3.x
 RDP_CONFIGURE_ENABLE=	rdp
-RDP_BUILD_DEPENDS=	xfreerdp:net/freerdp
-RDP_RUN_DEPENDS=	xfreerdp:net/freerdp
+RDP_LIB_DEPENDS=	libfreerdp2.so:net/freerdp
+#RDP_LIB_DEPENDS=	libfreerdp3.so:net/freerdp
 
 post-install-DOCS-on:
 	${MKDIR} ${STAGEDIR}${DOCSDIR}

@@ -1,6 +1,5 @@
 PORTNAME=	mplayer
 PORTVERSION=	${MPLAYER_PORT_VERSION}.${MPLAYER_SNAPSHOT_DATE:S/-//g}
-PORTREVISION=	1
 CATEGORIES=	multimedia audio
 
 MAINTAINER=	riggs@FreeBSD.org
@@ -45,6 +44,9 @@ USES+=		iconv pkgconfig
 OPTIONS_SUB=	yes
 
 .include "${.CURDIR}/../../multimedia/mplayer/Makefile.optvars"
+USES+=		cpe
+CPE_VENDOR=	mplayerhq
+
 .include <bsd.port.pre.mk>
 
 CONFIGURE_ARGS+=	--disable-arts \

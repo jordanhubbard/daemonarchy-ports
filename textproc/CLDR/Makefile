@@ -1,5 +1,5 @@
 PORTNAME=	CLDR
-PORTVERSION=	48.2
+PORTVERSION=	49.1
 CATEGORIES=	textproc
 MASTER_SITES=	https://unicode.org/Public/cldr/${PORTVERSION}/:src	\
 		http://www.unicode.org/:lic
@@ -11,10 +11,8 @@ MAINTAINER=	thierry@FreeBSD.org
 COMMENT=	Unicode Common Locale Data Repository
 WWW=		https://cldr.unicode.org/
 
-LICENSE=	Unicode_License_Agreement
-LICENSE_NAME=	Unicode License Agreement
+LICENSE=	Unicode-3.0
 LICENSE_FILE=	${_DISTDIR}/copyright.html
-LICENSE_PERMS=	dist-mirror dist-sell pkg-mirror pkg-sell auto-accept
 
 SRCFILE=	${PORTNAME:tl}-common-${PORTVERSION}.zip
 
