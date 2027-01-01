@@ -1,7 +1,7 @@
 --- shell/plugins/panels/network/Panel.qml.orig
 +++ shell/plugins/panels/network/Panel.qml
 @@ -31,6 +31,52 @@
-
+ 
    // Live connection details from `ip` / /sys / iw.
    property var info: ({})  // { iface, type, ip, prefix, gateway, speed, duplex, ssid, signal, freq, bitrate, rx_bytes, tx_bytes, router_ping_ms, internet_ping_ms }
 +  // The status file is refreshed every 10 s while daemonarchy-debug is alive. One
@@ -50,7 +50,7 @@
 +      (debugStatus.listener ? "Listening for approved agent" : "Approved; listener unavailable")
 +    return "Remote debugging: " + state + "\n" + debugAddress()
 +  }
-
+ 
    // Throughput tracking. Rates are computed as deltas between successive
    // `omarchy-network-status --verbose` samples (~1.5s apart via detailsPoll).
 @@ -66,8 +112,13 @@
@@ -111,7 +111,7 @@
    // The band section has up to two cursor rows: the Automatic switch on the
    // header line, then the pills. Same shape as wifiActionFocused.
 @@ -206,7 +257,7 @@
-
+ 
    onCanSelectBandChanged: {
      if (!canSelectBand && focusSection === "band") {
 -      focusSection = "dns"
@@ -120,7 +120,7 @@
      }
    }
 @@ -229,7 +280,12 @@
-
+ 
    function toggleNetwork() {
      if (!networkManagerAvailable) return
 -    Quickshell.execDetached(["omarchy-network-wifi", Networking.wifiEnabled ? "off" : "on"])
@@ -131,9 +131,9 @@
 +      Qt.callLater(function() { root.refresh(true) })
 +    }
    }
-
+ 
    ShellIpc {
-@@ -349,7 +405,7 @@
+@@ -363,7 +419,7 @@
        refresh(!(wifiDevice && wifiDevice.scannerEnabled))
        selectedIndex = wifiNetworks.length > 0 ? 0 : -1
        wifiActionFocused = false
@@ -142,7 +142,7 @@
        var idx = dnsProviders.indexOf(dnsProvider)
        dnsIndex = idx >= 0 ? idx : 0
        syncBandIndex()
-@@ -392,7 +448,7 @@
+@@ -410,7 +466,7 @@
      if (wifiNetworks.length === 0) {
        selectedIndex = -1
        wifiActionFocused = false
@@ -151,10 +151,10 @@
      } else if (passwordSsid !== "") {
        var passwordIndex = wifiIndexForSsid(passwordSsid)
        if (passwordIndex >= 0) {
-@@ -613,11 +669,11 @@
+@@ -666,11 +722,11 @@
      checkConnectivity()
      if (scanWifi === undefined) scanWifi = false
-     if (!detailsProc.running) detailsProc.running = true
+     startDetailsRead()
 -    if (!dnsProc.running) {
 +    if (hasNetworkManager && !dnsProc.running) {
        dnsProc.command = ["bash", "-c", root.dnsCommand("") + "; omarchy-region"]
@@ -165,37 +165,37 @@
        bandProc.command = ["omarchy-network-band"]
        bandProc.running = true
      }
-@@ -792,7 +848,7 @@
+@@ -850,7 +906,7 @@
    // reconnect is the thing you want to watch, and the details rows above
    // report it as it happens.
    function setBand(band) {
 -    if (!band || actionProc.running) return
 +    if (!hasNetworkManager || !band || actionProc.running) return
-
+ 
      root.pendingBand = band
      actionProc.command = ["omarchy-network-wifi", "band", band]
-@@ -819,7 +875,7 @@
+@@ -881,7 +937,7 @@
    }
-
+ 
    function setDns(provider) {
 -    if (!root.bar || !provider || actionProc.running) return
 +    if (!hasNetworkManager || !root.bar || !provider || actionProc.running) return
-
+ 
      if (provider === "Custom") {
        var launcher = "omarchy-launch-floating-terminal-with-presentation"
-@@ -836,6 +892,9 @@
+@@ -898,6 +954,9 @@
    }
-
+ 
    function requiresCredentials(security) {
 +    // The FreeBSD wizard collects CA/server verification and EAP-TLS material,
 +    // rather than using NetworkManager's identity/password-only inline form.
 +    if (!hasNetworkManager && (security === WifiSecurityType.WpaEap || security === WifiSecurityType.Wpa2Eap)) return false
      return Model.requiresCredentials(security, WifiSecurityType.Open, WifiSecurityType.Owe)
    }
-
-@@ -958,18 +1017,27 @@
+ 
+@@ -1020,18 +1079,27 @@
    }
-
+ 
    function connectDirectly(ssid) {
 -    runNetworkAction("connect", networkForSsid(ssid), function(network) {
 +    var network = networkForSsid(ssid)
@@ -209,40 +209,39 @@
        runWifiCli(network.name || ssid, wifiConnectCommand(network.name || ssid))
      })
    }
-
+ 
    function connectWithPassphrase(ssid, passphrase) {
      runNetworkAction("connect", networkForSsid(ssid), function(network) {
 +      if (!root.hasNetworkManager) { network.connectWithPsk(passphrase); return }
        runWifiCli(network.name || ssid, wifiConnectCommand(network.name || ssid, ["--password-stdin"]), passphrase)
      })
    }
-
+ 
    function connectEnterprise(ssid, identity, passphrase) {
 +    if (!hasNetworkManager) { freebsdWifi.configureEnterprise(networkForSsid(ssid)); return }
      runNetworkAction("connect", networkForSsid(ssid), function(network) {
        runWifiCli(
          network.name || ssid,
-@@ -1048,6 +1116,7 @@
-
+@@ -1110,6 +1178,7 @@
+ 
    function disconnect(network) {
      runNetworkAction("disconnect", network || connectedWifiNetwork, function(net) {
 +      if (!root.hasNetworkManager) { net.disconnect(); return }
        var cmd = wifiDevice && wifiDevice.name
          ? ["omarchy-network-wifi", "disconnect", "--", wifiDevice.name]
          : ["omarchy-network-wifi", "disconnect"]
-@@ -1066,6 +1135,7 @@
-
+@@ -1128,6 +1197,7 @@
+ 
    function forget(net) {
      runNetworkAction("forget", net ? networkForSsid(net.ssid) : null, function(network) {
 +      if (!root.hasNetworkManager) { network.forget(); return }
        runWifiCli(network.name || "", ["omarchy-network-wifi", "forget", "--ssid", "--", network.name])
      })
    }
-@@ -1074,6 +1144,27 @@
-   implicitHeight: button.implicitHeight
-
+@@ -1137,6 +1207,27 @@
+ 
    Component.onCompleted: refresh()
-+
+ 
 +  FileView {
 +    id: debugStatusFile
 +    path: "/var/run/daemonarchy-debug.status"
@@ -263,10 +262,11 @@
 +      root.updateDebugStatus(root.debugStatusText)
 +    }
 +  }
-
++
    // Pulls everything we want about the active route's interface in one shot.
    Process {
-@@ -1271,8 +1362,8 @@
+     id: detailsProc
+@@ -1333,8 +1424,8 @@
      bar: root.bar
      text: root.icon
      active: root.restricted
@@ -274,15 +274,13 @@
 -      : (root.restricted ? Commons.I18n.t("network.limitedAccess") : "")
 +    tooltipText: [root.hasCaptivePortal ? Commons.I18n.t("network.signInToNetwork")
 +      : (root.restricted ? Commons.I18n.t("network.limitedAccess") : ""), root.debugSummary()].filter(function(text) { return text !== "" }).join("\n")
-
+ 
      onPressed: function(b) {
        if (root.opened) root.close()
-@@ -1282,6 +1373,17 @@
-       // that deferral and stalling the open on NetworkManager's AP flood.
-       else root.open()
+@@ -1346,6 +1437,17 @@
      }
-+  }
-+
+   }
+ 
 +  Rectangle {
 +    visible: root.debugStatus.grant
 +    anchors.right: button.right
@@ -292,10 +290,12 @@
 +    radius: width / 2
 +    color: root.debugStatus.connected ? Commons.Color.accent :
 +      (root.debugStatus.listener ? root.bar.foreground : root.bar.urgent)
-   }
-
++  }
++
    // Keyboard-driven popup anchored to the bar widget icon. The shared
-@@ -1327,7 +1429,7 @@
+   // KeyboardPanel handles the layer-shell PanelWindow scaffolding
+   // (focus priming on open, screen binding, anchored-to-icon positioning,
+@@ -1390,7 +1492,7 @@
                  root.focusSection = "band"
                  root.bandAutoFocused = true
                } else {
@@ -304,7 +304,7 @@
                }
              }
            } else if (root.focusSection === "portal") {
-@@ -1353,7 +1455,7 @@
+@@ -1416,7 +1518,7 @@
              } else if (root.bandAutoFocused && root.bandPillsVisible) {
                root.bandAutoFocused = false
              } else {
@@ -313,7 +313,7 @@
              }
            } else if (root.focusSection === "dns") {
              // k from DNS moves up into the band section when it's on screen,
-@@ -1377,7 +1479,7 @@
+@@ -1440,7 +1542,7 @@
              // k from the top row escapes back up to the DNS row rather than
              // wrapping around to the bottom of the list.
              if (dy < 0 && root.selectedIndex <= 0) {
@@ -322,7 +322,7 @@
                root.wifiActionFocused = false
              }
              else root.selectByDelta(dy)
-@@ -1472,7 +1574,7 @@
+@@ -1535,7 +1637,7 @@
            ToggleSwitch {
              id: powerSwitch
              visible: root.canToggleWifi
@@ -331,10 +331,10 @@
              hasCursor: root.toggleHeaderHasCursor
              foreground: root.bar.foreground
              Layout.alignment: Qt.AlignVCenter
-@@ -1628,6 +1730,60 @@
+@@ -1691,6 +1793,60 @@
          }
        }
-
+ 
 +      PanelSeparator {
 +        foreground: root.bar.foreground
 +      }
@@ -392,23 +392,23 @@
        // Wi-Fi band selection. Only on Wi-Fi, and only when the network answers
        // on more than one band -- a single-band AP has nothing to toggle.
        PanelSeparator {
-@@ -1759,12 +1915,14 @@
-
+@@ -1822,12 +1978,14 @@
+ 
        }
-
+ 
 -      // DNS provider selection.
 +      // NetworkManager DNS controls are unavailable on FreeBSD.
        PanelSeparator {
 +        visible: root.hasNetworkManager
          foreground: root.bar.foreground
        }
-
+ 
        Column {
 +        visible: root.hasNetworkManager
          width: parent.width
          spacing: Style.space(10)
-
-@@ -1934,7 +2092,7 @@
+ 
+@@ -2001,7 +2159,7 @@
      onHovered: function(isHovered) {
        if (!isHovered) return
        root.cursorActive = true

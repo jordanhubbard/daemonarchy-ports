@@ -1,6 +1,5 @@
 PORTNAME=	omarchy
-DISTVERSION=	4.6.0
-PORTREVISION=	5
+DISTVERSION=	4.6.3
 CATEGORIES=	x11-wm
 
 MAINTAINER=	jkh@FreeBSD.org
@@ -55,15 +54,15 @@ RUN_DEPENDS=	Hyprland:x11-wm/hyprland \
 USES=		fonts perl5 python:run shebangfix
 USE_GITHUB=	yes
 GH_ACCOUNT=	jordanhubbard
-# Final upstream v4.6.0 plus the reviewed owned integration; never follow tip.
-GH_TAGNAME=	3d897781b81579154f993e3bef3738ebb865fd9e
+# Upstream v4.6.3 plus the reviewed owned integration; never follow tip.
+GH_TAGNAME=	450aa161b16c5e9558603ee9418a5b0dae1d6ef0
 # The FreeBSD compatibility layer: freebsdize, compat tools, FreeBSD commands.
 # Final upstream uses greetd. Retain only the already-selected SDDM greeter
 # sources for FreeBSD; its native session and authentication policy stay intact.
 # Daemonarchy's artwork (mark.svg, about.txt, screensaver.txt), from the same
 # daemonarchy-desktop commit x11-wm/daemonarchy installs, so the logo has one
 # source. Only the art is used; this port must not depend on daemonarchy.
-GH_TUPLE=	jordanhubbard:omarchy-freebsd:fe1e04ea6721480ee7de2364cf248d19691a0f92:freebsd \
+GH_TUPLE=	jordanhubbard:omarchy-freebsd:9533c50bc67961dc63b8264e1e83c773fa8847cf:freebsd \
 		jordanhubbard:omarchy:1fae8ac7713369857246d13515e1ee3467b37301:sddm \
 		jordanhubbard:daemonarchy-desktop:4b2525533600f37d2c6249112c3d2d4e22989f36:desktop
 USE_PERL5=	run
